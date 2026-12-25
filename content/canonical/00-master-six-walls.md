@@ -20,7 +20,7 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 
 **Worked Example:** Suppose a chip can run 1,000 math steps in the time it takes memory wires to deliver 100 stored numbers. Buying a chip with 2,000 math steps per second changes nothing — it still waits on the exact same 100 numbers. Cutting each stored number from 16 bits to 4 bits delivers 400 numbers in the same time, speeding up live answers immediately.
 
-**Careful:** Buying a larger model still helps when a task is purely limited by how many patterns fit in memory. The mistake is using bigger size for a bottleneck that sits in memory wires, missing facts, delayed feedback, or a gameable score.
+**Careful:** Buying a larger model still helps when a task is purely limited by how many patterns fit in memory. The mistake is using bigger size for a slowest step that sits in memory wires, missing facts, delayed feedback, or a gameable score.
 
 ## Bigger Models Do Not Cross Physical, Safety, or Verification Limits
 <!-- section:diagnosis -->
@@ -56,20 +56,20 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 - **Where This Rule Stops:** When a task already has clean inputs, fast memory wires, and an exact pass-fail check, larger models still improve pattern recall across broad domains.
 - **What Would Prove This Wrong:** If making a model larger removes score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller number formats, or hard safety limits, this six-limit framework is wrong.
 
-## Enterprise Value Shifts From Raw Generation to Verified Execution Through 2031
+## Company Value Shifts From Raw Generation to Verified Execution Through 2031
 <!-- section:outlook -->
 *As base text generation turns into a low-cost utility, verification engines, memory-saving routers, and permission locks capture the margin.*
 
 - **What Changes First (2027–2028):** Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and isolated tool rooms.
-- **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the binding ceiling moves to verifying multi-step work, electrical power at data centers, and safe physical contact.
+- **Next Slowest step (2028–2030):** Once cheap models handle routine drafts, the binding ceiling moves to verifying multi-step work, electrical power at data centers, and safe physical contact.
 - **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose scores will always be gamed under heavy search.
 - **Everyday 2031 Picture:** Production AI runs as a checked operating layer with hard permission locks, live disproof tests, and explicit human sign-off gates.
 
-## Enterprise Buyers Pay to Stop Silent Errors and Shrink Live Serving Bills
+## Company Buyers Pay to Stop Silent Errors and Shrink Live Serving Bills
 <!-- section:commercial -->
 *Production budgets move toward measurable reliability, lower cost per finished task, and strict operational safety.*
 
-- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated enterprises that require predictable reliability.
+- **Who Buys:** Engineering leaders, cloud infrastructure teams, robotics and factory operators, scientific labs, and regulated large companies that require predictable reliability.
 - **Winning Product Categories:** Verification-first coding workflows, memory-aware serving routers, permission-locked tool gateways, physics-checked control stacks, and source-pinned research platforms.
 - **Lasting Advantage vs. Commodity:** Plain text generation and thin prompt wrappers quickly become cheap utilities. Lasting value stays with exact checkers, real failure logs, hardware-matched serving, and verified audit records.
 - **How Buyers Measure Value:** Buyers pay to cut human review hours, prevent silent production errors, and lower live serving cost per finished task rather than per word.

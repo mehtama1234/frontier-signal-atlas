@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css" />
   <link rel="stylesheet" href="../../house-site/decks.css" />
   <script src="../../house-kit/premium.js" defer></script>
+  <link rel="stylesheet" href="../../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -69,7 +70,7 @@
 <ul><li>True quality of the best of 64 guesses picked by a noisy judge: 1.142.</li><li>True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.</li><li>The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun <code>python3 labs/run_all_labs.py</code> and reproduce these exact numbers. The simulation knows each guess&#x27;s true quality, while the noisy judge sees true quality plus random error.</p></details></section>
 <section class="dv-mdslide" id="slide-7" aria-label="Slide 7 of 12"><p class="dv-mdslide__n">Slide 7 of 12</p><h3>7. Evidence &amp; Verification Pins Every Research Claim to a Verified Source File</h3>
-<p><em>Platform Architecture</em></p>
+<p><em>Platform System design</em></p>
 <p><strong>Why does Evidence &amp; Verification block every claim from publication until a human checks both its source hash and its plain meaning?</strong></p>
 <p>Because AI-written summaries silently drift from original sources unless every claim carries a cryptographic file fingerprint and waits for independent human review.</p>
 <ul><li>Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.</li><li>This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.</li><li>Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.</li></ul>
@@ -96,7 +97,7 @@
 <p><em>Practical Next Steps</em></p>
 <p><strong>Why should teams verify the laptop simulation and complete one human review before adopting any claim?</strong></p>
 <p>Running the repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.</p>
-<ul><li>Read the companion whitepaper on verifiable reasoning and data flywheels.</li><li>Inspect the 8 pinned trend packets and 6 pinned paper findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete human review in the checklist before publishing or citing any claim.</li></ul>
+<ul><li>Read the companion whitepaper on verifiable reasoning and data self-feeding loops.</li><li>Inspect the tracked failure modes packets and primary papers findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete human review in the checklist before publishing or citing any claim.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Close with one concrete action: run <code>python3 labs/run_all_labs.py</code> to confirm the exact numbers from this talk, then complete human review on one trend packet in the Workbench.</p></details></section>
 <section class="dv-mdslide" id="slide-12" aria-label="Slide 12 of 12"><p class="dv-mdslide__n">Slide 12 of 12</p><p><em>Draft under human review (draft awaiting human review, <code>claims_allowed: false</code>).</em></p></section></div><section class="dv-sec dv-next" aria-labelledby="next-h"><h2 id="next-h">Next step</h2><p>Present the deck from its slide page, or read the next briefing.</p><p class="dv-acts"><a class="dv-btn" href="../deck-01-atlas-os-evidence-and-reasoning.html">Present these slides</a><a class="dv-btn dv-btn--line" href="index.html">All briefings as text</a></p></section></main>
   <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>

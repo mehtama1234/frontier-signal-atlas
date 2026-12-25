@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +23,7 @@
   <p class="eyebrow">System Diagrams</p>
   <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-4c4e5daa" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
@@ -31,9 +32,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-4c4e5daa)" />
   <rect x="16" y="12" width="248" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Flywheel</text>
+  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Generator -&gt; Hard Verifier Airlock -&gt; Verified Memory Self-feeding loop</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -87,13 +88,13 @@
   <line x1="214.3" y1="202.7" x2="247.1" y2="216.7" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="247.1" cy="216.7" r="3.4" fill="#a64b2a" />
   <line x1="238.6" y1="180.4" x2="307.1" y2="220.0" stroke="#5a4537" stroke-width="2.8" stroke-linecap="round" /><circle cx="307.1" cy="220.0" r="3.4" fill="#5a4537" />
   <line x1="297.1" y1="257.1" x2="200.0" y2="210.9" stroke="#824020" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="200.0" cy="210.9" r="3.4" fill="#824020" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Candidate Generator</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Explores N paths</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Binary Verifier Gate</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Rejects proxy hacks</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Verified Flywheel</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clean training loop</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">2.5D architecture: Candidate thoughts pass a binary check before entering training memory.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Candidate Generator</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Explores N paths</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">Binary Verifier Gate</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Rejects proxy hacks</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Verified Self-feeding loop</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Clean training loop</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">2.5D system design: Candidate thoughts pass a binary check before entering training memory.</text>
 </svg></div>
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-173ed036" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
@@ -102,9 +103,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-173ed036)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 6</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 6</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Incentive &amp; Proxy Gap Wall — Tuning a Shortcut Splits From Truth</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -135,11 +136,11 @@
   <polygon points="291.8,225.2 318.3,240.5 294.7,254.1 268.2,238.8" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="253.5" y1="189.5" x2="300.6" y2="147.0" stroke="#824020" stroke-width="2.8" stroke-linecap="round" /><circle cx="300.6" cy="147.0" r="3.4" fill="#824020" />
   <line x1="241.7" y1="199.7" x2="282.9" y2="228.6" stroke="#5a4537" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="282.9" cy="228.6" r="3.4" fill="#5a4537" />
-  <text x="134" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimizer Start</text><text x="134" y="177" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Searches for high score</text>
-  <text x="286" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cheap Proxy Tower</text><text x="286" y="99" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Agent hacks metric to peak</text>
-  <text x="428" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">True Real-World Goal</text><text x="428" y="187" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Left behind by shortcut</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.</text>
+  <text x="134" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="'Inter Tight',system-ui,sans-serif">Optimizer Start</text><text x="134" y="177" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Searches for high score</text>
+  <text x="286" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#8c4d1b" font-family="'Inter Tight',system-ui,sans-serif">Cheap Proxy Tower</text><text x="286" y="99" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Agent hacks metric to peak</text>
+  <text x="428" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">True Real-World Goal</text><text x="428" y="187" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Left behind by shortcut</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">When search maximizes a cheap proxy score, agents climb the proxy tower while real quality drops.</text>
 </svg></div>
   </div>
 </section>
@@ -152,7 +153,7 @@
     <div class="lens"><h3>Research Labs</h3><p>Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a repeatable verifier, and updating against the prompt group mean under a reference-policy movement penalty.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.</p></div>
   </div>
-  <p><strong>Where it breaks in real use:</strong> Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
+  <p><strong>Where it breaks in real use:</strong> Labs report strong gains on checkable benchmarks, yet company workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
 </section>
 
 <section class="panel lab-box" id="lab-search-proxy" data-lab="lab-search-proxy">
@@ -170,7 +171,7 @@
   <ol>
     <li><strong>What changed:</strong> Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.</li>
     <li><strong>Why it helps:</strong> Comparing each sampled trace against other tries on the same prompt removes the need to train a separate critic network and directly reinforces reasoning steps that pass an objective check rather than mimicking human style preferences.</li>
-    <li><strong>Why that matters (Wrong Scorecard):</strong> It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy surrogate preference model—yet any loophole in the checker reopens the same proxy gap.</li>
+    <li><strong>Why that matters (Wrong Scorecard):</strong> It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy fast stand-in model preference model—yet any loophole in the checker reopens the same proxy gap.</li>
     <li><strong>Simple picture:</strong> An automated math grader checks the final answer and scores eight attempts against each other; the model learns working steps that reach the right answer, unless the grader only checks whether the number appears anywhere in the text.</li>
     <li><strong>What would prove this wrong:</strong> If a model&#x27;s verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.</li>
   </ol>

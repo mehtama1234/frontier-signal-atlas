@@ -61,7 +61,7 @@ A physical law stays unchanged when you rotate a molecule or shift coordinates i
 *Every failed synthesis automatically tightens candidate filters before the next physical batch runs.*
 
 - **What Changes First (2027–2028):** Drug, battery, and materials labs pair symmetry-preserving predictors with automated logging of failed bench and furnace runs to raise real-world hit rates sharply.
-- **Next Bottleneck (2028–2030):** Physical lab work speed—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.
+- **Next Slowest step (2028–2030):** Physical lab work speed—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.
 - **What Stays Hard Through 2031:** Real chemistry and biology include hidden environmental factors—solvents, trace impurities, and heat gradients—that still require direct physical measurement to confirm.
 - **Everyday 2031 Picture:** Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data.
 

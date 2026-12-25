@@ -49,7 +49,7 @@
 
 **Building physical laws into the model's structure blocks impossible answers before a lab test runs.**
 
-- What changed: science workflows now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.
+- What changed: science workflows now encode rotation rules, shape-preserving unchanging physical rules, and failed lab outcomes directly into models and filters.
 - Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.
 - Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.
 - Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations.
@@ -60,7 +60,7 @@
 ## 5. Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed
 *Three-Angle Field Reality*
 
-**Across 10 pinned trends (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
+**Across tracked failure modes (Measured), custom symmetry math saves lab data but runs slower on standard chips.**
 
 - Long-Context Attention and Memory-Movement Walls: models reading long sequences hit memory-wire waits. Status: in use at companies. Limit: waiting on data movement.
 - Symmetry-Preserving and Geometric Priors: building 3D shape rules into models. Status: growing fast. Limit: too few examples.
@@ -83,15 +83,15 @@
 
 ---
 ## 7. Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory
-*Platform Architecture Plan*
+*Platform System design Plan*
 
-**Autonomous Science OS builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).**
+**Autonomous Science OS builds rotation rules, shape unchanging physical rules, and failure labels into experiment selection (Planning estimate).**
 
 - Live studio workspaces: `/labs` and `/evidence`.
 - Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.
 - Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.
 
-> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
+> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape unchanging physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
 
 ---
 ## 8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry
@@ -123,7 +123,7 @@
 **Once symmetry-guided filters double hit rates, making and measuring real compounds becomes the slowest step (Planning estimate).**
 
 - 2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.
-- 2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
+- 2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
 - Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.
 - What becomes cheap: unconstrained models trained only on free public research papers.
 

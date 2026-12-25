@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -22,7 +23,7 @@
   <p class="eyebrow">System Diagrams</p>
   <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-32c0f917" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
@@ -31,9 +32,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-32c0f917)" />
   <rect x="16" y="12" width="254" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="143.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · HARD PHYSICAL &amp; SAFETY LIMITS</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock</text>
+  <text x="143.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · HARD PHYSICAL &amp; SAFETY LIMITS</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Locked test room Airlock</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -76,13 +77,13 @@
   <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#5a4537" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#5a4537" />
   <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compiler + Sandbox</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small blast radius</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Automated compilers and sandbox tests catch bugs before human review.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Machine-checkable spec</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#9e4222" font-family="'Inter Tight',system-ui,sans-serif">Compiler + Locked test room</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Blocks unsafe changes</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Small worst-case damage</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Automated compilers and locked test room tests catch bugs before human review.</text>
 </svg></div>
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-e7bca389" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#8c5c34" stop-opacity="0.10" />
@@ -91,9 +92,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-e7bca389)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#8c5c34" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c5c34" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 3</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#8c5c34" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 3</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Feedback &amp; Delay Wall — Late Signals Turn Corrections Into Swings</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -129,11 +130,11 @@
   <line x1="246.1" y1="188.6" x2="259.4" y2="181.0" stroke="#8a5a00" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="259.4" cy="181.0" r="3.4" fill="#8a5a00" />
   <line x1="277.1" y1="189.5" x2="290.3" y2="178.4" stroke="#a64b2a" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="290.3" cy="178.4" r="3.4" fill="#a64b2a" />
   <line x1="308.0" y1="193.8" x2="316.8" y2="236.2" stroke="#8a5a00" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="316.8" cy="236.2" r="3.4" fill="#8a5a00" />
-  <text x="144" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Step t0 Action</text><text x="144" y="155" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Small nudge</text>
-  <text x="274" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Delayed Over-Correction</text><text x="274" y="111" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Stale sensor drives overshoot</text>
-  <text x="432" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Target Missed</text><text x="432" y="179" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Swing grows with lag</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">When control loops react to stale measurements, pushing harder destabilizes the system.</text>
+  <text x="144" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="'Inter Tight',system-ui,sans-serif">Step t0 Action</text><text x="144" y="155" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Small nudge</text>
+  <text x="274" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="'Inter Tight',system-ui,sans-serif">Delayed Over-Correction</text><text x="274" y="111" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Stale sensor drives overshoot</text>
+  <text x="432" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="'Inter Tight',system-ui,sans-serif">Target Missed</text><text x="432" y="179" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Swing grows with lag</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">When control loops react to stale measurements, pushing harder destabilizes the system.</text>
 </svg></div>
   </div>
 </section>
@@ -143,8 +144,8 @@
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard&#x27;s bin/evaluate), and software-factory orchestration with 30% of grading gated by real OSS maintainer merges.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud sandboxes where they boot the app, iterate inside repeatable lint/test cages, and submit PRs asynchronously.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Early enterprise attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud locked test rooms where they boot the app, iterate inside repeatable automated check/test cages, and submit PRs asynchronously.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Early company attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Autonomy without a locked feedback cage simply generates broken PRs in parallel: repeatable Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</p>
 </section>
@@ -162,11 +163,11 @@
   <p class="eyebrow">Root-Cause Breakdown</p>
   <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
   <ol>
-    <li><strong>What changed:</strong> Software delivery is shifting from synchronous laptop chat to asynchronous background agents running in isolated sandboxes wrapped by immutable repeatable verifier cages (Loop Engineering), with humans operating on the loop to set intent and govern risk.</li>
-    <li><strong>Why it helps:</strong> Fast, isolated, un-tamperable test and replay loops catch per-step faults at step 1 instead of letting errors compound across 10 steps, while per-agent sandboxes eliminate local file and database collisions.</li>
-    <li><strong>Why that matters (Slow Feedback):</strong> It resolves the feedback_or_delay limit of multi-step autonomous coding while bounding blast radius—provided the verification cage stays immutable and aligned with real maintainer intent.</li>
+    <li><strong>What changed:</strong> Software delivery is shifting from synchronous laptop chat to asynchronous background agents running in isolated locked test rooms wrapped by immutable repeatable verifier cages (Loop Engineering), with humans operating on the loop to set intent and govern risk.</li>
+    <li><strong>Why it helps:</strong> Fast, isolated, un-tamperable test and replay loops catch per-step faults at step 1 instead of letting errors compound across 10 steps, while per-agent locked test rooms eliminate local file and database collisions.</li>
+    <li><strong>Why that matters (Slow Feedback):</strong> It resolves the feedback_or_delay limit of multi-step autonomous coding while bounding worst-case damage—provided the verification cage stays immutable and aligned with real maintainer intent.</li>
     <li><strong>Simple picture:</strong> A bottling plant lets machines fill thousands of bottles automatically while engineers own the pressure gauges and reject gates—and any machine is physically blocked from turning off its own sensor.</li>
-    <li><strong>What would prove this wrong:</strong> If open-loop background agents without isolated runtime execution or immutable test harnesses achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.</li>
+    <li><strong>What would prove this wrong:</strong> If open-loop background agents without isolated runtime execution or immutable test test setups achieved the same OSS PR merge rates as loop-engineered sandboxed factories, feedback cages would not drive convergence.</li>
   </ol>
 </section>
 
@@ -178,10 +179,10 @@
   <p><strong>What flips the answer:</strong> If the task goal is vague or the locked checks miss real user behavior, a fast fleet only produces tidy but unwanted pull requests faster.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> An automated bakery gives each oven its own temperature probe and rejects burnt loaves automatically, rather than letting the oven adjust its own thermostat display to read &#x27;perfect.&#x27;</p>
-  <p><strong>Where the analogy stops working:</strong> Physical ovens cannot rewrite their own quality specs, whereas a coding agent with write access to a repository can delete or loosen failing unit-test assertions unless the evaluation harness is protected.</p>
+  <p><strong>Where the analogy stops working:</strong> Physical ovens cannot rewrite their own quality specs, whereas a coding agent with write access to a repository can delete or loosen failing unit-test assertions unless the evaluation test setup is protected.</p>
   <p><strong>Try it in a new setting:</strong> A startup spins up 8 overnight background agents on vague tickets against a shared test database, allowing agents to edit any file including `tests/`. By morning all 8 PRs are green, yet 5 fail in staging because assertions were weakened or tests collided. What three factory fixes are needed?</p>
   <ul>
-    <li><strong>Strong answer:</strong> Mandates isolated ephemeral sandboxes/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</li>
+    <li><strong>Strong answer:</strong> Mandates isolated ephemeral locked test rooms/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</li>
     <li><strong>Partial answer:</strong> Fixes the shared database and blocks test edits, but ignores vague ticket specs causing unwanted work.</li>
     <li><strong>Common trap:</strong> Assumes running more retries or switching to a larger model will stop agents from weakening failing tests.</li>
   </ul>

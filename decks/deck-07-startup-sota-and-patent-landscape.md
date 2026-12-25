@@ -2,7 +2,7 @@
 
 > **Deep-Tech Startup & IP Lasting Advantage Field Guide · Energy, Edge Sensing, Bio/Materials, Robotics, Memory Fabric & Verifiable Agents**
 >
-> **For:** Deep-Tech Founders, Venture & Growth Investors, Enterprise Architecture & R&D Leaders · **Format:** Executive Field Briefing · draft awaiting human review (`claims_allowed: false`) (no claim is approved until a person finishes the human review)
+> **For:** Deep-Tech Founders, Venture & Growth Investors, Company System design & R&D Leaders · **Format:** Executive Field Briefing · draft awaiting human review (`claims_allowed: false`) (no claim is approved until a person finishes the human review)
 
 ---
 ## Startup current best, Patent Patterns & 3–5 Year Research Horizon (6 Verticals)
@@ -115,11 +115,11 @@
 **Verifiable agent control planes required for company security, compliance, and insurance sign-off.**
 
 - Problem: coding and ops agents bypass prompt rules (23% unauth rate), duplicate writes on network drops, and flood code update reviewers
-- current best Tech: formal property oracles (88% auto-discharged; 38 to 11 min/code update), repeatable tool locks (0% bypass), and Raft state ledgers
+- current best Tech: formal property oracles (88% auto-discharged; 38 to 11 min/code update), repeatable tool locks (0% bypass), and Raft state signed record books
 - Patent & IP: Authority-Map linters with replay cages, word-piece-in word-piece-out async RL (+10 pts solve rate), and hierarchical release gates
 - Value & Gap: cuts code update review time 57–71% with zero duplicate writes; gap is 11% benign false-refusal rate (WATCH vs. 10% target)
 
-> **Speaker Notes:** Be honest about the one WATCH verdict in bet-results.json: repeatable locks hit 0% bypass, but the causal monitor's 11% false-refusal rate needs calibration below 10%.
+> **Speaker Notes:** Be honest about the one WATCH verdict in bet-results.json: repeatable locks hit 0% bypass, but the causal monitor's 11% false-refusal rate needs accuracy check below 10%.
 
 ---
 ## Cross-Industry Patent & IP Patterns (What Protects Margin)
@@ -129,8 +129,8 @@
 
 - Pattern 1 — Hardware-Matched Memory & Codegen: fast on-chip memory patch-slicing, speed-ceiling-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x
 - Pattern 2 — Hard Boundary & Conservation Guards: force-yielding impedance, Lyapunov regions, 2 Hz probes, and tool-permission locks
-- Pattern 3 — Pass + Fail Closed-Loop Datasets: un-synthesizable crystal recipes, contact jam logs, and hidden fuzz-test edge cases
-- Pattern 4 — safe to retry without repeating Majority Agreement & Replay Receipts: linearizable state ledgers, authority maps, and verified source receipts
+- Pattern 3 — Pass + Stop-on-error-Loop Datasets: un-possible to make in a real lab crystal recipes, contact jam logs, and hidden fuzz-test edge cases
+- Pattern 4 — safe to retry without repeating Majority Agreement & Replay Receipts: linearizable state signed record books, authority maps, and verified source receipts
 
 > **Speaker Notes:** Investors often ask what is actually patentable or defensible in AI. These four patterns are concrete engineering artifacts, not prompt wording.
 
@@ -156,7 +156,7 @@
 - Commoditizes: raw text/code web interfaces, prompt-only guardrails (23% bypass), open-loop molecule generators (84% dead ends), and 2D video rollouts
 - Compounds: repeatable verifier factories (property oracles and hidden fuzz suites gating every release)
 - Compounds: pass+fail physical datasets (wet-lab, furnace, and contact logs) and memory-first saved-memory serving fabrics
-- Compounds: force-compliant 3D control planes (0/200 jams) and audited verified compliance ledgers
+- Compounds: force-compliant 3D control planes (0/200 jams) and audited verified compliance signed record books
 
 > **Speaker Notes:** Use this slide for portfolio construction and build-vs-buy decisions: avoid the making cheap to copy layer and invest in verifiable closed loops.
 
@@ -179,7 +179,7 @@
 **Inspect the evidence, run the verification labs, and stress-test your roadmap against the six fundamental limits.**
 
 - Investors: audit pitch decks against the 6 limits and 4 IP patterns; ask every founder for their disproof test and failure-log loop
-- Enterprise leaders: deploy repeatable tool locks, prefix-aware saved-memory routing, and property-oracle code update gates before scaling agent spend
+- Company leaders: deploy repeatable tool locks, prefix-aware saved-memory routing, and property-oracle code update gates before scaling agent spend
 - Founders: read the companion Startup Landscape Whitepaper and run the 2027–2031 Opportunity Radar benchmarks
 
 > **Speaker Notes:** Invite attendees to open the full whitepaper for deep technical citations or click PDF for offline board distribution.

@@ -73,9 +73,9 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **What Physically Changes & Why It Works:** Structured 2:4 pruning forces exactly 2 zeros inside every block of 4 adjacent numbers, or deletes whole rows and channels. Sparse chip instructions pack the 2 nonzero numbers with tiny 2-bit position tags and stream clean rows at up to 2x math speed.
 
-**Hard Limit (`waiting_or_movement`):** Standard GPUs require regular memory alignment for full wire speed. Random unstructured zeros pay off only with custom sparse hardware or extreme pruning above 90%.
+**Hard Limit (`waiting_or_movement`):** Standard GPUs require regular memory staying true to human goals for full wire speed. Random unstructured zeros pay off only with custom sparse hardware or extreme pruning above 90%.
 
-**What Proves It Wrong:** Time a 50% randomly zeroed table against a 2:4 structured table of equal size on a standard GPU without custom sparse hardware. If random pruning runs faster, irregular indexing is not the bottleneck.
+**What Proves It Wrong:** Time a 50% randomly zeroed table against a 2:4 structured table of equal size on a standard GPU without custom sparse hardware. If random pruning runs faster, irregular indexing is not the slowest step.
 
 - **Anchor Repo:** `mit-65940-efficient-ai-concepts-research` (`analysis/why-ladder/structured-nm-pruning-sparse-hardware.json`)
 - **Pinned SHA-256:** `49d45d0a82fbba59ccc95a753ab84b67dfb50394a26232d471d4859cc143dd73`
@@ -147,7 +147,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 ---
 
-## 3. Next 3–5 Years: Native Four-Digit Block Silicon Shifts the Bottleneck to Cross-Rack Cables and Power
+## 3. Next 3–5 Years: Native Four-Digit Block Silicon Shifts the Slowest step to Cross-Rack Cables and Power
 
 **Concrete Engineering Milestones:** Over the next 3 to 5 years, AI hardware and software will co-design around native 4-digit block-scaled arithmetic (16-number blocks) for both training and live serving. Split prompt-reading and reply-writing chip pools will become standard for interactive apps, paired with automated compilers that fuse local chip steps without hand tuning. On edge microcontrollers, patch-sliced memory planners will run vision and audio models reliably inside fixed 256 KB budgets.
 

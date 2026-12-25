@@ -103,8 +103,8 @@
 
 - Free community tier: public whitepapers, slide decks, laptop labs and open human review.
 - Team Pro at $49–$99 per seat per month (Planning estimate): private trend watchlists, custom three-view briefings and branded PDF exports.
-- Enterprise OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
-- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's architecture.
+- Company OS at $50k–$250k per year (Planning estimate): private workspaces, single sign-on, live programming interfaces and compliance audit records.
+- Advisory and certification: custom quarterly board decks and checked stress tests of a customer's system design.
 
 > **Speaker Notes:** Free research tools can build trust through open use. Revenue would come from security, private workspaces and compliance (Planning estimate).
 

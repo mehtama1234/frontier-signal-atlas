@@ -4,10 +4,10 @@
 
 ## Why This Analysis Connects First Principles, Industry Practice, and Patent Strategy
 
-- **First-Principles Foundations:** University course proofs, primary research papers, and laptop-runnable deterministic simulations anchor every technical claim to a physical or logical limit.
+- **First-Principles Foundations:** University course proofs, primary research papers, and laptop-runnable exact, repeatable simulations anchor every technical claim to a physical or logical limit.
 - **Industry Research Signal:** Production studies across speech, robotics, and energy-compute-sensing show teams moving from one-shot prediction to closed-loop feedback control.
 - **Startup Landscape:** Deep-tech AI-for-R&D companies totaling \$23.14B in latest funding rounds reveal where venture capital crowds into model towers versus where verification layers remain underfunded.
-- **Patent Whitespace:** Invention disclosure packages (all tagged Waiting on Patent Counsel) and expiring incumbent patents map clean corridors outside crowded base-silicon walls.
+- **Patent Open market:** Invention disclosure packages (all tagged Waiting on Patent Counsel) and expiring incumbent patents map clean corridors outside crowded base-silicon walls.
 
 ## Capital Concentration Arithmetic
 

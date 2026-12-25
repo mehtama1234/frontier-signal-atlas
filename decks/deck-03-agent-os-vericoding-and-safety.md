@@ -8,7 +8,7 @@
 
 ---
 ## 1. Hard Permission Limits and Automatic Checks Keep Coding Agents Safe
-*AgentOS Architecture Brief*
+*AgentOS System design Brief*
 
 **Why does generating code ten times faster still fail to speed up safe software releases?**
 
@@ -142,7 +142,7 @@ As raw code generation becomes cheap and built-in, the scarce engineering work m
 - **Likely buyers:** Mid-size and large software teams, company modernization groups, and security-sensitive finance, health, and infrastructure companies.
 - **Market structure:** Raw code autocomplete becomes a built-in commodity, while authority-mapping tools, rule-test generators, and sealed replay spaces hold lasting value.
 
-> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on architecture and boundaries.
+> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked workflows while engineers focus on system design and boundaries.
 
 ---
 ## 11. Reproducing the Checked-Code Simulation and Reviewing One Packet

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css" />
   <link rel="stylesheet" href="../../house-site/decks.css" />
   <script src="../../house-kit/premium.js" defer></script>
+  <link rel="stylesheet" href="../../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -44,11 +45,11 @@
 <section class="dv-mdslide" id="slide-4" aria-label="Slide 4 of 12"><p class="dv-mdslide__n">Slide 4 of 12</p><h3>4. Built-In Symmetry and Failed-Run Logs Restrict Search to Valid Candidates</h3>
 <p><em>Direct Mechanism</em></p>
 <p><strong>Building physical laws into the model&#x27;s structure blocks impossible answers before a lab test runs.</strong></p>
-<ul><li>What changed: science workflows now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.</li><li>Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.</li><li>Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.</li><li>Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations.</li></ul>
+<ul><li>What changed: science workflows now encode rotation rules, shape-preserving unchanging physical rules, and failed lab outcomes directly into models and filters.</li><li>Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.</li><li>Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.</li><li>Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the mechanism step by step. First, encode rotation symmetry and energy conservation directly into the model structure. Second, pair predictions with automated lab checks. Third, record every failed experiment alongside every success so the filter learns which regions fail in the real furnace.</p></details></section>
 <section class="dv-mdslide" id="slide-5" aria-label="Slide 5 of 12"><p class="dv-mdslide__n">Slide 5 of 12</p><h3>5. Universities, Research Labs, and Companies Trade Scarce Data Against Chip Speed</h3>
 <p><em>Three-Angle Field Reality</em></p>
-<p><strong>Across 10 pinned trends (Measured), custom symmetry math saves lab data but runs slower on standard chips.</strong></p>
+<p><strong>Across tracked failure modes (Measured), custom symmetry math saves lab data but runs slower on standard chips.</strong></p>
 <ul><li>Long-Context Attention and Memory-Movement Walls: models reading long sequences hit memory-wire waits. Status: in use at companies. Limit: waiting on data movement.</li><li>Symmetry-Preserving and Geometric Priors: building 3D shape rules into models. Status: growing fast. Limit: too few examples.</li><li>Operator Lifting and State-Space Linearization: expressing nonlinear dynamics in a larger linear space. Status: early. Limit: hard boundaries.</li><li>Sparse Equation Discovery from Noisy Measurements: finding short equations in noisy lab data. Status: in use at companies. Limit: missing information.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Universities prove that exact 3D symmetry cuts the number of training molecules needed. However, custom symmetry operations run slower on standard graphics chips than plain sequence models. Companies and research labs therefore trade scarce lab data against hardware speed depending on how costly each real experiment is.</p></details></section>
 <section class="dv-mdslide" id="slide-6" aria-label="Slide 6 of 12"><p class="dv-mdslide__n">Slide 6 of 12</p><h3>6. Laptop Simulation: Logging Failed Runs More Than Doubles Furnace Hit Rates</h3>
@@ -57,10 +58,10 @@
 <ul><li>Hits per 100 furnace runs, filter trained only on successes: 15.2 hits (Simulated).</li><li>Hits per 100 furnace runs, filter trained on both successes and failures: 33.4 hits (Simulated).</li><li>Physical hit-rate gain from logging failed runs: 2.2x per 100 furnace runs (Simulated).</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a repeatable Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with <code>python3 labs/run_all_labs.py</code> and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.</p></details></section>
 <section class="dv-mdslide" id="slide-7" aria-label="Slide 7 of 12"><p class="dv-mdslide__n">Slide 7 of 12</p><h3>7. Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory</h3>
-<p><em>Platform Architecture Plan</em></p>
-<p><strong>Autonomous Science OS builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).</strong></p>
+<p><em>Platform System design Plan</em></p>
+<p><strong>Autonomous Science OS builds rotation rules, shape unchanging physical rules, and failure labels into experiment selection (Planning estimate).</strong></p>
 <ul><li>Live studio workspaces: <code>/labs</code> and <code>/evidence</code>.</li><li>Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.</li><li>Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Autonomous Science OS is this project&#x27;s plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.</p></details></section>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Autonomous Science OS is this project&#x27;s plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape unchanging physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.</p></details></section>
 <section class="dv-mdslide" id="slide-8" aria-label="Slide 8 of 12"><p class="dv-mdslide__n">Slide 8 of 12</p><h3>8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry</h3>
 <p><em>Exact Scope &amp; Boundary</em></p>
 <p><strong>Built-in physical rules hurt accuracy whenever a real experiment breaks the assumed symmetry.</strong></p>
@@ -74,7 +75,7 @@
 <section class="dv-mdslide" id="slide-10" aria-label="Slide 10 of 12"><p class="dv-mdslide__n">Slide 10 of 12</p><h3>10. By 2031, Physical Lab Speed Outweighs Computer Candidate Speed</h3>
 <p><em>Five-Year Outlook (2026–2031)</em></p>
 <p><strong>Once symmetry-guided filters double hit rates, making and measuring real compounds becomes the slowest step (Planning estimate).</strong></p>
-<ul><li>2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.</li><li>2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.</li><li>Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.</li><li>What becomes cheap: unconstrained models trained only on free public research papers.</li></ul>
+<ul><li>2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.</li><li>2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.</li><li>Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.</li><li>What becomes cheap: unconstrained models trained only on free public research papers.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Be clear that this is a 3-to-5-year planning estimate, not a measured result. Closed-loop discovery means each physical experiment&#x27;s pass or fail result directly updates which candidate runs next, making private failed-run data a durable advantage.</p></details></section>
 <section class="dv-mdslide" id="slide-11" aria-label="Slide 11 of 12"><p class="dv-mdslide__n">Slide 11 of 12</p><h3>11. Inspect the Full Guide and Run the Lab-Funnel Simulation Locally</h3>
 <p><em>Practical Next Steps</em></p>

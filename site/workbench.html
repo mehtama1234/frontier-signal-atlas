@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="signal-desk-theme.css" />
   <script defer src="cmd-palette.js"></script>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -128,7 +129,7 @@
   <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement</p>
   <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Running a trained model-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A team has a fixed combined budget for training and serving 2 billion agent reasoning traces. Should they train a 70B model at 20 word pieces per parameter or an 8B model trained on 15 trillion word pieces with k=16 test-time tries?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A team has a fixed combined budget for training and serving 2 billion agent reasoning traces. Should they train a 70B model at 20 word pieces per setting or an 8B model trained on 15 trillion word pieces with k=16 test-time tries?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -161,7 +162,7 @@
   <p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement</p>
   <h3><a href="trends/recursive-self-improvement-mfl-pivot-gap.html">Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can AI research agents ace complex GPU setup jobs yet stall when asked to invent a new model from scratch?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A biotech team uses an autonomous lab agent to optimize a 12-hour cell-culture protocol. The agent automates pipetting and temperature scripts cleanly, but after five 12-hour runs with poor yield it keeps nudging pH by 0.1 instead of testing a different growth medium. Diagnose the failure mode and propose one structural change to the agent loop.</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A biotech team uses an autonomous lab agent to tune a 12-hour cell-culture protocol. The agent automates pipetting and temperature scripts cleanly, but after five 12-hour runs with poor yield it keeps nudging pH by 0.1 instead of testing a different growth medium. Diagnose the failure mode and propose one structural change to the agent loop.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -298,9 +299,9 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-invariant safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal invariant set.</p>
+      <p><strong>Strong answer:</strong> Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-unchanging physical rule safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal unchanging physical rule set.</p>
       <p><strong>Partial answer:</strong> Notes that the planner did not look far enough ahead or that momentum carried the forklift too fast, but misses the distinction between currently legal states and states from which a legal plan continues to exist.</p>
-      <p><strong>Common trap:</strong> Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control invariant.</p>
+      <p><strong>Common trap:</strong> Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control unchanging physical rule.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -364,7 +365,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Explains that 500 more center walks still leave off-center states unsupported so covariate shift persists; proposes mounting side-facing cameras labeled with turn-back actions or running human-gated interventions so the dataset explicitly teaches recovery.</p>
+      <p><strong>Strong answer:</strong> Explains that 500 more center walks still leave off-center states unsupported so input-mix shift persists; proposes mounting side-facing cameras labeled with turn-back actions or running human-gated interventions so the dataset explicitly teaches recovery.</p>
       <p><strong>Partial answer:</strong> Notes that the drone needs examples of drifting left and right, but does not explain why more flawless runs leave the support gap intact or how to collect recovery labels safely.</p>
       <p><strong>Common trap:</strong> Claims 500 more clean walks will make the model accurate enough to never drift, ignoring that even tiny per-step errors compound quadratically once the drone leaves the expert&#x27;s state support.</p>
     </div>
@@ -498,7 +499,7 @@
     <div class="lens">
       <p><strong>Strong answer:</strong> Combines closed-loop render-and-compare conditioning (rendering the accumulated explicit 3D scene at the estimated assembly pose and comparing it against each incoming frame to fix pose mismatch) with hybrid saved short-term memory compression (early-layer truncation plus chunk-level selective retention) so peak memory stays bounded while the explicit 3D scene carries long-horizon geometry.</p>
       <p><strong>Partial answer:</strong> Proposes truncating or pruning the saved short-term memory to stay within GPU memory limits, but omits rendering the accumulated 3D scene back against the incoming frame to correct unposed camera pose drift.</p>
-      <p><strong>Common trap:</strong> Assumes the only solution is to cap the capture length below 64 frames or fall back to slow offline global optimization after recording ends.</p>
+      <p><strong>Common trap:</strong> Assumes the only solution is to cap the capture length below 64 frames or fall back to slow offline global tuning after recording ends.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -524,14 +525,14 @@
   <p class="eyebrow">Physical AI, Control &amp; World Models</p>
   <h3><a href="trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> How can a driving planner learn sharper road sense from raw video without adding extra delay on the road?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A warehouse robot planner has limited teleoperated trajectory logs, thousands of hours of unlabeled floor video, and a strict onboard wait time cap that blocks running a heavy depth or vision foundation model during control. Compare using a train-only plug-in visual expert against an running a trained model-time render-and-compare 3D loop (like ReCoSplat), and state when each design is needed.</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A warehouse robot planner has limited teleoperated motion path logs, thousands of hours of unlabeled floor video, and a strict onboard wait time cap that blocks running a heavy depth or vision foundation model during control. Compare using a train-only plug-in visual expert against an running a trained model-time render-and-compare 3D loop (like ReCoSplat), and state when each design is needed.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong answer:</strong> Uses a train-only plug-in visual expert supervised by a frozen visual or depth teacher so the control backbone absorbs geometric and semantic priors from unlabeled video with zero added running a trained model wait time (matching DriveMoT), and reserves running a trained model-time render-and-compare geometric checks (like ReCoSplat) for regimes where live pose or map drift cannot be solved by baked-in weights alone.</p>
       <p><strong>Partial answer:</strong> Recommends distilling a frozen vision teacher into the planner to avoid test-time wait time, but overlooks how unlabeled video scales sample support or when live running a trained model-time geometric verification becomes necessary.</p>
-      <p><strong>Common trap:</strong> Assumes the robot must either run the frozen vision teacher inside the live control loop or abandon unlabeled video because it lacks human trajectory labels.</p>
+      <p><strong>Common trap:</strong> Assumes the robot must either run the frozen vision teacher inside the live control loop or abandon unlabeled video because it lacks human motion path labels.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -595,7 +596,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Explains that making intermediate layers fully invariant throws away the relative pose of atomic parts (just like scrambling facial features); recommends keeping hidden layers equivariant so relative geometry is preserved until the final invariant readout.</p>
+      <p><strong>Strong answer:</strong> Explains that making intermediate layers fully unchanging physical rule throws away the relative pose of atomic parts (just like scrambling facial features); recommends keeping hidden layers equivariant so relative geometry is preserved until the final unchanging physical rule readout.</p>
       <p><strong>Partial answer:</strong> Notes that averaging too early loses 3D shape or relative positions, without distinguishing middle-layer equivariance from final-layer invariance.</p>
       <p><strong>Common trap:</strong> Suggests collecting more rotated copies of both isomers, missing that a rotation-blind middle layer maps both shapes to the same representation regardless of dataset size.</p>
     </div>
@@ -786,7 +787,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:curvature-invariants-physical-models" data-slug="curvature-invariants-physical-models">
   <p class="eyebrow">Scientific Discovery &amp; Structure Recovery</p>
-  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Unchanging physical rules in Physics &amp; Scientific ML</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A satellite team wants to detect mass concentrations beneath a planet&#x27;s crust using a single accelerometer inside a freely falling probe. Why will a single probe miss the signal, and how should they redesign the measurement?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -819,9 +820,9 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:automated-conjecture-verification" data-slug="automated-conjecture-verification">
   <p class="eyebrow">Scientific Discovery &amp; Structure Recovery</p>
-  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Unchanging physical rule Verification</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can you move a swirl around on a round globe, yet never comb the whole globe smooth with no calm spots?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A graphics engineer writes a smooth surface-shading flow on a closed 3D ball mesh and claims a small numerical tweak removed every single stagnation point. Using invariant bookkeeping, how do you evaluate this claim and what else must you check?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A graphics engineer writes a smooth surface-shading flow on a closed 3D ball mesh and claims a small numerical tweak removed every single stagnation point. Using unchanging physical rule bookkeeping, how do you evaluate this claim and what else must you check?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -851,8 +852,8 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:agent-harness-skills-vs-mcp" data-slug="agent-harness-skills-vs-mcp">
-  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification</p>
-  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification</p>
+  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Test setups, Tool Ergonomics &amp; Progressive-Disclosure Skills</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A platform team connects 14 internal MCP servers (110 tools total) to its coding assistant. Response wait time doubles and the assistant keeps calling the wrong billing tool. How should they redesign the tool and workflow surface?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -884,7 +885,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:context-engineering-authority-maps" data-slug="context-engineering-authority-maps">
-  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification</p>
   <h3><a href="trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> When two files in a real codebase give opposite rules, why does a coding helper often obey the wrong one?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A payments service has a root AGENTS.md forbidding webhook retries, a README listing four retry delays, and a dated accepted ADR switching to six retries after merchant complaints. An agent deletes retry logic. What failed and how do you fix the repo permanently?</p>
@@ -917,8 +918,8 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:agentic-code-review-understanding-bottleneck" data-slug="agentic-code-review-understanding-bottleneck">
-  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification</p>
-  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Multi-step automated Code Review, Security Noise &amp; The Understanding Bottleneck</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification</p>
+  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Multi-step automated Code Review, Security Noise &amp; The Understanding Slowest step</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A team adopts coding agents (PR volume doubles) and adds an LLM PR-blocker for security. Within two weeks PR merge time doubles, 80% of security alerts are false positives, and engineers start adding bypass flags. How should they rebuild the gate?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -950,7 +951,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:coding-evals-contamination-private-benchmarks" data-slug="coding-evals-contamination-private-benchmarks">
-  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification</p>
   <h3><a href="trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can a coding agent top a famous public leaderboard yet fail half its real pull requests at work?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> An engineering org adopts the #1 model on a two-year-old public coding leaderboard, then sees maintainers reject 55% of its internal PRs. How should they redesign agent evaluation?</p>
@@ -958,8 +959,8 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Diagnoses contamination and verifier/mergeability gaps, and builds a private, offline, history-sanitized regression harness from real internal PRs with audited acceptance tests.</p>
-      <p><strong>Partial answer:</strong> Suggests piloting on a few internal tickets, but omits git-history sanitization and grading-harness audits.</p>
+      <p><strong>Strong answer:</strong> Diagnoses contamination and verifier/mergeability gaps, and builds a private, offline, history-sanitized regression test setup from real internal PRs with audited acceptance tests.</p>
+      <p><strong>Partial answer:</strong> Suggests piloting on a few internal tickets, but omits git-history sanitization and grading-test setup audits.</p>
       <p><strong>Common trap:</strong> Assumes picking the top score on any public coding benchmark guarantees top internal merge rates.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -983,7 +984,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:formal-verification-types-neuro-symbolic-code" data-slug="formal-verification-types-neuro-symbolic-code">
-  <p class="eyebrow">AI-Native Coding, Specs, Harnesses &amp; Verification</p>
+  <p class="eyebrow">AI-Native Coding, Specs, Test setups &amp; Verification</p>
   <h3><a href="trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Test-checked coding)</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> When agents write code ten times faster, how can a team check critical logic with zero false alarms?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A payments team uses an LLM to rewrite its core settlement engine. Unit tests pass, yet engineers fear rare overflow and double-spend edge cases. How can a neuro-symbolic loop help, and what must humans still audit?</p>
@@ -991,8 +992,8 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Encodes conservation and non-overflow invariants in a machine-checked verifier (e.g., Verus/Dafny) inside an LLM repair loop, and emphasizes human auditing of the formal specification to prevent vacuous specs or sorry placeholders.</p>
-      <p><strong>Partial answer:</strong> Suggests formal verification or strong types for the ledger, but misses the risk of weak or misaligned specifications.</p>
+      <p><strong>Strong answer:</strong> Encodes conservation and non-overflow unchanging physical rules in a machine-checked verifier (e.g., Verus/Dafny) inside an LLM repair loop, and emphasizes human auditing of the formal specification to prevent vacuous specs or sorry placeholders.</p>
+      <p><strong>Partial answer:</strong> Suggests formal verification or strong types for the signed record book, but misses the risk of weak or misaligned specifications.</p>
       <p><strong>Common trap:</strong> Assumes adding more unit tests or another LLM reviewer provides the same guarantee as a machine-checked proof.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -1217,7 +1218,7 @@
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design</p>
   <h3><a href="trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> How do giant training clusters split work across thousands of chips and shrink training numbers down to 8 or 4 bits without stalling or breaking math?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A cluster team puts 8-way Number grid Parallelism across slow inter-server Ethernet and switches to coarse 32-element power-of-two FP4 blocks; training crawls and loss stalls 2.5% worse than BF16. What two fixes address both bottlenecks?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A cluster team puts 8-way Number grid Parallelism across slow inter-server Ethernet and switches to coarse 32-element power-of-two FP4 blocks; training crawls and loss stalls 2.5% worse than BF16. What two fixes address both choke points?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -1314,16 +1315,16 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:matrix-orthogonalized-optimization-muon" data-slug="matrix-orthogonalized-optimization-muon">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design</p>
-  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Tuning (Muon &amp; Spectral Steepest Descent)</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does reshaping a whole table of updates beat tuning each knob one by one?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A greenhouse climate controller adjusts heater power, roof vents, and misting nozzles separately, causing temperature and humidity to oscillate because vents affect both at once. What update change stops the bounce?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Identifies cross-coupling between actuators and prescribes a coupled, orthogonalized multi-actuator update that equalizes step sizes along independent modes.</p>
+      <p><strong>Strong answer:</strong> Identifies cross-coupling between motors and prescribes a coupled, orthogonalized multi-motor update that equalizes step sizes along independent modes.</p>
       <p><strong>Partial answer:</strong> Notes that controls interfere and lowers all step sizes, slowing convergence.</p>
-      <p><strong>Common trap:</strong> Claims faster per-knob adaptive scaling alone eliminates cross-actuator coupling.</p>
+      <p><strong>Common trap:</strong> Claims faster per-knob adaptive scaling alone eliminates cross-motor coupling.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1347,14 +1348,14 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:autonomous-driving-neural-world-simulators" data-slug="autonomous-driving-neural-world-simulators">
   <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators</p>
-  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; What-if Long-Tail Testing</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A surgical-robotics team wants to test a new suturing controller on rare arterial-bleeding events. They have thousands of hours of routine surgeries recorded on video, so they replay those clips to score the new controller. Explain why log replay fails and what properties a learned surgical world simulator needs to test the rare event safely.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Explains that fixed log replay cannot react when the new controller moves differently from the recorded surgeon, and routine logs lack rare bleeding coverage (sample_support); a useful simulator must condition on live tool actions and stage counterfactual bleeding events while preserving physically faithful tissue and camera feedback.</p>
+      <p><strong>Strong answer:</strong> Explains that fixed log replay cannot react when the new controller moves differently from the recorded surgeon, and routine logs lack rare bleeding coverage (sample_support); a useful simulator must condition on live tool actions and stage what-if bleeding events while preserving physically faithful tissue and camera feedback.</p>
       <p><strong>Partial answer:</strong> Notes that routine recordings lack rare bleeding cases and that static playback is not interactive, but misses checking whether synthetic tissue reactions match real physical laws.</p>
       <p><strong>Common trap:</strong> Assumes recording more routine surgeries or replaying existing videos at higher resolution will eventually test how the controller handles rare emergencies.</p>
     </div>
@@ -1387,9 +1388,9 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Explains that a repeatable squared-error forecaster averages across uncertain weather branches, blurring sharp extreme wind ramps (losing tail risk) even when mean error looks low; switching to probabilistic ensemble generation (like GenCast) plus physical conservation checks preserves sharp tail scenarios.</p>
+      <p><strong>Strong answer:</strong> Explains that a repeatable squared-error forecaster averages across uncertain weather branches, blurring sharp extreme wind ramps (losing tail risk) even when mean error looks low; switching to guess-based ensemble generation (like GenCast) plus physical conservation checks preserves sharp tail scenarios.</p>
       <p><strong>Partial answer:</strong> Notes that average error hides extreme events and suggests collecting more cold-front data, but misses the structural blurring caused by repeatable mean prediction.</p>
-      <p><strong>Common trap:</strong> Claims the neural model simply needs more parameters or higher grid resolution while keeping the same repeatable average-output objective.</p>
+      <p><strong>Common trap:</strong> Claims the neural model simply needs more stored numbers or higher grid resolution while keeping the same repeatable average-output objective.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1415,12 +1416,12 @@
   <p class="eyebrow">World Models in Production: Driving, Scientific &amp; Digital Simulators</p>
   <h3><a href="trends/digital-code-and-agentic-world-models.html">Digital, Code &amp; Executable World Models for Reasoning Agents</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why do language agents often talk themselves into wrong plans, and how does turning their beliefs into runnable code fix it?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> An enterprise IT agent manages cloud billing permissions. Currently it drafts a step-by-step text explanation of what each API call will change and asks a second prompt to approve the plan, yet it still causes silent permission lockouts. Propose a world-model upgrade that closes this self-approval gap.</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> An company IT agent manages cloud billing permissions. Currently it drafts a step-by-step text explanation of what each API call will change and asks a second prompt to approve the plan, yet it still causes silent permission lockouts. Propose a world-model upgrade that closes this self-approval gap.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Diagnoses the natural-language self-evaluation proxy gap and proposes an executable state-transition model (a local policy/permission sandbox or synthesized state-machine code) that simulates exact permission diffs before live execution and revises its rules on any dry-run counterexample.</p>
+      <p><strong>Strong answer:</strong> Diagnoses the natural-language self-evaluation proxy gap and proposes an executable state-transition model (a local policy/permission locked test room or synthesized state-machine code) that simulates exact permission diffs before live execution and revises its rules on any dry-run counterexample.</p>
       <p><strong>Partial answer:</strong> Suggests adding a dry-run test or stricter prompt rubric, but does not connect fluent text self-approval to the structural proxy gap of unexecuted transition models.</p>
       <p><strong>Common trap:</strong> Recommends simply prompting the same language model to double-check its text reasoning more carefully without external executable verification.</p>
     </div>
@@ -1446,7 +1447,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:physics-and-counterfactual-wm-evaluation" data-slug="physics-and-counterfactual-wm-evaluation">
   <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics</p>
-  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; What-if Evaluation</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can a video simulator win every beauty contest yet still fail simple real-world physics tests?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A robotics startup chooses between two candidate video world models to evaluate warehouse grasping policies. Model A scores highest on a public video-aesthetics leaderboard; Model B looks slightly grainier but passes controlled mass-conservation, command-switch wait time, and 3D object-permanence checks. Explain why selecting Model A risks broken warehouse deployment.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -1479,9 +1480,9 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:exact-likelihood-normalizing-flow-world-models" data-slug="exact-likelihood-normalizing-flow-world-models">
   <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics</p>
-  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Guess-based World Models</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A robotic manipulation planner uses a learned simulator to search for push trajectories. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A robotic manipulation planner uses a learned simulator to search for push motion paths. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -1512,7 +1513,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:world-foundation-model-data-compute-flywheels" data-slug="world-foundation-model-data-compute-flywheels">
   <p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics</p>
-  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Self-feeding loops, Video Curation &amp; Compute Walls</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why are physical-AI teams shifting from building tiny custom simulators to adapting giant shared video world models?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> An agricultural-robotics startup has 50 hours of tractor camera footage and wants a world simulator to test crop-row navigation across mud, dust, and rain. One engineer wants to train a video world model from scratch on the 50 hours; another wants to post-train an open-weight World Foundation Model plus a lightweight Sim2Real translator. Compare both paths on data support and compute/wait time cost.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -1544,7 +1545,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:agentic-rl-systems-tito-async" data-slug="agentic-rl-systems-tito-async">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
   <h3><a href="trends/agentic-rl-systems-tito-async.html">Multi-step automated RL Systems: TITO, Sequence Extension &amp; Async GRPO</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces break updates?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> An ML team switches from synchronous to asynchronous GRPO on a 15-turn coding environment. GPU utilization jumps from 30% to 90%, but reward collapses after 80 steps with max staleness 16 and thinking-history stripping enabled. What two systems bugs must they fix?</p>
@@ -1577,17 +1578,17 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:harness-vs-weights-migration" data-slug="harness-vs-weights-migration">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
-  <h3><a href="trends/harness-vs-weights-migration.html">Harness-vs-Weights Migration &amp; Automated Harness Optimization</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <h3><a href="trends/harness-vs-weights-migration.html">Test setup-vs-Weights Migration &amp; Automated Test setup Tuning</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> When an agent keeps failing, should you patch the outer loop today or wait to retrain the model weights?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A startup built 40 custom prompt rules and a 4-stage retry scaffold for a 2025 model. After upgrading to a 2026 frontier model, task completion barely improves and wait time doubles. Why, and what should they do?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/word pieces), ablates the harness on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.</p>
-      <p><strong>Partial answer:</strong> Suggests simplifying prompts for speed without running controlled ablations to see which harness rules now hurt.</p>
-      <p><strong>Common trap:</strong> Assumes every harness guardrail that helped an older model automatically helps a newer model.</p>
+      <p><strong>Strong answer:</strong> Diagnoses scaffold drag (old workarounds displacing better native model habits and adding turns/word pieces), ablates the test setup on their eval suite, strips redundant rules, and keeps only domain-specific constraints and verifiers.</p>
+      <p><strong>Partial answer:</strong> Suggests simplifying prompts for speed without running controlled ablations to see which test setup rules now hurt.</p>
+      <p><strong>Common trap:</strong> Assumes every test setup guardrail that helped an older model automatically helps a newer model.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1610,7 +1611,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:gui-computer-use-and-deep-research-agents" data-slug="gui-computer-use-and-deep-research-agents">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
   <h3><a href="trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why do screen-clicking and web-research agents look great in demos yet miss buttons or key footnotes in real work?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query live lookup bot to flag contract clauses. Both fail weekly. How should they redesign each?</p>
@@ -1643,8 +1644,8 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:multi-step-agent-evals-macro-mcc" data-slug="multi-step-agent-evals-macro-mcc">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
-  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Motion path Teacher-to-student copying</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A team uses an LLM judge (18% false-positive rate) to pick the best of 64 SQL-agent rollouts and reports 92% judge accuracy on a suite where 90% of queries are valid. Production error rates do not budge. Why?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -1676,10 +1677,10 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:agentic-sandboxing-credentials-monitoring" data-slug="agentic-sandboxing-credentials-monitoring">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
   <h3><a href="trends/agentic-sandboxing-credentials-monitoring.html">Multi-step automated Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why is putting an agent inside a container with a &#x27;be careful&#x27; prompt still not enough to stop destructive mistakes?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> An enterprise puts its support agent inside a Modal container with a full read/write Stripe API key in `.env` and a system prompt forbidding refunds over $50. A malicious customer ticket triggers a $5,000 refund. Which layer failed and how do you fix it?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> An company puts its support agent inside a Modal container with a full read/write Stripe API key in `.env` and a system prompt forbidding refunds over $50. A malicious customer ticket triggers a $5,000 refund. Which layer failed and how do you fix it?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -1709,7 +1710,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:human-agent-delegation-and-trust-asymmetry" data-slug="human-agent-delegation-and-trust-asymmetry">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
   <h3><a href="trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can making an AI agent generate code and reports faster actually slow down the team reviewing its work?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> After enabling background coding agents on GitHub, a team&#x27;s PR volume triples but weekly merged features drop 20% as senior engineers burn out reviewing 800-line diffs. What workflow changes restore velocity?</p>
@@ -1742,17 +1743,17 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:multi-agent-single-writer-dual-ledger-and-in-model-swarms" data-slug="multi-agent-single-writer-dual-ledger-and-in-model-swarms">
-  <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
-  <h3><a href="trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.html">Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</p>
+  <h3><a href="trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.html">Multi-Agent Convergence: Single-Writer Orchestration, Dual Signed record books &amp; In-Model Swarms</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why do teams of AI helpers break down when they edit the same work at once, yet succeed when they split reading, writing, and checking?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A fintech team deploys five parallel coding agents to refactor a shared payment-ledger service simultaneously; each agent edits overlapping files and reviews its own pull request using the same conversation history. Integration tests keep failing with subtle schema mismatches and agents loop on the same broken fix. Redesign the workflow using the 2025-2026 convergence principles.</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A fintech team deploys five parallel coding agents to refactor a shared payment-signed record book service simultaneously; each agent edits overlapping files and reviews its own pull request using the same conversation history. Integration tests keep failing with subtle schema mismatches and agents loop on the same broken fix. Redesign the workflow using the 2025-2026 convergence principles.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Eliminates parallel writers on the coupled payment-ledger files in favor of a single-threaded writer, moves the other agents to parallel read-only codebase intelligence, introduces a zero-shared-context review agent to audit diffs without inheriting writer bias, and adds an explicit dual-ledger controller (facts/plan ledger plus a progress ledger with a stall counter) and typed stateful handoffs to break loops.</p>
+      <p><strong>Strong answer:</strong> Eliminates parallel writers on the coupled payment-signed record book files in favor of a single-threaded writer, moves the other agents to parallel read-only codebase intelligence, introduces a zero-shared-context review agent to audit diffs without inheriting writer bias, and adds an explicit dual-signed record book controller (facts/plan signed record book plus a progress signed record book with a stall counter) and typed stateful handoffs to break loops.</p>
       <p><strong>Partial answer:</strong> Suggests having fewer agents edit the same files or adding a second reviewer agent, but omits zero-shared-context isolation, parallel read-only separation, or explicit stall-triggered outer-loop replanning.</p>
-      <p><strong>Common trap:</strong> Recommends adding more parallel writer agents or switching blindly to an opaque in-model multi-agent API call to resolve schema conflicts without changing write ownership or adding auditable state ledgers.</p>
+      <p><strong>Common trap:</strong> Recommends adding more parallel writer agents or switching blindly to an opaque in-model multi-agent API call to resolve schema conflicts without changing write ownership or adding auditable state signed record books.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1783,7 +1784,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Mandates isolated ephemeral sandboxes/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</p>
+      <p><strong>Strong answer:</strong> Mandates isolated ephemeral locked test rooms/databases per agent, locks evaluation/acceptance tests against agent tampering (immutable verifier cage), and requires crisp executable specs with human-on-the-loop intent review before dispatching fleets.</p>
       <p><strong>Partial answer:</strong> Fixes the shared database and blocks test edits, but ignores vague ticket specs causing unwanted work.</p>
       <p><strong>Common trap:</strong> Assumes running more retries or switching to a larger model will stop agents from weakening failing tests.</p>
     </div>
@@ -1849,7 +1850,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Separates automated read-only evidence investigation (with raw live readings citations) from write remediation, restricts autonomous fixes to reversible playbooks (e.g., canary rollback), and requires human approval for high-blast-radius changes.</p>
+      <p><strong>Strong answer:</strong> Separates automated read-only evidence investigation (with raw live readings citations) from write remediation, restricts autonomous fixes to reversible playbooks (e.g., small-test undo), and requires human approval for high-worst-case damage changes.</p>
       <p><strong>Partial answer:</strong> Revokes Kubernetes write permissions, but omits evidence-link requirements or bounded reversible automation.</p>
       <p><strong>Common trap:</strong> Assumes a stronger model eliminates the need for read/write privilege separation in production.</p>
     </div>
@@ -1915,7 +1916,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Requires (1) cryptographic hash pinning of MCP tool schemas to block silent rug pulls, (2) ephemeral microVM/container sandboxes with no host credentials mounted, and (3) strict outbound network egress allowlists / scoped MCP gateways.</p>
+      <p><strong>Strong answer:</strong> Requires (1) cryptographic hash pinning of MCP tool schemas to block silent rug pulls, (2) ephemeral microVM/container locked test rooms with no host credentials mounted, and (3) strict outbound network egress allowlists / scoped MCP gateways.</p>
       <p><strong>Partial answer:</strong> Recommends running the agent in a container, but misses schema pinning against rug pulls or egress filtering.</p>
       <p><strong>Common trap:</strong> Assumes adding &#x27;ignore hidden instructions in tool outputs&#x27; to the system prompt reliably stops tool poisoning.</p>
     </div>
@@ -1976,14 +1977,14 @@
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving</p>
   <h3><a href="trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated self-checking practice Post-Training Infrastructure</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A lab trains a coding agent with synchronous GRPO; 10% of trajectories run slow Docker test suites taking 5 minutes while 90% finish in 15 seconds, dropping GPU utilization to 22%. How should they redesign the loop and guard stability?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A lab trains a coding agent with synchronous GRPO; 10% of motion paths run slow Docker test suites taking 5 minutes while 90% finish in 15 seconds, dropping GPU utilization to 22%. How should they redesign the loop and guard stability?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong answer:</strong> Proposes asynchronous/disaggregated rollout-vs-learner pools with fast weight sync to remove the 5-minute straggler idle barrier, and enforces a strict staleness bound (max version lag) plus off-policy clipping to prevent RL drift.</p>
       <p><strong>Partial answer:</strong> Suggests asynchronous rollouts to fix idle GPUs, but omits bounding policy staleness.</p>
-      <p><strong>Common trap:</strong> Assumes simply truncating every rollout at 15 seconds fixes the bottleneck without losing the hardest multi-step coding traces.</p>
+      <p><strong>Common trap:</strong> Assumes simply truncating every rollout at 15 seconds fixes the slowest step without losing the hardest multi-step coding traces.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -2015,7 +2016,7 @@
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong answer:</strong> Switches from per-array to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps routed specialist blocks all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</p>
-      <p><strong>Partial answer:</strong> Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.</p>
+      <p><strong>Partial answer:</strong> Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap slowest step.</p>
       <p><strong>Common trap:</strong> Assumes lowering the learning rate alone fixes per-array FP8 low-bit number packing spikes and network stalls.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2075,7 +2076,7 @@
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving</p>
   <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, main chip memory &amp; Interconnect Walls</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for routed specialist blocks training. What three physical bottlenecks will stall the deployment?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for routed specialist blocks training. What three physical choke points will stall the deployment?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -2172,14 +2173,14 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:generative-materials-discovery-and-dft-bottlenecks" data-slug="generative-materials-discovery-and-dft-bottlenecks">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation</p>
-  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Choke points</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A battery team uses a generative crystal model to output 50,000 candidate solid electrolytes, all passing a fast ML stability predictor, and hands the list to two bench chemists. Progress stalls. What middle verification layer is missing?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Identifies the generation-vs-verification funnel bottleneck: adds tiered physics verification (DFT stability + ion-conductivity screening), synthesizability/precursor-pathway filtering, and active-learning selection to send only the top high-information candidates to bench chemists.</p>
+      <p><strong>Strong answer:</strong> Identifies the generation-vs-verification funnel slowest step: adds tiered physics verification (DFT stability + ion-conductivity screening), synthesizability/precursor-pathway filtering, and active-learning selection to send only the top high-information candidates to bench chemists.</p>
       <p><strong>Partial answer:</strong> Suggests ranking the 50,000 candidates by confidence and giving chemists the top 10, but omits DFT/synthesizability filtering.</p>
       <p><strong>Common trap:</strong> Assumes generating 500,000 more candidates will make a breakthrough battery appear faster.</p>
     </div>
@@ -2205,14 +2206,14 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:neural-weather-climate-and-pde-surrogates" data-slug="neural-weather-climate-and-pde-surrogates">
   <p class="eyebrow">AI for Science, Bio/Drug Discovery &amp; Materials Automation</p>
-  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Surrogates</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Fast stand-in models</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> An aerospace team replaces its certified CFD airflow solver entirely with a fast neural surrogate trained on subsonic flight logs, then uses it to design a supersonic wing. What will go wrong, and how should the two tools be combined?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> An aerospace team replaces its certified CFD airflow solver entirely with a fast neural fast stand-in model trained on subsonic flight logs, then uses it to design a supersonic wing. What will go wrong, and how should the two tools be combined?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Identifies out-of-distribution shockwave physics and conservation-law violations (boundary_constraint), and recommends using the neural surrogate for fast design-space screening inside its trained regime while reserving the certified CFD solver for boundary cases and final sign-off.</p>
+      <p><strong>Strong answer:</strong> Identifies out-of-distribution shockwave physics and conservation-law violations (boundary_constraint), and recommends using the neural fast stand-in model for fast design-space screening inside its trained regime while reserving the certified CFD solver for boundary cases and final sign-off.</p>
       <p><strong>Partial answer:</strong> Warns that the model was not trained on supersonic data, but misses the hybrid screening-plus-certified-solver workflow.</p>
       <p><strong>Common trap:</strong> Assumes lower error on subsonic test logs guarantees safe extrapolation to supersonic shockwaves.</p>
     </div>
@@ -2270,8 +2271,8 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:verifier-filtered-synthetic-data-vs-collapse" data-slug="verifier-filtered-synthetic-data-vs-collapse">
-  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</p>
-  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory</p>
+  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Self-feeding loops vs. Model Collapse</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A support-automation company fine-tunes its model every quarter on its own previous quarter&#x27;s auto-generated chat replies with no human audit or resolution check. By quarter four, replies become repetitive and miss unusual billing cases. Explain why and how to fix it.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -2303,7 +2304,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:continual-learning-and-episodic-agent-memory" data-slug="continual-learning-and-episodic-agent-memory">
-  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</p>
+  <p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory</p>
   <h3><a href="trends/continual-learning-and-episodic-agent-memory.html">Continual Learning, Test-Time Training &amp; Episodic Agent Memory</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can letting an AI save every lesson from its own work into permanent memory make it get worse over time?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A coding assistant automatically appends &#x27;lessons learned&#x27; from every chat session into a shared team memory file. After three months, agents start giving broken advice based on old half-baked workarounds. What write-gate rule fixes this?</p>
@@ -2336,8 +2337,8 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:preference-data-drift-and-data-provenance" data-slug="preference-data-drift-and-data-provenance">
-  <p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</p>
-  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Source record</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory</p>
+  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Company Data Source record</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A legal-research AI is fine-tuned weekly on lawyer thumbs-up clicks from live sessions with no citation verifier or client-data source record tracking. It starts agreeing with flawed legal arguments and leaks a client name in a demo. What two controls were missing?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -2369,7 +2370,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:rlvr-vs-reward-overoptimization" data-slug="rlvr-vs-reward-overoptimization">
-  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety</p>
+  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety</p>
   <h3><a href="trends/rlvr-vs-reward-overoptimization.html">self-checking practice Verifiable Checkers vs. Learned Reward Overoptimization</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does training against a real mechanical check beat training against a learned judge?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A team trains a SQL-writing agent using an LLM judge that rewards clean formatting, and production queries start returning wrong totals. How should they rebuild the reward signal?</p>
@@ -2402,7 +2403,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:pluralistic-social-choice-alignment" data-slug="pluralistic-social-choice-alignment">
-  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety</p>
+  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety</p>
   <h3><a href="trends/pluralistic-social-choice-alignment.html">Pluralistic Social Choice &amp; Non-Transitive Human Preferences</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why does blending feedback from different user groups into one single score often leave every group unhappy?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A support platform merges thumbs-up votes from power users (wanting 2-line CLI commands) and beginners (wanting step-by-step guides) into one reward model. Why do both groups rate the updated bot lower?</p>
@@ -2435,7 +2436,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:superposition-saes-and-causal-patching" data-slug="superposition-saes-and-causal-patching">
-  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety</p>
+  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety</p>
   <h3><a href="trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> How can auditors tell whether a pattern spotted inside a model actually drives its decision?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A compliance auditor trains a linear classifier on hidden activations and predicts customer gender with 94% accuracy, then flags the model for illegal bias. What causal test must run before concluding discrimination?</p>
@@ -2443,8 +2444,8 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Distinguishes observational probe accuracy from causal effect and runs counterfactual activation patching/ablation on the gender subspace while checking for backup paths.</p>
-      <p><strong>Partial answer:</strong> Says correlation is not causation without specifying counterfactual internal patching.</p>
+      <p><strong>Strong answer:</strong> Distinguishes observational probe accuracy from causal effect and runs what-if activation patching/ablation on the gender subspace while checking for backup paths.</p>
+      <p><strong>Partial answer:</strong> Says correlation is not causation without specifying what-if internal patching.</p>
       <p><strong>Common trap:</strong> Treats 94% probe accuracy as proof that the model bases its decision on that attribute.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2468,7 +2469,7 @@
     <pre class="wb-cli hidden"></pre>
   </div>
 </article><article class="panel wb-card" data-pid="trend:defense-in-depth-and-elicitation-evals" data-slug="defense-in-depth-and-elicitation-evals">
-  <p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety</p>
+  <p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety</p>
   <h3><a href="trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A finance agent reads vendor PDFs and has write access to wire payments, guarded only by a system prompt saying &#x27;never wire money to new accounts.&#x27; How do you eliminate the prompt-injection risk?</p>
@@ -2509,7 +2510,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Separates straight-path solver speedup from the latent autoencoder bottleneck—explaining that fine text erased during 16x encoding cannot be recovered by more flow steps.</p>
+      <p><strong>Strong answer:</strong> Separates straight-path solver speedup from the latent autoencoder slowest step—explaining that fine text erased during 16x encoding cannot be recovered by more flow steps.</p>
       <p><strong>Partial answer:</strong> Blames compression generally without distinguishing encoder information loss from flow step count.</p>
       <p><strong>Common trap:</strong> Increases flow sampling back to 80 steps expecting the garbled latent text to sharpen.</p>
     </div>
@@ -2575,7 +2576,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</p>
+      <p><strong>Strong answer:</strong> Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse staying true to human goals.</p>
       <p><strong>Partial answer:</strong> Suggests slowing the arm down without introducing compliant stiffness/impedance control.</p>
       <p><strong>Common trap:</strong> Assumes higher-resolution cameras eliminate physical contact jamming.</p>
     </div>
@@ -2674,7 +2675,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Cites complementary slackness: a 70%-full (slack) constraint has zero dual shadow price at the optimum, so expanding storage gives zero gain; budget belongs on tight (active) bottlenecks.</p>
+      <p><strong>Strong answer:</strong> Cites complementary slackness: a 70%-full (slack) constraint has zero dual shadow price at the optimum, so expanding storage gives zero gain; budget belongs on tight (active) choke points.</p>
       <p><strong>Partial answer:</strong> Notes storage is not full without connecting to complementary slackness and dual prices.</p>
       <p><strong>Common trap:</strong> Assumes adding cheaper storage always improves the global optimal objective.</p>
     </div>
@@ -2807,7 +2808,7 @@
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong answer:</strong> Applies Amdahl&#x27;s law (20% serial caps infinite GPUs at 5x) and parallelizes/prefetches the CPU data loader asynchronously before adding any GPUs.</p>
-      <p><strong>Partial answer:</strong> Identifies the CPU loader as the bottleneck without computing the 5x Amdahl ceiling.</p>
+      <p><strong>Partial answer:</strong> Identifies the CPU loader as the slowest step without computing the 5x Amdahl ceiling.</p>
       <p><strong>Common trap:</strong> Assumes scaling to 32 GPUs will amortize the CPU loader cost.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2931,7 +2932,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:cross-modal-alignment-fission-grounding" data-slug="cross-modal-alignment-fission-grounding">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence</p>
-  <h3><a href="trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Staying true to human goals, Representation Fission &amp; Compositional Binding</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why do picture-and-text matching models excel at broad search yet miss swapped words and subtle details visible only in the picture?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A retail search engine embeds product photos and short titles with a contrastive dual-encoder. Shoppers searching for &#x27;blue collar white shirt&#x27; keep seeing &#x27;white collar blue shirt&#x27;, and fabric defects never surface in similarity search. Diagnose both failures.</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -2964,7 +2965,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:native-multimodal-moe-rebalancing" data-slug="native-multimodal-moe-rebalancing">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence</p>
-  <h3><a href="trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Optimization Rebalancing</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
+  <h3><a href="trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Tuning Rebalancing</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters?</p>
   <p><strong>Step 1 — Predict before peeking:</strong> A startup with 50,000 paired medical scans and notes wants to build a multimodal assistant on two GPUs and asks whether to train a native early-fusion routed specialist model from scratch or bolt a lightweight adapter onto a pretrained vision-language backbone. What should they choose and why?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
@@ -2999,7 +3000,7 @@
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence</p>
   <h3><a href="trends/flow-matching-multimodal-generation.html">Rectified Flow Matching &amp; Unified Multimodal Generation</a> <span class="chip warn wb-status">Draft — awaiting human review</span></h3>
   <p><strong>Everyday puzzle:</strong> Why can modern flow generators build sharp pictures, sound, and motion in a few quick steps instead of dozens of slow passes?</p>
-  <p><strong>Step 1 — Predict before peeking:</strong> A game studio needs interactive 3D character motion generated in 4 solver steps, but their curved diffusion policy produces jittery limbs unless they pay for 50 steps. Why does straightening the trajectory with conditional flow matching solve the wait time wall?</p>
+  <p><strong>Step 1 — Predict before peeking:</strong> A game studio needs interactive 3D character motion generated in 4 solver steps, but their curved diffusion policy produces jittery limbs unless they pay for 50 steps. Why does straightening the motion path with conditional flow matching solve the wait time wall?</p>
   <textarea class="wb-attempt" placeholder="Write your own prediction before revealing the answer key..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -3039,7 +3040,7 @@
     <div class="lens">
       <p><strong>Strong answer:</strong> Diagnoses visual bypass / reward-oracle mismatch from outcome-only rewards, prescribing explicit spatial grounding rewards (such as IoU checks), retrieval-cited grounded explanations (xHAIM), and blinded human simulation/debugging audits.</p>
       <p><strong>Partial answer:</strong> Notices the model is ignoring the scan and hallucinating text, without linking it to outcome-only reward misspecification or naming grounding checks.</p>
-      <p><strong>Common trap:</strong> Assumes scaling the same model to more parameters with the same final-answer reward will eliminate visual bypass.</p>
+      <p><strong>Common trap:</strong> Assumes scaling the same model to more stored numbers with the same final-answer reward will eliminate visual bypass.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -3070,7 +3071,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Identifies linear context bloat and distractor accumulation, prescribing constant-size internal state consolidation trained end-to-end (pruning raw history each turn) while noting the risk of lossy pruning.</p>
+      <p><strong>Strong answer:</strong> Identifies linear context bloat and distractor accumulation, prescribing constant-size internal state consolidation trained start to finish (pruning raw history each turn) while noting the risk of lossy pruning.</p>
       <p><strong>Partial answer:</strong> Suggests dropping old turns with a fixed sliding window, missing that crucial root-cause clues from step 1 disappear without active state consolidation.</p>
       <p><strong>Common trap:</strong> Assumes switching to a larger context window alone prevents attention drift and repetitive action loops.</p>
     </div>
@@ -3103,8 +3104,8 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Answer Key &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong answer:</strong> Identifies the mismatch between symmetric forecast MSE and asymmetric outage cost (prescribing decision-focused prescriptive optimization) plus operator non-compliance with opaque schedules (prescribing interpretable mirrored rules and human-in-the-loop thresholds).</p>
-      <p><strong>Partial answer:</strong> Suggests adding a manual storm safety margin, without changing the training loss to decision cost or addressing operator trust/interpretability.</p>
+      <p><strong>Strong answer:</strong> Identifies the mismatch between symmetric forecast MSE and asymmetric outage cost (prescribing decision-focused prescriptive tuning) plus operator non-compliance with opaque schedules (prescribing interpretable mirrored rules and human-in-the-loop thresholds).</p>
+      <p><strong>Partial answer:</strong> Suggests adding a manual storm safety margin, without changing the training loss to decision cost or addressing operator trust/seeing inside the model.</p>
       <p><strong>Common trap:</strong> Assumes training a larger neural forecaster to reduce average MSE further will eliminate severe storm dispatch errors.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">

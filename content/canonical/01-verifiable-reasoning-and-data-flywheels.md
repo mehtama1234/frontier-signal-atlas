@@ -61,15 +61,15 @@ Extra guesses help only when a strict pass-fail check separates right answers fr
 *Math, code, finance, and compliance adopt strict automated verifiers while open-ended judgment stays human-gated.*
 
 - **What Changes First (2027–2028):** Training workflows shift from scraping public web text to generating large batches of practice attempts filtered by exact math, code, and physics checkers.
-- **Next Bottleneck (2028–2030):** Writing tamper-proof test suites for messy work—legal review, product specs, and multi-service debugging—becomes harder than training the model itself.
+- **Next Slowest step (2028–2030):** Writing tamper-proof test suites for messy work—legal review, product specs, and multi-service debugging—becomes harder than training the model itself.
 - **What Stays Hard Through 2031:** Open-ended tasks with no exact pass-fail test remain exposed to confident filler whenever search pushes hard against a learned grader.
 - **Everyday 2031 Picture:** Every serious reasoning product ships with a paired verification engine and a curated archive of verified solutions mixed with fresh real-world cases.
 
 ## High-Stakes Teams Pay for Executable Proof Rather Than Confident Guesses
 <!-- section:commercial -->
-*Enterprise budgets fund domain test test setups and audit logs over raw chat fluency.*
+*Company budgets fund domain test test setups and audit logs over raw chat fluency.*
 
-- **Who Buys:** Software teams, financial modeling desks, chip verification groups, and regulated enterprises that cannot accept plausible wrong answers.
+- **Who Buys:** Software teams, financial modeling desks, chip verification groups, and regulated large companies that cannot accept plausible wrong answers.
 - **Winning Product Categories:** Domain-specific verification test setups, filtered practice-data engines, and hidden-test monitors that catch score gaming early.
 - **Lasting Advantage vs. Commodity:** Generic chat models turn into cheap everyday tools quickly. Curated domain checkers and high-signal failure datasets compound in value every quarter.
 - **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts.

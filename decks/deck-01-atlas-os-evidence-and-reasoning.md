@@ -8,7 +8,7 @@
 
 ---
 ## 1. Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality
-*AtlasOS Architecture Brief*
+*AtlasOS System design Brief*
 
 **Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?**
 

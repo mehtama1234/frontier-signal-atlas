@@ -7,22 +7,23 @@
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
+  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Interpretability &amp; Technical AI Safety · Hard Safety &amp; Physics Rules · Blocked by a hard limit</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Preference Aggregation, Seeing inside the model &amp; Technical AI Safety · Hard Safety &amp; Physics Rules · Blocked by a hard limit</p>
 <h1>Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</h1>
 <p class="lede">Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>AI Safety &amp; Interpretability</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
+  <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>AI Safety &amp; Seeing inside the model</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
 <section class="panel">
   <p class="eyebrow">System Diagrams</p>
   <h2>How the System Works &amp; Where It Hits a Wall</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Internal Check + Locked Tool Box + Human Approval Gate" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Internal Check + Locked Tool Box + Human Approval Gate" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-38cabdb0" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#824020" stop-opacity="0.10" />
@@ -31,9 +32,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-38cabdb0)" />
   <rect x="16" y="12" width="248" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Internal Check + Locked Tool Box + Human Approval Gate</text>
+  <text x="140.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · LOOSE SCORECARDS &amp; SHORTCUTS</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Internal Check + Locked Tool Box + Human Approval Gate</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -79,13 +80,13 @@
   <polygon points="357.2,255.4 320.0,276.9 320.0,238.9 357.2,217.5" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="334.3,204.3 357.2,217.5 320.0,238.9 297.1,225.8" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="278.6" y1="206.8" x2="314.3" y2="227.4" stroke="#5a4537" stroke-width="2.6" stroke-linecap="round" /><circle cx="314.3" cy="227.4" r="3.4" fill="#5a4537" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Internal Feature Check</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Inspects hidden signals</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Least-Privilege Box</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Caps tool permissions</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Human Meaning Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Final approval lock</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Layered defense stops hidden shortcuts from reaching live tools.</text>
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Internal Feature Check</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Inspects hidden signals</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">Least-Privilege Box</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Caps tool permissions</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Human Meaning Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Final approval lock</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Layered defense stops hidden shortcuts from reaching live tools.</text>
 </svg></div>
-    <div><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
+    <div><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
     <radialGradient id="isoGlow-8a6d3f98" cx="50%" cy="52%" r="54%">
       <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
@@ -94,9 +95,9 @@
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-8a6d3f98)" />
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 5</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 5</text>
+  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -126,11 +127,11 @@
   <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
   <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
   <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
-  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Optimum sits on edge</text>
-  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Cannot be averaged away</text>
-  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crash or rule breach</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
+  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Optimum sits on edge</text>
+  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="'Inter Tight',system-ui,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Cannot be averaged away</text>
+  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="'Inter Tight',system-ui,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Crash or rule breach</text>
+  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
+  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
 </svg></div>
   </div>
 </section>
@@ -141,7 +142,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring repeatable capability boundaries and elicitation evals.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Large companies connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege locked test rooms.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</p>
 </section>
@@ -159,7 +160,7 @@
   <p class="eyebrow">Root-Cause Breakdown</p>
   <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
   <ol>
-    <li><strong>What changed:</strong> Safety architecture layers independent repeatable permission locks and private elicitation stress tests outside probabilistic model refusal.</li>
+    <li><strong>What changed:</strong> Safety system design layers independent repeatable permission locks and private elicitation stress tests outside guess-based model refusal.</li>
     <li><strong>Why it helps:</strong> Even when an adaptive prompt fools the language model, repeatable least-privilege tool boundaries still physically block unauthorized actions.</li>
     <li><strong>Why that matters (Hard Safety &amp; Physics Rules):</strong> Instructions and untrusted external data share one word piece stream, so soft text guards always retain a non-zero bypass surface.</li>
     <li><strong>Simple picture:</strong> Putting both a guard at the vault door and a steel key-lock on the safe inside so sweet-talking the guard still cannot open the safe.</li>
@@ -183,10 +184,10 @@
     <li><strong>Common trap:</strong> Assumes stronger refusal follow-up training eliminates indirect prompt injection.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Defense in depth</strong></td><td>Independent repeatable locks outside the model so a fooled guard cannot cause harm</td><td>Contains blast radius of inevitable prompt injections.</td></tr><tr><td><strong>Capability elicitation</strong></td><td>Active stress testing with tools and follow-up training to measure true risk bounds</td><td>Prevents underestimating dangerous capabilities from passive zero-shot quizzes.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Defense in depth</strong></td><td>Independent repeatable locks outside the model so a fooled guard cannot cause harm</td><td>Contains worst-case damage of inevitable prompt injections.</td></tr><tr><td><strong>Capability elicitation</strong></td><td>Active stress testing with tools and follow-up training to measure true risk bounds</td><td>Prevents underestimating dangerous capabilities from passive zero-shot quizzes.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json" target="_blank" rel="noopener"><strong>AI Safety &amp; Interpretability</strong></a> — Pins defense-in-depth vs single soft guard lab.</li><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/evaluation-sandbagging-and-contamination.json" target="_blank" rel="noopener"><strong>AI Safety &amp; Interpretability</strong></a> — Pins elicitation evals and contamination limits.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Grounded in Harvard CS 2881; assumes repeatable sandboxes and IAM scopes themselves have no privilege-escalation bugs.</p>
+  <ul><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json" target="_blank" rel="noopener"><strong>AI Safety &amp; Seeing inside the model</strong></a> — Pins defense-in-depth vs single soft guard lab.</li><li><a href="https://github.com/mehtama1234/ai-safety-mechanistic-interp-concepts-research/blob/HEAD/analysis/why-ladder/evaluation-sandbagging-and-contamination.json" target="_blank" rel="noopener"><strong>AI Safety &amp; Seeing inside the model</strong></a> — Pins elicitation evals and contamination limits.</li></ul>
+  <p><strong>Where this evidence stops:</strong> Grounded in Harvard CS 2881; assumes repeatable locked test rooms and IAM scopes themselves have no privilege-escalation bugs.</p>
 </section>
 
 <section class="panel">

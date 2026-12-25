@@ -877,6 +877,7 @@
       .drawer.open { position: static; width: 100%; transform: none; border: none; box-shadow: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -887,7 +888,7 @@
       </div>
       <div class="topbar-actions">
         <button class="cmd-btn" id="openCmdBtn" type="button" aria-label="Search fleet briefs">
-          <span>Search 801 briefs, words, terms…</span>
+          <span>Search first-principles guides, words, terms…</span>
           <span class="kbd">⌘K</span>
         </button>
         <button class="action-btn" id="openQueueBtn" type="button">
@@ -936,7 +937,7 @@
         <div>
           <p class="eyebrow">01 · SixLimits + LimitMap</p>
           <h2>Interactive Six Fundamental Limits Cross-Course Matrix</h2>
-          <p class="section-sub">Click any fundamental limit card, SVG bar segment, or discipline-by-limit cell to filter the entire fleet and see how the same bottleneck recurs across courses.</p>
+          <p class="section-sub">Click any fundamental limit card, SVG bar segment, or discipline-by-limit cell to filter the entire fleet and see how the same slowest step recurs across courses.</p>
         </div>
         <button class="action-btn" id="resetFiltersBtn" type="button">Reset All Filters</button>
       </div>
@@ -944,7 +945,7 @@
       <div class="svg-bar-wrap">
         <div class="svg-bar-head">
           <span><strong>Fleet Distribution by Fundamental Limit</strong> (click a segment to filter)</span>
-          <span id="activeFilterLabel">Showing all 801 briefs</span>
+          <span id="activeFilterLabel">Showing all first-principles guides</span>
         </div>
         <svg class="svg-bar" id="limitSvgBar" viewBox="0 0 1000 34" preserveAspectRatio="none" role="img" aria-label="Proportional distribution of briefs across the six fundamental limits"></svg>
       </div>
@@ -998,7 +999,7 @@
         <div>
           <p class="eyebrow">03 · Connected Fleet Portfolio</p>
           <h2>Course Repositories &amp; Live Platforms</h2>
-          <p class="section-sub">Every connected repository with real scanned packet counts, dominant fundamental limit, 6-limit distribution sparkbar, and provenance status.</p>
+          <p class="section-sub">Every connected repository with real scanned packet counts, dominant fundamental limit, 6-limit distribution sparkbar, and exact source record status.</p>
         </div>
       </div>
       <div class="portfolio-grid" id="portfolioGrid"></div>

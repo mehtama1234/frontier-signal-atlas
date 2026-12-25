@@ -37,7 +37,7 @@ Every subtopic below isolates one physical limit, shows the arithmetic, and name
 
 **Why It Is a Problem:** During test-checked reasoning practice, one coding run may write 30,000 words and run slow unit tests while other runs finish fast. Suppose 63 runs finish in 2 seconds and 1 slow run takes 40 seconds. In lockstep mode, 63 workers sit idle for 38 seconds each, wasting 2,394 worker-seconds per round.
 
-**What Physically Changes & Why It Works:** Post-training stacks move answer generation and test sandboxes onto serving worker pools while trainer chips update weights nonstop. Async queues stream verified runs to trainers. Also, fast weight broadcasts refresh workers within a tight step lag. Trainer chips stay busy instead of waiting behind the single slowest sandbox run.
+**What Physically Changes & Why It Works:** Post-training stacks move answer generation and test locked test rooms onto serving worker pools while trainer chips update weights nonstop. Async queues stream verified runs to trainers. Also, fast weight broadcasts refresh workers within a tight step lag. Trainer chips stay busy instead of waiting behind the single slowest locked test room run.
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Lockstep barriers tie the whole cluster's speed to the single slowest straggler unless generation and training run asynchronously.
 
@@ -108,11 +108,11 @@ Over the next 3 to 5 years, AI infrastructure shifts from chasing raw chip multi
 
 ## 4. Raising Chip Busy Time From 25% to 75% Cuts Live Serving Bills by Two-Thirds
 
-1. **Who Pays:** Cloud hosts, large consumer platforms, and enterprise software firms running millions of daily document reads, chat turns, and coding checks.
+1. **Who Pays:** Cloud hosts, large consumer platforms, and company software firms running millions of daily document reads, chat turns, and coding checks.
 2. **Unit Economics in Plain Numbers:** Suppose renting chips for 1,000,000 live replies costs $200 when chips sit busy 25% of the time. Raising busy time to 75% through split pools and async scheduling cuts that exact bill to $67, saving $133 per million replies.
 3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open serving software is turning basic model hosting into a low-margin utility. Durable value sits in automated multi-rack workload routers, power-capped compilers. Also, shared prompt-memory fabrics. Application teams spending under $500,000 per year should buy managed serving. only multi-million-dollar cluster operators earn back custom low-level code.
 4. **Concrete Product Wedges:**
- - **Drop-In Prompt-Memory Fabrics:** Caching services that reuse saved long-document notes across repeat enterprise queries.
+ - **Drop-In Prompt-Memory Fabrics:** Caching services that reuse saved long-document notes across repeat company queries.
  - **Zero-Stall Cluster Profilers:** Automated monitors that flag silent host-processor pauses and un-overlapped cable waits in live training jobs.
  - **Power-Aware Serving Routers:** Schedulers that steer heavy document reads and short replies onto separate chip pools to maximize replies per kilowatt.
 

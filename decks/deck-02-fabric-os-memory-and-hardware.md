@@ -8,7 +8,7 @@
 
 ---
 ## 1. Smaller Numbers and Grouped Users Cut the Chip's Wait for Data
-*FabricOS Architecture Brief*
+*FabricOS System design Brief*
 
 **Why does a computer chip that can multiply billions of numbers in a split second still answer one person slowly?**
 
@@ -16,7 +16,7 @@
 
 ---
 ## 2. Why Faster Math Circuits Sit Idle During Single-User Replies
-*The Memory-Transfer-Speed Bottleneck*
+*The Memory-Transfer-Speed Slowest step*
 
 **Why do faster math circuits fail to speed up single-user text generation?**
 
@@ -159,7 +159,7 @@ As compact number formats and separated reading-and-writing pools become standar
 Running a quick chip speed ceiling check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
 
 - Read the companion whitepaper on memory transfer speed, serving, and hardware co-design.
-- Inspect the 16 pinned trend packets and 6 pinned paper findings.
+- Inspect the tracked failure modes packets and primary papers findings.
 - Run the memory-traffic laptop simulation on your own machine with no graphics card needed.
 - Complete human review in the checklist before publishing or citing any claim.
 
