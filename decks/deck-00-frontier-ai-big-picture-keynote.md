@@ -1,25 +1,21 @@
 # Where Modern AI Breaks — And What Actually Fixes It
 
-> Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.
->
-> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
->
-> This keynote maps the basic limits that hold back modern AI systems. It is written for researchers, engineers, and leaders, with or without a technical background.
+> Fast chips sit idle waiting on memory wires, loose scorecards get gamed, rigid robots jam on millimeter bumps, and polite prompts fail against hidden text traps.
 
 ---
-## 1. Six Basic Limits Explain Most Failures in Modern AI
+## 1. Six Physical and Logical Limits Explain Almost Every AI Breakdown
 *Keynote Overview*
 
-**Why do so many unrelated AI failures—slow answers, hallucinated logic, unsafe tools, and crashing robots—trace back to just six physical and logical limits?**
+**Why do slow answers, quiet logic mistakes, unsafe tool actions, and crashing robots all trace back to the same six limits?**
 
-Because every AI system must gather facts, move numbers across wires, wait for feedback, learn from finite examples, obey hard rules, and optimize a score, breaking any one of those six steps stops the whole system.
+Every AI system has to measure facts, haul numbers across wires, wait for feedback, learn from finite examples, obey hard physical or safety rules, and optimize a score — breaking any one of those six steps stops the whole system.
 
-- The atlas tracks research across 20 themes from three separate angles: university proofs, research lab recipes, and company deployments.
-- This synthesis draws on 6 first-principles courses with 67 study notes counted on December 24, 2026, plus 16 pinned paper findings.
-- Eight small laptop simulations and 20 stress tests verify the core mechanisms without needing a graphics chip.
-- Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject.
+- Fast AI chips sit idle most of the time because hauling stored weights over memory wires takes far longer than doing the math.
+- Letting a model try more guesses makes answers worse whenever a loose grader can be fooled — only an exact pass-fail test turns extra search into truth.
+- Rigid robot arms jam on 3-millimeter bumps, and polite text rules fail when hidden commands sit inside untrusted emails or files.
+- Once you name which of the six limits holds a system back, you pick the direct engineering fix instead of buying a bigger model.
 
-> **Speaker Notes:** Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation.
+> **Speaker Notes:** Open with the core insight: teams waste millions buying bigger models for problems that are actually caused by memory wires, loose scorecards, delayed feedback, or missing safety locks.
 
 ---
 ## 2. Why Polished Demos Fail When Moved Into Live Work
@@ -182,7 +178,7 @@ Causal scaling laws—memory bandwidth ratios, noisy-grader selection bias, and 
 - Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.
 - Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.
 - Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.
-- Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds.
+- Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds.
 
 > **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds to reproduce these exact simulation numbers.
 

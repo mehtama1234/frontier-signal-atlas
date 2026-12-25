@@ -7,7 +7,7 @@
       "slug": "deck-00-frontier-ai-big-picture-keynote",
       "north_star_id": "atlas-os",
       "title": "Where Modern AI Breaks — And What Actually Fixes It",
-      "subtitle": "Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.",
+      "subtitle": "Fast chips sit idle waiting on memory wires, loose scorecards get gamed, rigid robots jam on millimeter bumps, and polite prompts fail against hidden text traps.",
       "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
       "duration_min": 45,
       "slide_count": 16,
@@ -19,20 +19,20 @@
           "number": 1,
           "layout": "title",
           "kicker": "Keynote Overview",
-          "title": "Six Basic Limits Explain Most Failures in Modern AI",
+          "title": "Six Physical and Logical Limits Explain Almost Every AI Breakdown",
           "subtitle": "*Keynote Overview*",
           "bullets": [
-            "The atlas tracks research across 20 themes from three separate angles: university proofs, research lab recipes, and company deployments.",
-            "This synthesis draws on 6 first-principles courses with 67 study notes counted on December 24, 2026, plus 16 pinned paper findings.",
-            "Eight small laptop simulations and 20 stress tests verify the core mechanisms without needing a graphics chip.",
-            "Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject."
+            "Fast AI chips sit idle most of the time because hauling stored weights over memory wires takes far longer than doing the math.",
+            "Letting a model try more guesses makes answers worse whenever a loose grader can be fooled — only an exact pass-fail test turns extra search into truth.",
+            "Rigid robot arms jam on 3-millimeter bumps, and polite text rules fail when hidden commands sit inside untrusted emails or files.",
+            "Once you name which of the six limits holds a system back, you pick the direct engineering fix instead of buying a bigger model."
           ],
           "visual": {
             "kind": "iso25d_pillar",
             "key": "verifiable-reasoning-and-data-flywheels"
           },
           "timing_min": 2.0,
-          "speaker_notes": "Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation."
+          "speaker_notes": "Open with the core insight: teams waste millions buying bigger models for problems that are actually caused by memory wires, loose scorecards, delayed feedback, or missing safety locks."
         },
         {
           "number": 2,
@@ -234,7 +234,7 @@
             "Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.",
             "Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.",
             "Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.",
-            "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds."
+            "Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all repeatable local checks in under 5 seconds."
           ],
           "visual": {
             "kind": "lab_chart",
@@ -342,7 +342,7 @@
           "inspection_scope": "complete_source_read"
         }
       ],
-      "opening": "**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`"
+      "opening": "This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix."
     },
     {
       "id": "deck:deck-01-atlas-os-evidence-and-reasoning",
@@ -436,7 +436,7 @@
           "layout": "three_lens",
           "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Reasoning",
-          "subtitle": "*Three-Angle Reality Across 8 Pinned Trends*",
+          "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [
             "**Verifiable-reward training:** Training rewards only answers an exact checker confirms; it is growing fast, but stalls where workflows lack an un-gameable checker.",
             "**Repeated sampling at answer time:** Making many tries helps only if one is right; Qwen3-0.6B on 14 math problems rose from 43% (1 try) to 57% (6–8 votes), then plateaued.",
@@ -532,7 +532,7 @@
             "**2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.",
             "**2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.",
             "**Likely buyers:** Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.",
-            "**Market structure:** General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter."
+            "**Market structure:** General chat models make cheap to copy, while domain checkers and well-curated failure archives gain value every quarter."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -667,7 +667,7 @@
           "layout": "three_lens",
           "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Serving",
-          "subtitle": "*Three-Angle Reality Across 16 Pinned Trends*",
+          "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [
             "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
             "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
@@ -767,7 +767,7 @@
             "**2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.",
             "**2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.",
             "**Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.",
-            "**Market structure:** Untuned GPU rental commoditizes, while memory-aware routers, shared context engines, and chip compilers hold value."
+            "**Market structure:** Untuned GPU rental makes cheap to copy, while memory-aware routers, shared context engines, and chip compilers hold value."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -902,7 +902,7 @@
           "layout": "three_lens",
           "kicker": "Lab vs. live",
           "title": "Where Universities, Research Labs, and Companies Diverge on Coding Agents",
-          "subtitle": "*Three-Angle Reality Across 10 Pinned Trends*",
+          "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [],
           "visual": {
             "kind": "three_lens",
@@ -1065,7 +1065,7 @@
           "subtitle": "*Overview · Robotics & Physical Control*",
           "bullets": [
             "Fundamental limit: late feedback paired with hard physical ceilings. A correction that arrives late cannot stop motion already under way.",
-            "This talk covers 5 frontier topics (Measured) and 25 evidence-pinned trends (Measured).",
+            "This talk covers core robotics domains (Measured) and 25 evidence-pinned trends (Measured).",
             "A laptop simulation tests soft contact control and short lookahead plans, alongside 3 pinned research papers (Measured).",
             "All claims here remain draft analyses awaiting human review before external citation."
           ],
@@ -1305,7 +1305,7 @@
           "subtitle": "*Overview · Science, Bio & Materials*",
           "bullets": [
             "Fundamental limit: too few real examples. Lab and furnace measurements cost too much to cover every angle and temperature.",
-            "This talk covers 3 frontier topics (Measured) and 10 evidence-pinned trends (Measured).",
+            "This talk covers core science domains (Measured) and 10 evidence-pinned trends (Measured).",
             "A laptop simulation tests failed-run filtering alongside 2 pinned research papers (Measured).",
             "All claims here remain draft analyses awaiting human review before external citation."
           ],
@@ -1608,12 +1608,12 @@
           "number": 5,
           "layout": "iso25d",
           "kicker": "What Exists Today",
-          "title": "One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review",
+          "title": "One Live Platform: Whitepapers, 16:visual briefings, Laptop Labs, and Human Review",
           "subtitle": "*What Exists Today*",
           "bullets": [
             "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
             "Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.",
-            "Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend."
+            "Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast live tool connection backend."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1657,7 +1657,7 @@
             "key": "world-models-and-embodied-physical-control"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is commoditizing while verification and serving efficiency expand."
+          "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is making cheap to copy while verification and serving efficiency expand."
         },
         {
           "number": 8,
@@ -1675,7 +1675,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Show clearly why thin prompt wrappers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins."
+          "speaker_notes": "Show clearly why thin prompt thin chat apps lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins."
         },
         {
           "number": 9,
@@ -1703,9 +1703,9 @@
           "subtitle": "*Verified Asset Footprint*",
           "bullets": [
             "9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.",
-            "94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).",
+            "94 source-pinned trends across core AI bottlenecks and 6 first-principles course repositories (Measured, 2026-12-24).",
             "8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).",
-            "16-route web studio, 6-router API backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24)."
+            "16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24)."
           ],
           "visual": {
             "kind": "lab_chart",

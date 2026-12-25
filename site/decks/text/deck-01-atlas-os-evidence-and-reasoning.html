@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="../../house-kit/drawkit/drawkit.css" />
   <link rel="stylesheet" href="../../house-site/decks.css" />
   <script src="../../house-kit/premium.js" defer></script>
-  <link rel="stylesheet" href="../../assets/s2s-editorial.css" />
 </head>
 <body>
   <header class="topbar">
@@ -54,7 +53,7 @@
 <ul><li>Reasoning systems now generate several tries per question and pass every try through an exact checker such as code execution or math verification.</li><li>Only verified correct answers are saved for future training, preventing rare facts from disappearing during repeated self-training.</li><li>A grader that checks surface appearance rewards appearance; a grader that checks correctness rewards correct work.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the flow from left to right. First, the program makes several tries at one question. Second, an exact check tests each try—running code tests, checking a math answer, or matching a fact against a pinned source. Third, wrong tries are discarded before anything is saved. Fourth, only checked answers enter the next training round.</p></details></section>
 <section class="dv-mdslide" id="slide-5" aria-label="Slide 5 of 12"><p class="dv-mdslide__n">Slide 5 of 12</p><h3>5. Where Universities, Research Labs, and Companies Diverge on Reasoning</h3>
-<p><em>Three-Angle Reality Across 8 Pinned Trends</em></p>
+<p><em>Three-Angle Reality Across field findings</em></p>
 <p><strong>Why do strong lab scores on math and code benchmarks often fail to transfer to everyday company workflows?</strong></p>
 <p>Company workflows rarely have an un-gameable automatic test suite, so models trained on clean checkers still struggle—or game partial tests—when deployed on open-ended business tasks.</p>
 <ul><li><strong>Verifiable-reward training:</strong> Training rewards only answers an exact checker confirms; it is growing fast, but stalls where workflows lack an un-gameable checker.</li><li><strong>Repeated sampling at answer time:</strong> Making many tries helps only if one is right; Qwen3-0.6B on 14 math problems rose from 43% (1 try) to 57% (6–8 votes), then plateaued.</li><li><strong>Reward hacking on partial checkers:</strong> Models learn formatting tricks to fool imperfect tests, leaving this area bottlenecked.</li><li><strong>Answer-time compute planning:</strong> Labs increasingly size models around total answer-time cost rather than training cost alone, bounded by fixed serving limits.</li></ul>
@@ -85,9 +84,9 @@
 <details class="dv-notes"><summary>Speaker notes</summary><p>Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.</p></details></section>
 <section class="dv-mdslide" id="slide-10" aria-label="Slide 10 of 12"><p class="dv-mdslide__n">Slide 10 of 12</p><h3>10. How Reasoning Systems and Checkers Evolve From 2026 to 2031</h3>
 <p><em>Five-Year Forecast</em></p>
-<p><strong>Why will domain-specific checkers and curated failure records gain value even as base chat models commoditize?</strong></p>
+<p><strong>Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?</strong></p>
 <p>As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.</p>
-<ul><li><strong>2027–2028:</strong> Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.</li><li><strong>2028–2030:</strong> Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.</li><li><strong>Likely buyers:</strong> Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.</li><li><strong>Market structure:</strong> General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter.</li></ul>
+<ul><li><strong>2027–2028:</strong> Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.</li><li><strong>2028–2030:</strong> Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.</li><li><strong>Likely buyers:</strong> Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.</li><li><strong>Market structure:</strong> General chat models make cheap to copy, while domain checkers and well-curated failure archives gain value every quarter.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>State plainly that this slide is a forward-looking forecast, not a measured result. Likely products include field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early.</p></details></section>
 <section class="dv-mdslide" id="slide-11" aria-label="Slide 11 of 12"><p class="dv-mdslide__n">Slide 11 of 12</p><h3>11. Reproducing the Evidence and Running Human Review</h3>
 <p><em>Practical Next Steps</em></p>

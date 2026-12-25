@@ -70,7 +70,7 @@ Each change reduces how many bytes must cross the slow memory wires for each mat
 
 ---
 ## 5. Where Universities, Research Labs, and Companies Diverge on Serving
-*Three-Angle Reality Across 16 Pinned Trends*
+*Three-Angle Reality Across field findings*
 
 **Why do low-bit rounding and paged memory still break on real production workloads?**
 

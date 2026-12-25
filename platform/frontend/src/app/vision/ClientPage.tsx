@@ -119,7 +119,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
     <div className="sd-page-stack" data-testid="vision-page">
       <header className="sd-hero-card">
         <div className="eyebrow">
-          UNIFIED PLATFORM VISIONARY · 20 TOPICS · 92 SUBTOPICS · {northStars.length} PLATFORM OSES
+          UNIFIED PLATFORM VISIONARY · CORE TOPICS · 92 SUBTOPICS · {northStars.length} PLATFORM OSES
         </div>
         <h1 className="sd-h1">Product North-Star &amp; SOTA Landscape Command Center</h1>
         <p className="sd-lede">
@@ -160,7 +160,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("platform")}
           data-testid="vision-tab-platform"
         >
-          <Compass size={14} /> 5 Platform OS North Stars &amp; 20/20 Benchmarks
+          <Compass size={14} /> 5 Platform OS North Stars &amp; 20/Stress Checks
         </button>
         <button
           type="button"
@@ -170,7 +170,7 @@ export default function VisionClientPage({ data }: { data: VisionPageData }) {
           onClick={() => setViewTab("sota-landscape")}
           data-testid="vision-tab-sota"
         >
-          <Layers3 size={14} /> SOTA Landscape: 20 Topics · 92 Subtopics
+          <Layers3 size={14} /> SOTA Landscape: Core Topics · 92 Subtopics
         </button>
         <button
           type="button"

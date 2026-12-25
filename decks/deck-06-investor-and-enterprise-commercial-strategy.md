@@ -55,7 +55,7 @@
 > **Speaker Notes:** Contrast disposable AI newsletters with an auditable decision platform built for technical buyers and regulated teams.
 
 ---
-## 5. One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review
+## 5. One Live Platform: Whitepapers, 16:visual briefings, Laptop Labs, and Human Review
 *What Exists Today*
 
 **Built end-to-end for web reading, live presentations, repeatable local checks, and human sign-off.**
@@ -122,7 +122,7 @@
 **All metrics come directly from pinned local files and automated deterministic checks.**
 
 - 9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.
-- 94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).
+- 94 source-pinned trends across core AI bottlenecks and 6 first-principles course repositories (Measured, 2026-12-24).
 - 8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).
 - 16-route web studio, 6-router live tool connection backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24).
 

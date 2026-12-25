@@ -295,7 +295,7 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
                 onChange={(e) => handleDeckChange(e.target.value)}
                 style={{ minWidth: "280px", maxWidth: "460px" }}
               >
-                <option value="keynote">00 · Big-Picture Keynote (10 slides)</option>
+                <option value="keynote">00 · Big-Picture Keynote (keynote briefing)</option>
                 {data.topics.map((topic, idx) => {
                   const slideCount = Math.max(1, topic.subtopics.length) + 3;
                   return (
@@ -594,10 +594,10 @@ export default function ConferenceClientPage({ data }: { data: ConferencePageDat
             alignItems: "start",
           }}
         >
-          {/* Left Rail: 20 Frontier Topics */}
-          <aside className="panel" aria-label="20 Frontier Topics selector">
+          {/* Left Rail: Core AI Bottlenecks */}
+          <aside className="panel" aria-label="Core AI Bottlenecks selector">
             <div className="eyebrow" style={{ color: "var(--teal)", marginBottom: "8px" }}>
-              20 Frontier Topics ({filteredTopics.length})
+              Core AI Bottlenecks ({filteredTopics.length})
             </div>
             <input
               type="search"

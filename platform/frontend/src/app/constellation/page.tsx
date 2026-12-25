@@ -266,7 +266,7 @@ export default function ConstellationPage() {
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.9rem", alignItems: "start" }}>
         <div className="panel" style={{ padding: "0.9rem", display: "grid", gap: "0.45rem" }}>
-          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>1 · 10 Course Repos</div>
+          <div style={{ fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase", opacity: 0.7 }}>1 · Course Library</div>
           {courses.map((c) => {
             const lit = isHighlighted(c.repo);
             const active = selectedNode?.id === c.repo;

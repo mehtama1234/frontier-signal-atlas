@@ -70,7 +70,7 @@ An exact pass-or-fail checker gives zero credit to flawed logic, so generating m
 
 ---
 ## 5. Where Universities, Research Labs, and Companies Diverge on Reasoning
-*Three-Angle Reality Across 8 Pinned Trends*
+*Three-Angle Reality Across field findings*
 
 **Why do strong lab scores on math and code benchmarks often fail to transfer to everyday company workflows?**
 

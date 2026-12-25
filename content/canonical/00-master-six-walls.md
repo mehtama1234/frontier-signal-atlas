@@ -49,7 +49,7 @@ Every breakdown in live AI hits one of six physical or logical limits. A program
 <!-- section:boundary -->
 *The exact conditions that narrow this six-limit diagnosis and would prove it wrong.*
 
-- **What Changed:** Organized 20 frontier topics, 94 pinned trends, 16 papers, and 8 ordinary-chip verification labs under 6 plain limits. The catalog also includes 8 university courses (Measured; latest harvest: 8 of about 35 course repos).
+- **What Changed:** Organized core AI bottlenecks, tracked field evidence, primary research papers, and 8 ordinary-chip verification labs under 6 plain limits. The catalog also includes 8 university courses (Measured; latest harvest: 8 of about university courses).
 - **Direct Cause:** Naming the active limit matches each failure to its real fix: exact pass-fail checks for loose scores, compact stored numbers for slow wires, and hard permission locks for safety boundaries.
 - **Why That Matters:** Teams stop wasting money on blind scaling and catch silent failures early by exposing the exact information, movement, delay, example, boundary, or scoring limit up front.
 - **Physical Reality:** Every live AI system obeys six measurable constraints: recorded input facts, wire transfer speed, feedback delay, and observed cases. Hard physical or rule ceilings and whether the score matches the real goal govern the rest.

@@ -26,7 +26,7 @@ Every hard failure in modern AI hits one of six physical or logical limits. Some
 2. **Single benchmarks hide what breaks at scale.** A model can top a public leaderboard while blowing past memory budgets, leaking secrets through tool descriptions, or failing whenever an input shifts slightly.
 3. **Comparing all three views reveals the exact gap.** Placing formal limits side by side with lab recipes and production failures shows where a technique truly works and where it relies on fragile conditions.
 4. **Every claim requires an observable disproof condition.** An explanation only holds engineering value if you can state in advance what measurement would prove it wrong.
-5. **Evidence pinning keeps claims honest.** Across 20 frontier topics, 94 pinned trends, 16 papers, 8 independent simulation checks, and 8 university courses, separating verified measurements from unreviewed drafts prevents teams from building on illusions.
+5. **Evidence pinning keeps claims honest.** Across core AI bottlenecks, tracked field evidence, primary research papers, 8 independent simulation checks, and 8 university courses, separating verified measurements from unreviewed drafts prevents teams from building on illusions.
 
 1. **Why do high-scoring test models still fail unexpectedly in real work?**
    Short tests check fixed snapshots, while live work hits memory delays, unseen situations, and strict tool or safety rules.

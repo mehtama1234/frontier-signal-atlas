@@ -100,7 +100,7 @@ export function ParetoScatterPlot({
               r={radius}
               fill={fill}
               fillOpacity={isSel ? 1 : 0.78}
-              stroke={isSel ? "#ffffff" : "#0f1720"}
+              stroke={isSel ? "#fbf8f2" : "#0f1720"}
               strokeWidth={isSel ? 2 : 1.2}
             />
           </g>

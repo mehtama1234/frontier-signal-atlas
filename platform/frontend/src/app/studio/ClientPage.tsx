@@ -296,7 +296,7 @@ export default function CoursesClientPage() {
       {showArch && (
         <section className="panel" data-testid="platform-architecture-canvas" style={{ marginBottom: "16px", overflowX: "auto" }}>
           <ArchitectureDiagram
-            title="Research-to-Execution Constellation Architecture (41 Course Repos → Atlas → RooflineOS → Blinded Review)"
+            title="Research-to-Execution Constellation Architecture (Course Library → Atlas → RooflineOS → Blinded Review)"
             system="Signal-Desk & RooflineOS Platform"
             blocks={PLATFORM_ARCH_BLOCKS}
             flows={PLATFORM_ARCH_FLOWS}

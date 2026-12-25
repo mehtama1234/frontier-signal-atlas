@@ -237,7 +237,7 @@ export default function SotaLandscapePage() {
             aria-pressed={selectedThemeId === "all"}
             onClick={() => setSelectedThemeId("all")}
           >
-            Show all 20 themes ({visibleCount} subtopics)
+            Show all core themes ({visibleCount} subtopics)
           </button>
         </div>
 
@@ -282,7 +282,7 @@ export default function SotaLandscapePage() {
         ) : (
           filteredThemes.length === 0 && (
             <div className="panel" style={{ padding: "1.25rem" }}>
-              No subtopics match the current filter. Try clearing the search box or switching to &ldquo;Show all 20 themes&rdquo;.
+              No subtopics match the current filter. Try clearing the search box or switching to &ldquo;Show all core themes&rdquo;.
             </div>
           )
         )}
