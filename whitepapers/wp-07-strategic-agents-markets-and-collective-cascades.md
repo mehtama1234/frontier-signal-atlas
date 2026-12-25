@@ -1,6 +1,6 @@
 # Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
 
-> When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.
+> When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams or sharp price swings.
 
 ## Before You Start
 

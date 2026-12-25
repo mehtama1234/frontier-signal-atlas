@@ -4,7 +4,7 @@
   "slug": "wp-05-alignment-interpretability-and-tool-safety",
   "pillar_slug": "alignment-interpretability-and-tool-safety",
   "title": "Why Hard Tool Locks Beat Reading a Model's Mind for Safety",
-  "subtitle": "Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.",
+  "subtitle": "Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records placed outside the AI program.",
   "north_star_id": "agent-os",
   "north_star_name": "AgentOS — Verifier-Caged Software Factories & Bounded Execution",
   "fundamental_limit": "boundary_constraint",
@@ -163,7 +163,7 @@
     },
     {
       "slug": "human-agent-delegation-and-trust-asymmetry",
-      "title": "Human-Agent Delegation, Verification Asymmetry & Post-code editor Interfaces",
+      "title": "Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces",
       "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
       "maturity": "emerging",
       "fundamental_limit": "information",

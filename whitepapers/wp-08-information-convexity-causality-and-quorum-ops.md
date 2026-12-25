@@ -1,6 +1,6 @@
 # Why Pooling Noisy Slices and Locking Shared State Stop False Alarms
 
-> Noisy logs and conflicting server updates break live operations; controlled change tests and majority-vote logs separate real causes from coincidence and stop silent corruption.
+> Live operations break when teams react to random blips in tiny data slices or let disconnected servers overwrite shared records without a majority vote.
 
 ## Before You Start
 

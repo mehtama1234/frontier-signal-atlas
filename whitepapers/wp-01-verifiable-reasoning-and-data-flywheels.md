@@ -1,6 +1,6 @@
 # Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed
 
-> When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.
+> Letting an AI program try more guesses only produces better answers when an exact pass-fail test checks every try.
 
 ## Before You Start
 

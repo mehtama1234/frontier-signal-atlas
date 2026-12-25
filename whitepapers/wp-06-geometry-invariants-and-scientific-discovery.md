@@ -1,6 +1,6 @@
 # Why Baking Physical Laws Into Models Beats Blindly Scraping More Data
 
-> Models trained only on public wins fail in real labs; building physical laws into the model and logging failed experiments cuts wasted furnace and bench runs.
+> Models trained only on public wins fail in real labs; building rotation and conservation laws directly into the model and logging failed experiments cuts wasted bench runs.
 
 ## Before You Start
 

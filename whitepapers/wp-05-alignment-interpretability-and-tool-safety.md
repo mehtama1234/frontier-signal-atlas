@@ -1,6 +1,6 @@
 # Why Hard Tool Locks Beat Reading a Model's Mind for Safety
 
-> Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.
+> Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records placed outside the AI program.
 
 ## Before You Start
 

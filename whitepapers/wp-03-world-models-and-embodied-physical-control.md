@@ -1,6 +1,6 @@
 # Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World
 
-> Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.
+> Realistic video is not physics: stiff robot plans jam on millimeter bumps, while short lookahead, live camera checks, and gentle force caps keep contact safe.
 
 ## Before You Start
 

@@ -4,7 +4,7 @@
   "slug": "wp-03-world-models-and-embodied-physical-control",
   "pillar_slug": "world-models-and-embodied-physical-control",
   "title": "Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World",
-  "subtitle": "Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.",
+  "subtitle": "Realistic video is not physics: stiff robot plans jam on millimeter bumps, while short lookahead, live camera checks, and gentle force caps keep contact safe.",
   "north_star_id": "world-action-os",
   "north_star_name": "World-Action OS — Compliant Embodied Control & 3D World Simulators",
   "fundamental_limit": "feedback_or_delay",

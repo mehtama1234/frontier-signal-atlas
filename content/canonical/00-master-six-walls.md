@@ -6,7 +6,7 @@ review_status: draft_awaiting_meaning_review
 claims_allowed: false
 ---
 
-# Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit
+# The Six Walls of Modern AI
 
 > Six physical and logical walls explain almost every breakdown in live AI — from idle chips and gamed scores to unsafe tools and drifting robots.
 
