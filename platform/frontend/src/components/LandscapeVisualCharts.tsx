@@ -26,7 +26,7 @@ function WipoPatentChart() {
       <div style={{ fontSize: "11px", fontWeight: 700, color: "#9b4019", textTransform: "uppercase", letterSpacing: "0.06em" }}>
         Measured · WIPO SPARK Report (July 2026)
       </div>
-      <div style={{ fontFamily: ""Source Serif 4", Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#211a16", margin: "4px 0 12px" }}>
+      <div style={{ fontFamily: "'Fraunces', Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#211a16", margin: "4px 0 12px" }}>
         Global GenAI Patent Families Nearly Tripled (2023 → 2025)
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -62,7 +62,7 @@ function CapitalRotationChart() {
       <div style={{ fontSize: "11px", fontWeight: 700, color: "#9b4019", textTransform: "uppercase", letterSpacing: "0.06em" }}>
         Measured · Crunchbase Global Venture Data (Dec 2026)
       </div>
-      <div style={{ fontFamily: ""Source Serif 4", Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#211a16", margin: "4px 0 14px" }}>
+      <div style={{ fontFamily: "'Fraunces', Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#211a16", margin: "4px 0 14px" }}>
         Foundational AI Funding (Ex Top 2 Labs): $29B → $97B
       </div>
       <svg viewBox="0 0 460 180" style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="2025 vs 2026 AI funding bar chart">
@@ -110,7 +110,7 @@ function HorizonTimelineChart() {
     <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", background: "#fbf8f2", border: "1px solid #dccfba", borderRadius: "10px", padding: "12px" }}>
       {cols.map((c) => (
         <div key={c.head} style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          <div style={{ padding: "6px 8px", borderRadius: "6px", textAlign: "center", fontWeight: 700, fontSize: "12px", fontFamily: ""Source Serif 4", Georgia, serif", background: c.accent ? "#f6e9dc" : "#ece3d3", color: c.accent ? "#9b4019" : "#211a16", border: `1px solid ${c.accent ? "#9b4019" : "#dccfba"}` }}>
+          <div style={{ padding: "6px 8px", borderRadius: "6px", textAlign: "center", fontWeight: 700, fontSize: "12px", fontFamily: "'Fraunces', Georgia, serif", background: c.accent ? "#f6e9dc" : "#ece3d3", color: c.accent ? "#9b4019" : "#211a16", border: `1px solid ${c.accent ? "#9b4019" : "#dccfba"}` }}>
             {c.head}
           </div>
           {c.items.map((it) => (
@@ -171,7 +171,7 @@ function EnergySensingDiagram() {
   return (
     <svg viewBox="0 0 580 260" role="img" aria-label="Energy, Sensing, and Closed-Loop Verification Flow" style={{ width: "100%", height: "auto", display: "block", borderRadius: "10px", background: "#fbf8f2", border: "1px solid #dccfba" }}>
       <text x="20" y="28" fontSize="10.5" fontWeight="700" fill="#9b4019">CROSS-DOMAIN CONVERGENCE · 2027–2031</text>
-      <text x="20" y="48" fontSize="14" fontWeight="700" fill="#211a16" fontFamily=""Source Serif 4", Georgia, serif">Power &amp; Silicon → Live Sensors → Verified Field &amp; Lab Loop</text>
+      <text x="20" y="48" fontSize="14" fontWeight="700" fill="#211a16" fontFamily="'Fraunces', Georgia, serif">Power &amp; Silicon → Live Sensors → Verified Field &amp; Lab Loop</text>
       <rect x="20" y="76" width="155" height="120" rx="8" fill="#f4ede1" stroke="#b9a98f" strokeWidth="1.2" />
       <text x="97" y="106" textAnchor="middle" fontSize="12" fontWeight="700" fill="#211a16">A. Power &amp; Silicon</text>
       <text x="97" y="128" textAnchor="middle" fontSize="11" fill="#54493f">Grid watts, cooling,</text>
@@ -205,7 +205,7 @@ function DiligenceFlowChart() {
       <div style={{ fontSize: "11px", fontWeight: 700, color: "#9b4019", textTransform: "uppercase", letterSpacing: "0.06em" }}>
         5-Step Buyer &amp; Investor Check
       </div>
-      <div style={{ fontFamily: ""Source Serif 4", Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#211a16", margin: "4px 0 10px" }}>
+      <div style={{ fontFamily: "'Fraunces', Georgia, serif", fontWeight: 700, fontSize: "15px", color: "#211a16", margin: "4px 0 10px" }}>
         How to Test Any AI Company in 5 Minutes
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>

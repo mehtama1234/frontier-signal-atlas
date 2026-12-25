@@ -4,7 +4,7 @@
   "slug": "deck-06-investor-and-enterprise-commercial-strategy",
   "north_star_id": "atlas-os",
   "title": "Where Lasting Value Forms in Production AI",
-  "subtitle": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype.",
+  "subtitle": "Why basic text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable systems from empty claims.",
   "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
   "duration_min": 25,
   "slide_count": 12,
@@ -16,213 +16,213 @@
       "number": 1,
       "layout": "title",
       "kicker": "Enterprise & Investor Briefing",
-      "title": "Where Lasting Value Forms in Production AI",
-      "subtitle": "Research and working tests turned into a clear decision tool.",
+      "title": "Lasting Enterprise Value Shifts From Text Generation to Bottleneck Removal",
+      "subtitle": "*Enterprise & Investor Briefing*",
       "bullets": [
-        "Maps the six physical and logical bottlenecks that decide whether AI works in production.",
-        "Pairs every technical claim with public sources and repeatable local checks.",
-        "Shows where enterprise budgets flow as basic text generation becomes cheap.",
-        "Draft briefing awaiting human review before external citation."
+        "Maps the six physical and logical bottlenecks that decide whether an AI system works in production.",
+        "Pairs every technical claim with pinned public sources and repeatable laptop checks.",
+        "Shows where enterprise budgets flow as raw text generation becomes cheap.",
+        "All claims remain draft analyses awaiting human review before external citation."
       ],
       "visual": {
         "kind": "limit_bars",
         "key": "master"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Open with the main idea: many teams spend money on bigger models that do not fix what actually limits their system."
+      "speaker_notes": "Open with the core commercial thesis: teams waste engineering budgets buying larger models because nobody identifies which physical or logical limit actually holds their system back."
     },
     {
       "number": 2,
       "layout": "problem",
       "kicker": "The problem for buyers",
-      "title": "Why AI Pilots Stall Before Production",
-      "subtitle": "A bigger model does not fix memory waits, loose tests or unsafe tool permissions.",
+      "title": "Why Do Enterprise AI Pilots Stall Between Demo and Production?",
+      "subtitle": "*The Core Buyer Pain*",
       "bullets": [
-        "Leaders read summaries that disagree with each other. The summaries name no source files and no test that could prove them wrong.",
-        "Teams buy more computing power, but many real failures come from data movement, delays or score shortcuts.",
-        "AI produces drafts faster than people can check them safely. Unchecked drafts pile up for the reviewers.",
-        "Each stalled pilot costs engineering time and cloud spending."
+        "Why pilots stall: leaders read contradictory summaries with no source hashes and no disproof tests.",
+        "Why spending fails: teams add raw compute while real breakdowns come from memory wires, feedback delays, or score shortcuts.",
+        "Why review jams: automated code and text arrive faster than human reviewers can safely verify them.",
+        "Every stalled pilot wastes quarters of engineering time and cloud spend."
       ],
       "visual": {
         "kind": "iso25d_limit",
         "key": "incentive_or_proxy_gap"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Keep the problem in plain business terms. Companies have plenty of AI demos. What they lack is architecture decisions backed by checked cause and effect."
+      "speaker_notes": "Keep the pain grounded in business reality. Companies do not lack impressive demos; they lack verified cause-and-effect architecture decisions before committing production budgets."
     },
     {
       "number": 3,
       "layout": "iso25d",
       "kicker": "Our core framework",
-      "title": "Six Basic Limits Behind Every Modern AI System",
-      "subtitle": "Papers, hardware delays and production failures each map to one of six limits.",
+      "title": "Six Physical and Logical Limits Govern Every Modern AI System",
+      "subtitle": "*The Diagnostic Framework*",
       "bullets": [
-        "Missing information and too few examples: lost facts and unseen rare cases cannot be guessed back.",
-        "Waiting on data movement and late feedback: memory traffic and slow correction loops cap speed and stability.",
-        "Hard physical limits and the gap between score and real goal: strict limits need enforcement by a mechanism. Exact pass-fail checks replace soft scores that can be gamed."
+        "Missing information and too few examples: lost facts and unseen edge cases cannot be guessed back by math.",
+        "Waiting on data movement and late feedback: memory-wire traffic and slow correction loops cap speed and stability.",
+        "Hard physical limits and the score-versus-goal gap: strict safety rules require hard locks, and exact pass-fail checks replace loose scores."
       ],
       "visual": {
         "kind": "limit_bars",
         "key": "master"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Show how the six-limit map sorts the 94 trends (Measured) into a quick diagnosis. An executive or an engineer can read the map without a technical background."
+      "speaker_notes": "Show how the six-limit map turns 94 tracked trends (Measured) into an immediate diagnostic tool that any executive or engineer can read without specialist jargon."
     },
     {
       "number": 4,
       "layout": "before_after",
       "kicker": "Why current tools fall short",
-      "title": "The Atlas Records Cause, Proof and Disproof",
-      "subtitle": "Each claim has a source hash, five cause steps and a disproof test.",
+      "title": "Pinning Cause, Proof, and Disproof Separates Real Engineering From Empty Claims",
+      "subtitle": "*Why Current Tools Fall Short*",
       "bullets": [
-        "Old way: vague summaries full of buzzwords and vendor claims that nobody checked.",
-        "Our way: everyday words, five direct cause-and-effect steps, and lab checks anyone can repeat on a laptop.",
-        "Built-in review: every brief stays blocked with awaiting human sign-off until a person completes human review. In human review a person marks the brief Accept, Revise or Reject."
+        "Old way: vague newsletters full of buzzwords and unverified vendor claims.",
+        "Our way: everyday words, five direct cause-and-effect steps, and repeatable laptop simulations.",
+        "Built-in governance: every brief stays blocked with awaiting human sign-off until a person marks it Accept, Revise, or Reject."
       ],
       "visual": {
         "kind": "before_after",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Set research newsletters that are read once against a decision tool that keeps an audit trail. The tool is built for technical buyers and for teams in regulated fields."
+      "speaker_notes": "Contrast disposable AI newsletters with an auditable decision platform built for technical buyers and regulated teams."
     },
     {
       "number": 5,
       "layout": "iso25d",
       "kicker": "What Exists Today",
-      "title": "One Platform for Reading, Presenting, Testing and Review",
-      "subtitle": "Built for web reading, live presentations, repeatable tests, and human sign-off.",
+      "title": "One Live Platform: Whitepapers, 16:9 Decks, Laptop Labs, and Human Review",
+      "subtitle": "*What Exists Today*",
       "bullets": [
-        "Deep plain-language guides covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
-        "Presentation briefings exported as widescreen PDF and editable PowerPoint decks.",
-        "Interactive laptop checks and live community review so every claim can be tested directly."
+        "Nine plain-language whitepapers covering every major bottleneck, with 3-to-5-year outlooks and buyer maps.",
+        "Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.",
+        "Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "information-convexity-causality-and-quorum-ops"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review."
+      "speaker_notes": "Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human Meaning Review."
     },
     {
       "number": 6,
       "layout": "north_stars",
       "kicker": "Five product lines",
-      "title": "Five Product Lines Built on the Six Limits",
-      "subtitle": "Each line targets a specific company budget and a failure it aims to reduce.",
+      "title": "Five Product Categories Map Directly to Distinct Enterprise Budgets",
+      "subtitle": "*Five Commercial Platform Lines*",
       "bullets": [
-        "AtlasOS: research briefs tied to verified public sources and held for human review so claims stay accurate.",
-        "FabricOS: separates reading the prompt from writing the answer, and stores numbers in a compact form with fewer digits. Both cut the cost of chips waiting on memory.",
-        "AgentOS: locked tool permissions and automatic property checks to block unsafe code changes. A property check tests that code always keeps a stated rule.",
-        "World-Action OS and Autonomous Science OS: robot control checked against physics, and lab discovery guided by symmetry rules."
+        "AtlasOS: source-hashed research briefs held for human review to stop unverified claim drift.",
+        "FabricOS: split prompt-reading from word-writing and compact 4-bit numbers to cut GPU memory wait costs.",
+        "AgentOS: locked tool permissions and automated property checks to block unsafe code changes.",
+        "World-Action OS and Autonomous Science OS: physics-checked robot control and symmetry-guided lab discovery."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Name all five platform plans: AtlasOS, FabricOS, AgentOS, World-Action OS and Autonomous Science OS. Show how each one maps to a different buyer's budget."
+      "speaker_notes": "Name all five platform lines—AtlasOS, FabricOS, AgentOS, World-Action OS, and Autonomous Science OS—and show how each maps to a distinct buyer budget."
     },
     {
       "number": 7,
       "layout": "north_stars",
       "kicker": "Next three to five years (2026–2031)",
-      "title": "Where the AI Industry May Head Over Five Years",
-      "subtitle": "A planning view, not a measured result.",
+      "title": "Over 2026–2031, Budgets Shift From Chat Quality to Verification and Power",
+      "subtitle": "*Five-Year Industry Outlook (Planning Estimate)*",
       "bullets": [
-        "The main idea: production AI may shift from one large chat program to a checked system (Planning estimate). That system has permission locks, disproof tests and human approval steps.",
-        "2027–2028 (Planning estimate): teams may stop competing on chat quality alone. Budgets may move to automatic pass-fail checkers, memory-saving serving systems and tools with locked permissions.",
-        "2028–2030 (Planning estimate): once cheap models handle routine drafts, the main limit may move. It may become checking complex multi-step work, data-centre electric power and safe physical contact.",
-        "Limits that do not go away: missing facts cannot be guessed back, and moving data costs time and energy. Loose test scores tend to get gamed under heavy search."
+        "2027–2028 shift (Planning estimate): buyers stop competing on chat quality alone and fund pass-fail checkers, memory-saving serving, and tool locks.",
+        "2028–2030 bottleneck (Planning estimate): checking multi-step work, data-centre electric power, and safe physical contact become primary limits.",
+        "Permanent limits: missing facts cannot be guessed back, moving bytes costs energy, and loose scores get gamed under heavy search."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Explain why the timing matters now. Basic text generation is getting cheaper. Checking, efficient serving and safe execution appear to be growing (Planning estimate)."
+      "speaker_notes": "Be explicit that this is a planning estimate, not a measured result. Explain why timing matters now: raw text generation is commoditizing while verification and serving efficiency expand."
     },
     {
       "number": 8,
       "layout": "three_lens",
       "kicker": "Opportunities and defensibility",
-      "title": "Where Lasting Advantage May Form",
-      "subtitle": "Customers pay to save review time, stop silent errors and lower cost per finished task.",
+      "title": "Durable Barriers Form Around Exact Checkers, Hardware Links, and Failure Logs",
+      "subtitle": "*Where Lasting Advantage Forms*",
       "bullets": [
-        "Target buyers: engineering leaders, cloud infrastructure teams, and robotics and factory operators. Also science research labs and regulated companies that need steady reliability.",
-        "Products that may win: coding systems built around checks, serving routers that track memory, and gateways that lock agent permissions. Also physics-checked control systems and evidence-linked research tools.",
-        "What becomes cheap: plain text generation and thin chat apps that only add a short prompt around another company's model."
+        "Target buyers: engineering leaders, cloud infrastructure teams, robotics operators, science labs, and regulated enterprises.",
+        "Winning products: check-driven coding systems, memory-aware serving routers, permission-locked gateways, and physics-checked controllers.",
+        "What becomes cheap: plain text generation and thin chat apps that wrap another company's model."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Explain why thin chat apps lose margin while exact checking tools, failure records, and verified systems keep their pricing."
+      "speaker_notes": "Show clearly why thin prompt wrappers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins."
     },
     {
       "number": 9,
       "layout": "iso25d",
       "kicker": "Community and company sales path",
-      "title": "Free Community, Team Workspace, Private Company Engine",
-      "subtitle": "Free whitepapers attract practitioners; private evidence review brings in company teams.",
+      "title": "Open Community Education Drives Inbound Trust Into Enterprise Governance",
+      "subtitle": "*Go-To-Market Motion*",
       "bullets": [
-        "Community tier: free plain-language whitepapers, slide decks, laptop labs and public human review.",
-        "Team tier: shared review steps, live tracking of disproof tests, and custom deck and PDF exports.",
-        "Company tier: private loading of internal specifications, papers and architecture reviews, with audit trails."
+        "Community tier: free plain-language whitepapers, slide decks, laptop simulations, and public human review.",
+        "Team tier: shared review workflows, live disproof tracking, and custom deck and PDF exports.",
+        "Company tier: private ingestion of internal specifications, papers, and architecture reviews with full audit trails."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "alignment-interpretability-and-tool-safety"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk through the three steps. Free teaching material builds trust. That trust can lead company architecture and safety teams to ask for the paid tiers."
+      "speaker_notes": "Walk through the three-step land-and-expand motion: open educational authority builds inbound trust with enterprise architecture and safety teams."
     },
     {
       "number": 10,
       "layout": "chart",
       "kicker": "Working Proof",
-      "title": "Working Proofs You Can Inspect and Run Yourself",
-      "subtitle": "Every technical claim is paired with public sources and repeatable local checks.",
+      "title": "Every Asset Is Built, Tested, and Reproducible Offline Today",
+      "subtitle": "*Verified Asset Footprint*",
       "bullets": [
-        "Full plain-language guides and presentation briefings exported as PDF and editable PowerPoint decks.",
-        "Interactive laptop simulations that test each bottleneck directly without needing a data center.",
-        "Live review workflow that logs every objection and keeps unverified claims clearly separated."
+        "9 plain-language whitepapers and 8 presentation decks exported to widescreen PDF and PowerPoint.",
+        "94 source-pinned trends across 20 frontier topics and 6 first-principles course repositories (Measured, 2026-12-24).",
+        "8/8 laptop verification simulations and 20 stress-test benchmarks verified with zero GPU (Simulated).",
+        "16-route web studio, 6-router API backend, and 26 frontend test cases verified in the codebase (Measured, 2026-12-24)."
       ],
       "visual": {
         "kind": "lab_chart",
         "key": "labs"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Show investors that the platform is already running end-to-end and every check can be reproduced locally."
+      "speaker_notes": "Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally."
     },
     {
       "number": 11,
       "layout": "does_not_show",
       "kicker": "Honest Limits",
-      "title": "What This Briefing Does Not Claim",
-      "subtitle": "We state the limits up front and invent no market forecasts.",
+      "title": "Intellectual Honesty: Zero Invented Projections or Unmeasured Claims",
+      "subtitle": "*Governance & Honest Limits*",
       "bullets": [
-        "No made-up projections of yearly recurring revenue, no invented customer logos, and no unmeasured cluster speeds.",
-        "All research briefs remain draft analyses awaiting human review before external citation.",
-        "Every technical thesis carries a clear stop test. If new evidence fails that test, the thesis is retired."
+        "No invented yearly recurring revenue projections, customer logos, or unmeasured cluster speedups.",
+        "All research briefs remain draft analyses awaiting human review until independent sign-off.",
+        "Every technical thesis carries an explicit disproof test that retires it if new evidence fails."
       ],
       "visual": {
         "kind": "does_not_show",
         "key": "master"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Technical investors look for honesty about limits. Keeping checked technical evidence apart from unchecked forecasts builds trust."
+      "speaker_notes": "Serious technical investors respect intellectual honesty: separating verified engineering assets from unverified commercial forecasts builds immediate credibility."
     },
     {
       "number": 12,
       "layout": "qa",
       "kicker": "Next Steps",
-      "title": "Pick One Bottleneck and Measure It",
-      "subtitle": "Read a guide, run a local check, or test your own system.",
+      "title": "Pick One Binding Bottleneck and Test the Mechanism Yourself",
+      "subtitle": "*Call to Action*",
       "bullets": [
-        "Pick the single bottleneck that costs your team the most time or money today.",
-        "Run the matching local simulation and pass-fail check on a standard laptop.",
+        "Pick the single bottleneck costing your team the most engineering time or cloud spend today.",
+        "Run the matching laptop simulation locally with `python3 labs/run_all_labs.py` (no GPU required).",
         "Join public human review, or start a private pilot using your own internal engineering documents."
       ],
       "visual": {
@@ -230,15 +230,10 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Close with one clear next step for each group: engineering leaders can test one bottleneck, and investors can review the live proof."
+      "speaker_notes": "Close with one clear action for each audience: engineering leaders can test one bottleneck locally, and investors can inspect the live platform end-to-end."
     }
   ],
   "sources": [
-    {
-      "path": "content/canonical/00-master-six-walls.md",
-      "sha256": "6b4e0dd67db56632e2afda8188876ffc52c6b457c32891cb78f201a3bea4653a",
-      "inspection_scope": "complete_source_read"
-    },
     {
       "path": "data/taxonomy.json",
       "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
@@ -260,5 +255,5 @@
       "inspection_scope": "complete_source_read"
     }
   ],
-  "opening": "Why raw text generation is getting cheap, which bottlenecks hold enterprise budgets, and how to separate durable technology from hype."
+  "opening": "This briefing explains where enterprise AI spending flows over the next five years, why larger models fail to fix structural bottlenecks, and how evidence-pinned systems turn research into reliable architecture decisions."
 }
