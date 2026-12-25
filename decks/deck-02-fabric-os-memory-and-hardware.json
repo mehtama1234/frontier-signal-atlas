@@ -98,17 +98,17 @@
       "title": "Peak Chip Math vs. Cloud Serving Bills",
       "subtitle": "Main gaps across the 16 pinned trends in this area (Measured).",
       "bullets": [
-        "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
+        "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
         "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
         "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
-        "Kernel Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
+        "Chip-Program Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
       ],
       "visual": {
         "kind": "three_lens",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million tokens still outgrow the fast memory of one AI chip. A token is a word piece, and a AI chip is the graphics chip most AI runs on. Fixing that needs separate retrieval, without losing recall of single facts in long text."
+      "speaker_notes": "Gap for low-bit shrinking stored numbers (`sha256:54ab8998`). Storing weights with few bits cuts memory traffic. Weights are the model's stored numbers. But careless rounding can quietly harm reasoning and rare code cases. This happens unless the few channels with large values are smoothed or handled apart. Gap for paged prompt memory (`sha256:c05ddee7`). Paging stores notes in small blocks and removes wasted empty slots. But agent records of a million word pieces still outgrow the fast memory of one AI chip. Fixing that needs separate retrieval, without losing recall of single facts in long text."
     },
     {
       "number": 6,
@@ -224,13 +224,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
+      "sha256": "672470fe836fcc9147066d67e861d5a61653dd0f18d8e0a6470ad455941c2207",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
       "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "097f3a306b34bb63a01b1f907495c7acba1f9ca35a3eb8cf072c29e44f0442ef",
+      "sha256": "8b65d7337560183192de370ee24811bec99428b55ea742ef288b382e11a2a82b",
       "inspection_scope": "complete_source_read"
     }
   ],

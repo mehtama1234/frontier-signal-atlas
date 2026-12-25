@@ -787,7 +787,7 @@ def build_investor_deck(
             ],
             "visual": {"kind": "iso25d_pillar", "key": "ai-native-software-factories-and-vericoding"},
             "timing_min": 2.5,
-            "speaker_notes": "Show investors clearly why prompt wrappers lose margin while exact verification harnesses, failure logs, and evidence-pinned operating systems keep pricing power.",
+            "speaker_notes": "Show investors clearly why thin chat apps lose margin while exact verification harnesses, failure logs, and evidence-pinned operating systems keep pricing power.",
         },
         {
             "number": 9,
@@ -945,7 +945,7 @@ def build_startup_landscape_deck(
             ],
             "visual": {"kind": "capital_rotation", "key": "crunchbase-2026"},
             "timing_min": 2.5,
-            "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits.",
+            "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin thin chat apps and funding teams that solve real hardware, power, and safety limits.",
         },
         {
             "number": 5,

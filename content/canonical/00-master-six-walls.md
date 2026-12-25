@@ -18,6 +18,10 @@ claims_allowed: false
 
 Every hard failure in modern AI hits one of six physical or logical limits. Some systems never receive the facts they need before making a decision. Others wait on slow memory wires, drift when feedback arrives too late, or guess blindly on rare cases they have never seen. Many fail because they cross a hard safety boundary or chase a loose score instead of the real goal. Once you name the exact limit holding a system back, you pick the direct engineering fix instead of buying a bigger model.
 
+**Worked Example:** Suppose a chip can run 1,000 math steps in the time it takes memory wires to deliver 100 stored numbers. Buying a chip with 2,000 math steps per second changes nothing — it still waits on the exact same 100 numbers. Cutting each stored number from 16 bits to 4 bits delivers 400 numbers in the same time, speeding up live answers immediately.
+
+**Careful:** Buying a larger model still helps when a task is purely limited by how many patterns fit in memory. The mistake is using bigger size for a bottleneck that sits in memory wires, missing facts, delayed feedback, or a gameable score.
+
 ## Bigger Models Do Not Cross Physical, Safety, or Verification Limits
 <!-- section:diagnosis -->
 *Why short demos look effortless while live deployments stall, overspend, or fail quietly.*

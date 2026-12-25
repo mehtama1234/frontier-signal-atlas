@@ -18,6 +18,10 @@ claims_allowed: false
 
 A language program reads trusted company rules and untrusted emails, web pages, or uploaded files inside one shared stream of text. Hidden instructions buried inside outside text can steer the model past polite text rules. Lasting safety therefore cannot rely on hoping the model always refuses; it requires hard permission locks outside the model — strict badges, spending caps, narrow tool scopes, and signed logs of every action — so even a tricked model cannot cross a forbidden boundary.
 
+**Worked Example:** Suppose a polite text filter blocks 99 out of 100 hidden-prompt attacks. Across 500 untrusted customer emails a day, a 1% slip rate still means 5 unauthorized tool calls every single day. Adding a hard external lock that caps refunds at $50 and blocks external wire transfers drops unauthorized payouts to $0 even when all 5 text traps slip past the language layer.
+
+**Careful:** Hard tool locks stop forbidden actions, but an assistant can still make mistakes inside an allowed tool (such as emailing the wrong permitted recipient), so live anomaly alerts and human sign-off on high-impact moves stay essential.
+
 ## Approval-Score Training Teaches Polite Tone, Not Attack Resistance
 <!-- section:diagnosis -->
 *Why human preference ratings and text filters fail under real-world prompt traps.*

@@ -18,6 +18,10 @@ claims_allowed: false
 
 The number of possible molecular shapes, crystal structures, and temperatures is astronomically larger than the experiments humanity has ever run. Worse, published papers report mostly successful experiments while hiding thousands of failed lab runs. Standard models memorize raw coordinates and only see past wins, so they break basic conservation laws and repeat dead-end recipes. Building known physical laws — such as rotation symmetry and conservation of energy — directly into the model and logging every failed lab run cuts wasted experiments dramatically.
 
+**Worked Example:** Suppose a lab has budget for 100 furnace runs. A model trained only on public wins proposes 100 recipes, 85 of which fail for known instability reasons that were never published — yielding 15 working materials. When the lab logs every failed run and enforces rotation and energy laws inside the model, dead-end regions are ruled out early, lifting real working materials from 15 to over 35 in the exact same 100 furnace runs.
+
+**Careful:** Built-in physical symmetry never replaces wet-lab testing; real impurities, container effects, and side reactions still have to be verified on real hardware.
+
 ## Unconstrained Predictors Violate Basic Conservation Laws Outside Seen Data
 <!-- section:diagnosis -->
 *Why scraping public papers alone hits a hard wall at the real laboratory bench.*

@@ -17,49 +17,49 @@
     "drift",
     "horizon"
   ],
-  "question_and_purpose": "Why do stiff robots jam and long imaginary plans crash when a tiny bump happens in the real world?",
-  "plain_language_brief": "A stiff arm turns a tiny position mismatch into a huge crash force, while a soft spring absorbs the bump. In the same way, planning too many steps ahead with a slightly imperfect mental model lets tiny errors pile up into huge drift. Pairing soft contact with a short, fast horizon keeps control steady.",
-  "why_it_is_a_problem": "Video programs can draw scenes that look real for two seconds, yet objects vanish behind corners and robot arms hit tables when they act in the real world. Realistic pictures do not guarantee safe physical motion.",
-  "why_it_is_challenging": "Real objects obey strict solid contact, gravity, and force limits that cannot be averaged away. Small prediction mistakes add up step by step and push a moving arm past a hard safety limit before a slow planner can react.",
-  "why_sota_works": "Keeping a steady 3D map of where solid objects sit, checking predicted frames against real camera views, and placing hard force limits around every robot command stops drift from turning into a crash. The planner looks ahead while physical safety limits block any unsafe move.",
+  "question_and_purpose": "Why do AI programs that generate convincing video still jam, drop objects, or hit tables when asked to move a real robot arm?",
+  "plain_language_brief": "A video predictor learns to paint plausible next frames, not to obey solid contact and force limits. In the real world, a two-millimeter position error on a stiff metal arm turns into a sudden force spike that breaks the part or trips a safety stop. Keeping a steady 3D map of solid objects, planning only a few steps ahead with fresh camera checks, and wrapping every command in gentle spring-like force limits stops small errors from becoming crashes. **Worked Example:** Suppose a rigid robot arm has a stiffness of 50,000 newtons per meter. Missing a tabletop height by just 3 millimeters (0.003 meters) generates 150 newtons of sudden downward impact — enough to shatter glassware or trip an emergency halt. Dropping local contact stiffness to 1,000 newtons per meter turns that exact same 3-millimeter error into a gentle 3-newton touch, giving the live camera and force sensor time to adjust safely. **Careful:** Soft compliance alone cannot solve long-horizon navigation or recover when cameras are blocked by dust or glare; both fresh sensing and local force limits must work together.",
+  "why_it_is_a_problem": "Robots guided by long unchecked predictions drift off target, and rigid position controllers jam or damage parts whenever an object sits slightly out of place.",
+  "why_it_is_challenging": "Physical contact is sharp and unforgiving — you cannot average going left around a pillar and going right around a pillar without driving straight into it, and slow remote planners react too late once a slip begins.",
+  "why_sota_works": "Pairing fast short-horizon motion plans with live 3D camera checks, tactile force sensors, and hard physical safety limits keeps arms gentle on contact and steady over long tasks.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why do realistic video programs fail when asked to steer a real robot or car?",
-      "answer": "Predicting pixel colors rewards smooth surfaces rather than exact solid contact and object permanence."
+      "question": "Why do realistic video programs fail when asked to steer a real robot?",
+      "answer": "Training on pixel similarity rewards smooth textures rather than exact solid boundaries, weight, and friction."
     },
     {
       "step": 2,
-      "question": "Why 2: Why do tiny position mistakes ruin plans that look several seconds ahead?",
-      "answer": "When the next move depends on the previous predicted position, a tiny error grows larger at every step."
+      "question": "Why do tiny position mistakes ruin plans that look several seconds ahead?",
+      "answer": "When each predicted step feeds into the next step without a real camera check, small errors multiply every fraction of a second."
     },
     {
       "step": 3,
-      "question": "Why 3: Why can a robot not simply average two safe paths around an obstacle?",
-      "answer": "The average of going left and going right goes straight into the obstacle."
+      "question": "Why can a robot not simply average two safe paths around an obstacle?",
+      "answer": "The mathematical average of going left and going right goes straight into the obstacle in the middle."
     },
     {
       "step": 4,
-      "question": "Why 4: Why do slow remote planners miss sudden slips or bumps?",
-      "answer": "By the time a late correction arrives, real motion has already carried the arm past recovery."
+      "question": "Why do slow remote planners miss sudden slips or bumps?",
+      "answer": "By the time a delayed correction travels back to the motor, real momentum has already carried the arm past recovery."
     },
     {
       "step": 5,
-      "question": "Why 5: What hard limit sits at the bottom?",
-      "answer": "Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and timing delays cannot be softened by averaging."
+      "question": "What hard limit sits at the bottom?",
+      "answer": "Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and sensor-to-motor delay cannot be softened by bigger video models."
     }
   ],
   "why_ladder": {
-    "what_changed": "Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.",
-    "why_it_helps": "Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
-    "why_that_matters": "It respects the feedback_or_delay limit where delay, stiffness, and compounding step-by-step prediction error destabilize closed-loop physical action.",
+    "what_changed": "Leading physical AI stacks replace long open-loop video rollouts with short-horizon motion generators anchored to live 3D sensors and local spring-like force limits.",
+    "why_it_helps": "Short lookahead resets drift on every fresh camera frame, and local force limits absorb small millimeter bumps before they spike into collisions or jams.",
+    "why_that_matters": "Robots survive cluttered, imperfect factories and warehouses instead of working only in staged lab demos.",
     "fundamental_limit": "feedback_or_delay",
-    "simple_picture": "A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.",
-    "disproof_test": "If rigid high-gain control with 50-step diffusion and fixed 25-step lookahead matches compliant 4-step flow and adaptive lookahead on millimeter-jitter insertions, this limit does not bind."
+    "simple_picture": "When a rigid actuator contacts a solid surface, force rises almost instantly with millimeter displacement; only local compliance and fast feedback loops keep contact forces below breaking thresholds.",
+    "disproof_test": "If an open-loop video predictor with rigid position control completed 1,000 varied real-world contact tasks with zero jams or force spikes without local force limits or live replanning, this limit would not bind."
   },
   "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
   "what_analogy_does_not_preserve": "Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
-  "answer_changing_condition": "Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.",
+  "answer_changing_condition": "Soft compliance alone cannot plan complex multi-room navigation or rare recovery sequences when sensors are blocked by dust, glare, or occlusion.",
   "transfer_puzzle": {
     "scenario": "A drone flying through gusty wind switches from a 20-step trajectory planner with stiff motor gains to a 5-step planner with gentle attitude damping.",
     "question": "Why does the drone survive more gusts, and what happens if the wind dies down in a cluttered maze?"
@@ -74,7 +74,7 @@
       "plain_anchor": "Acting like a tuned spring on contact instead of an immovable steel rod."
     },
     {
-      "term": "Horizon-Adaptive short-horizon step planner",
+      "term": "Horizon-Adaptive MPC",
       "plain_anchor": "Shortening how far ahead you plan whenever your mental map gets blurry."
     }
   ],
@@ -129,7 +129,7 @@
       "what_changed": "Instead of predicting a single clean image or a single averaged robot action in one pass, the model adds known amounts of random noise during training, learns to guess the added noise at any corruption level, and generates outputs by starting from pure static and peeling away noise step by step.",
       "academia_signal": "Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and deterministic step-skipping samplers like DDIM.",
       "industrial_lab_signal": "Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via deterministic solvers.",
-      "industry_signal": "Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.",
+      "industry_signal": "Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot camera-to-motion diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.",
       "gap_diagnosis": "Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.",
       "disproof_test": "If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes.",
       "source_sha256": "7cf681d006e9026c"
@@ -150,30 +150,30 @@
     },
     {
       "slug": "latent-jepa-vs-pixel-world-models",
-      "title": "Compact-State Joint-Embedding Predictors (JEPA) vs. Pixel-Space World Models",
+      "title": "Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models",
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "inflecting",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Instead of decoding every predicted future frame back into raw pixels, the world model encodes both current and future observations into a compact feature summary and predicts the future summary directly, using an exponential-moving-average target encoder or distributional regularizer to stop the encoder from outputting a constant.",
-      "academia_signal": "Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-embedding predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.",
+      "academia_signal": "Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-number summary predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.",
       "industrial_lab_signal": "Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JEPA 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.",
       "industry_signal": "Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.",
       "gap_diagnosis": "Compact-State prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.",
-      "disproof_test": "If adding high-variance random background textures causes a compact internal joint-embedding planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compact internal objective is not filtering out irrelevant pixel variance.",
+      "disproof_test": "If adding high-variance random background textures causes a compact internal joint-number summary planner's success rate to drop just as sharply as a pixel-reconstruction planner of equal capacity, then the compact internal objective is not filtering out irrelevant pixel variance.",
       "source_sha256": "c16a72202c9bc232"
     },
     {
       "slug": "autoregressive-video-rollout-forcing",
-      "title": "Autoregressive Video World Models: Self Forcing & Fast Flow Sampling",
+      "title": "One-step-at-a-time Video World Models: Self Forcing & Fast Flow Sampling",
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "inflecting",
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Instead of training a video generator only on clean ground-truth past frames and running fifty denoising steps per frame, interactive world models train on their own autoregressively rolled-out frames (Self Forcing / Self-Forcing++) while distilling multi-step trajectories into few-step flow maps or distribution-matched generators.",
-      "academia_signal": "Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).",
+      "academia_signal": "Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/random-motion equation sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).",
       "industrial_lab_signal": "Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal saved-context-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.",
       "industry_signal": "Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.",
-      "gap_diagnosis": "Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.",
-      "disproof_test": "If a video world model trained with Self Forcing and few-step flow distillation still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.",
+      "gap_diagnosis": "Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.",
+      "disproof_test": "If a video world model trained with Self Forcing and few-step flow teacher-to-student copying still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.",
       "source_sha256": "3ef669d21f11f8c5"
     },
     {
@@ -182,12 +182,12 @@
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "emerging",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Instead of training a robot policy only on scarce teleoperated action labels (vision-to-action robot controller) or waiting for a slow video simulator to imagine every future frame before moving, World-Action Models jointly train future 3D/video prediction and action generation—then skip or overlap visual generation during live execution.",
+      "what_changed": "Instead of training a robot policy only on scarce teleoperated action labels (VLA) or waiting for a slow video simulator to imagine every future frame before moving, World-Action Models jointly train future 3D/video prediction and action generation—then skip or overlap visual generation during live execution.",
       "academia_signal": "Spatial world modeling separates explicit 3D/4D physical state (pointmaps, 3D Gaussian splats, persistent point tracks as in PointWorld) from 2D rendering, while robotics research distinguishes Vision-Language-Action (vision-to-action robot controller) policies from joint World-Action Models (WAMs) that co-train future visual/spatial prediction with motor actions—highlighting the sharp training-vs-deployment latency split (e.g., Fast-WAM 190 ms direct action vs. 810 ms imagine-then-act).",
       "industrial_lab_signal": "Labs are rapidly converging on joint World-Action Models (DreamZero, UWM, DreamDojo, Fast-WAM, LingBot-VA) and native 3D spatial generators (World Labs Marble, PointWorld) so robots learn physics from abundant video while still emitting closed-loop actions at 7 Hz or faster.",
       "industry_signal": "Warehouse and manipulation teams hit a hard deployment wall when multi-step video imagination adds hundreds of milliseconds of control lag, pushing production stacks toward joint world-action training with overlapped or direct action decoding at runtime.",
       "gap_diagnosis": "Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.",
-      "disproof_test": "If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only vision-to-action robot controller on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
+      "disproof_test": "If a World-Action Model that skips visual step-by-step trial at test time drops to the exact same success rate as a pure action-only VLA on novel objects, or if imagine-then-act at 810 ms beats direct 190 ms control on fast dynamic catches, then decoupling test-time imagination is not preserving the physical gain.",
       "source_sha256": "1e317a6eae024332"
     },
     {
@@ -196,10 +196,10 @@
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "emerging",
       "fundamental_limit": "feedback_or_delay",
-      "what_changed": "ReCoSplat replaces open-loop feed-forward 3D Gaussian prediction and full-history saved-context attention with a causal online loop that renders the accumulated explicit Gaussian scene at the estimated assembly pose, compares that render against the incoming observation, and shrinks attention history by >90% through early-layer truncation plus chunk-level selective retention.",
+      "what_changed": "ReCoSplat replaces open-loop feed-forward 3D Gaussian prediction and full-history KV attention with a causal online loop that renders the accumulated explicit Gaussian scene at the estimated assembly pose, compares that render against the incoming observation, and shrinks attention history by >90% through early-layer truncation plus chunk-level selective retention.",
       "academia_signal": "ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal, anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose and comparing it directly against each incoming observation to fix train/inference pose distribution mismatch.",
       "industrial_lab_signal": "Combining render-and-compare conditioning with hybrid saved prompt memory compression (early-layer truncation plus chunk-level selective retention, cutting saved prompt memory size by >90% for 100+ frame streams) sustains 45.1 FPS average across 256 views (41.1 FPS at the end of 256 views) and <12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8), reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views versus 21.705 / 21.302 / 20.784 / 19.819 dB for the saved prompt memory baseline while AnySplat exceeds 48 GB at 256 views.",
-      "industry_signal": "Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.",
+      "industry_signal": "Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-AI chip hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.",
       "gap_diagnosis": "Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches, whereas long unposed streams still show gradual quality decay (ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224) and require explicit scene-render feedback plus aggressive cache pruning inside the live loop.",
       "disproof_test": "If removing render-and-compare conditioning while keeping the same hybrid saved prompt memory compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed saved prompt memory baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap.",
       "source_sha256": "ea1d914d31c4a0cf"
@@ -210,8 +210,8 @@
       "theme_id": "physical_ai_control_and_world_models",
       "maturity": "emerging",
       "fundamental_limit": "sample_support",
-      "what_changed": "DriveMoT adds a plug-in visual expert alongside a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories; the expert aligns future planning representations with a frozen DINOv3 or metric-depth teacher during training and is removed at inference because the backbone never reads it.",
-      "academia_signal": "DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Transformers (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.",
+      "what_changed": "DriveMoT adds a plug-in visual expert alongside a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories; the expert aligns future planning representations with a frozen DINOv3 or metric-depth teacher during training and is removed at inference because the backbone never reads it.",
+      "academia_signal": "DriveMoT (arXiv:2612.12541, Dec 2026) pairs a Mixture-of-Sequence-Networks (MoT) driving World Action Model that jointly denoises future video latents and ego trajectories with a train-only plug-in visual expert supervised by a frozen teacher (DINOv3 features or metric depth), shaping future planning representations without the backbone ever reading the expert.",
       "industrial_lab_signal": "On NAVSIM navhard, DriveMoT-DINO reaches 41.0 EPDMS (+7.6% above the strongest compared driving WAM), and scaling to 1,000 additional hours of driving videos without human annotations or trajectory supervision raises navhard EPDMS by +7.1% to 43.9 while omitting the visual expert at inference for zero added planning latency; the work also evaluates zero-shot planning on nuScenes, closed-loop HUGSIM driving, and steady reliability under visual corruptions.",
       "industry_signal": "Autonomous driving teams face scarce labeled trajectory logs alongside strict onboard planning latency budgets, creating a sharp design split between train-only representation supervision (DriveMoT, which drops the visual expert at inference) and live inference-time geometric checks (such as ReCoSplat in online-render-and-compare-3d-kv-compression, which pays continuous closed-loop render-and-compare compute to correct unposed drift).",
       "gap_diagnosis": "Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike inference-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at inference leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.",
@@ -224,12 +224,12 @@
       "theme_id": "world_models_industrial_verticals",
       "maturity": "deploying",
       "fundamental_limit": "sample_support",
-      "what_changed": "Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and laser depth sensor) step-by-step trials controlled by driving actions, road layouts, and language prompts.",
+      "what_changed": "Instead of replaying fixed recorded road logs or training a driving simulator strictly from fleet-only road data, AV teams post-train a broad general-purpose world model to synthesize synchronized multi-sensor (camera and LiDAR) step-by-step trials controlled by driving actions, road layouts, and language prompts.",
       "academia_signal": "Autonomous-driving surveys organize neural world models into future physical-world generation (image, BEV, occupancy, point-cloud), behavior planning, and coupled prediction-planning, showing that open-loop log replay fails whenever a new planner deviates from the recorded ego trajectory.",
-      "industrial_lab_signal": "Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D laser depth sensor outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.",
+      "industrial_lab_signal": "Frontier AV labs now post-train general-purpose video world models into multi-sensor driving simulators: the Waymo World Model (Feb 2026) adapts Google DeepMind's Genie 3 to generate synchronized camera and 3D LiDAR outputs with driving-action, scene-layout, and language control, alongside Wayve GAIA-4, Waabi UniSim, and NVIDIA Cosmos-Drive.",
       "industry_signal": "Robotaxi and trucking fleets log hundreds of millions of real miles yet still cannot collect enough real-world crashes, wrong-way drivers, or extreme weather events on public roads, making controllable closed-loop counterfactual simulation a core pillar of safety validation before expanding to new cities.",
       "gap_diagnosis": "Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.",
-      "disproof_test": "If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated laser depth sensor returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.",
+      "disproof_test": "If a planner validated on synthetic rare-event step-by-step trials fails at the same rate on real closed-track staged hazards as a planner tested only on historical log replay—or if generated LiDAR returns contradict physical occlusion geometry—then the neural simulator is not closing the long-tail validation gap.",
       "source_sha256": "5a7a4954b1a595a5"
     },
     {
@@ -239,7 +239,7 @@
       "maturity": "deploying",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average—scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes.",
-      "academia_signal": "Computational physics and scientific ML formalize learned physical-flow equation and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
+      "academia_signal": "Computational physics and scientific ML formalize learned physical field equation and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
       "industrial_lab_signal": "Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.",
       "industry_signal": "National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.",
       "gap_diagnosis": "Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.",
@@ -253,10 +253,10 @@
       "maturity": "emerging",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.",
-      "academia_signal": "Recent large language model-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
+      "academia_signal": "Recent language program-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
       "industrial_lab_signal": "Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot live tool connections.",
       "industry_signal": "Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.",
-      "gap_diagnosis": "Asking an large language model to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
+      "gap_diagnosis": "Asking an language program to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
       "disproof_test": "If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.",
       "source_sha256": "81a2757840a207f8"
     },
@@ -280,11 +280,11 @@
       "theme_id": "world_model_evaluation_and_economics",
       "maturity": "emerging",
       "fundamental_limit": "information",
-      "what_changed": "Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs), Transformer normalizing-flow world models stack invertible autoregressive blocks with triangular Jacobians and inverse-dynamics geometry shaping so every continuous state maps reversibly to a simple base noise space with an exact probability density.",
-      "academia_signal": "Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.",
-      "industrial_lab_signal": "While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.",
+      "what_changed": "Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs), Sequence network normalizing-flow world models stack invertible one-step-at-a-time blocks with triangular Jacobians and inverse-dynamics geometry shaping so every continuous state maps reversibly to a simple base noise space with an exact probability density.",
+      "academia_signal": "Recent one-step-at-a-time Sequence-network normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.",
+      "industrial_lab_signal": "While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Sequence-network flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.",
       "industry_signal": "Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.",
-      "gap_diagnosis": "Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.",
+      "gap_diagnosis": "Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Sequence-network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.",
       "disproof_test": "If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.",
       "source_sha256": "717427433a29a52c"
     },
@@ -296,8 +296,8 @@
       "fundamental_limit": "waiting_or_movement",
       "what_changed": "Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs, World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B) and pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.",
       "academia_signal": "Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.",
-      "industrial_lab_signal": "NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.",
-      "industry_signal": "Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.",
+      "industrial_lab_signal": "NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with trial-and-error learning post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.",
+      "industry_signal": "Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and AI chip budgets.",
       "gap_diagnosis": "Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.",
       "disproof_test": "If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.",
       "source_sha256": "a4be98c9b07a80f0"
@@ -308,11 +308,11 @@
       "theme_id": "generative_flows_sdes_and_embodied_manipulation",
       "maturity": "deploying",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Generative training replaces curved stochastic diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids.",
+      "what_changed": "Generative training replaces curved random-step diffusion schedules with linear conditional flow matching (optimal-transport paths) run inside compressed compact internal grids.",
       "academia_signal": "MIT 6.S184 (IAP 2026) proves that conditional flow matching recovers the exact marginal velocity field via single-pair squared error and that straighter optimal-transport paths slash ODE discretization error.",
       "industrial_lab_signal": "Image, video, and audio foundation models (Flux, SD3, Sora-class compact internal flows) migrated from curved variance-preserving diffusion schedules to rectified/optimal-transport flow matching in compressed compact internal spaces.",
       "industry_signal": "Production creative and simulation live tool connections cut inference latency by 5x–10x by pairing straight flow paths with compact internal autoencoders, hitting new ceilings only where autoencoder bottlenecks erase fine text or geometry.",
-      "gap_diagnosis": "Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/distillation, and autoencoder compression permanently caps fine detail.",
+      "gap_diagnosis": "Marketing claims '1-step generation' everywhere, while MIT 6.S184 shows that path crossings still create local curvature unless straightened by reflow/teacher-to-student copying, and autoencoder compression permanently caps fine detail.",
       "disproof_test": "Falsified if a 4-step straight-path Euler solver shows higher endpoint error than a 50-step curved schedule on non-crossing paths, or plateaus when random pair crossings remain un-reflowed.",
       "source_sha256": "195b38f24488405d"
     },
@@ -325,8 +325,8 @@
       "what_changed": "Visuomotor policies generate multi-step action chunks from conditional diffusion/flow distributions instead of regressing one mean action per frame.",
       "academia_signal": "MIT 6.4210 (Fall 2026) explains why standard MSE behavior cloning averages incompatible human demonstrations (going left vs. right around an obstacle) straight into collisions, while conditional diffusion/flow action chunks sample one coherent mode.",
       "industrial_lab_signal": "Robotics foundation labs combine Vision-Language-Action (vision-to-action robot controller) backbones with flow-matching / diffusion action heads predicting 16–50 step chunks at 10–50 Hz.",
-      "industry_signal": "Warehouse and kitchen manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.",
-      "gap_diagnosis": "Demo videos show fluid bimanual dexterity in familiar lab kitchens, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.",
+      "industry_signal": "Warehouse and home-task manipulation pilots see major gains on deformable objects (folding cloth, pouring) from multimodal action chunks, yet still fail sharply outside camera viewpoints and demo support.",
+      "gap_diagnosis": "Demo videos show fluid bimanual dexterity in familiar lab workspaces, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.",
       "disproof_test": "Falsified if plain squared-error regression matches multimodal diffusion policy on a branching two-way obstacle task, or if generative sampling fails to outperform MSE on single-solution rail tasks.",
       "source_sha256": "fee30753503fab68"
     },
@@ -337,8 +337,8 @@
       "maturity": "deploying",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.",
-      "academia_signal": "MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.",
-      "industrial_lab_signal": "Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.",
+      "academia_signal": "MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable spring-like force control and antipodal friction-cone grasps keep forces bounded.",
+      "industrial_lab_signal": "Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/spring-like force controllers and tactile force sensors so learned millimeter jitter never breaks parts.",
       "industry_signal": "Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.",
       "gap_diagnosis": "End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.",
       "disproof_test": "Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.",
@@ -346,15 +346,15 @@
     },
     {
       "slug": "energy-shaping-lyapunov-and-direct-collocation",
-      "title": "Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation",
+      "title": "Underactuated Energy Shaping, stability-proof ROAs & Direct Collocation",
       "theme_id": "generative_flows_sdes_and_embodied_manipulation",
       "maturity": "deploying",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation, and verifies safe recovery via Lyapunov level sets.",
-      "academia_signal": "MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.",
-      "industrial_lab_signal": "Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.",
-      "industry_signal": "Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.",
-      "gap_diagnosis": "Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.",
+      "academia_signal": "MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct checkpoint path, and certify whole regions of attraction with stability-proof bowls.",
+      "industrial_lab_signal": "Locomotion and aerial robotics labs blend sim-to-real trial-and-error learning with model-based stability-proof safety filters and direct checkpoint path reference trajectories to achieve agile flips and low-energy walking.",
+      "industry_signal": "Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box trial-and-error learning policies lack formal recovery guarantees for regulators.",
+      "gap_diagnosis": "Pure trial-and-error learning policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified stability-proof capture basins.",
       "disproof_test": "If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.",
       "source_sha256": "f237a3f1559fc0cf"
     },
@@ -364,11 +364,11 @@
       "theme_id": "multimodal_grounding_fusion_and_new_senses",
       "maturity": "inflecting",
       "fundamental_limit": "information",
-      "what_changed": "Replace late additive score averaging and frozen-encoder bolting with native early-fusion token streams, interaction-aware routing, and Overfitting-to-Generalization rebalancing audited by additive EMAP baselines.",
+      "what_changed": "Replace late additive score averaging and frozen-encoder bolting with native early-fusion word piece streams, interaction-aware routing, and Memorizing noise-to-Generalization rebalancing audited by additive EMAP baselines.",
       "academia_signal": "Academic multimodal theory decomposes task information into Redundancy, Uniqueness, and joint-only interaction (PID), proves that late additive fusion cannot compute non-additive interactions like XOR or sarcasm, and introduces EMAP additive projections and OGR modality rebalancing.",
-      "industrial_lab_signal": "Frontier labs (Chameleon, MM1, MoMa, Native Multimodal Scaling Laws, Llama 4) are shifting from frozen image-encoder late adapters to native early-fusion transformers with sparse modality-agnostic Mixture-of-Experts trained end-to-end on interleaved token streams.",
+      "industrial_lab_signal": "Frontier labs (Chameleon, MM1, MoMa, Native Multimodal Scaling Laws, Llama 4) are shifting from frozen image-encoder late adapters to native early-fusion sequence networks with sparse modality-agnostic Mixture-of-Experts trained end-to-end on interleaved word piece streams.",
       "industry_signal": "Production healthcare, manufacturing, and search teams combine tabular, clinical text, X-ray, and sensor streams (such as HAIM across 7 Hartford HealthCare hospitals), yet frequently discover that black-box joint models collapse onto one fast shortcut modality when sensors drift or drop out.",
-      "gap_diagnosis": "Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality overfitting rates are explicitly audited.",
+      "gap_diagnosis": "Labs celebrate native early-fusion scale, while first-principles diagnostics (EMAP and OGR) warn that joint training still lets fast-converging streams starve slower modalities unless interaction structure and per-modality memorizing noise rates are explicitly audited.",
       "disproof_test": "If a purely additive late-fusion baseline (or EMAP projection of the trained network) matches early-fusion accuracy on a task requiring joint cross-modal logic, or if joint training never underperforms the best single stream under modality dropout, early interaction and rebalancing add no lift.",
       "source_sha256": "75517ed34664c48b"
     },
@@ -379,7 +379,7 @@
       "maturity": "bottlenecked",
       "fundamental_limit": "information",
       "what_changed": "Augment pure cross-modal contrastive alignment (InfoNCE) with Representation Fission (separate shared and modality-unique factors via FactorCL) and hard compositional swap/confusion negatives.",
-      "academia_signal": "Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap; Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent kernel alignment across scaled unimodal models.",
+      "academia_signal": "Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap; Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent chip program alignment across scaled unimodal models.",
       "industrial_lab_signal": "Labs deploy CLIP, SigLIP, and SigLIP2 as universal multimodal retrieval and vision-encoder backbones, yet the September 2026 Auto-Comp evaluation (arXiv:2602.02043v2) across 25+ VLMs up to 122B parameters shows universal Swap-vs-Confusion compositional binding gaps even in frontier MLLMs.",
       "industry_signal": "Enterprise search, e-commerce, and medical imaging teams rely on contrastive dual-encoders for fast vector retrieval, but hit silent failures when queries depend on attribute binding ('red cube left of blue sphere') or subtle single-stream visual cues absent from brief captions.",
       "gap_diagnosis": "Labs treat large-scale contrastive pretraining as solved grounding, while both InfoNCE theory and 2026 Auto-Comp benchmarks confirm that pure shared-view matching discards modality-unique signal and leaves compositional binding vulnerable to low-entropy distractors.",
@@ -388,16 +388,16 @@
     },
     {
       "slug": "native-multimodal-moe-rebalancing",
-      "title": "Native Multimodal Scaling, Modality-Agnostic MoE & Optimization Rebalancing",
+      "title": "Native Multimodal Scaling, Modality-Agnostic Sparse-Expert & Optimization Rebalancing",
       "theme_id": "multimodal_grounding_fusion_and_new_senses",
       "maturity": "inflecting",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with LoRA/quantization/linear-attention serving and OGR modality rebalancing.",
-      "academia_signal": "Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic MoE outperforms modality-aware MoE, while OGR theory explains why faster modalities starve slower ones.",
-      "industrial_lab_signal": "Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit quantization and chunked linear attention for long-context multimodal serving.",
-      "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen large language models (LoRA + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.",
-      "gap_diagnosis": "Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, quantization, or adaptive rebalancing.",
-      "disproof_test": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
+      "what_changed": "Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with small add-on weight adapters/low-bit number packing/linear-attention serving and OGR modality rebalancing.",
+      "academia_signal": "Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic sparse-expert outperforms modality-aware sparse-expert, while OGR theory explains why faster modalities starve slower ones.",
+      "industrial_lab_signal": "Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse sparse-expert sequence networks paired with low-bit low-bit number packing and chunked linear attention for long-context multimodal serving.",
+      "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen language programs (small add-on weight adapters + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized sparse-expert serving infrastructure.",
+      "gap_diagnosis": "Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, low-bit number packing, or adaptive rebalancing.",
+      "disproof_test": "If modality-aware fixed-silo sparse-expert consistently beat modality-agnostic unified sparse-expert at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
       "source_sha256": "a50fd163829fd174"
     },
     {
@@ -406,9 +406,9 @@
       "theme_id": "multimodal_grounding_fusion_and_new_senses",
       "maturity": "deploying",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Replace curved multi-step stochastic pixel diffusion with compact internal-space Conditional Flow Matching / Rectified Flow velocity fields and iterative global refinement across continuous and discrete modalities.",
-      "academia_signal": "Generative modeling theory unifies stochastic diffusion and continuous-time Flow Matching under Generator Matching, proving that straighter conditional velocity fields minimize ODE discretization error at low solver step counts while discrete diffusion extends iterative refinement to text tokens.",
-      "industrial_lab_signal": "Industrial media labs (Rectified Flow Transformers, Movie Gen, FlowMotion, MusFlow, MMaDA, Large Language Diffusion Models) are standardizing on compact internal-space rectified flow transformers and unified audio-video-text diffusion to cut inference steps and enable bidirectional editing.",
+      "what_changed": "Replace curved multi-step random-step pixel diffusion with compact internal-space Conditional Flow Matching / Rectified Flow velocity fields and iterative global refinement across continuous and discrete modalities.",
+      "academia_signal": "Generative modeling theory unifies random-step diffusion and continuous-time Flow Matching under Generator Matching, proving that straighter conditional velocity fields minimize ODE discretization error at low solver step counts while discrete diffusion extends iterative refinement to text word pieces.",
+      "industrial_lab_signal": "Industrial media labs (Rectified Flow Sequence Networks, Movie Gen, FlowMotion, MusFlow, MMaDA, Large Language Diffusion Models) are standardizing on compact internal-space rectified flow sequence networks and unified audio-video-text diffusion to cut inference steps and enable bidirectional editing.",
       "industry_signal": "Creative studios, game pipelines, and robotics teams deploy compact internal flow models for fast image, audio, and motion synthesis, yet hit persistent production failures in long-horizon video physics, viewpoint consistency, and synchronized audio-visual causality.",
       "gap_diagnosis": "Labs report sharp 4-to-8-step image and short-clip synthesis, while real-world production still stalls whenever compact internal autoencoder compression drops fine text/edges or multi-second physical and cross-modal temporal coherence drifts.",
       "disproof_test": "If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps, or if raw pixel-space models matched compact internal flow speed and quality at equal compute, trajectory straightness and compact internal compression would not be the drivers.",
@@ -416,16 +416,16 @@
     },
     {
       "slug": "multimodal-rlvr-explainability-safety",
-      "title": "Multimodal pass-fail checked training, Grounded Explainability & Cross-Modal Jailbreaks",
+      "title": "Multimodal checking-based training, Grounded Explainability & Cross-Modal Jailbreaks",
       "theme_id": "multimodal_grounding_fusion_and_new_senses",
       "maturity": "inflecting",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Augment outcome-only multimodal GRPO with explicit visual-grounding rewards (bounding-box IoU, constrained semantic grounding), domain-scarcity reweighting, retrieval-cited explanations (xHAIM), and indirect human-debugging tests (MultiViz).",
-      "academia_signal": "2025–2026 multimodal RL research exposes 'visual bypass' and 'reward-oracle mismatch' in pass-fail checked training (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful GRPO (arXiv:2604.08476), Domain-Aware GRPO (QoQ-Med), and indirect human-task quantification (MultiViz).",
-      "industrial_lab_signal": "Labs extend DeepSeek-R1 style GRPO into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026), while discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.",
-      "industry_signal": "Clinical and regulated enterprises find that zero-shot large language models collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay >7d in MIMIC-IV) and require retrieval-grounded citation pipelines like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.",
-      "gap_diagnosis": "Labs celebrate higher multimodal pass-fail checked training benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.",
-      "disproof_test": "If outcome-only multimodal pass-fail checked training never exhibited visual bypass or reward-oracle divergence at scale, and if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary.",
+      "academia_signal": "2025–2026 multimodal trial-and-error learning research exposes 'visual bypass' and 'reward-oracle mismatch' in checking-based training (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful group-scored training (arXiv:2604.08476), Domain-Aware group-scored training (QoQ-Med), and indirect human-task quantification (MultiViz).",
+      "industrial_lab_signal": "Labs extend DeepSeek-R1 style group-scored training into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026), while discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.",
+      "industry_signal": "Clinical and regulated enterprises find that zero-shot language programs collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay >7d in MIMIC-IV) and require retrieval-grounded citation pipelines like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.",
+      "gap_diagnosis": "Labs celebrate higher multimodal checking-based training benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.",
+      "disproof_test": "If outcome-only multimodal RLVR never exhibited visual bypass or reward-oracle divergence at scale, and if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary.",
       "source_sha256": "137b083e4bdf7af3"
     },
     {
@@ -435,9 +435,9 @@
       "maturity": "emerging",
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Replace raw unbounded HTML/observation transcript appending with visual Set-of-Marks / agent-native interfaces, end-to-end constant-memory state consolidation (MEM1), and temporal-difference / human-audited physical sensing.",
-      "academia_signal": "Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory RL state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).",
-      "industrial_lab_signal": "Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (MCP tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.",
-      "industry_signal": "Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive RL commands cut gains from 58% to 19%).",
+      "academia_signal": "Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory trial-and-error learning state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).",
+      "industrial_lab_signal": "Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (tool-connection links tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.",
+      "industry_signal": "Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive trial-and-error learning commands cut gains from 58% to 19%).",
       "gap_diagnosis": "Demo agents look impressive on short scripted clips, yet real multi-turn environments suffer linear context bloat, compositional unseen-mixture collapse (SmellNet drops from 63.3% base to 16.0% unseen mixtures), and human-in-the-loop trust failures.",
       "disproof_test": "If appending full raw multi-turn HTML and observation logs sustained constant accuracy and memory across 16+ chained objectives without loops or OOD length decay, constant-memory consolidation would not be needed.",
       "source_sha256": "e268e2e23bdfe720"
@@ -451,7 +451,7 @@
       "what_changed": "Replace two-stage MSE forecasting and functionally coupled black-box controllers with decision-focused prescriptive losses (PNN + Mirrored OCT), Axiomatic functional uncoupling, and human-in-the-loop stepwise physical control.",
       "academia_signal": "Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly robust counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.",
       "industrial_lab_signal": "Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.",
-      "industry_signal": "Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.",
+      "industry_signal": "Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 trial-and-error learning bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.",
       "gap_diagnosis": "Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.",
       "disproof_test": "If minimizing symmetric forecast MSE consistently matched decision-focused prescriptive policies under asymmetric shortage/mortality costs, or if aggressive opaque RL commands maintained full operator compliance in transit and factories, prescriptive grounded design would not be needed.",
       "source_sha256": "564ae90a291bd186"
@@ -496,18 +496,23 @@
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Robots and driving simulators adopt fast 4-step action generators paired with soft spring-like contact laws and live 3D camera anchors so small bumps stop causing jams.",
-    "next_bottleneck_2028_2030": "Collecting rare edge-case physical contact data—slippery parts, deformable cables, sudden human movements—replaces raw video generation speed as the main hurdle.",
-    "what_stays_hard_through_2031": "Long unchecked forecasts still drift when real friction, weight, and contact forces shift by even one millimeter, so fast local re-checking stays mandatory.",
-    "horizon_2031_picture": "Factory, warehouse, and field robots run short, camera-checked control loops inside hard force limits while simulators test thousands of rare failure scenes before deployment."
+    "what_changes_2027_2028": "Fast multi-step motion generators paired with gentle force limits and live 3D depth cameras move into structured warehouse and factory cells.",
+    "next_bottleneck_2028_2030": "Handling rare physical edge cases — tangled cables, slippery parts, unexpected human reach-ins — and fusing touch with vision at low delay become the main barriers.",
+    "what_stays_hard_through_2031": "Real-world contact data is slow and expensive to collect, and physical inertia still caps how fast heavy machines can stop safely.",
+    "horizon_2031_picture": "Industrial robots run fast local safety and touch loops on the machine while higher-level planners update goals cleanly every few steps."
   },
   "commercial_opportunities": {
-    "who_buys": "Factory automation teams, warehouse logistics operators, autonomous vehicle fleets, surgical and lab robotics builders, and industrial simulation vendors.",
-    "winning_products": "Contact-safe robot control stacks, physics-verified 3D world simulators for rare-event stress testing, and low-delay camera-anchored navigation kits.",
-    "moat_vs_commodity": "Pretty video demos with no physical grounding make cheap to copy; closed-loop control libraries with proven low jam and crash rates win long-term industrial contracts.",
-    "value_driver": "Buyers pay for higher uptime, fewer damaged parts, and safe operation alongside human workers without constant remote rescue."
+    "who_buys": "Logistics operators, electronics and automotive manufacturers, medical device labs, and field-service robotics teams.",
+    "winning_products": "Contact-safe manipulation stacks, touch-plus-vision sensor kits, rare-accident physical test rigs, and low-delay on-robot control modules.",
+    "moat_vs_commodity": "Glossy video demos are easy to copy; private records of real physical contact failures, custom sensor loops, and hardware-safety patents compound every month.",
+    "value_driver": "Measured in uninterrupted operating hours, zero damaged parts, fast recovery from bumps, and safe operation alongside human workers."
   },
   "sources": [
+    {
+      "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
+      "sha256": "b44adb970011eefefaef711cc490bb9707784d0d62bc44b64e66ad72860f7c40",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/world-models-and-embodied-physical-control.json",
       "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
@@ -515,7 +520,7 @@
     },
     {
       "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-      "sha256": "9da6c715d5c92c28207f7f652875aa3cc817b7f461d3d64dbc341a3a7ab9c23b",
+      "sha256": "5df85497ca25bafec82ec9c8f3414e788275822b41bc5fcc19d63f8f2b26b71b",
       "inspection_scope": "complete_source_read"
     }
   ]

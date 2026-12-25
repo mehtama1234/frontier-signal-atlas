@@ -18,6 +18,10 @@ claims_allowed: false
 
 A modern AI chip can multiply billions of numbers in a tiny fraction of a second, yet writing a single new word forces it to haul billions of stored model numbers and past conversation notes across narrow wires from main memory. Because moving bytes over wires is far slower than doing math on the chip, the math circuits sit idle waiting for data. Cutting the number of bytes moved per word — through compact 4-bit numbers, tight memory packing, and grouping users together — turns idle waiting time into real output speed.
 
+**Worked Example:** A 70-billion-parameter model stored in 16-bit numbers takes 140 gigabytes of memory. On a chip whose memory wires move 3,500 gigabytes per second, hauling 140 gigabytes just to write 1 word takes 40 milliseconds — capping output at 25 words per second even if the math itself takes less than 1 millisecond. Storing those same numbers in 4-bit format shrinks the load to 35 gigabytes, cutting wire wait to 10 milliseconds and lifting speed to 100 words per second.
+
+**Careful:** Shrinking numbers too far on delicate math or multi-step code can introduce rounding mistakes, so teams test accuracy directly before locking in 4-bit serving.
+
 ## Faster Math Circuits Cannot Fix Narrow Memory Wires
 <!-- section:diagnosis -->
 *Why buying faster arithmetic hardware leaves live answering speed stuck unless memory traffic drops.*

@@ -17,49 +17,49 @@
     "failed",
     "furnace"
   ],
-  "question_and_purpose": "Why does building known physical symmetries and lab failures into a model beat scraping ten times more data?",
-  "plain_language_brief": "A physical law does not change just because you turn a camera sideways or relabel coordinates. Models that ignore that shape must waste huge amounts of data relearning the same rule from every angle. Recording failed lab runs alongside symmetries focuses sparse experiments on real physical hits.",
-  "why_it_is_a_problem": "Standard AI programs treat a rotated molecule, a shifted weather map, or a new temperature as a brand-new puzzle and break basic laws of physics when predicting outside past data. Real lab experiments cost too much to measure millions of cases for every angle and temperature.",
-  "why_it_is_challenging": "Outside the small set of molecules or physical states seen during training, unconstrained programs drift into impossible predictions—creating energy from nothing or changing answers when an object simply rotates.",
-  "why_sota_works": "Building known physical rules—such as rotation symmetry and conservation of energy—directly into the program's structure restricts answers to physically valid ones. Pairing predictions with automated lab checks and logging every failed experiment keeps discovery grounded in reality.",
+  "question_and_purpose": "Why do general AI models trained on millions of research papers still propose materials and drugs that fail when tested in a real furnace or wet lab?",
+  "plain_language_brief": "The number of possible molecular shapes, crystal structures, and temperatures is astronomically larger than the experiments humanity has ever run. Worse, published papers report mostly successful experiments while hiding thousands of failed lab runs. Standard models memorize raw coordinates and only see past wins, so they break basic conservation laws and repeat dead-end recipes. Building known physical laws — such as rotation symmetry and conservation of energy — directly into the model and logging every failed lab run cuts wasted experiments dramatically. **Worked Example:** Suppose a lab has budget for 100 furnace runs. A model trained only on public wins proposes 100 recipes, 85 of which fail for known instability reasons that were never published — yielding 15 working materials. When the lab logs every failed run and enforces rotation and energy laws inside the model, dead-end regions are ruled out early, lifting real working materials from 15 to over 35 in the exact same 100 furnace runs. **Careful:** Built-in physical symmetry never replaces wet-lab testing; real impurities, container effects, and side reactions still have to be verified on real hardware.",
+  "why_it_is_a_problem": "Models that ignore physical symmetry and lack records of failed experiments send expensive wet labs and furnaces chasing impossible or unstable candidates.",
+  "why_it_is_challenging": "Real physical experiments take hours, chemicals, and costly instruments, so teams can never run enough lab trials to teach a model every angle, shift, and temperature by brute force.",
+  "why_sota_works": "Encoding exact 3D rotation symmetry and energy conservation directly into the model architecture, pairing predictions with automated lab benches, and saving every failed run turns sparse measurements into reliable discovery.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why 1: Why do standard predictors fail on new molecules or unseen physical conditions?",
-      "answer": "They memorize raw coordinates instead of the physical rules that stay true when an object rotates or shifts."
+      "question": "Why do standard AI predictors fail on new molecules or unseen physical conditions?",
+      "answer": "They memorize raw coordinates instead of the physical laws that stay identical when an object rotates or moves in space."
     },
     {
       "step": 2,
-      "question": "Why 2: Why can teams not simply run enough lab tests to cover every possible case?",
-      "answer": "Possible combinations of atoms and conditions grow explosively while real lab tests take time and money."
+      "question": "Why can teams not simply run enough lab tests to cover every possible case?",
+      "answer": "Possible combinations of atoms, pressures, and temperatures grow explosively while real lab tests cost real time and money."
     },
     {
       "step": 3,
-      "question": "Why 3: Why do unconstrained physics predictors blow up over long simulations?",
-      "answer": "Tiny violations of energy or mass conservation add up every step until the numbers explode."
+      "question": "Why do unconstrained physics predictors blow up over long simulations?",
+      "answer": "Tiny violations of energy or mass conservation accumulate at every step until the predicted numbers diverge into nonsense."
     },
     {
       "step": 4,
-      "question": "Why 4: Why does building symmetry directly into the program save huge amounts of lab data?",
-      "answer": "One real measurement automatically teaches the program every rotated or shifted version of the same object."
+      "question": "Why does building symmetry directly into the model save huge amounts of lab data?",
+      "answer": "One real measurement automatically teaches the model every rotated and shifted version of that exact same physical object."
     },
     {
       "step": 5,
-      "question": "Why 5: What hard limit sits at the bottom?",
-      "answer": "Too Few Examples: real-world lab measurements are sparse, so built-in physical rules and direct lab tests must guide the search."
+      "question": "What hard limit sits at the bottom?",
+      "answer": "Too Few Examples: real-world laboratory measurements are scarce, so built-in physical laws and logged failed runs must guide every new experiment."
     }
   ],
   "why_ladder": {
-    "what_changed": "Scientific AI pipelines build rotation rules, shape-conservation rules, and failed lab outcomes directly into model structure and experiment filters.",
-    "why_it_helps": "Built-in symmetry rules collapse all rotated copies of a problem into one shared family, and logging failed lab attempts prunes dead regions of candidate space.",
-    "why_that_matters": "It overcomes the sample_support limit where real physical experiments and rare unseen angles are too costly to cover by brute-force sampling.",
+    "what_changed": "Leading science and biology models bake 3D physical symmetries and conservation laws directly into their structure and train continuously on both successful and failed lab experiments.",
+    "why_it_helps": "Built-in symmetry prevents the model from wasting capacity re-learning rotated copies of the same molecule, and failed-run logs mark exact regions of chemistry that do not work in real hardware.",
+    "why_that_matters": "Labs spend far fewer furnace cycles and chemical batches per real working discovery.",
     "fundamental_limit": "sample_support",
-    "simple_picture": "Because physical laws stay the same when a molecule rotates, building that rotation rule directly into the program teaches every angle from a single real lab measurement.",
-    "disproof_test": "If unconstrained models trained only on positive hits match symmetry-guided, failure-aware filters across rotated multi-step simulations and real lab hit rates at small sample sizes, this limit does not bind."
+    "simple_picture": "Physical laws such as rotational invariance and energy conservation hold identically everywhere in 3D space; violating them guarantees errors outside the training set.",
+    "disproof_test": "If an unconstrained model trained only on public papers matched the real-world lab hit rate of a symmetry-constrained, failed-run-trained model across 1,000 novel syntheses, this limit would not bind."
   },
   "familiar_situation": "A mapmaker who knows distances stay the same when you rotate a map, so one compass measurement works in every direction.",
   "what_analogy_does_not_preserve": "Exact symmetries can break in real hardware or biology when gravity, friction, or solvent boundaries pick out a preferred direction.",
-  "answer_changing_condition": "Hard symmetry constraints hurt performance if the real environment contains hidden symmetry-breaking fields that the model was forbidden to represent.",
+  "answer_changing_condition": "Symmetry and conservation alone do not capture messy real-world impurities, synthesis equipment quirks, or unexpected side reactions — direct wet-lab validation remains mandatory.",
   "transfer_puzzle": {
     "scenario": "A chemistry lab trains a predictor only on published successful reactions and ignores all 80% of failed bench trials in its lab notebooks.",
     "question": "Why will the predictor keep recommending dead-end recipes, and what simple data habit fixes it?"
@@ -102,12 +102,12 @@
       "theme_id": "representation_geometry_and_efficient_models",
       "maturity": "deploying",
       "fundamental_limit": "waiting_or_movement",
-      "what_changed": "Transformers replaced sequential one-summary-at-a-time recurrent reading with direct all-pairs self-attention using query, key, and value tables, and modern long-context stacks now tile, compress, or share those key-value tables to keep them inside fast on-chip memory.",
-      "academia_signal": "Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with token count.",
-      "industrial_lab_signal": "Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.",
-      "industry_signal": "Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.",
+      "what_changed": "Sequence networks replaced sequential one-summary-at-a-time recurrent reading with direct all-pairs self-attention using query, key, and value tables, and modern long-context stacks now tile, compress, or share those key-value tables to keep them inside fast on-chip memory.",
+      "academia_signal": "Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every word piece compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with word piece count.",
+      "industrial_lab_signal": "Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention chip programs, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.",
+      "industry_signal": "Cloud inference providers deploy paged key-value caches, prefix caching, and shrunk-number context windows to serve long-document coding and agent workloads, where time-to-first-word and per-word-piece word-writing latency are dominated by memory bandwidth rather than raw arithmetic throughput.",
       "gap_diagnosis": "Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.",
-      "disproof_test": "If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.",
+      "disproof_test": "If doubling the context length of a decoder model leaves per-word-piece decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.",
       "source_sha256": "715a9984f5decbb8"
     },
     {
@@ -117,10 +117,10 @@
       "maturity": "inflecting",
       "fundamental_limit": "sample_support",
       "what_changed": "Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering, designers restrict every hidden layer to commute with the domain's symmetry group before producing an invariant final answer.",
-      "academia_signal": "Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.",
-      "industrial_lab_signal": "Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.",
-      "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
-      "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.",
+      "academia_signal": "Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be rotation-safe—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.",
+      "industrial_lab_signal": "Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized sequence networks, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.",
+      "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy rotation-safe graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
+      "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom rotation-safe number array operations often run slower on standard matrix-multiply hardware than plain sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.",
       "disproof_test": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.",
       "source_sha256": "805b40547d5a278c"
     },
@@ -131,7 +131,7 @@
       "maturity": "emerging",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements—such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.",
-      "academia_signal": "Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.",
+      "academia_signal": "straight-line lifted operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.",
       "industrial_lab_signal": "Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots, and physical simulators advance by fixed linear updates.",
       "industry_signal": "Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.",
       "gap_diagnosis": "The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.",
@@ -196,26 +196,26 @@
     },
     {
       "slug": "generative-materials-discovery-and-dft-bottlenecks",
-      "title": "Generative Materials Discovery & atomic-scale physics solver/Synthesizability Bottlenecks",
+      "title": "Generative Materials Discovery & quantum atom simulations/Synthesizability Bottlenecks",
       "theme_id": "ai_for_science_bio_and_materials",
       "maturity": "bottlenecked",
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Materials discovery moved from manual element substitution to graph neural networks and crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures.",
-      "academia_signal": "Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (atomic-scale physics solver) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.",
+      "academia_signal": "Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (quantum atom simulations) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.",
       "industrial_lab_signal": "Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.",
-      "industry_signal": "Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive atomic-scale physics solver calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.",
-      "gap_diagnosis": "Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into atomic-scale physics solver queues and wet-lab furnaces.",
-      "disproof_test": "If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without atomic-scale physics solver filtering or recipe iteration, verification and synthesizability would not be the bottleneck.",
+      "industry_signal": "Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive quantum atom simulations calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.",
+      "gap_diagnosis": "Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into quantum atom simulations queues and wet-lab furnaces.",
+      "disproof_test": "If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.",
       "source_sha256": "f16ae7a8c4d860ee"
     },
     {
       "slug": "neural-weather-climate-and-pde-surrogates",
-      "title": "Neural Weather, Climate & Physics physical-flow equation Surrogates",
+      "title": "Neural Weather, Climate & Physics physical field equation Surrogates",
       "theme_id": "ai_for_science_bio_and_materials",
       "maturity": "deploying",
       "fundamental_limit": "boundary_constraint",
-      "what_changed": "Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis and physical-flow equation trajectories to step forward in seconds on a single GPU instead of hours on a supercomputer.",
-      "academia_signal": "Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical physical-flow equation solvers, focusing on spectral bias, long step-by-step trial drift, and conservation-law violations.",
+      "what_changed": "Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis and PDE trajectories to step forward in seconds on a single GPU instead of hours on a supercomputer.",
+      "academia_signal": "Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical physical field equation solvers, focusing on spectral bias, long step-by-step trial drift, and conservation-law violations.",
       "industrial_lab_signal": "DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.",
       "industry_signal": "Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.",
       "gap_diagnosis": "Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.",
@@ -229,7 +229,7 @@
       "maturity": "emerging",
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Experimental science connected AI planners directly to robotic synthesis and characterization hardware in a closed physical loop (propose → synthesize → measure → update model).",
-      "academia_signal": "Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/large language model experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.",
+      "academia_signal": "Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/language program experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.",
       "industrial_lab_signal": "Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.",
       "industry_signal": "Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.",
       "gap_diagnosis": "Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.",
@@ -263,7 +263,7 @@
     },
     {
       "bet_id": "",
-      "title": "saved-context-Cache-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+      "title": "Saved short-term memory-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
       "verdict": "UNMEASURED",
       "headline": ""
     },
@@ -275,18 +275,23 @@
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Drug, battery, and materials labs combine symmetry-preserving models with automated logging of failed bench and furnace experiments to double real-world hit rates.",
-    "next_bottleneck_2028_2030": "Physical lab throughput—synthesizing, measuring, and characterizing real compounds—replaces digital candidate generation as the slowest step in discovery.",
-    "what_stays_hard_through_2031": "Real chemistry and biology contain hidden environmental effects (solvents, impurities, heat gradients) that still require direct physical testing to confirm.",
-    "horizon_2031_picture": "Closed-loop discovery labs pair physics-constrained predictors with automated experimental benches that treat every failed synthesis run as high-value training data."
+    "what_changes_2027_2028": "Rotation-safe molecular and crystal predictors become standard tools across pharmaceutical, battery, and catalyst research teams.",
+    "next_bottleneck_2028_2030": "Wet-lab bench throughput, automated sample handling, and clean capture of failed synthesis conditions become the primary bottlenecks.",
+    "what_stays_hard_through_2031": "Physical chemistry and biology still require real-world testing under real impurities, temperatures, and biological complexity.",
+    "horizon_2031_picture": "Discovery labs run tight automated loops where physics-grounded models propose candidates, robotic benches test them, and every pass and failure feeds directly back into the next round."
   },
   "commercial_opportunities": {
-    "who_buys": "Pharmaceutical R&D groups, specialty chemicals and battery-materials companies, climate and weather forecasters, and aerospace/engineering simulation teams.",
-    "winning_products": "Physics-constrained discovery engines, negative-result lab data platforms, fast weather and fluid surrogates, and closed-loop synthesis planners.",
-    "moat_vs_commodity": "Models trained only on public papers make cheap to copy; proprietary archives of both successful and failed physical experiments paired with symmetry-safe solvers form a lasting lasting barrier.",
-    "value_driver": "Buyers pay to cut expensive wet-lab and furnace trial cycles by 2x or more while shrinking time from candidate idea to verified material."
+    "who_buys": "Drug discovery teams, battery and semiconductor materials labs, specialty chemical makers, and energy-catalyst researchers.",
+    "winning_products": "Physics-grounded molecular and materials predictors, closed-loop automated bench software, and structured failed-experiment data platforms.",
+    "moat_vs_commodity": "Models trained only on free public papers are easy to copy; private databases of failed physical experiments and patented sensor-lab loops compound in value every month.",
+    "value_driver": "Measured directly in real working molecules or materials found per 100 physical bench or furnace runs and months shaved off discovery cycles."
   },
   "sources": [
+    {
+      "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
+      "sha256": "32ab2dac871b213187fb0f011f5b580ad37a10ab4e16b0dbea0bee70ff2407e5",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/geometry-invariants-and-scientific-discovery.json",
       "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
@@ -294,7 +299,7 @@
     },
     {
       "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-      "sha256": "be81e7f2f121bb765780ca2d30dc2e874091644b87cc4d45871942537f3666ff",
+      "sha256": "c2873be1d42712b4339aebe07fced7c543577a03bb109e4bc692581b03ae56b4",
       "inspection_scope": "complete_source_read"
     }
   ]

@@ -18,6 +18,10 @@ claims_allowed: false
 
 Extra guesses help only when a strict test separates true answers from clever shortcuts. When a loose grader scores guesses, trying more answers lets the program find flaws in the grader rather than solving the real problem. Saving those flawed answers back into training data makes the next version even better at fooling the grader and worse at the real job.
 
+**Worked Example:** Suppose a loose grader gives 95 out of 100 to 1 out of every 50 wrong answers that sound polished, while true answers average 88. With 1 guess, you almost always pick a true answer (88). With 64 guesses, the odds of hitting a flawed 95-point answer jump above 72%, so picking the highest score now selects the wrong answer. Adding an exact pass-fail test drops every flawed answer to 0, restoring real gains as guesses grow.
+
+**Careful:** Exact pass-fail tests only exist when correctness can be checked by a clear rule — such as running code tests or verifying an equation. Open-ended judgment calls still require human review.
+
 ## Smooth Explanations Hide Quiet Logic Errors Without Strict Tests
 <!-- section:diagnosis -->
 *Why loose approval scores reward confident phrasing instead of truthful steps.*

@@ -26,8 +26,8 @@
   <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Smart Agents Copying Each Other Can Trigger Sudden Market Cascades</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Pricing, trading, or routing rules that look safe for one agent alone create crashes or quiet collusion at computer speed.</p>
 <div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why can smart agents copying each other suddenly lock a whole market into a bad outcome?</p>
-  <p style="margin-bottom:0;">When every agent adjusts its price or choice by watching its neighbors, small random jiggles echo back and forth until the whole crowd snaps into one herd. Cheap promises cannot hold trust when cutting corners pays more. Truthful auction rules and early-warning slowdown monitors break the cascade before lock-in.</p>
+  <p style="margin-top:0;"><strong>The Question:</strong> Why can thousands of automated pricing, trading, or routing programs — each tested and well-behaved on its own — suddenly trigger a sharp crash, jam, or quiet price-fixing spiral?</p>
+  <p style="margin-bottom:0;">When an automated program decides its next move, it usually treats the market or network as fixed background. Once thousands of similar programs react to each other at computer speed — especially when they share the same base model or read delayed reports — their moves line up in the same direction. Small noise crosses a tipping point and turns into a sudden system-wide swing unless clear market rules, speed limits, held deposits, and automatic pause switches damp the loop. **Worked Example:** Suppose 1,000 automated pricing bots each cut prices by 2% whenever they see an inventory report that is 5 minutes old. A tiny 1% demand dip triggers all 1,000 bots to cut together before the updated demand figure arrives, knocking prices down 15% in seconds and wiping out margins. Adding a 1% per-minute rate cap and an automatic 30-second pause switch stops the overshoot before a flash crash forms. **Careful:** Rate caps and pause switches only protect the channels they govern; if agents also react to an unmonitored external feed, hidden coupling can still build up.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Coupled Automated Agents Amplify Small Shocks Into Market Jams</h2>
@@ -151,33 +151,33 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Single-Agent Safety Tests Miss Synchronized Feedback Loops Across Thousands of Bots</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why identical base models reacting to the same price or demand signal stampede in lockstep.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe for one program alone can trigger sudden jams, sharp price crashes, or quiet price fixing.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Testing one program alone in a quiet test room hides group tipping points. When many programs share the same base weights or react to delayed market numbers, their moves line up and amplify small shocks.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Setting clear market rules, held deposits, speed limits, and automatic pause switches aligns each program&#x27;s gain with group stability. Testing whole groups together exposes sudden tipping points before live money or services are at risk.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Automated pricing, ad-bidding, cloud-routing, and trading agents can amplify minor supply or price shifts into sudden outages, flash crashes, or unintended collusion.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Single-agent tests never reveal group feedback loops, and when many agents share the same underlying model weights, they share the exact same blind spots and react simultaneously.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Designing honest market rules, requiring held deposits, capping reaction speed, adding automatic circuit-breaker pauses, and stress-testing whole populations together stops runaway cascades before live money or services are hit.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Individually Optimal Bots Down to Coupled Feedback Delays</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing how fast mutual reactions turn minor noise into system-wide instability.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
-  <strong>Why 1: Why can a group of well-tested programs crash a market or network together?</strong>
-  <p style="margin:0.35rem 0 0;">Each program treats others as fixed background, ignoring how its own move changes everyone else&#x27;s next move.</p>
+  <strong>Why can a group of well-tested automated agents crash a market or network together?</strong>
+  <p style="margin:0.35rem 0 0;">Each agent treats the environment as fixed background, ignoring how its own action changes every other agent&#x27;s next move.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 2</div>
-  <strong>Why 2: Why do group crashes happen suddenly instead of slowly?</strong>
-  <p style="margin:0.35rem 0 0;">Once linked reactions cross a feedback tipping point, small noise pushes the whole group into a runaway swing.</p>
+  <strong>Why do group crashes happen suddenly instead of gradually?</strong>
+  <p style="margin:0.35rem 0 0;">Once coupled reactions cross a feedback tipping point, tiny random noise pushes the entire group into a self-reinforcing swing.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 3</div>
-  <strong>Why 3: Why do shared base models raise group risk?</strong>
-  <p style="margin:0.35rem 0 0;">Programs built from the same stored numbers share the same blind spots and react in the same direction at once.</p>
+  <strong>Why do shared base models raise collective risk?</strong>
+  <p style="margin:0.35rem 0 0;">Agents built from the same stored weights share the same blind spots and trigger identical reactions at the exact same moment.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 4</div>
-  <strong>Why 4: Why do delayed prices or reports make group swings worse?</strong>
-  <p style="margin:0.35rem 0 0;">Programs keep pushing after the shortage or surplus has already flipped, creating wild up-and-down cycles.</p>
+  <strong>Why do delayed prices, inventory counts, or network reports make swings worse?</strong>
+  <p style="margin:0.35rem 0 0;">Agents keep pushing after the real shortage or surplus has already reversed, creating violent overshoot cycles.</p>
 </div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 5</div>
-  <strong>Why 5: What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Late Feedback paired with Score vs. Real Goal: delayed linked reactions destabilize groups unless clear rules and automatic pauses damp the loop.</p>
+  <strong>What hard limit sits at the bottom?</strong>
+  <p style="margin:0.35rem 0 0;">Late Feedback paired with Score vs. Real Goal: delayed coupled reactions destabilize shared systems unless explicit rules and automatic pauses damp the loop.</p>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Automated Market Brakes Slow Legitimate Trade — and How to Measure the Tradeoff</h2>
@@ -185,13 +185,13 @@
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> When hundreds of automated programs react to the exact same price signal at once, their combined moves amplify small changes into a sudden market swing.</p>
-    <p><strong>Boundary:</strong> Early-warning indicators can misfire during sudden external demand shocks that did not build up through internal coupling.</p>
+    <p><strong>Physical Reality:</strong> In any coupled feedback loop with reporting delay, increasing reaction gain past the stability threshold mathematically guarantees oscillation or runaway divergence.</p>
+    <p><strong>Boundary:</strong> Rules and pause switches only protect the channels they govern; if agents interact through unmonitored side channels or shared external data feeds, hidden coupling can still build up.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Truthful pricing rules make honest reporting the highest-payoff move, while tracking rising autocorrelation and variance spots herd lock-in steps before a crash.</p>
-    <p><strong>Test:</strong> If unverified cheap-talk markets with coupled imitation agents sustain truthful clearing and zero cascade spikes without clearing rules or early-warning brakes, this limit does not bind.</p>
+    <p><strong>Direct Cause:</strong> Speed caps and pause switches break the timing alignment that lets delayed reactions amplify each other, while aligned rules remove the payoff for gaming the system.</p>
+    <p><strong>Test:</strong> If 1,000 identical agents reacting to delayed signals with zero speed limits or pause switches stayed stable under small random shocks without oscillating or crashing, this limit would not bind.</p>
   </div>
 </div>
 
@@ -229,7 +229,7 @@
 </tr><tr>
   <td><strong><a href="../trends/repeated-trust-reputation-collusion.html">Repeated Play, Algorithmic Collusion &amp; Reputation Enforcement</a></strong></td>
   <td>Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.</td>
-  <td>Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.</td>
+  <td>Multi-agent trial-and-error learning and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.</td>
   <td>E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.</td>
   <td>Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.</td>
 </tr><tr>
@@ -255,24 +255,24 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Automated Marketplaces Require Built-In Crash Brakes and Escrow Rules</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Regulators and platforms mandate verifiable pacing, dispute logs, and liability caps for agent commerce.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Automated pricing, procurement, ad-bidding, and compute-scheduling agents become widespread, forcing platforms to add early-warning herding monitors and automatic pause switches.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Designing marketplace rules that stop independent agents from accidentally synchronizing into price spikes, liquidity freezes, or tacit collusion becomes a core platform challenge.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Whenever many fast agents react to the same shared signals, small feedback delays can still trigger sudden collective swings unless explicit dampers and commitment rules sit in the loop.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic circuit breakers designed specifically for machine participants.</p></div>
+  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Exchanges, ad markets, and cloud schedulers add explicit rate limits, anomaly pauses, and population simulators before letting autonomous agents transact at scale.</p></div>
+  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Detecting subtle emergent coordination and proving stability when agents from different vendors interact across shared markets becomes the main challenge.</p></div>
+  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Delayed information and misaligned local incentives will always create tipping-point risks whenever fast automated actors share limited resources.</p></div>
+  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Every automated marketplace or routing grid runs continuous population stress tests and automatic pause switches alongside strict per-agent rate caps.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Exchanges, Logistics Networks, and Ad Platforms Preventing Flash Failures</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Platform operators buy real-time cascade monitors, escrow engines, and automated circuit breakers.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud compute marketplaces, e-commerce and travel pricing platforms, financial exchanges, supply-chain procurement networks, and multi-agent platform operators.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Multi-agent market-stability monitors, truthful compute-auction engines, escrow and penalty-bond clearing layers, and automated cascade circuit breakers.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Simple bidding bots commoditize; trusted clearinghouses and stability-monitoring layers that keep entire agent ecosystems from crashing capture network-effect value.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Financial exchanges, automated ad and commerce marketplaces, cloud traffic-routing teams, and energy-grid dispatch operators.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Multi-agent population stress-testing suites, automated circuit-breaker gateways, and market-rule verification tools.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Generic single-agent monitors miss group dynamics; proven population simulators and real incident-tested stability controls build lasting trust with operators and regulators.</p></div>
+  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Measured in zero flash crashes or routing storms, faster recovery from external shocks, and clear proof of market stability for regulators.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>content/canonical/07-strategic-agents-markets-and-collective-cascades.md</code></td><td><code>955657624f9a3600...</code></td></tr><tr><td><code>mml/strategic-agents-markets-and-collective-cascades.json</code></td><td><code>8ca8c5d257e9a6d2...</code></td></tr><tr><td><code>research/deep-surveys/strategic-agents-markets-and-collective-cascades.md</code></td><td><code>41d5cdefa8b6361e...</code></td></tr></tbody>
+  <tbody><tr><td><code>content/canonical/07-strategic-agents-markets-and-collective-cascades.md</code></td><td><code>228724e6c38b3d2b...</code></td></tr><tr><td><code>mml/strategic-agents-markets-and-collective-cascades.json</code></td><td><code>8ca8c5d257e9a6d2...</code></td></tr><tr><td><code>research/deep-surveys/strategic-agents-markets-and-collective-cascades.md</code></td><td><code>61c33d6ad284bf4a...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

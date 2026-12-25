@@ -18,6 +18,10 @@ claims_allowed: false
 
 When an automated program decides its next move, it usually treats the market or network as fixed background. Once thousands of similar programs react to each other at computer speed — especially when they share the same base model or read delayed reports — their moves line up in the same direction. Small noise crosses a tipping point and turns into a sudden system-wide swing unless clear market rules, speed limits, held deposits, and automatic pause switches damp the loop.
 
+**Worked Example:** Suppose 1,000 automated pricing bots each cut prices by 2% whenever they see an inventory report that is 5 minutes old. A tiny 1% demand dip triggers all 1,000 bots to cut together before the updated demand figure arrives, knocking prices down 15% in seconds and wiping out margins. Adding a 1% per-minute rate cap and an automatic 30-second pause switch stops the overshoot before a flash crash forms.
+
+**Careful:** Rate caps and pause switches only protect the channels they govern; if agents also react to an unmonitored external feed, hidden coupling can still build up.
+
 ## Shared Blind Spots and Delayed Signals Turn Small Shocks Into Swings
 <!-- section:diagnosis -->
 *Why isolated testing misses collective tipping points in live automated markets.*

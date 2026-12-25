@@ -50,7 +50,7 @@
 - Physical AI (robots, drones, aerospace) and chip/power buildouts both more than doubled in 2026
 - Investors entering 2027 focus on faster serving, robots, energy supply, and safety locks
 
-> **Speaker Notes:** Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits.
+> **Speaker Notes:** Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin thin chat apps and funding teams that solve real hardware, power, and safety limits.
 
 ---
 ## 5. Checking & Reasoning Startups: Exact Pass-Fail Tests Beat Loose Judges

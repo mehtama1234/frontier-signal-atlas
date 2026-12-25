@@ -11,11 +11,11 @@
 **Current best methods, patent and defensibility patterns, open research gaps, and 3–5 year value accrual across six deep-tech startup verticals.**
 
 - 94 evidence-pinned trends and 20 benchmarked bets (19 PROCEED, 1 WATCH, 0 KILL verdicts)
-- Thin wrappers around public models lose margin as base weights commoditize
+- Thin thin chat apps around public models lose margin as base weights make cheap to copy
 - Durable startup value accrues where teams own closed-loop data, hardware-matched runtimes, or pass-fail verifiers
 - All claims remain draft_awaiting_meaning_review (claims_allowed = false) until human Meaning Review
 
-> **Speaker Notes:** Open with the central contrast: 2023–2025 rewarded prompt wrappers; 2026–2030 rewards teams that own a physical loop, hardware-matched runtime, or deterministic verifier.
+> **Speaker Notes:** Open with the central contrast: 2023–2025 rewarded prompt thin chat apps; 2026–2030 rewards teams that own a physical loop, hardware-matched runtime, or deterministic verifier.
 
 ---
 ## Slide 2: Before You Start: 60-Second Plain-Word Guide
@@ -23,12 +23,12 @@
 
 **Six everyday definitions so founders, investors, and engineers share one exact vocabulary.**
 
-- current best (Best Method Today): highest-performing verified engineering approach running in labs or production before commoditization
+- current best (Best Method Today): highest-performing verified engineering approach running in labs or production before becoming cheap to copy
 - Physical, Memory & Delay Limits: hard ceilings bigger models cannot erase—missing facts, slow wires, delayed feedback, safety bounds
-- Wrapper vs. Moat: a wrapper sends text to a rented web interface; a moat owns private failure data, hardware-matched runtime, or pass-fail checks
+- Wrapper vs. Moat: a thin chat app sends text to a rented web interface; a lasting barrier owns private failure data, hardware-matched runtime, or pass-fail checks
 - Closed-Loop Proof & Disproof Test: testing changes against real physical or compiler checks and stating the test that proves a claim wrong
 
-> **Speaker Notes:** Make sure everyone in the room agrees on what wrapper vs. moat and closed-loop proof mean before looking at the six verticals.
+> **Speaker Notes:** Make sure everyone in the room agrees on what thin chat app vs. lasting barrier and closed-loop proof mean before looking at the six verticals.
 
 ---
 ## Slide 3: Where Value Accrues Across 6 Startup Verticals (2026–2030)
@@ -37,9 +37,9 @@
 **Every vertical maps to a distinct fundamental limit and a measured proof signal from bet-results.json.**
 
 - Energy & Grid Control: asymmetric shortage loss and 13.4-step cascade lead beats symmetric forecast error
-- Physical Sensing & Edge AI: 256 KB fast on-chip memory patch-slicing and invariant physics discovery beat cloud vision wrappers
+- Physical Sensing & Edge AI: 256 KB fast on-chip memory patch-slicing and invariant physics discovery beat cloud vision thin chat apps
 - Bio, Materials & Robotics: pass+fail synthesis logs (2.19x hits) and force-compliant control (0/200 jams) beat open-loop generation
-- AI Infra & Verifiable Agents: prefix saved short-term memory trees (-84.7% cost) and tool-permission locks (0% bypass) beat uncached wrappers
+- AI Infra & Verifiable Agents: prefix saved short-term memory trees (-84.7% cost) and tool-permission locks (0% bypass) beat uncached thin chat apps
 
 > **Speaker Notes:** Walk down the 6 rows of the chart. Every vertical maps to a distinct binding limit and a measured proof signal from bet-results.json.
 
@@ -73,14 +73,14 @@
 ## Slide 6: Nature, Climate, Bio & Materials
 *Vertical 3 of 6 · sample_support & feedback_or_delay · about 2.5 minutes*
 
-**Automated wet-lab loops that own both synthesis failures and validated recipes as open generators commoditize.**
+**Automated wet-lab loops that own both synthesis failures and validated recipes as open generators make cheap to copy.**
 
 - Problem: generative crystal and molecule models propose candidates that look stable on paper but fail to synthesize in furnaces
 - current best Tech: E(3)-rotation-and-shift-preserving geometric priors, atom-bonding atom-bonding physics pre-screens, and active pass+fail wet-lab verifiers
 - Patent & IP: closed-loop robotic synthesis recipes and proprietary negative-result datasets logging exact furnace and assay failures
 - Value & Gap: lifts physical hits from 16 to 35 per 100 runs (2.19x); gap is multi-scale cellular and extreme climate drift
 
-> **Speaker Notes:** Emphasize why failure logs are the moat: public databases only publish successes, so open models keep repeating the same un-synthesizable recipes.
+> **Speaker Notes:** Emphasize why failure logs are the lasting barrier: public databases only publish successes, so open models keep repeating the same un-synthesizable recipes.
 
 ---
 ## Slide 7: Industrial Robotics & World Models
@@ -151,14 +151,14 @@
 ## Slide 12: Next 3–5 Years (2027–2030): What Commoditizes vs. What Compounds
 *2027–2030 Horizon · about 2.0 minutes*
 
-**Never build a company on commoditizing wrappers; anchor every product wedge in closed-loop verification and hardware-matched moats.**
+**Never build a company on making cheap to copy thin chat apps; anchor every product wedge in closed-loop verification and hardware-matched lasting barriers.**
 
 - Commoditizes: raw text/code web interfaces, prompt-only guardrails (23% bypass), open-loop molecule generators (84% dead ends), and 2D video rollouts
 - Compounds: deterministic verifier factories (property oracles and hidden fuzz suites gating every release)
 - Compounds: pass+fail physical datasets (wet-lab, furnace, and contact logs) and memory-first saved-memory serving fabrics
 - Compounds: force-compliant 3D control planes (0/200 jams) and audited SHA-256 compliance ledgers
 
-> **Speaker Notes:** Use this slide for portfolio construction and build-vs-buy decisions: avoid the commoditizing layer and invest in verifiable closed loops.
+> **Speaker Notes:** Use this slide for portfolio construction and build-vs-buy decisions: avoid the making cheap to copy layer and invest in verifiable closed loops.
 
 ---
 ## Slide 13: What This Deck Does NOT Claim (Disproof Gates First)

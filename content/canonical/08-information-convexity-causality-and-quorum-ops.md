@@ -18,6 +18,10 @@ claims_allowed: false
 
 Two hard information limits sit underneath live operations. First, past logs only record what happened together — they cannot prove what will happen when you actively change a rule unless you run a controlled change test. Second, when a network cable drops between two groups of servers, neither side can tell whether the other side crashed or is just slow; without a strict majority vote before saving, both sides can write conflicting histories. Controlled change tests and majority-vote logs respect what information is actually available instead of guessing.
 
+**Worked Example:** Suppose a cluster has 5 servers storing shared account balances, and a network cut splits them into a group of 3 and a group of 2. Requiring at least 3 servers (a strict majority) to agree before saving means the group of 3 can safely keep working while the group of 2 pauses writes — guaranteeing zero conflicting balances when the cable reconnects.
+
+**Careful:** Strict majority voting pauses writes if fewer than half the servers are reachable, so teams trade brief pause risk during major outages to guarantee zero silent data corruption.
+
 ## More Biased Data Makes Wrong Answers Look More Certain
 <!-- section:diagnosis -->
 *Why scaling log volume or server count without causal checks and majority voting increases silent failures.*

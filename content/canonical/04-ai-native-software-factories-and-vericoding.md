@@ -18,6 +18,10 @@ claims_allowed: false
 
 Generating thousands of lines of code in minutes does not remove the work of proving those lines are safe. Neat formatting hides broken assumptions across files, and tired human reviewers miss subtle bugs when buried under huge changes. Shipping faster safely requires clear ownership maps showing what code may change, strict automated tests that run inside locked test rooms, and exact rule checks on high-risk files before any human ever reviews the change.
 
+**Worked Example:** Suppose a team reviews 10 code changes a week with a 2% bug-escape rate. Turning on fast automated coding jumps volume to 100 changes a week, but overloaded reviewers miss 10% of subtle cross-file bugs — turning 0.2 escaped bugs per week into 10 escaped bugs per week (a 50x jump in outages). Putting automated rule checks and isolated test rooms in front of human review catches 95% of those bugs automatically, cutting both review load and outages.
+
+**Careful:** Automated checks only guard rules that are explicitly written down; humans still have to define the right product behavior and business rules.
+
 ## Human Attention Cannot Scale Tenfold to Match Automated Code Volume
 <!-- section:diagnosis -->
 *Why fast code output creates review jams and silent production failures without automated boundaries.*

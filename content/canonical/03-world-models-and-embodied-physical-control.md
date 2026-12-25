@@ -18,6 +18,10 @@ claims_allowed: false
 
 A video predictor learns to paint plausible next frames, not to obey solid contact and force limits. In the real world, a two-millimeter position error on a stiff metal arm turns into a sudden force spike that breaks the part or trips a safety stop. Keeping a steady 3D map of solid objects, planning only a few steps ahead with fresh camera checks, and wrapping every command in gentle spring-like force limits stops small errors from becoming crashes.
 
+**Worked Example:** Suppose a rigid robot arm has a stiffness of 50,000 newtons per meter. Missing a tabletop height by just 3 millimeters (0.003 meters) generates 150 newtons of sudden downward impact — enough to shatter glassware or trip an emergency halt. Dropping local contact stiffness to 1,000 newtons per meter turns that exact same 3-millimeter error into a gentle 3-newton touch, giving the live camera and force sensor time to adjust safely.
+
+**Careful:** Soft compliance alone cannot solve long-horizon navigation or recover when cameras are blocked by dust or glare; both fresh sensing and local force limits must work together.
+
 ## Tiny Prediction Errors Compound Into Hard Physical Collisions
 <!-- section:diagnosis -->
 *Why long unchecked plans drift and stiff controllers fail on contact.*
