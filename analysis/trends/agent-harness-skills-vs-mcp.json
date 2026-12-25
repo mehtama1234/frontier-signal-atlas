@@ -6,7 +6,7 @@
   "maturity": "inflecting",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json",
-  "source_sha256": "0f343391a961fc7ad6289a89d27aae60a579fd497cb60edba785f76c4395edf5",
+  "source_sha256": "5b87ec4fb4d6569ae747084e4306b2215075bbdce3b7977f54d34b32ca3cad0a",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:coding-agent-inference-cache-speculative-economics`
 - **Theme**: `autonomous_software_factories_and_ops`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json` (`sha256: 575267d74e1e3a0c...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json` (`sha256: 67f79f99816740fd...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

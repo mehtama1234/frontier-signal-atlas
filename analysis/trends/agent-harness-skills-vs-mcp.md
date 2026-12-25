@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:agent-harness-skills-vs-mcp`
 - **Theme**: `ai_native_software_engineering`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` (`sha256: 0f343391a961fc7a...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` (`sha256: 5b87ec4fb4d6569a...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

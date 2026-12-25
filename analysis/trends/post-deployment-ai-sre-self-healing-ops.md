@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:post-deployment-ai-sre-self-healing-ops`
 - **Theme**: `autonomous_software_factories_and_ops`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json` (`sha256: cd87593f6c0e7ff7...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/post-deployment-ai-sre-self-healing-ops.json` (`sha256: 67568c2bd63c310e...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

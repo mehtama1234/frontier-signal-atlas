@@ -6,7 +6,7 @@
   "maturity": "emerging",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/loop-engineering-feedback-cages.json",
-  "source_sha256": "21687ab2ce2b96a5734b9c33ea38f303a2681b5b3e99c0b7a90485bcd8634c55",
+  "source_sha256": "bb3fa347dd5c82a131e2408fc81bb987f54d5deb767fef8113764a3367fb2245",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

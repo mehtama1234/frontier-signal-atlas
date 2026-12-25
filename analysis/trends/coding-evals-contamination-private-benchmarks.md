@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:coding-evals-contamination-private-benchmarks`
 - **Theme**: `ai_native_software_engineering`
-- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json` (`sha256: 77d1f394b6bfc37a...`, `complete_source_read`)
+- **Primary Anchor Source**: `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-evals-contamination-private-benchmarks.json` (`sha256: e6ba8d4cca151f97...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

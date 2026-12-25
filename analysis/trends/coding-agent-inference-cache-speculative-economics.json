@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json",
-  "source_sha256": "575267d74e1e3a0cc98ccdadde59c276a9cc2f38dbb8c4e9a8ceac9c6a1d8bbc",
+  "source_sha256": "67f79f99816740fdbb0a11716392fd52eb2d5ac5bdd380681f7e420f485be788",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

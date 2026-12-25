@@ -6,7 +6,7 @@
   "maturity": "bottlenecked",
   "source_repo": "stanford-cs146s-modern-software-dev-concepts-research",
   "source_path": "analysis/why-ladder/ai-security-scanning-false-positive-trap.json",
-  "source_sha256": "47f2d39a4ff38f17bc8fb959a9b5b3b2e32cd71fccb50d5b2acb95f3d1098440",
+  "source_sha256": "55b1bf34886c8fd15e1dd57bcd7fc3cd6178a38c19ea4a54f85da75237d57d0a",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
