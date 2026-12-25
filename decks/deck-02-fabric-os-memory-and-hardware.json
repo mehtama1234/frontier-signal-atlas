@@ -101,7 +101,7 @@
         "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
         "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
         "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
-        "Kernel Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
+        "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
       ],
       "visual": {
         "kind": "three_lens",
@@ -224,13 +224,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
+      "sha256": "e89f0ff1a86c763b96f88e6ae4709666397144b4aea2101e52449f864f5b3598",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
       "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "097f3a306b34bb63a01b1f907495c7acba1f9ca35a3eb8cf072c29e44f0442ef",
+      "sha256": "a5de7699904cafe72647c19276aa7fe9e9448378e7e6bfa2fbb84d385c718597",
       "inspection_scope": "complete_source_read"
     }
   ],

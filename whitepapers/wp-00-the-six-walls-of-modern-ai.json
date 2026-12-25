@@ -3,8 +3,8 @@
   "code": "WP-00",
   "slug": "wp-00-the-six-walls-of-modern-ai",
   "pillar_slug": "master-six-walls",
-  "title": "Why Modern AI Systems Stall, Overspend, or Fail Quietly — And What Fixes Each Limit",
-  "subtitle": "Six physical and logical bottlenecks explain almost every breakdown in live AI — from idle chips and gamed scores to unsafe tools and drifting robots.",
+  "title": "The Six Walls of Modern AI",
+  "subtitle": "Every real-world AI failure comes down to one of six plain physical or human limits — not simply a shortage of model size.",
   "north_star_id": "atlas-os",
   "north_star_name": "All 5 Platform Pillars",
   "fundamental_limit": "information",
@@ -18,45 +18,45 @@
     "fence",
     "shortcut"
   ],
-  "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with zero assumed background.",
-  "plain_language_brief": "Every hard problem in modern AI hits one of six real walls. Some systems lose missing facts before they cross a wire. Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size.",
-  "why_it_is_a_problem": "Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.",
-  "why_it_is_challenging": "University proofs, research lab demos, and real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.",
-  "why_sota_works": "Checking every topic from three separate angles—what university math proves, what research labs build, and where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.",
+  "question_and_purpose": "Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail once put to real work?",
+  "plain_language_brief": "Every hard problem in modern AI runs into one of six real walls. Some systems lose crucial facts before those facts ever reach the program. Others keep fast computer chips waiting because pulling stored numbers over wires takes far longer than doing the math. Still others fail when feedback arrives too late or when the real world shows a case never seen in past data. Finally, systems break when no hard safety fence blocks a risky action, or when a loose scorecard rewards clever shortcuts instead of real answers.",
+  "why_it_is_a_problem": "Teams spend millions buying larger models hoping that sheer size will fix slow replies, quiet mistakes, robot jams, or security leaks. When the real cause is a physical wire, a missing check, or a loose score, a bigger model fails in the exact same way — only at a higher bill.",
+  "why_it_is_challenging": "In a five-minute demo, a human watches every step, inputs are clean, and nobody measures cost per million replies or rare edge failures. In real work, the system runs unattended across messy data, strict budgets, and real physical or financial consequences.",
+  "why_sota_works": "Match the fix directly to the wall. Add exact pass-fail checks when scores can be gamed. Shrink stored numbers and group user requests when chips wait on memory wires. Put hard permission locks outside the program when it touches live tools. Build physical laws and live force caps into robots and science tools when real-world data is scarce.",
   "five_whys": [
     {
       "step": 1,
-      "question": "Why do high-scoring test models still fail unexpectedly in real work?",
-      "answer": "Short tests check fixed snapshots while real work hits memory delays, unseen situations, and strict tool rules."
+      "question": "Why do AI programs that look impressive in short demos still fail in daily business work?",
+      "answer": "Short demos test clean, common examples under human supervision, while real work hits messy edge cases, strict speed budgets, and unattended actions."
     },
     {
       "step": 2,
-      "question": "Why does making the model bigger not erase every failure?",
-      "answer": "Bigger size helps recall past patterns, but cannot bring back missing input facts, widen chip wires, or fix a flawed scoring rule."
+      "question": "Why does training a larger model not fix these failures on its own?",
+      "answer": "A larger model only predicts patterns from past text or images; it cannot speed up memory wires, invent missing sensor readings, or enforce hard permission rules outside itself."
     },
     {
       "step": 3,
-      "question": "Why do teams keep picking the wrong fix for stalled AI projects?",
-      "answer": "Surface symptoms look the same—slow answers or wrong answers—even when the real cause is completely different."
+      "question": "Why do teams keep misdiagnosing these failures as a model-size problem?",
+      "answer": "A wrong answer, a slow reply, and an unsafe action all look like a \"dumb model\" on the surface, hiding the physical or logical bottleneck underneath."
     },
     {
       "step": 4,
-      "question": "Why do six limits cover the entire field from chips to robots to science?",
-      "answer": "Every computing and physical control system is bound by facts measured, bytes moved, timing delay, examples seen, hard physical or rule walls, and how goals are scored."
+      "question": "Why do all of these different failures collapse into just six root causes?",
+      "answer": "Every working system is bound by what facts it receives, how fast data moves, how quickly feedback returns, which real cases it has seen, what hard rules block bad actions, and whether its score matches the true goal."
     },
     {
       "step": 5,
-      "question": "What habit turns this map into reliable engineering?",
-      "answer": "Pinning every claim to a real source file, pairing every explanation with a test that could prove it wrong, and waiting for human Meaning Review before trusting any claim."
+      "question": "What hard limit sits at the bottom when a team ignores these six walls?",
+      "answer": "Missing information and physical limits cannot be guessed away: once a fact is lost, a wire is full, or a score can be gamed, extra guessing only wastes money and hides errors."
     }
   ],
   "why_ladder": {
-    "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.",
-    "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
-    "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
+    "what_changed": "Instead of judging AI tools by one headline benchmark score, engineering teams map every failure to the exact physical, data, or scoring wall causing it.",
+    "why_it_helps": "Fixing the binding wall removes the actual bottleneck — cutting wire trips, blocking unverified shortcuts, or fencing live tools — instead of spending more money on parts that were never the slowdown.",
+    "why_that_matters": "It stops teams from burning compute budgets on bigger models when the real limit is missing facts, memory speed, delayed feedback, rare cases, safety fences, or loose scorecards.",
     "fundamental_limit": "information",
-    "simple_picture": "Every real AI system is limited by six direct physical facts: what facts were recorded, how fast bytes cross wires, how quickly feedback arrives, how many real cases were observed, what hard physical or rule ceiling applies, and whether the score matches the real goal.",
-    "disproof_test": "If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong."
+    "simple_picture": "A program running on a chip with full memory wires cannot answer faster just because you add more math units, and a program graded by a soft judge cannot become truthful just because you let it try more guesses.",
+    "disproof_test": "If scaling model size alone — with no changes to memory wiring, verification tests, tool locks, or physical sensors — eliminated serving delays, reward gaming, robot jams, and tool leaks in live deployments, this six-wall map would be wrong."
   },
   "familiar_situation": "Direct principle (no analogy): diagnose every stalled system by checking which of the six physical or logical limits is actually binding before adding more hardware.",
   "what_analogy_does_not_preserve": "Real systems often hit two limits at once—for example, a physical robot hits both timing delay and hard force ceilings at the exact same moment.",
@@ -101,7 +101,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -177,12 +177,12 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
+      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix saved-context fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "studio_routes": [
         "/fabric",
         "/labs",
@@ -210,7 +210,7 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short short-horizon step planner horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "studio_routes": [
         "/labs",
         "/atlas"
@@ -231,18 +231,23 @@
     }
   ],
   "outlook_3_to_5_years": {
-    "what_changes_2027_2028": "Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.",
-    "next_bottleneck_2028_2030": "Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.",
-    "what_stays_hard_through_2031": "Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.",
-    "horizon_2031_picture": "Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates."
+    "what_changes_2027_2028": "Base text and code generation drops sharply in price while buyers shift budgets toward automated pass-fail checkers, permission locks, and cheaper serving clusters.",
+    "next_bottleneck_2028_2030": "Writing trustworthy real-world tests, connecting data centers to enough electric power, and collecting real physical failure data become harder than training models.",
+    "what_stays_hard_through_2031": "Open-ended judgment without a clear test, rare real-world edge cases, and physical safety in unstructured spaces stay stubbornly hard.",
+    "horizon_2031_picture": "Reliable AI products look less like open chat boxes and more like quiet, checked machinery wrapped in strict tests, clear undo buttons, and predictable operating costs."
   },
   "commercial_opportunities": {
-    "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability.",
-    "winning_products": "Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms.",
-    "moat_vs_commodity": "Plain text generation and simple prompt thin chat apps quickly become cheap easy-to-copy tools; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.",
-    "value_driver": "Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word."
+    "who_buys": "Software leaders, cloud infrastructure teams, factory operators, security officers, and research labs that cannot afford silent errors or runaway bills.",
+    "winning_products": "Automated pass-fail checking suites, memory-saving serving routers, external tool permission vaults, soft-contact robot controls, and failure-aware lab planners.",
+    "moat_vs_commodity": "Raw text generation is easy to swap out; trusted checking rules, real failure records, and hard safety envelopes become harder to replace every year.",
+    "value_driver": "Fewer silent production mistakes, lower cost per million finished tasks, faster security sign-off, and higher real-world uptime."
   },
   "sources": [
+    {
+      "path": "content/canonical/00-master-six-walls.md",
+      "sha256": "5a16562d4b2c02340064d40cdcad9a55d0750d6865dac4c1ca3bc879ec0672f4",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "data/taxonomy.json",
       "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
@@ -263,5 +268,6 @@
       "sha256": "16660b867960caec8b173c2398a849c76cf95ca919e716b06a26f9f7e82c2017",
       "inspection_scope": "complete_source_read"
     }
-  ]
+  ],
+  "answer_changing_condition": "When a task truly lacks enough general pattern capacity and has clean data, fast memory, and an exact test, a larger model still produces real gains."
 }

@@ -1,73 +1,73 @@
 ---
 code: WP-03
 pillar_slug: world-models-and-embodied-physical-control
-fundamental_limit: boundary_constraint
+fundamental_limit: feedback_or_delay
 review_status: draft_awaiting_meaning_review
 claims_allowed: false
 ---
 
 # Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World
 
-> Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.
+> Realistic video is not physics: stiff robot plans jam on millimeter bumps, while short lookahead, live camera checks, and gentle force caps keep contact safe.
 
-## Realistic Video Is Not Safe Physical Control
+## Realistic Video Is Not Physics: Soft Grips and Short Lookahead Beat Rigid Plans
 <!-- section:core -->
-*Predicting pixel colors rewards smooth surfaces, not solid contact, weight, or safe stopping distance.*
+*Robots jam and break parts when they trust long imagined video plans instead of live touch and force limits.*
 
-**The Question:** Why do AI programs that generate convincing video still jam, drop objects, or hit tables when asked to move a real robot arm?
+**The Question:** Why do stiff robots jam on tiny real-world bumps, and why do long imagined video plans fail once a robot actually touches a solid object?
 
-A video predictor learns to paint plausible next frames, not to obey solid contact and force limits. In the real world, a two-millimeter position error on a stiff metal arm turns into a sudden force spike that breaks the part or trips a safety stop. Keeping a steady 3D map of solid objects, planning only a few steps ahead with fresh camera checks, and wrapping every command in gentle spring-like force limits stops small errors from becoming crashes.
+A video model can paint a convincing two-second clip while still missing weight, friction, and solid walls. If a robot follows a long rigid path blindly, a single millimeter of drift builds up until the arm jams hard against a table or drops a part. Looking only a few steps ahead, re-checking live camera and touch readings every beat, and letting the gripper give way under excess force stops small errors from turning into crashes.
 
-## Tiny Prediction Errors Compound Into Hard Physical Collisions
+## Millimeter Contact Errors Turn Rigid Plans Into Immediate Jams
 <!-- section:diagnosis -->
-*Why long unchecked plans drift and stiff controllers fail on contact.*
+*Why video generators lose object permanence behind corners and miss friction, weight, and stiffness.*
 
-- **Why It Is a Problem:** Robots guided by long unchecked predictions drift off target, and rigid position controllers jam or damage parts whenever an object sits slightly out of place.
-- **Why It Is Hard:** Physical contact is sharp and unforgiving — you cannot average going left around a pillar and going right around a pillar without driving straight into it, and slow remote planners react too late once a slip begins.
-- **What Works Today:** Pairing fast short-horizon motion plans with live 3D camera checks, tactile force sensors, and hard physical safety limits keeps arms gentle on contact and steady over long tasks.
+- **Why It Is a Problem:** Factory and warehouse robots still fail on everyday contact tasks like plugging cables, folding cloth, or packing uneven boxes. Rigid arms trigger safety stops or damage parts the moment an object sits two millimeters off its expected mark.
+- **Why It Is Hard:** Physical contact changes force abruptly in a fraction of a second. A long pre-computed plan assumes the world stays frozen and perfectly measured, so tiny errors in position or friction multiply before feedback arrives.
+- **What Works Today:** Pair fast short-horizon motion generators with soft force limits that let the arm yield smoothly on contact, reset the 3D scene continuously from live cameras and touch sensors, and enforce a hard safety shield that caps force before any motor command runs.
 
-## Five Whys: From Pretty Video Demos Down to Hard Physical Limits
+## Five Whys: From Pretty Video Demos Down to Delayed Feedback and Contact Physics
 <!-- section:whys -->
-*Five direct steps showing why solid contact and feedback delay break naive video-to-robot control.*
+*Tracing why open-loop robot trajectories fail the moment a gripper touches a real surface.*
 
-1. **Why do realistic video programs fail when asked to steer a real robot?**
-   Training on pixel similarity rewards smooth textures rather than exact solid boundaries, weight, and friction.
-2. **Why do tiny position mistakes ruin plans that look several seconds ahead?**
-   When each predicted step feeds into the next step without a real camera check, small errors multiply every fraction of a second.
-3. **Why can a robot not simply average two safe paths around an obstacle?**
-   The mathematical average of going left and going right goes straight into the obstacle in the middle.
-4. **Why do slow remote planners miss sudden slips or bumps?**
-   By the time a delayed correction travels back to the motor, real momentum has already carried the arm past recovery.
+1. **Why do robots trained on realistic video still jam or drop objects in real rooms?**
+   Video pixels look right to the human eye while hiding small errors in depth, weight, friction, and solid contact boundaries.
+2. **Why does a tiny two-millimeter error cause a rigid robot arm to jam immediately?**
+   A stiff position controller pushes with maximum motor force to reach an exact target point, so pressing two millimeters into a solid surface creates a sudden force spike.
+3. **Why does planning twenty or thirty steps ahead make the problem worse instead of better?**
+   Each imagined step inherits the drift of the step before it, so the imagined scene and the real table pull apart long before the arm finishes moving.
+4. **Why do soft force caps and short lookahead keep the arm moving safely?**
+   Soft force limits absorb tiny position errors without spiking contact force, and re-planning every fraction of a second resets drift from live sensors before it grows.
 5. **What hard limit sits at the bottom?**
-   Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and sensor-to-motor delay cannot be softened by bigger video models.
+   When feedback arrives slower than physical contact forces change, rigid open-loop control becomes unstable; only fast closed-loop sensing and hard force ceilings keep contact safe.
 
-## Where Short-Horizon Force Control Wins — and Where It Still Needs Work
+## Where Short-Horizon Soft Control Fails — and When High-Force Precision Wins
 <!-- section:boundary -->
-*The exact test that would prove soft force limits and live camera checks unnecessary.*
+*The exact physical experiment that would disprove soft short-horizon control.*
 
-- **What Changed:** Leading physical AI stacks replace long open-loop video rollouts with short-horizon motion generators anchored to live 3D sensors and local spring-like force limits.
-- **Direct Cause:** Short lookahead resets drift on every fresh camera frame, and local force limits absorb small millimeter bumps before they spike into collisions or jams.
-- **Why That Matters:** Robots survive cluttered, imperfect factories and warehouses instead of working only in staged lab demos.
-- **Physical Reality:** When a rigid actuator contacts a solid surface, force rises almost instantly with millimeter displacement; only local compliance and fast feedback loops keep contact forces below breaking thresholds.
-- **Where This Rule Stops:** Soft compliance alone cannot plan complex multi-room navigation or rare recovery sequences when sensors are blocked by dust, glare, or occlusion.
-- **What Would Prove This Wrong:** If an open-loop video predictor with rigid position control completed 1,000 varied real-world contact tasks with zero jams or force spikes without local force limits or live replanning, this limit would not bind.
+- **What Changed:** Modern robot controllers replace rigid long-horizon playback with fast short-horizon re-planning, live touch feedback, and soft force caps.
+- **Direct Cause:** Limiting contact stiffness keeps millimeter position errors from creating destructive force spikes, while frequent re-planning cuts accumulated drift before it grows.
+- **Why That Matters:** It directly overcomes delayed feedback in physical contact so robots can handle uneven real-world parts without jamming.
+- **Physical Reality:** When a metal peg enters a tight hole two millimeters off-center, a stiff actuator slams against the rim and stalls, whereas a force-capped wrist slides gently along the chamfer into place.
+- **Where This Rule Stops:** In high-speed precision machining — such as cutting steel to micron tolerances on a clamped workpiece — rigid high-force tracking beats soft yielding grips.
+- **What Would Prove This Wrong:** If a rigid high-force arm running a long open-loop video plan completed contact assembly under millimeter jitter with fewer jams than a force-capped short-horizon controller, this rule would be wrong.
 
-## 2026–2031: From Glossy Demos to Reliable Contact-Safe Work
+## 2026–2031: Tactile Skins and Live Force Shields Make Field Robots Insurable
 <!-- section:outlook -->
-*Touch sensing, rare-accident testing, and fast on-robot control loops separate real deployments from demos.*
+*Short-horizon motion policies paired with touch sensors and hard force shields replace brittle scripted automation.*
 
-- **What Changes First (2027–2028):** Fast multi-step motion generators paired with gentle force limits and live 3D depth cameras move into structured warehouse and factory cells.
-- **Next Bottleneck (2028–2030):** Handling rare physical edge cases — tangled cables, slippery parts, unexpected human reach-ins — and fusing touch with vision at low delay become the main barriers.
-- **What Stays Hard Through 2031:** Real-world contact data is slow and expensive to collect, and physical inertia still caps how fast heavy machines can stop safely.
-- **Everyday 2031 Picture:** Industrial robots run fast local safety and touch loops on the machine while higher-level planners update goals cleanly every few steps.
+- **What Changes First (2027–2028):** Warehouse picking, bin sorting, and light factory assembly adopt fast short-horizon policies backed by simple force limits and live camera resets.
+- **Next Bottleneck (2028–2030):** Affordable, durable touch skins that survive millions of rough grips — and real-world recovery data from dropped or tangled parts — become the scarce resource.
+- **What Stays Hard Through 2031:** Unstructured homes and outdoor repair sites with unpredictable lighting, liquids, and fragile items remain far harder than controlled industrial cells.
+- **Everyday 2031 Picture:** Industrial robots handle mixed, shifting parts alongside humans because hard force shields and instant touch feedback make every contact predictable and insurable.
 
-## Who Pays: Factories, Warehouses, and Field Operators Buying Uptime
+## Who Pays: Warehouses and Factories Buying Safe Uptime Over Lab Agility
 <!-- section:commercial -->
-*Customers pay for steady uptime and zero broken parts, not impressive demo videos.*
+*Industrial buyers pay for collision-free throughput, fast recovery, and insurable safety envelopes.*
 
-- **Who Buys:** Logistics operators, electronics and automotive manufacturers, medical device labs, and field-service robotics teams.
-- **Winning Product Categories:** Contact-safe manipulation stacks, touch-plus-vision sensor kits, rare-accident physical test rigs, and low-delay on-robot control modules.
-- **Lasting Advantage vs. Easy-to-Copy Tools:** Glossy video demos are easy to copy; private records of real physical contact failures, custom sensor loops, and hardware-safety patents compound every month.
-- **How Buyers Measure Value:** Measured in uninterrupted operating hours, zero damaged parts, fast recovery from bumps, and safe operation alongside human workers.
+- **Who Buys:** Logistics warehouses, automotive and electronics manufacturers, food packers, and commercial cleaning operators facing chronic labor shortages.
+- **Winning Product Categories:** Force-capped robot controllers, durable touch-sensing grippers, live 3D scene-tracking modules, and safety-certified collision shields.
+- **Lasting Advantage vs. Commodity:** Impressive lab demo videos are easy to film; millions of hours of real contact-recovery logs and safety certifications are hard to copy.
+- **How Buyers Measure Value:** Tasks completed per hour without human rescue, zero damaged parts or injuries, and simple setup when products change.
 
 *Draft under human review.*

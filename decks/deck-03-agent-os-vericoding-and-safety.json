@@ -107,7 +107,7 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
     },
     {
       "number": 6,
@@ -222,13 +222,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+      "sha256": "aa63bd79e146e8009bb3c7ee9f976d06a9eebffdfbbc1072d1c5fb2e520f211e",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/ai-native-software-factories-and-vericoding.json",
       "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-      "sha256": "bcbfbef6d980b5a9ab5b5a2920b894fc2f5d06484b5e16f5646e12940e561cc1",
+      "sha256": "4e820b80c460d2df1e0bd873697f8024101afa8e703233d063310c51cb09f1b8",
       "inspection_scope": "complete_source_read"
     }
   ],

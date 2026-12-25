@@ -107,7 +107,7 @@
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than standard attention-based AI models. So teams trade scarce data against chip speed."
+      "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than plain transformers, the common AI model design. So teams trade scarce data against chip speed."
     },
     {
       "number": 6,
@@ -221,13 +221,18 @@
   ],
   "sources": [
     {
+      "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
+      "sha256": "b6b71252d4b5c283c3838aea59c22330200b6cde2e9e857d1b5a9ae6596921cd",
+      "inspection_scope": "complete_source_read"
+    },
+    {
       "path": "mml/geometry-invariants-and-scientific-discovery.json",
       "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
       "inspection_scope": "complete_source_read"
     },
     {
       "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-      "sha256": "be81e7f2f121bb765780ca2d30dc2e874091644b87cc4d45871942537f3666ff",
+      "sha256": "e703afa2afaae0108db3fdfafc7b80562b46c4a1a7cc58950c10b2f3c78f2b70",
       "inspection_scope": "complete_source_read"
     }
   ],

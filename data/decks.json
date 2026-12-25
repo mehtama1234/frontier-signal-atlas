@@ -323,6 +323,11 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "5a16562d4b2c02340064d40cdcad9a55d0750d6865dac4c1ca3bc879ec0672f4",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -568,13 +573,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
+          "sha256": "e011e104d755ebff6803c23f0b8fc1d5e93add09822a3ea90ec5a6a74faabfe3",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/verifiable-reasoning-and-data-flywheels.json",
           "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "b5228c9f14adee71e390632342720b2732b859de5be820e45f869f821d68e06b",
+          "sha256": "7c66c65fd8a0c9c89e4e0b8ac87e8bd44c4824644062149b3f2adc25cd9053ce",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -683,7 +693,7 @@
             "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
             "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
             "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
-            "Kernel Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
+            "Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move."
           ],
           "visual": {
             "kind": "three_lens",
@@ -806,13 +816,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
+          "sha256": "e89f0ff1a86c763b96f88e6ae4709666397144b4aea2101e52449f864f5b3598",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
           "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "097f3a306b34bb63a01b1f907495c7acba1f9ca35a3eb8cf072c29e44f0442ef",
+          "sha256": "a5de7699904cafe72647c19276aa7fe9e9448378e7e6bfa2fbb84d385c718597",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -927,7 +942,7 @@
             "key": "ai-native-software-factories-and-vericoding"
           },
           "timing_min": 3.0,
-          "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+          "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
         },
         {
           "number": 6,
@@ -1042,13 +1057,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+          "sha256": "aa63bd79e146e8009bb3c7ee9f976d06a9eebffdfbbc1072d1c5fb2e520f211e",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/ai-native-software-factories-and-vericoding.json",
           "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "bcbfbef6d980b5a9ab5b5a2920b894fc2f5d06484b5e16f5646e12940e561cc1",
+          "sha256": "4e820b80c460d2df1e0bd873697f8024101afa8e703233d063310c51cb09f1b8",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1282,13 +1302,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
+          "sha256": "ef7de30ceaebb0d81477eb2fdf961667ee201327f2c9c636b46bb6014fb3a431",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/world-models-and-embodied-physical-control.json",
           "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "9da6c715d5c92c28207f7f652875aa3cc817b7f461d3d64dbc341a3a7ab9c23b",
+          "sha256": "f7e364db25e5a3d7278bbd1b0dff3fde15d96b847c20c28901c9d218c931f143",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1517,13 +1542,18 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
+          "sha256": "b6b71252d4b5c283c3838aea59c22330200b6cde2e9e857d1b5a9ae6596921cd",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/geometry-invariants-and-scientific-discovery.json",
           "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "be81e7f2f121bb765780ca2d30dc2e874091644b87cc4d45871942537f3666ff",
+          "sha256": "e703afa2afaae0108db3fdfafc7b80562b46c4a1a7cc58950c10b2f3c78f2b70",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1766,6 +1796,11 @@
       ],
       "sources": [
         {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "5a16562d4b2c02340064d40cdcad9a55d0750d6865dac4c1ca3bc879ec0672f4",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -1874,7 +1909,7 @@
             "key": "crunchbase-2026"
           },
           "timing_min": 2.5,
-          "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat thin chat apps and funding teams that solve real hardware, power, and safety limits."
+          "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits."
         },
         {
           "number": 5,
@@ -2095,6 +2130,11 @@
         }
       ],
       "sources": [
+        {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "5a16562d4b2c02340064d40cdcad9a55d0750d6865dac4c1ca3bc879ec0672f4",
+          "inspection_scope": "complete_source_read"
+        },
         {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",

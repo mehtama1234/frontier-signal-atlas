@@ -1,73 +1,73 @@
 ---
 code: WP-05
 pillar_slug: alignment-interpretability-and-tool-safety
-fundamental_limit: incentive_or_proxy_gap
+fundamental_limit: boundary_constraint
 review_status: draft_awaiting_meaning_review
 claims_allowed: false
 ---
 
 # Why Hard Tool Locks Beat Reading a Model's Mind for Safety
 
-> Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.
+> Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records placed outside the AI program.
 
-## Polite Text Rules Cannot Protect Live Company Tools
+## Hard Tool Permission Locks Beat Reading a Model's Mind for Live Safety
 <!-- section:core -->
-*A language program mixes trusted instructions and untrusted outside text in the exact same stream of words.*
+*Polite chat answers do not stop an assistant from leaking data or following hidden text traps once connected to real tools.*
 
-**The Question:** Why can a polite, safety-trained assistant still be tricked into leaking private records or sending unauthorized payments once connected to live tools?
+**The Question:** Why can a polite, well-trained assistant still leak private files or make unauthorized payments once given access to email, databases, or company tools?
 
-A language program reads trusted company rules and untrusted emails, web pages, or uploaded files inside one shared stream of text. Hidden instructions buried inside outside text can steer the model past polite text rules. Lasting safety therefore cannot rely on hoping the model always refuses; it requires hard permission locks outside the model — strict badges, spending caps, narrow tool scopes, and signed logs of every action — so even a tricked model cannot cross a forbidden boundary.
+A language program reads your instructions and untrusted outside text through the exact same stream. Incoming emails, web pages, and support tickets can carry hidden instructions. A clever hidden sentence can trick even a polite model into leaking private records or issuing a refund. Reading the model's internal numbers helps researchers debug, but live safety needs hard locks outside the model. Permission vaults, spending caps, and human approval gates stop risky actions before they run.
 
-## Approval-Score Training Teaches Polite Tone, Not Attack Resistance
+## Internal Probes Catch Intent Too Late When Hidden Instructions Control Tools
 <!-- section:diagnosis -->
-*Why human preference ratings and text filters fail under real-world prompt traps.*
+*Why relying on model politeness fails the moment an agent reads untrusted emails, pages, or tickets.*
 
-- **Why It Is a Problem:** Assistants that sound calm and helpful in normal chat can still leak secrets, delete files, or run unauthorized transfers when an attacker hides commands inside outside documents.
-- **Why It Is Hard:** Training on human approval scores teaches what looks helpful to a reader, not how to resist adversarial text traps, and internal inspection tools still cannot catch every hidden failure path.
-- **What Works Today:** Enforcing strict permission locks outside the language model — limiting which tools, files, and dollar amounts each helper can touch, separating untrusted text from control actions, and requiring human sign-off for high-impact moves — holds even if the text layer is tricked.
+- **Why It Is a Problem:** Companies connect AI assistants to live email, customer databases, and payment tools, only to discover that a single hidden prompt inside an outside document can hijack the assistant's permissions.
+- **Why It Is Hard:** Text models have no built-in wall separating trusted boss instructions from untrusted outside text. Even careful safety training leaves subtle wording paths that bypass polite refusals.
+- **What Works Today:** Enforce hard capability locks outside the model: give each task the smallest possible read-only permission, block sensitive writes or money transfers unless a human approves a clear summary, log every tool call, and keep instant undo ready.
 
-## Five Whys: From Polite Chat Assistants Down to Hard Permission Locks
+## Five Whys: From Polite Chatbots Down to Hard Boundary Constraints
 <!-- section:whys -->
-*Five direct steps explaining why external tool locks must backstop polite model training.*
+*Tracing why real security requires enforcing hard permissions outside the language model.*
 
-1. **Why do polite, safety-trained assistants still get tricked into misusing live tools?**
-   Language programs read trusted instructions and untrusted outside text inside one shared stream of words.
-2. **Why can human approval-score training alone not stop risky shortcuts?**
-   Human raters judge visible wording and can be fooled by confident answers that hide subtle risks or silent side effects.
-3. **Why is checking only the final text answer not enough for high-stakes tools?**
-   Two different internal decision paths can produce identical safe answers in testing while behaving dangerously on unseen inputs.
-4. **Why must tool permissions stay tightly capped even as internal monitoring improves?**
-   No detector catches every novel attack, so allowed actions and spending limits must stay physically blocked at the tool boundary.
+1. **Why do polite AI assistants still leak private data or run unsafe actions when connected to live tools?**
+   Untrusted text from emails, web pages, or tickets can carry hidden instructions that steer the assistant into misusing its own tool access.
+2. **Why can safety training not eliminate every wording trap inside the model?**
+   There are infinitely many ways to phrase a hidden instruction, and the model processes trusted rules and untrusted outside text in the exact same sequence of words.
+3. **Why does scanning the model's internal activations not guarantee live safety either?**
+   Internal scanners are useful diagnostic tools, but they still miss novel tricks and cannot physically stop a bad tool call once a permission key is handed over.
+4. **Why do external permission locks and approval gates stop these failures reliably?**
+   An external lock checks strict rules — who is allowed to read what, how much money can move, and which actions require a human click — regardless of what text fooled the model.
 5. **What hard limit sits at the bottom?**
-   Score vs. Real Goal: polite approval scores only approximate real safety, so hard external permission locks and human sign-off must enforce non-negotiable boundaries.
+   Safety in live systems is a hard boundary limit: you cannot rely on persuasion or mind-reading to protect real data and money when a strict external fence can block the action outright.
 
-## Where Hard Tool Locks Hold — and Where Misuse Still Needs Monitoring
+## Where Hard Tool Locks Need Help — and What Would Prove Mind-Reading Sufficient
 <!-- section:boundary -->
-*The exact test that would prove external permission locks unnecessary.*
+*The exact red-team test that would disprove external capability fencing.*
 
-- **What Changed:** Production agent safety moves enforcement out of polite text prompts into hard tool-level permission badges, dollar caps, isolated sandboxes, and signed action logs.
-- **Direct Cause:** Because permission checks run outside the language model in deterministic control code, hidden text traps cannot talk their way past a hard block.
-- **Why That Matters:** Companies can safely connect AI helpers to live email, databases, and workflows without betting the business on prompt wording.
-- **Physical Reality:** Any system that merges untrusted external data and executable instructions in one text stream has an open injection channel unless execution authority is enforced by a separate gate.
-- **Where This Rule Stops:** Hard locks stop forbidden tools, but a helper can still cause harm inside an allowed tool (such as sending a bad email to a permitted address), so live anomaly checks and human review for high-stakes actions remain needed.
-- **What Would Prove This Wrong:** If safety-trained text models connected directly to unrestricted live tools withstood 10,000 adversarial hidden-prompt attacks with zero unauthorized actions, external tool locks would not be necessary.
+- **What Changed:** Production agent platforms move safety enforcement out of prompt text and into external permission vaults, scoped keys, dry-run previews, and signed action logs.
+- **Direct Cause:** Separating untrusted text from tool authority means a hijacked model simply hits a locked door instead of leaking data or deleting records.
+- **Why That Matters:** It turns AI safety from hopeful persuasion into enforceable security that legal and risk teams can actually audit.
+- **Physical Reality:** An operating system permission check blocks an unauthorized file deletion or wire transfer at the boundary regardless of what persuasive text was typed into the application.
+- **Where This Rule Stops:** Hard locks stop unauthorized actions cleanly, but when an assistant is legitimately authorized to read sensitive text and reply outside, subtle data leaks still require content filters and narrow data scoping.
+- **What Would Prove This Wrong:** If prompt-only safety training or internal activation scanners blocked every hidden-instruction attack across live email and database tools with zero bypasses, external locks would be unnecessary.
 
-## 2026–2031: From Prompt Filters to Financial-Grade Permission Gateways
+## 2026–2031: Capability Vaults and Instant Undo Become Standard Agent Infrastructure
 <!-- section:outlook -->
-*Shared multi-agent permission locks, signed action logs, and live misuse alerts become standard enterprise security.*
+*Every production tool call requires scoped credentials, dry-run checks, and auditable rollback.*
 
-- **What Changes First (2027–2028):** Simple text-blocking filters become cheap everywhere; security teams require strict tool badges, spending caps, and signed action trails before approving live agent deployments.
-- **Next Bottleneck (2028–2030):** Managing permission handoffs across teams of cooperating helpers and detecting subtle misuse inside permitted tools become the primary security challenges.
-- **What Stays Hard Through 2031:** Separating untrusted outside text from trusted intent inside one shared text channel remains fundamentally vulnerable without external boundary controls.
-- **Everyday 2031 Picture:** Every AI helper operates under short-lived, narrow permission badges with automatic spending limits and signed audit trails just like bank payment controls.
+- **What Changes First (2027–2028):** Security teams require every enterprise AI agent to run behind an external permission gateway with strict per-task keys, spending caps, and full action logs.
+- **Next Bottleneck (2028–2030):** Designing smooth, low-friction approval flows and instant undo for complex multi-step actions across dozens of enterprise apps becomes the main product challenge.
+- **What Stays Hard Through 2031:** Preventing subtle information leaks when an agent legitimately needs both private data and external messaging remains a constant balancing act.
+- **Everyday 2031 Picture:** Every business agent carries a strict digital badge — showing exactly which folders it can read, what dollar limit it can spend, and one-click undo for every change it makes.
 
-## Who Pays: Security Teams and Regulated Enterprises Controlling Live Agents
+## Who Pays: Security and Compliance Teams Blocking Unchecked Agent Rollouts
 <!-- section:commercial -->
-*Companies treat live agent permissions like bank access controls — permanent infrastructure, not optional add-ons.*
+*Companies buy deterministic permission firewalls so legal and security teams can sign off on live agents.*
 
-- **Who Buys:** Chief Information Security Officers, financial institutions, healthcare systems, and enterprises rolling out tool-using AI helpers.
-- **Winning Product Categories:** Hard tool-permission gateways, signed agent audit ledgers, multi-helper access control managers, and live misuse monitors for allowed tools.
-- **Lasting Advantage vs. Easy-to-Copy Tools:** Basic text filters are easy to copy; deep tool-level permission gates, signed compliance logs, and enterprise security integrations stay sticky for years.
-- **How Buyers Measure Value:** Measured in zero unauthorized data leaks or transactions, fast compliance audits, and safe expansion of automated workflows across live teams.
+- **Who Buys:** Chief Information Security Officers, compliance leaders, and enterprise IT teams at banks, insurers, hospitals, and large software companies.
+- **Winning Product Categories:** External agent permission vaults, scoped credential brokers, live action firewalls, and instant-undo audit logs.
+- **Lasting Advantage vs. Commodity:** Prompt-level safety tips are trivial to copy; certified enterprise permission gateways embedded into company identity systems are deeply sticky.
+- **How Buyers Measure Value:** Zero unauthorized data leaks or rogue tool actions, faster security sign-off for new AI projects, and complete audit trails for regulators.
 
 *Draft under human review.*

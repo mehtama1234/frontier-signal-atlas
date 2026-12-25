@@ -84,7 +84,7 @@
         "key": "crunchbase-2026"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat thin chat apps and funding teams that solve real hardware, power, and safety limits."
+      "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits."
     },
     {
       "number": 5,
@@ -305,6 +305,11 @@
     }
   ],
   "sources": [
+    {
+      "path": "content/canonical/00-master-six-walls.md",
+      "sha256": "5a16562d4b2c02340064d40cdcad9a55d0750d6865dac4c1ca3bc879ec0672f4",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "data/taxonomy.json",
       "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
