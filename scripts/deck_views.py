@@ -653,16 +653,16 @@ def build_index(decks: list[dict[str, Any]], earlier: list[dict[str, Any]], topi
         for t in topics
     )
     body = f"""<section class="dv-sec" aria-labelledby="start-h">
-  <h2 id="start-h">Start here</h2>
+  <h2 id="start-h">Why Impressive Demos Stall in Real Production Work</h2>
   <ul class="dv-cards dv-cards--one">{''.join(card(d) for d in keynote)}</ul>
 </section>
 <section class="dv-sec" id="tracks" aria-labelledby="tracks-h">
-  <h2 id="tracks-h">Field Deep Dives</h2>
-  <p class="dv-sec__lede">Each presentation focuses on one area, follows the core problem down to the limit underneath, and shows what works today.</p>
+  <h2 id="tracks-h">Where Chips, Code, Robots, and Science Actually Break</h2>
+  <p class="dv-sec__lede">Each presentation isolates one surprising physical or logical wall, shows why naive scaling misses it, and explains what actually works today.</p>
   <ul class="dv-cards">{''.join(card(d) for d in tracks)}</ul>
 </section>
 <section class="dv-sec" aria-labelledby="inv-h">
-  <h2 id="inv-h">For investors and buyers</h2>
+  <h2 id="inv-h">Why Profits Move From Base Models to Verification and Safety</h2>
   <p class="dv-sec__lede">What the project has built, what it plans, and what it does not claim. Plans and forecasts are labelled as such.</p>
   <ul class="dv-cards">{''.join(card(d) for d in investor)}{earlier_items}</ul>
 </section>

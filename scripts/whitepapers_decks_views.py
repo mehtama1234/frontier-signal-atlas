@@ -67,9 +67,9 @@ def build_whitepapers_index(
     labs: list[dict[str, Any]],
     shell_fn: Callable[..., str],
 ) -> str:
-    hero = """<p class="eyebrow">Field Guides</p>
-<h1>Whitepapers</h1>
-<p class="lede">Why modern AI, chips, robotics, software, and science hit real physical and human limits, what works today, and where each field is headed over the next five years.</p>"""
+    hero = """<p class="eyebrow">Deep Field Guides</p>
+<h1>Six Hard Limits That Explain Why Modern AI Breaks — and What Actually Fixes Them</h1>
+<p class="lede">Why fast chips sit idle, why extra thinking time backfires under loose judges, why polite assistants still leak data, and where real value moves over the next five years.</p>"""
 
     cards = []
     for wp in whitepapers:
@@ -309,9 +309,9 @@ def build_prototypes_page(
     shell_fn: Callable[..., str],
 ) -> str:
     protos = proto_data.get("prototypes", [])
-    hero = """<p class="eyebrow">Runnable Demos</p>
-<h1>Live Reference Prototypes</h1>
-<p class="lede">Small, self-contained Python programs you can run on a normal laptop to test real failure walls — memory slowdowns, tool permission locks, and robot safety limits.</p>"""
+    hero = """<p class="eyebrow">Interactive Proof</p>
+<h1>See Each Failure Happen Yourself on Any Laptop</h1>
+<p class="lede">Small, standalone Python programs that reproduce the exact bottlenecks — memory wire slowdowns, bypassed prompt defenses, contact robot jams, and false statistical alarms — right in front of you.</p>"""
 
     ns_to_pillar = {
         "atlas-os": "information-convexity-causality-and-quorum-ops",
