@@ -3,8 +3,8 @@
   "code": "DECK-06",
   "slug": "deck-06-investor-and-enterprise-commercial-strategy",
   "north_star_id": "atlas-os",
-  "title": "Frontier Signal Atlas: Plan for Investors and Company Buyers",
-  "subtitle": "A three-to-five-year outlook, where lasting value may form, and the product that exists today.",
+  "title": "Where Enterprise Value Forms as Base AI Commoditizes",
+  "subtitle": "Five-year market shift, durable moats, and the verification platform built today.",
   "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
   "duration_min": 25,
   "slide_count": 12,
@@ -15,14 +15,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Investor and company strategy · DECK-06",
-      "title": "Frontier Signal Atlas: Checked Research for AI in Production",
-      "subtitle": "Research and working tests turned into a decision tool.",
+      "kicker": "Investor & Enterprise Strategy",
+      "title": "Where Enterprise Value Forms as Base AI Commoditizes",
+      "subtitle": "Checked research and runnable verification turned into a production decision tool.",
       "bullets": [
-        "20 topics (Measured), 94 trends with pinned sources (Measured) and 9 plain-language whitepapers (Measured).",
-        "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-        "Plain words, with each technical term explained. Each piece of evidence points to a source file and its SHA-256 hash, a code that changes whenever the file changes.",
-        "This deck is a draft: `review_status = draft_awaiting_meaning_review` and `claims_allowed = false`."
+        "As base models commoditize, lasting margin moves to verification, safety, and lower serving cost.",
+        "Every analysis links directly to source files, causal chains, and runnable laptop tests.",
+        "Free research whitepapers and slide decks pull in practitioners; enterprises pay for private review.",
+        "Every section separates what exists today from what is planned over the next five years."
       ],
       "visual": {
         "kind": "limit_bars",
@@ -202,8 +202,8 @@
     {
       "number": 11,
       "layout": "does_not_show",
-      "kicker": "Honest limits and stop tests",
-      "title": "What This Deck Does Not Claim",
+      "kicker": "Honest Boundaries",
+      "title": "What This Strategy Does Not Claim — and What Would Disprove It",
       "subtitle": "We state the limits up front and invent no market forecasts.",
       "bullets": [
         "No made-up projections of yearly recurring revenue, no customer logos and no cluster benchmarks that were never measured.",
@@ -220,9 +220,9 @@
     {
       "number": 12,
       "layout": "qa",
-      "kicker": "Partner, pilot or invest",
-      "title": "Next Steps and Pilot Invitation",
-      "subtitle": "Open the studio, download a whitepaper or deck, or ask for a private pilot.",
+      "kicker": "Partner or Pilot",
+      "title": "Run the Verification Suite or Start a Private Enterprise Pilot",
+      "subtitle": "Explore a whitepaper or deck, or request a private pilot.",
       "bullets": [
         "Open the 9 whitepapers at `/whitepapers` and the 7 slide decks at `/decks` (Measured).",
         "Run every lab on your own laptop with `python3 labs/run_all_labs.py`.",

@@ -1,19 +1,19 @@
-# Frontier Signal Atlas: Product Pitch for Investors and Companies
+# Reliable AI Infrastructure: Market Shift, Product & Commercial Plan
 
-> An earlier pitch: the problem, working proof, a possible market shift over three to five years, the business model and the request.
+> Why AI spending stalls between demo and production — and where durable margin moves.
 >
 > This is an earlier version of the investor deck. It is for investors, company leaders and community members who want the short case. You will see the problem, what already works, the planned business model and what we ask for.
 
 ---
-## 1. Frontier Signal Atlas: A First-Principles Layer for Reliable AI
-*Product pitch · DECK-06*
+## 1. Reliable AI Infrastructure: Market Shift, Product & Commercial Plan
+*Investor Pitch*
 
-**Trends, courses and working checks turned into a review platform for companies.**
+**Turning pinned research and repeatable checks into enterprise reliability.**
 
-- Plain-English research plus working check software for teams that run AI in production. First principles means reasoning from basic causes up.
-- 94 trends with pinned evidence (Measured) and 9 whitepapers (Measured). 7 Python prototypes (Measured), all passing (Simulated). 6 courses (Measured, counted on 2026-12-24).
-- Every claim points to a local source file by its SHA-256 hash, a code that changes when the file changes. Every claim waits for human Meaning Review.
-- A free community edition brings people in. Paid company workspaces and programming interfaces would earn revenue (Planning estimate).
+- Enterprise AI pilots stall between smooth demos and reliable production operations.
+- Bigger models do not fix memory waits, loose scorecards, or unsafe tool permissions.
+- One unified platform turns pinned research and runnable checks into production decisions.
+- Clear separation between working tools shipped today and five-year commercial milestones.
 
 > **Speaker Notes:** Open with the product category in one sentence. Companies have AI demos. What they lack is an honest, checkable layer that stops silent errors, wasted memory time and unsafe tool actions.
 
@@ -149,10 +149,10 @@
 > **Speaker Notes:** Keep the plan tied to concrete engineering and customer milestones. Every date on this slide is a plan, not a result.
 
 ---
-## 12. Limits Today and How to Partner
-*Honest limits and partnership request*
+## 12. Open Verification Today and Private Enterprise Pilots
+*Honest Boundaries & Next Steps*
 
-**Every draft stays at `claims_allowed = false` until a person reviews it.**
+**Every draft stays open for human review until verified directly.**
 
 - Honest limit: the current prototypes check core cause-and-effect mechanisms on an ordinary processor. They are not full-cluster benchmarks.
 - As a design customer: run our 5 check engines against your real AI system (Measured).

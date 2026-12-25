@@ -17,29 +17,31 @@
 <h1>Why Moving Data Costs More Time Than Doing the Math on Modern Chips</h1>
 <p class="lede">Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive.</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#a64b2a;color:#fffdf9;border-color:#d6987a;font-weight:700;" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="btn" style="background:transparent;color:#faf6f0;border:1px solid rgba(250,246,240,0.45);" onclick="window.print()">Print Page</button>
+  <a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#c97c5e;font-weight:700;" href="../pdf/whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:transparent;color:#261b15;border:1px solid #c9b8a3;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div></div></section>
-  <main class="wrap"><h2>1. The Core Idea</h2>
+  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Moving Stored Weights Over Wires Takes Longer Than Multiplying Them</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Modern chips sit idle waiting for memory transfers every time they write one word at a time.</p>
 <div class="panel">
   <p style="margin-top:0;"><strong>The Question:</strong> Why do fast computer chips spend most of their time waiting when writing one word at a time?</p>
   <p style="margin-bottom:0;">Doing math inside a chip is fast, while hauling stored numbers over wires from main memory is slow. When a chip writes one word at a time, it spends almost every beat waiting on that memory trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.</p>
 </div>
 
-<h2>2. How It Works</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Why Fast Chips Stall on Memory Wires During Live Generation</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">How shrinking stored numbers and grouping live user requests cut wire trips per word.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Split Prompt Reader / Word Writer + 4-Bit Memory Highway" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
     <radialGradient id="isoGlow-6d838ae5" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
+      <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#6b5444" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-6d838ae5)" />
-  <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; MOVEMENT WALL</text>
+  <rect x="16" y="12" width="218" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="125.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">PILLAR · WAITING &amp; DATA MOVEMENT</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
   <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Split Prompt Reader / Word Writer + 4-Bit Memory Highway</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
@@ -59,13 +61,13 @@
   <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <polygon points="254.3,183.7 280.0,198.5 248.6,216.7 222.8,201.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="222.8,197.7 248.6,212.6 248.6,196.1 222.8,181.2" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="280.0,194.4 248.6,212.6 248.6,196.1 280.0,177.9" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="254.3,163.1 280.0,177.9 248.6,196.1 222.8,181.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="222.8,197.7 248.6,212.6 248.6,196.1 222.8,181.2" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="280.0,194.4 248.6,212.6 248.6,196.1 280.0,177.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="254.3,163.1 280.0,177.9 248.6,196.1 222.8,181.2" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="217.1,205.1 242.8,220.0 211.4,238.1 185.7,223.3" fill="rgba(44,34,30,0.14)" />
-  <polygon points="185.7,219.2 211.4,234.0 211.4,177.9 185.7,163.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="242.8,215.8 211.4,234.0 211.4,177.9 242.8,159.8" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="217.1,144.9 242.8,159.8 211.4,177.9 185.7,163.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="185.7,219.2 211.4,234.0 211.4,177.9 185.7,163.1" fill="#846c59" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="242.8,215.8 211.4,234.0 211.4,177.9 242.8,159.8" fill="#523e31" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="217.1,144.9 242.8,159.8 211.4,177.9 185.7,163.1" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="277.1,210.1 317.2,233.2 309.3,237.7 269.3,214.6" fill="rgba(44,34,30,0.14)" />
   <polygon points="269.3,198.9 309.3,222.0 309.3,216.3 269.3,193.2" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="317.2,217.5 309.3,222.0 309.3,216.3 317.2,211.7" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
@@ -79,40 +81,40 @@
   <polygon points="280.0,238.9 272.1,243.5 272.1,237.7 280.0,233.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="240.0,210.1 280.0,233.2 272.1,237.7 232.1,214.6" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="328.6,233.2 345.7,243.1 324.3,255.4 307.1,245.6" fill="rgba(44,34,30,0.14)" />
-  <polygon points="307.1,241.4 324.3,251.3 324.3,221.6 307.1,211.7" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="345.7,238.9 324.3,251.3 324.3,221.6 345.7,209.2" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="328.6,199.4 345.7,209.2 324.3,221.6 307.1,211.7" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="307.1,241.4 324.3,251.3 324.3,221.6 307.1,211.7" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="345.7,238.9 324.3,251.3 324.3,221.6 345.7,209.2" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,199.4 345.7,209.2 324.3,221.6 307.1,211.7" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="350.0,245.6 367.2,255.4 345.7,267.8 328.6,257.9" fill="rgba(44,34,30,0.14)" />
-  <polygon points="328.6,253.8 345.7,263.7 345.7,234.0 328.6,224.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="367.2,251.3 345.7,263.7 345.7,234.0 367.2,221.6" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="350.0,211.7 367.2,221.6 345.7,234.0 328.6,224.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="328.6,253.8 345.7,263.7 345.7,234.0 328.6,224.1" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="367.2,251.3 345.7,263.7 345.7,234.0 367.2,221.6" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="350.0,211.7 367.2,221.6 345.7,234.0 328.6,224.1" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="300.0,249.7 317.2,259.6 295.7,271.9 278.6,262.1" fill="rgba(44,34,30,0.14)" />
-  <polygon points="278.6,257.9 295.7,267.8 295.7,238.1 278.6,228.2" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="317.2,255.4 295.7,267.8 295.7,238.1 317.2,225.8" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="300.0,215.9 317.2,225.8 295.7,238.1 278.6,228.2" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.6,257.9 295.7,267.8 295.7,238.1 278.6,228.2" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="317.2,255.4 295.7,267.8 295.7,238.1 317.2,225.8" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="300.0,215.9 317.2,225.8 295.7,238.1 278.6,228.2" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="321.4,262.1 338.6,271.9 317.2,284.3 300.0,274.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="300.0,270.3 317.2,280.2 317.2,250.5 300.0,240.6" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="338.6,267.8 317.2,280.2 317.2,250.5 338.6,238.1" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="321.4,228.2 338.6,238.1 317.2,250.5 300.0,240.6" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="300.0,270.3 317.2,280.2 317.2,250.5 300.0,240.6" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="338.6,267.8 317.2,280.2 317.2,250.5 338.6,238.1" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="321.4,228.2 338.6,238.1 317.2,250.5 300.0,240.6" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="264.3" y1="183.7" x2="318.6" y2="215.0" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="318.6" cy="215.0" r="3.4" fill="#8a5a00" />
   <line x1="245.7" y1="194.4" x2="300.0" y2="225.8" stroke="#8a5a00" stroke-width="2.3" stroke-linecap="round" /><circle cx="300.0" cy="225.8" r="3.4" fill="#8a5a00" />
-  <line x1="227.1" y1="205.1" x2="288.6" y2="232.3" stroke="#1f5f5b" stroke-width="2.3" stroke-linecap="round" /><circle cx="288.6" cy="232.3" r="3.4" fill="#1f5f5b" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Reads full question once</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Groups users together</text>
+  <line x1="227.1" y1="205.1" x2="288.6" y2="232.3" stroke="#5a4537" stroke-width="2.3" stroke-linecap="round" /><circle cx="288.6" cy="232.3" r="3.4" fill="#5a4537" />
+  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Prompt Reader Deck</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Reads full question once</text>
+  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4-Bit Memory Highway</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">4x fewer bytes moved</text>
+  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Batched Word Writers</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Groups users together</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
   <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Compact 4-bit numbers and shared prompt memory cut bytes moved per word.</text>
 </svg></div>
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fffdf9 0%,#faf6f0 55%,#f2e8da 100%);border:1px solid #d5c7b4;">
   <defs>
     <radialGradient id="isoGlow-bc1dbc29" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#1f5f5b" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#1f5f5b" stop-opacity="0" />
+      <stop offset="0%" stop-color="#6b5444" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#6b5444" stop-opacity="0" />
     </radialGradient>
   </defs>
   <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-bc1dbc29)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#1f5f5b" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
+  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#6b5444" stroke-opacity="0.65" stroke-width="0.9" />
+  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#6b5444" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">FUNDAMENTAL LIMIT 2</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="ui-monospace,SFMono-Regular,monospace">2.5D DIAGRAM</text>
   <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="Georgia,serif">Waiting &amp; Movement Wall — Memory Bandwidth Dominates Math</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
@@ -132,45 +134,47 @@
   <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
   <polygon points="250.6,188.7 278.5,204.8 231.4,232.0 203.4,215.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="203.4,211.6 231.4,227.8 231.4,159.8 203.4,143.6" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.5,200.6 231.4,227.8 231.4,159.8 278.5,132.6" fill="#15423f" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.6,116.4 278.5,132.6 231.4,159.8 203.4,143.6" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="212.3,143.6 231.4,154.7 231.4,146.2 212.3,135.1" fill="#2d7a74" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="269.7,132.6 231.4,154.7 231.4,146.2 269.7,124.1" fill="#1f5f5b" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.6,113.0 269.7,124.1 231.4,146.2 212.3,135.1" fill="#68a8a1" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="203.4,211.6 231.4,227.8 231.4,159.8 203.4,143.6" fill="#846c59" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="278.5,200.6 231.4,227.8 231.4,159.8 278.5,132.6" fill="#523e31" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,116.4 278.5,132.6 231.4,159.8 203.4,143.6" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="212.3,143.6 231.4,154.7 231.4,146.2 212.3,135.1" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="269.7,132.6 231.4,154.7 231.4,146.2 269.7,124.1" fill="#846c59" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="250.6,113.0 269.7,124.1 231.4,146.2 212.3,135.1" fill="#b49a84" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="265.3,219.2 309.4,244.8 296.2,252.4 252.0,226.9" fill="rgba(44,34,30,0.14)" />
   <polygon points="252.0,209.1 296.2,234.6 296.2,228.6 252.0,203.1" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="309.4,226.9 296.2,234.6 296.2,228.6 309.4,220.9" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="265.3,195.4 309.4,220.9 296.2,228.6 252.0,203.1" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <line x1="253.5" y1="192.9" x2="305.0" y2="222.6" stroke="#8a5a00" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="305.0" cy="222.6" r="3.4" fill="#8a5a00" />
   <polygon points="331.5,235.4 347.7,244.8 331.5,254.1 315.3,244.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="315.3,240.5 331.5,249.8 331.5,227.8 315.3,218.4" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="347.7,240.5 331.5,249.8 331.5,227.8 347.7,218.4" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="331.5,209.1 347.7,218.4 331.5,227.8 315.3,218.4" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="315.3,240.5 331.5,249.8 331.5,227.8 315.3,218.4" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="347.7,240.5 331.5,249.8 331.5,227.8 347.7,218.4" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="331.5,209.1 347.7,218.4 331.5,227.8 315.3,218.4" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="309.4,248.2 325.6,257.5 309.4,266.9 293.3,257.5" fill="rgba(44,34,30,0.14)" />
-  <polygon points="293.3,253.2 309.4,262.6 309.4,240.5 293.3,231.2" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="325.6,253.2 309.4,262.6 309.4,240.5 325.6,231.2" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="309.4,221.8 325.6,231.2 309.4,240.5 293.3,231.2" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="293.3,253.2 309.4,262.6 309.4,240.5 293.3,231.2" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="325.6,253.2 309.4,262.6 309.4,240.5 325.6,231.2" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="309.4,221.8 325.6,231.2 309.4,240.5 293.3,231.2" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,260.9 303.6,270.2 287.4,279.6 271.2,270.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#345270" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#22384e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#4c7296" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f5b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
   <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
-  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#2b4d6e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
   <text x="18" y="317" font-size="10" fill="#4f433b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Moving weights and cache across memory lanes costs far more time than arithmetic.</text>
 </svg></div>
 </div>
 
-<h2>3. The Problem, Why It Is Hard, and What Works</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Memory Bandwidth — Not Arithmetic Speed — Sets Live Inference Cost</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why buying faster math units barely speeds up single-user generation until data movement shrinks.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Modern computer chips can multiply billions of numbers in a split second, yet answering one person still feels slow and expensive. Most of the chip&#x27;s math circuits sit idle while waiting for numbers to arrive.</p></div>
   <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Writing each new word forces the chip to pull billions of stored numbers and past conversation notes across narrow wires from main memory. Adding faster math circuits does not speed up a chip that spends its time waiting for data to travel over wires.</p></div>
   <div class="card"><div class="eyebrow">What Works Today</div><p>Storing numbers with fewer digits, packing saved conversation notes tightly, separating reading a question from writing one word at a time, and grouping many users together cuts the bytes moved per word. Once fewer bytes cross the wire per math step, the chip&#x27;s math circuits stay busy.</p></div>
 </div>
 
-<h2>4. Five Whys</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Slow Replies Down to Wire Bandwidth Physics</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing single-token latency to the physical limit of pulling billions of weights per word.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
   <strong>Why 1: Why does writing one word at a time leave fast chips mostly idle?</strong>
@@ -193,7 +197,9 @@
   <p style="margin:0.35rem 0 0;">Waiting on Data Movement: the speed of moving bytes over wires—not raw math speed—caps live answers until you shrink the bytes moved per word.</p>
 </div>
 
-<div class="grid" style="margin-top:1.2rem;">
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Grouping Users Stops Helping — and When Math Speed Matters Again</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact latency and batch-size conditions that would disprove a memory-bound diagnosis.</p>
+<div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.</p>
@@ -207,19 +213,22 @@
 </div>
 
 
-<h2>Commercial Opportunities</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">High-volume software platforms buy memory-aware routers and quantized serving stacks to protect gross margins.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
   <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid var(--teal);"><div class="eyebrow">Product Wedge</div><p></p></div>
+  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
   <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
 </div>
-<h2>5. Verification Test</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Smaller Weights and Request Grouping Cut Decode Wait Fourfold</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Direct arithmetic-intensity checks quantify the speedup from 4-bit weights and continuous batching.</p>
 <div class="panel">
   <p><strong>Takeaway:</strong> Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation.</p>
   <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>batch1_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>batch1_int4_ms</code></td><td><strong>10.45</strong></td></tr><tr><td><code>batch32_fp16_ms</code></td><td><strong>41.79</strong></td></tr><tr><td><code>int4_decode_speedup</code></td><td><strong>4.0</strong></td></tr><tr><td><code>batch32_throughput_gain</code></td><td><strong>32.0</strong></td></tr></tbody></table></div>
 </div>
-<h2>6. Research vs. Real-World Deployment</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Chip Peak-Speed Claims Diverge From Live Serving Bills</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing roofline theory, lab serving engines, and real cloud GPU utilization.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
   <tbody><tr>
@@ -320,14 +329,16 @@
   <td>Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</td>
 </tr></tbody>
 </table></div>
-<h2>7. Next 3–5 Years (2026–2031)</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Memory-First Routing and Custom Inference Silicon Take Over</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Split prefill-decode clusters, low-bit weights, and on-chip SRAM reshape serving economics.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.</p></div>
   <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.</p></div>
   <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.</p></div>
   <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.</p></div>
 </div>
-<h2>8. Commercial Opportunities</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">High-volume software platforms buy memory-aware routers and quantized serving stacks to protect gross margins.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Buys</div><p>Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.</p></div>
   <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.</p></div>

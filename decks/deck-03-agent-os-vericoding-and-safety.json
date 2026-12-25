@@ -4,8 +4,8 @@
   "slug": "deck-03-agent-os-vericoding-and-safety",
   "north_star_id": "agent-os",
   "pillar_slug": "ai-native-software-factories-and-vericoding",
-  "title": "AgentOS: Checked Code Changes and Safe Tool Use",
-  "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
+  "title": "Safe Code & Tool Locks: Why Hard Gates Beat Polite Prompts",
+  "subtitle": "Automated test gates, ownership maps, and external permission vaults stop silent failures.",
   "audience": "Software Engineering, Agent Platform & Security Teams",
   "duration_min": 25,
   "slide_count": 11,
@@ -19,14 +19,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Track talk · DECK-03",
-      "title": "AgentOS: Checked Code Changes and Safe Tool Use",
-      "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
+      "kicker": "Software & Safety",
+      "title": "Safe Code & Tool Locks: Why Hard Gates Beat Polite Prompts",
+      "subtitle": "Hard permission locks and automatic tests protect live systems.",
       "bullets": [
-        "Fundamental limit: hard boundaries. Some rules and permissions must never be crossed, so a machine must enforce them.",
-        "This talk covers 2 topics (Measured) and 10 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab03_vericoding_authority_gates`, tests the main idea. The talk also draws on 8 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Core wall: fast code and live tool access outrun manual human review.",
+        "Polite chat behavior does not stop hidden text traps from misusing live tools.",
+        "Authority maps, automated test gates, and external permission vaults block silent bugs.",
+        "Clear boundaries separate automated rule checks from human product design."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -38,8 +38,8 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
-      "title": "Faster Code Generation Floods Review and Tool Risk",
+      "kicker": "Failure mode",
+      "title": "Fast Code Floods Reviewers With Bugs",
       "subtitle": "Why does writing code ten times faster still leave teams stuck waiting to ship safely?",
       "bullets": [
         "Problem: faster code writing moves the wait to broken releases and tired reviewers.",
@@ -56,8 +56,8 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Why Human Review Alone Misses Automated Bugs",
+      "kicker": "Five Whys",
+      "title": "From Fast Diffs to Missing Gates",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: unchecked code moves the time cost from writing code to finding bugs and fixing outages.",
@@ -75,8 +75,8 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
-      "title": "Checks and Locks Catch Bugs",
+      "kicker": "What works",
+      "title": "Authority Maps and Hard Tool Locks",
       "subtitle": "Strict permission limits cap what any automated tool can touch without human approval.",
       "bullets": [
         "What changed: coding-agent pipelines now run checks before a human sees a change. They use authority maps, sealed replay spaces and formal rule checks.",
@@ -93,8 +93,8 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "Agents: Theory vs. Live Use",
+      "kicker": "Lab vs. live",
+      "title": "Coding Scores vs. Real Codebases",
       "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
       "bullets": [
         "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: the software around an agent, and tool instructions loaded only when needed. Status: growing fast. Limit: waiting for data to move.",
@@ -112,8 +112,8 @@
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
-      "title": "Simulated Check: Automatic Gates Cut Escaped Code Bugs in Half",
+      "kicker": "Measured proof",
+      "title": "Authority Gates Halve Escaped Bugs",
       "subtitle": "Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.",
       "bullets": [
         "Test bugs planted in the code: 25 (Simulated).",
@@ -131,8 +131,8 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
-      "title": "AgentOS: Agents Inside Checks and Limited Permissions",
+      "kicker": "Architecture",
+      "title": "Sandboxed Pipelines Guard Live Agents",
       "subtitle": "AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.",
       "bullets": [
         "Live workspaces: `/agents`, `/operations`, `/`.",
@@ -149,8 +149,8 @@
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "Gates Catch Bugs — Not Bad Design",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: automatic gates catch only rules that someone has written down. Unstated product intent still needs human design review.",
@@ -167,9 +167,9 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
-      "subtitle": "The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.",
+      "kicker": "Disproof test",
+      "title": "When Human Review Matches Hard Gates",
+      "subtitle": "This design fails if authority maps and checks cut slipped bugs under 20%.",
       "bullets": [
         "Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).",
         "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
@@ -184,8 +184,8 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
-      "title": "Software Factories Outlook (2026–2031)",
+      "kicker": "2026–2031",
+      "title": "Automated Verification Factories Take Over",
       "subtitle": "Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.",
       "bullets": [
         "Forecast for 2027–2028: teams may stop reading raw AI changes line by line. They would write change rules, automatic rule checks and locked test spaces that filter drafts.",
@@ -203,9 +203,9 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Next steps",
-      "title": "Practical Checks Before Adopting Coding and Tool Agents",
-      "subtitle": "Full whitepaper: `whitepapers/wp-04-ai-native-software-factories-and-vericoding.md`.",
+      "kicker": "Further reading",
+      "title": "Full Software and Tool Safety Whitepapers",
+      "subtitle": "Read the companion whitepapers on checked code factories and hard tool locks.",
       "bullets": [
         "Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",
         "Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.",

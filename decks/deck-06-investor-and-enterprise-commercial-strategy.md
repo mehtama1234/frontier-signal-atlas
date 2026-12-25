@@ -1,19 +1,19 @@
-# Frontier Signal Atlas: Plan for Investors and Company Buyers
+# Where Enterprise Value Forms as Base AI Commoditizes
 
-> A three-to-five-year outlook, where lasting value may form, and the product that exists today.
+> Five-year market shift, durable moats, and the verification platform built today.
 >
 > This deck explains what Frontier Signal Atlas is and how it could become a business. It is for investors, company buyers and community members. You will see what exists today, what is only planned, and what the deck does not claim.
 
 ---
-## 1. Frontier Signal Atlas: Checked Research for AI in Production
-*Investor and company strategy · DECK-06*
+## 1. Where Enterprise Value Forms as Base AI Commoditizes
+*Investor & Enterprise Strategy*
 
-**Research and working tests turned into a decision tool.**
+**Checked research and runnable verification turned into a production decision tool.**
 
-- 20 topics (Measured), 94 trends with pinned sources (Measured) and 9 plain-language whitepapers (Measured).
-- 8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).
-- Plain words, with each technical term explained. Each piece of evidence points to a source file and its SHA-256 hash, a code that changes whenever the file changes.
-- This deck is a draft: `review_status = draft_awaiting_meaning_review` and `claims_allowed = false`.
+- As base models commoditize, lasting margin moves to verification, safety, and lower serving cost.
+- Every analysis links directly to source files, causal chains, and runnable laptop tests.
+- Free research whitepapers and slide decks pull in practitioners; enterprises pay for private review.
+- Every section separates what exists today from what is planned over the next five years.
 
 > **Speaker Notes:** Open with the main idea. Many teams spend money on AI changes that do not act on what actually limits their system. The Atlas maps each failure to the physical or logical limit behind it.
 
@@ -132,8 +132,8 @@
 > **Speaker Notes:** Each number on this slide carries a label. Measured numbers were counted from the repo's own files. Assumed numbers are reported by the deck and still need a fresh count.
 
 ---
-## 11. What This Deck Does Not Claim
-*Honest limits and stop tests*
+## 11. What This Strategy Does Not Claim — and What Would Disprove It
+*Honest Boundaries*
 
 **We state the limits up front and invent no market forecasts.**
 
@@ -144,10 +144,10 @@
 > **Speaker Notes:** Technical investors look for honesty about limits. Keeping checked technical assets apart from unchecked business forecasts helps them judge both.
 
 ---
-## 12. Next Steps and Pilot Invitation
-*Partner, pilot or invest*
+## 12. Run the Verification Suite or Start a Private Enterprise Pilot
+*Partner or Pilot*
 
-**Open the studio, download a whitepaper or deck, or ask for a private pilot.**
+**Explore a whitepaper or deck, or request a private pilot.**
 
 - Open the 9 whitepapers at `/whitepapers` and the 7 slide decks at `/decks` (Measured).
 - Run every lab on your own laptop with `python3 labs/run_all_labs.py`.

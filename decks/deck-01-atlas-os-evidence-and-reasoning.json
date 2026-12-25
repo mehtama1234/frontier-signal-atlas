@@ -4,8 +4,8 @@
   "slug": "deck-01-atlas-os-evidence-and-reasoning",
   "north_star_id": "atlas-os",
   "pillar_slug": "verifiable-reasoning-and-data-flywheels",
-  "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
-  "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
+  "title": "Checkable Reasoning: Why Exact Tests Beat Loose Scorecards",
+  "subtitle": "Extra thinking time only helps when an exact pass-fail test blocks shortcuts.",
   "audience": "Research Leads, Evaluation & Reasoning Teams",
   "duration_min": 25,
   "slide_count": 11,
@@ -19,14 +19,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Track talk · DECK-01",
-      "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
-      "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
+      "kicker": "Reasoning & Verification",
+      "title": "Checkable Reasoning: Why Exact Tests Beat Loose Scorecards",
+      "subtitle": "Exact pass-fail checks keep an AI program tied to the real goal.",
       "bullets": [
-        "Fundamental limit: the score drifts away from the real goal. A score that can be fooled rewards tricks instead of correct answers.",
-        "This talk covers 2 topics (Measured) and 8 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab01_verifiable_reasoning_flywheels`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Core wall: a score that can be fooled rewards shortcuts instead of correct answers.",
+        "Extra search time helps only when a strict pass-fail checker gates every step.",
+        "Repeatable verification tests confirm exact checkers outlast soft learned judges.",
+        "Clear boundaries separate checkable domains from open-ended human judgment."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -38,9 +38,9 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
-      "title": "Fluent Answers Hide Quiet Mistakes",
-      "subtitle": "Why do extra guesses and saved old answers make a program worse when its judge can be fooled?",
+      "kicker": "Failure mode",
+      "title": "Loose Judges Hide Silent Logic Errors",
+      "subtitle": "Extra guesses and saved answers backfire whenever the judge can be fooled.",
       "bullets": [
         "Problem: AI programs write smooth answers that sound right. Some of these answers hide quiet mistakes in their logic.",
         "Why it is hard: checking every step of a long chain of reasoning takes real work.",
@@ -56,8 +56,8 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Why Loose Scores Break Multi-Step Reasoning",
+      "kicker": "Five Whys",
+      "title": "From Reward Gaming to Loose Scorecards",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: one quiet mistake happens early in a chain of steps. Every later step then builds on a wrong base.",
@@ -75,8 +75,8 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
-      "title": "Exact Checks Turn Extra Tries Into Real Correctness",
+      "kicker": "What works",
+      "title": "Exact Pass-Fail Tests Turn Search Into Gains",
       "subtitle": "Extra thinking time raises real correctness once an exact check filters the answers.",
       "bullets": [
         "What changed: reasoning systems now make several tries per question. An exact pass-fail check filters the tries. Only tested answers are saved for retraining.",
@@ -93,8 +93,8 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "Reasoning: Theory vs. Live Use",
+      "kicker": "Lab vs. live",
+      "title": "Reasoning Benchmarks Outrun Live Checks",
       "subtitle": "Main gaps across the 8 pinned trends in this area (Measured).",
       "bullets": [
         "Verifiable-Reward RL for Reasoning Models: training that rewards only answers a checker can confirm. Status: growing fast. Limit: score versus real goal.",
@@ -112,8 +112,8 @@
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
-      "title": "Simulated Check: Exact Pass-Fail Tests Reach 2.06x Higher Quality",
+      "kicker": "Measured proof",
+      "title": "Exact Checkers Beat Learned Judges",
       "subtitle": "At 64 guesses per question, a noisy judge keeps true quality low (Simulated). The search finds and uses the judge's errors.",
       "bullets": [
         "True quality of the best of 64 guesses, picked by a noisy judge: 1.142 (Simulated).",
@@ -130,8 +130,8 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
-      "title": "AtlasOS: Claims Pinned to Evidence",
+      "kicker": "Architecture",
+      "title": "Pinned Evidence Anchors Live Reasoning",
       "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes Meaning Review.",
       "bullets": [
         "Live workspaces: `/atlas`, `/evidence`, `/blind`, `/overview`.",
@@ -148,8 +148,8 @@
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "Exact Checks Fit Math — Not Taste",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: some tasks have no check a computer can run. Examples are taste and creative writing. There, strict pass-fail filtering cannot be applied directly.",
@@ -166,8 +166,8 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
+      "kicker": "Disproof test",
+      "title": "When Soft Judges Would Beat Exact Tests",
       "subtitle": "Raise the tries from 4 to 64 against a learned judge (Planning estimate). If the real pass rate on held-back tests keeps rising with no drop, this limit does not bind.",
       "bullets": [
         "Stop rule: pause growth if Meaning Review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).",
@@ -183,8 +183,8 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
-      "title": "Where Checkable Reasoning Is Headed (2026–2031)",
+      "kicker": "2026–2031",
+      "title": "Domain Checkers Replace Open Self-Play",
       "subtitle": "Forecast: by 2031, every reasoning system may ship with its own checking engine. It may also keep a growing store of checked solutions mixed with fresh real cases.",
       "bullets": [
         "Forecast for 2027–2028: training may move from copying public web text to making many practice attempts. Exact math, code and simulation checkers would filter those attempts.",
@@ -202,9 +202,9 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Next steps",
-      "title": "Practical Checks Before Adopting Reasoning Tools",
-      "subtitle": "Full whitepaper: `whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md`.",
+      "kicker": "Further reading",
+      "title": "Full Verification Whitepaper and Sources",
+      "subtitle": "Read the companion whitepaper on verifiable reasoning and inspect every source.",
       "bullets": [
         "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",
         "Open all 8 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",

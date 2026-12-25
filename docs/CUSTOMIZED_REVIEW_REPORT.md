@@ -20,13 +20,13 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 
 | Code | Deck Title | Slides | PDF Pages | Max Bullet Words | Truncations | Speaker Notes | Clichés | Verdict |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| **DECK-00** | The Big Picture of Frontier AI (2026): Six Lim | 16 | 16 (1:1) | 31w | 0 | 16/16 | 0 | **PASS** |
-| **DECK-01** | AtlasOS: Checkable Reasoning and Pinned Eviden | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-02** | FabricOS: Cutting the Wait on Memory in Live A | 11 | 11 (1:1) | 31w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-03** | AgentOS: Checked Code Changes and Safe Tool Us | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-04** | World-Action OS: Steady 3D Maps and Safe Robot | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-05** | Autonomous Science OS: Physical Laws Built In, | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
-| **DECK-06** | Frontier Signal Atlas: Plan for Investors and  | 12 | 12 (1:1) | 30w | 0 | 12/12 | 0 | **PASS** |
+| **DECK-00** | Where Modern AI Works — and Where It Hits Hard | 16 | 16 (1:1) | 31w | 0 | 16/16 | 0 | **PASS** |
+| **DECK-01** | Checkable Reasoning: Why Exact Tests Beat Loos | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-02** | Memory Bandwidth: Why Moving Data Costs More T | 11 | 11 (1:1) | 31w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-03** | Safe Code & Tool Locks: Why Hard Gates Beat Po | 11 | 11 (1:1) | 32w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-04** | Embodied Robotics: Why Soft Grips Beat Rigid V | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-05** | Scientific Discovery: Why Built-In Physical La | 11 | 11 (1:1) | 30w | 0 | 11/11 | 0 | **PASS** |
+| **DECK-06** | Where Enterprise Value Forms as Base AI Commod | 12 | 12 (1:1) | 30w | 0 | 12/12 | 0 | **PASS** |
 | **DECK-07** | Where Modern AI Is Headed (2026–2031): Today's | 16 | 16 (1:1) | 21w | 0 | 16/16 | 0 | **PASS** |
 
 ## 3. Customized Visual & Editorial Improvements Completed

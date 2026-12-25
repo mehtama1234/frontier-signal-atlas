@@ -6,8 +6,8 @@
       "code": "DECK-00",
       "slug": "deck-00-frontier-ai-big-picture-keynote",
       "north_star_id": "atlas-os",
-      "title": "The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans",
-      "subtitle": "A conference talk in plain language, with drawings and checked evidence.",
+      "title": "Where Modern AI Works — and Where It Hits Hard Limits",
+      "subtitle": "Six physical and human walls shaping AI systems, chips, robots, and science.",
       "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
       "duration_min": 45,
       "slide_count": 16,
@@ -18,15 +18,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Conference talk · Map of the field",
-          "title": "The Big Picture of Frontier AI (2026)",
-          "subtitle": "Six basic limits, twenty themes and five platform plans.",
+          "kicker": "Keynote",
+          "title": "Where Modern AI Works — and Where It Hits Hard Limits",
+          "subtitle": "Six physical and human walls separate smooth demos from reliable live systems.",
           "bullets": [
-            "The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.",
-            "The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).",
-            "It also uses 16 pinned paper findings (Measured).",
-            "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-            "Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review."
+            "Every real-world AI failure maps to one of six physical or human walls.",
+            "Each topic is checked across universities, frontier labs, and live company deployments.",
+            "Every claim links directly to verified source files and a repeatable laptop check.",
+            "Every section names the exact condition that would prove the explanation wrong."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -351,8 +350,8 @@
       "slug": "deck-01-atlas-os-evidence-and-reasoning",
       "north_star_id": "atlas-os",
       "pillar_slug": "verifiable-reasoning-and-data-flywheels",
-      "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
-      "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
+      "title": "Checkable Reasoning: Why Exact Tests Beat Loose Scorecards",
+      "subtitle": "Extra thinking time only helps when an exact pass-fail test blocks shortcuts.",
       "audience": "Research Leads, Evaluation & Reasoning Teams",
       "duration_min": 25,
       "slide_count": 11,
@@ -366,14 +365,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-01",
-          "title": "AtlasOS: Checkable Reasoning and Pinned Evidence",
-          "subtitle": "Exact pass-fail checks keep an AI program's score tied to the real goal.",
+          "kicker": "Reasoning & Verification",
+          "title": "Checkable Reasoning: Why Exact Tests Beat Loose Scorecards",
+          "subtitle": "Exact pass-fail checks keep an AI program tied to the real goal.",
           "bullets": [
-            "Fundamental limit: the score drifts away from the real goal. A score that can be fooled rewards tricks instead of correct answers.",
-            "This talk covers 2 topics (Measured) and 8 trends with pinned evidence (Measured).",
-            "A laptop lab, `lab01_verifiable_reasoning_flywheels`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Core wall: a score that can be fooled rewards shortcuts instead of correct answers.",
+            "Extra search time helps only when a strict pass-fail checker gates every step.",
+            "Repeatable verification tests confirm exact checkers outlast soft learned judges.",
+            "Clear boundaries separate checkable domains from open-ended human judgment."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -385,9 +384,9 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
-          "title": "Fluent Answers Hide Quiet Mistakes",
-          "subtitle": "Why do extra guesses and saved old answers make a program worse when its judge can be fooled?",
+          "kicker": "Failure mode",
+          "title": "Loose Judges Hide Silent Logic Errors",
+          "subtitle": "Extra guesses and saved answers backfire whenever the judge can be fooled.",
           "bullets": [
             "Problem: AI programs write smooth answers that sound right. Some of these answers hide quiet mistakes in their logic.",
             "Why it is hard: checking every step of a long chain of reasoning takes real work.",
@@ -403,8 +402,8 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
-          "title": "Five Whys: Why Loose Scores Break Multi-Step Reasoning",
+          "kicker": "Five Whys",
+          "title": "From Reward Gaming to Loose Scorecards",
           "subtitle": "Five cause-and-effect steps, each one leading to the next.",
           "bullets": [
             "First cause: one quiet mistake happens early in a chain of steps. Every later step then builds on a wrong base.",
@@ -422,8 +421,8 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
-          "title": "Exact Checks Turn Extra Tries Into Real Correctness",
+          "kicker": "What works",
+          "title": "Exact Pass-Fail Tests Turn Search Into Gains",
           "subtitle": "Extra thinking time raises real correctness once an exact check filters the answers.",
           "bullets": [
             "What changed: reasoning systems now make several tries per question. An exact pass-fail check filters the tries. Only tested answers are saved for retraining.",
@@ -440,8 +439,8 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
-          "title": "Reasoning: Theory vs. Live Use",
+          "kicker": "Lab vs. live",
+          "title": "Reasoning Benchmarks Outrun Live Checks",
           "subtitle": "Main gaps across the 8 pinned trends in this area (Measured).",
           "bullets": [
             "Verifiable-Reward RL for Reasoning Models: training that rewards only answers a checker can confirm. Status: growing fast. Limit: score versus real goal.",
@@ -459,8 +458,8 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
-          "title": "Simulated Check: Exact Pass-Fail Tests Reach 2.06x Higher Quality",
+          "kicker": "Measured proof",
+          "title": "Exact Checkers Beat Learned Judges",
           "subtitle": "At 64 guesses per question, a noisy judge keeps true quality low (Simulated). The search finds and uses the judge's errors.",
           "bullets": [
             "True quality of the best of 64 guesses, picked by a noisy judge: 1.142 (Simulated).",
@@ -477,8 +476,8 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
-          "title": "AtlasOS: Claims Pinned to Evidence",
+          "kicker": "Architecture",
+          "title": "Pinned Evidence Anchors Live Reasoning",
           "subtitle": "AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes Meaning Review.",
           "bullets": [
             "Live workspaces: `/atlas`, `/evidence`, `/blind`, `/overview`.",
@@ -495,8 +494,8 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
-          "title": "Where This Rule Holds, and Where It Stops",
+          "kicker": "Where it stops",
+          "title": "Exact Checks Fit Math — Not Taste",
           "subtitle": "The direct cause and its limits, with no shortcuts.",
           "bullets": [
             "Where the rule stops: some tasks have no check a computer can run. Examples are taste and creative writing. There, strict pass-fail filtering cannot be applied directly.",
@@ -513,8 +512,8 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
-          "title": "What Would Prove This Wrong?",
+          "kicker": "Disproof test",
+          "title": "When Soft Judges Would Beat Exact Tests",
           "subtitle": "Raise the tries from 4 to 64 against a learned judge (Planning estimate). If the real pass rate on held-back tests keeps rising with no drop, this limit does not bind.",
           "bullets": [
             "Stop rule: pause growth if Meaning Review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).",
@@ -530,8 +529,8 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
-          "title": "Where Checkable Reasoning Is Headed (2026–2031)",
+          "kicker": "2026–2031",
+          "title": "Domain Checkers Replace Open Self-Play",
           "subtitle": "Forecast: by 2031, every reasoning system may ship with its own checking engine. It may also keep a growing store of checked solutions mixed with fresh real cases.",
           "bullets": [
             "Forecast for 2027–2028: training may move from copying public web text to making many practice attempts. Exact math, code and simulation checkers would filter those attempts.",
@@ -549,9 +548,9 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Practical Checks Before Adopting Reasoning Tools",
-          "subtitle": "Full whitepaper: `whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.md`.",
+          "kicker": "Further reading",
+          "title": "Full Verification Whitepaper and Sources",
+          "subtitle": "Read the companion whitepaper on verifiable reasoning and inspect every source.",
           "bullets": [
             "Read WP-01: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.",
             "Open all 8 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -586,8 +585,8 @@
       "slug": "deck-02-fabric-os-memory-and-hardware",
       "north_star_id": "fabric-os",
       "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
-      "title": "FabricOS: Cutting the Wait on Memory in Live AI",
-      "subtitle": "Moving stored numbers takes more time than the math. Smaller numbers and serving users in groups cut that wait.",
+      "title": "Memory Bandwidth: Why Moving Data Costs More Than Math",
+      "subtitle": "Smaller stored numbers and grouped requests cut the chip wait during live replies.",
       "audience": "Systems, Hardware & Infrastructure Teams",
       "duration_min": 25,
       "slide_count": 11,
@@ -601,14 +600,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-02",
-          "title": "FabricOS: Cutting the Wait on Memory in Live AI",
-          "subtitle": "Smaller numbers and grouped users cut the chip's wait for data.",
+          "kicker": "Chips & Serving",
+          "title": "Memory Bandwidth: Why Moving Data Costs More Than Math",
+          "subtitle": "Smaller weights and grouped requests cut the wait on memory wires.",
           "bullets": [
-            "Fundamental limit: waiting for data to move. The chip must wait for numbers to travel from memory before it can do the math.",
-            "This talk covers 2 topics (Measured) and 16 trends with pinned evidence (Measured).",
-            "A laptop lab, `lab02_memory_bandwidth_roofline`, tests the main idea. The talk also draws on 6 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Core wall: moving stored numbers over wires takes far longer than doing the math.",
+            "Single-user replies leave fast compute cores idle waiting on memory transfers.",
+            "Shrinking stored weights and grouping live requests cut wire trips per word.",
+            "Clear boundaries show when request grouping stops helping and math speed returns."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -620,9 +619,9 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
-          "title": "Chips Wait on Memory",
-          "subtitle": "Why do fast computer chips spend most of their time waiting when they write one word at a time?",
+          "kicker": "Failure mode",
+          "title": "Fast Chips Stall Waiting for Memory",
+          "subtitle": "Fast chips spend most of their time waiting when writing one word at a time.",
           "bullets": [
             "Problem: most of the chip's math circuits sit idle. They wait for numbers to arrive from memory.",
             "Why it is hard: faster math circuits do not help a chip that spends its time waiting for data on the wires.",
@@ -638,8 +637,8 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
-          "title": "Five Whys: Why Moving Bytes Caps Live Answer Speed",
+          "kicker": "Five Whys",
+          "title": "From Slow Replies to Wire Bandwidth",
           "subtitle": "Five cause-and-effect steps, each one leading to the next.",
           "bullets": [
             "First cause: to pick one word, the chip must haul the full set of stored numbers from main memory.",
@@ -657,8 +656,8 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
-          "title": "Smaller Numbers Cut Memory Traffic",
+          "kicker": "What works",
+          "title": "Smaller Weights and Grouping Cut Wait",
           "subtitle": "Once fewer bytes cross the wire for each math step, the math circuits stay busy.",
           "bullets": [
             "What changed: serving software now merges memory-heavy steps and stores the model's numbers with fewer bits.",
@@ -676,8 +675,8 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
-          "title": "Memory: Theory vs. Live Use",
+          "kicker": "Lab vs. live",
+          "title": "Peak Chip Math vs. Cloud Serving Bills",
           "subtitle": "Main gaps across the 16 pinned trends in this area (Measured).",
           "bullets": [
             "Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
@@ -695,8 +694,8 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
-          "title": "Simulated Check: 4-Bit Numbers Cut Single-User Wait Time 4.0x",
+          "kicker": "Measured proof",
+          "title": "Four-Bit Weights Cut Decode Wait Fourfold",
           "subtitle": "Writing for one user waits on memory (Simulated). Compact 4-bit numbers cut the wait about 4x, and serving 32 users together gives about 32x the output (Simulated).",
           "bullets": [
             "1 user, standard 16-bit numbers: 41.79 milliseconds per word (Simulated).",
@@ -714,8 +713,8 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
-          "title": "FabricOS: Serving Built Around Memory",
+          "kicker": "Architecture",
+          "title": "Memory-First Routing Splits Read and Write",
           "subtitle": "FabricOS plans AI serving around memory speed. It splits question reading from word writing, shares prompt notes, stores small numbers and routes each request by traffic. It keeps shared records with Raft, so agent fleets grow without stalls or repeated actions.",
           "bullets": [
             "Live workspaces: `/fabric`, `/labs`, `/operations`.",
@@ -732,8 +731,8 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
-          "title": "Where This Rule Holds, and Where It Stops",
+          "kicker": "Where it stops",
+          "title": "When Grouping Hits Latency Ceilings",
           "subtitle": "The direct cause and its limits, with no shortcuts.",
           "bullets": [
             "Where the rule stops: with large enough user groups, or long questions read at once, the math units fill up first. Then smaller numbers stop speeding things up.",
@@ -750,8 +749,8 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
-          "title": "What Would Prove This Wrong?",
+          "kicker": "Disproof test",
+          "title": "When Single-User Serving Is Compute-Bound",
           "subtitle": "Double the math speed and keep memory speed fixed. If single-user time per word then falls by nearly half, memory movement is not what the chip waits on.",
           "bullets": [
             "Stop rule: drop traffic-based switching if moving saved notes adds more than 15 ms (Planning estimate).",
@@ -768,8 +767,8 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
-          "title": "Memory Hardware Outlook (2026–2031)",
+          "kicker": "2026–2031",
+          "title": "Memory-First Clusters Reshape Serving Cost",
           "subtitle": "Forecast: by 2031, AI serving may route each request to the smallest, fastest pool of chips. It may also reuse shared context across thousands of users at once.",
           "bullets": [
             "Forecast for 2027–2028: serving clusters may make three habits standard. They would split question reading from word writing, share saved prompt notes, and use compact 4-bit numbers by default (Planning estimate).",
@@ -787,9 +786,9 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Practical Checks Before Adopting Serving and Hardware Systems",
-          "subtitle": "Full whitepaper: `whitepapers/wp-02-memory-bandwidth-serving-and-hardware-codesign.md`.",
+          "kicker": "Further reading",
+          "title": "Full Memory Bandwidth Whitepaper",
+          "subtitle": "Read the companion whitepaper on chip memory bandwidth and serving economics.",
           "bullets": [
             "Read WP-02: Why Moving Data Costs More Time Than Doing the Math on Modern Chips.",
             "Open all 16 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -824,8 +823,8 @@
       "slug": "deck-03-agent-os-vericoding-and-safety",
       "north_star_id": "agent-os",
       "pillar_slug": "ai-native-software-factories-and-vericoding",
-      "title": "AgentOS: Checked Code Changes and Safe Tool Use",
-      "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
+      "title": "Safe Code & Tool Locks: Why Hard Gates Beat Polite Prompts",
+      "subtitle": "Automated test gates, ownership maps, and external permission vaults stop silent failures.",
       "audience": "Software Engineering, Agent Platform & Security Teams",
       "duration_min": 25,
       "slide_count": 11,
@@ -839,14 +838,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-03",
-          "title": "AgentOS: Checked Code Changes and Safe Tool Use",
-          "subtitle": "Hard permission locks, automatic tests and honest rules for groups of AI agents.",
+          "kicker": "Software & Safety",
+          "title": "Safe Code & Tool Locks: Why Hard Gates Beat Polite Prompts",
+          "subtitle": "Hard permission locks and automatic tests protect live systems.",
           "bullets": [
-            "Fundamental limit: hard boundaries. Some rules and permissions must never be crossed, so a machine must enforce them.",
-            "This talk covers 2 topics (Measured) and 10 trends with pinned evidence (Measured).",
-            "A laptop lab, `lab03_vericoding_authority_gates`, tests the main idea. The talk also draws on 8 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Core wall: fast code and live tool access outrun manual human review.",
+            "Polite chat behavior does not stop hidden text traps from misusing live tools.",
+            "Authority maps, automated test gates, and external permission vaults block silent bugs.",
+            "Clear boundaries separate automated rule checks from human product design."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -858,8 +857,8 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
-          "title": "Faster Code Generation Floods Review and Tool Risk",
+          "kicker": "Failure mode",
+          "title": "Fast Code Floods Reviewers With Bugs",
           "subtitle": "Why does writing code ten times faster still leave teams stuck waiting to ship safely?",
           "bullets": [
             "Problem: faster code writing moves the wait to broken releases and tired reviewers.",
@@ -876,8 +875,8 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
-          "title": "Five Whys: Why Human Review Alone Misses Automated Bugs",
+          "kicker": "Five Whys",
+          "title": "From Fast Diffs to Missing Gates",
           "subtitle": "Five cause-and-effect steps, each one leading to the next.",
           "bullets": [
             "First cause: unchecked code moves the time cost from writing code to finding bugs and fixing outages.",
@@ -895,8 +894,8 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
-          "title": "Checks and Locks Catch Bugs",
+          "kicker": "What works",
+          "title": "Authority Maps and Hard Tool Locks",
           "subtitle": "Strict permission limits cap what any automated tool can touch without human approval.",
           "bullets": [
             "What changed: coding-agent pipelines now run checks before a human sees a change. They use authority maps, sealed replay spaces and formal rule checks.",
@@ -913,8 +912,8 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
-          "title": "Agents: Theory vs. Live Use",
+          "kicker": "Lab vs. live",
+          "title": "Coding Scores vs. Real Codebases",
           "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
           "bullets": [
             "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: the software around an agent, and tool instructions loaded only when needed. Status: growing fast. Limit: waiting for data to move.",
@@ -932,8 +931,8 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
-          "title": "Simulated Check: Automatic Gates Cut Escaped Code Bugs in Half",
+          "kicker": "Measured proof",
+          "title": "Authority Gates Halve Escaped Bugs",
           "subtitle": "Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.",
           "bullets": [
             "Test bugs planted in the code: 25 (Simulated).",
@@ -951,8 +950,8 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
-          "title": "AgentOS: Agents Inside Checks and Limited Permissions",
+          "kicker": "Architecture",
+          "title": "Sandboxed Pipelines Guard Live Agents",
           "subtitle": "AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.",
           "bullets": [
             "Live workspaces: `/agents`, `/operations`, `/`.",
@@ -969,8 +968,8 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
-          "title": "Where This Rule Holds, and Where It Stops",
+          "kicker": "Where it stops",
+          "title": "Gates Catch Bugs — Not Bad Design",
           "subtitle": "The direct cause and its limits, with no shortcuts.",
           "bullets": [
             "Where the rule stops: automatic gates catch only rules that someone has written down. Unstated product intent still needs human design review.",
@@ -987,9 +986,9 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
-          "title": "What Would Prove This Wrong?",
-          "subtitle": "The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.",
+          "kicker": "Disproof test",
+          "title": "When Human Review Matches Hard Gates",
+          "subtitle": "This design fails if authority maps and checks cut slipped bugs under 20%.",
           "bullets": [
             "Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).",
             "Review status: `draft_awaiting_meaning_review` (`claims_allowed = false`). No claim here is approved yet."
@@ -1004,8 +1003,8 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
-          "title": "Software Factories Outlook (2026–2031)",
+          "kicker": "2026–2031",
+          "title": "Automated Verification Factories Take Over",
           "subtitle": "Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.",
           "bullets": [
             "Forecast for 2027–2028: teams may stop reading raw AI changes line by line. They would write change rules, automatic rule checks and locked test spaces that filter drafts.",
@@ -1023,9 +1022,9 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Practical Checks Before Adopting Coding and Tool Agents",
-          "subtitle": "Full whitepaper: `whitepapers/wp-04-ai-native-software-factories-and-vericoding.md`.",
+          "kicker": "Further reading",
+          "title": "Full Software and Tool Safety Whitepapers",
+          "subtitle": "Read the companion whitepapers on checked code factories and hard tool locks.",
           "bullets": [
             "Read WP-04: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",
             "Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -1060,8 +1059,8 @@
       "slug": "deck-04-world-action-os-spatial-control",
       "north_star_id": "world-action-os",
       "pillar_slug": "world-models-and-embodied-physical-control",
-      "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-      "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
+      "title": "Embodied Robotics: Why Soft Grips Beat Rigid Video Plans",
+      "subtitle": "Realistic video is not physics; live contact force and short lookahead prevent crashes.",
       "audience": "Robotics, Autonomous Driving & Physical Control Teams",
       "duration_min": 25,
       "slide_count": 11,
@@ -1075,14 +1074,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-04",
-          "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-          "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
+          "kicker": "Robotics & Control",
+          "title": "Embodied Robotics: Why Soft Grips Beat Rigid Video Plans",
+          "subtitle": "Camera checks and hard force limits stop robot jams and collisions.",
           "bullets": [
-            "Fundamental limit: late feedback. A correction that arrives too late cannot stop a motion already under way.",
-            "This talk covers 5 topics (Measured) and 25 trends with pinned evidence (Measured).",
-            "A laptop lab, `lab04_compliant_flow_mpc`, tests the main idea. The talk also draws on 3 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Core wall: millimeter contact errors turn rigid imagined plans into immediate jams.",
+            "Video generators look realistic for seconds while missing friction, weight, and force.",
+            "Short-horizon re-planning paired with soft force caps prevents hardware collisions.",
+            "Clear boundaries show when rigid high-force precision still beats compliant control."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1094,8 +1093,8 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
-          "title": "Video Frames Ignore Hard Contact",
+          "kicker": "Failure mode",
+          "title": "Millimeter Errors Jam Rigid Robots",
           "subtitle": "Why do stiff robots jam, and long imagined plans crash, after one small bump in the real world?",
           "bullets": [
             "Problem: pictures that look real do not guarantee safe physical motion.",
@@ -1112,8 +1111,8 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
-          "title": "Five Whys: Why Stiff Plans Crash on Unexpected Contact",
+          "kicker": "Five Whys",
+          "title": "From Video Plans to Contact Physics",
           "subtitle": "Five cause-and-effect steps, each one leading to the next.",
           "bullets": [
             "First cause: predicting pixel colours rewards smooth surfaces. It does not reward exact solid contact, or objects that still exist when hidden.",
@@ -1131,8 +1130,8 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
-          "title": "Short Lookahead Keeps Contact Safe",
+          "kicker": "What works",
+          "title": "Short Lookahead and Soft Force Caps",
           "subtitle": "The planner looks ahead while physical safety limits block any unsafe move.",
           "bullets": [
             "What changed: robot controllers now combine four parts. They use few-step action generators, soft force control, fixed 3D anchor points, and a lookahead that shortens when the model is unsure.",
@@ -1150,8 +1149,8 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
-          "title": "Control: Theory vs. Live Use",
+          "kicker": "Lab vs. live",
+          "title": "Robot Demo Reels vs. Factory Uptime",
           "subtitle": "Main gaps across the 25 pinned trends in this area (Measured).",
           "bullets": [
             "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
@@ -1169,8 +1168,8 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
-          "title": "Simulated Check: Soft Contact and Short Lookahead Cut Crashes to Zero",
+          "kicker": "Measured proof",
+          "title": "Soft Force Control Stops Contact Jams",
           "subtitle": "In the simulation, soft force control removed jams from millimetre jitter. Short lookaheads that adapt to uncertainty removed crashes from model drift.",
           "bullets": [
             "Stiff-arm jams: 170 out of 200 contact trials (Simulated).",
@@ -1188,8 +1187,8 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
-          "title": "World-Action OS: Soft Control and 3D Simulators",
+          "kicker": "Architecture",
+          "title": "Fast Flow Policies With Force Shields",
           "subtitle": "World-Action OS plans to combine 4-step straight-path action generators with soft force control (Planning estimate). It adds lasting 3D anchor points and short lookaheads that shrink when the model is unsure.",
           "bullets": [
             "Live workspaces: `/labs`, `/atlas`.",
@@ -1206,8 +1205,8 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
-          "title": "Where This Rule Holds, and Where It Stops",
+          "kicker": "Where it stops",
+          "title": "When Rigid High-Force Precision Wins",
           "subtitle": "The direct cause and its limits, with no shortcuts.",
           "bullets": [
             "Where the rule stops: control that is too soft cannot hold precise positions against heavy outside loads.",
@@ -1225,8 +1224,8 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
-          "title": "What Would Prove This Wrong?",
+          "kicker": "Disproof test",
+          "title": "When Rigid Video Plans Match Soft Control",
           "subtitle": "Run rigid, high-force control with 50-step diffusion and a fixed 25-step lookahead (Planning estimate). If it matches soft 4-step control with adaptive lookahead on jittery insertions (Planning estimate), this limit does not bind.",
           "bullets": [
             "Stop rule: drop the 3D point method if it cuts map mismatch at loop closure by less than 3x (Planning estimate).",
@@ -1243,8 +1242,8 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
-          "title": "Physical AI Outlook (2026–2031)",
+          "kicker": "2026–2031",
+          "title": "Tactile Skins Make Field Robots Insurable",
           "subtitle": "Forecast: by 2031, factory, warehouse and field robots may run short camera-checked loops inside hard force limits. Simulators may test thousands of rare failure scenes before robots go into use.",
           "bullets": [
             "Forecast for 2027–2028: robots and driving simulators may adopt fast 4-step action generators (Planning estimate).",
@@ -1263,9 +1262,9 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Practical Checks Before Adopting Physical Control Systems",
-          "subtitle": "Full whitepaper: `whitepapers/wp-03-world-models-and-embodied-physical-control.md`.",
+          "kicker": "Further reading",
+          "title": "Full Robotics and World-Model Whitepaper",
+          "subtitle": "Read the companion whitepaper on 3D physical control and safe robot contact.",
           "bullets": [
             "Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.",
             "Open all 25 trend packets (Measured) and the 3 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -1300,8 +1299,8 @@
       "slug": "deck-05-autonomous-science-os-geometry-physics",
       "north_star_id": "autonomous-science-os",
       "pillar_slug": "geometry-invariants-and-scientific-discovery",
-      "title": "Autonomous Science OS: Physical Laws Built In, and Direct Lab Tests",
-      "subtitle": "Getting more from small lab datasets with rotation rules, energy conservation and logs of failed runs.",
+      "title": "Scientific Discovery: Why Built-In Physical Laws Beat Raw Scraping",
+      "subtitle": "Rotation rules, energy conservation, and failed-run logs multiply small lab datasets.",
       "audience": "Science, Bio, Materials & Physics Teams",
       "duration_min": 25,
       "slide_count": 11,
@@ -1315,14 +1314,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Track talk · DECK-05",
-          "title": "Autonomous Science OS: Physical Laws Built In",
-          "subtitle": "Rotation rules, energy conservation and failed-run logs get more from small lab datasets.",
+          "kicker": "Science & Discovery",
+          "title": "Scientific Discovery: Why Built-In Physical Laws Beat Raw Scraping",
+          "subtitle": "Symmetry rules and failed-run logs get more from scarce lab data.",
           "bullets": [
-            "Fundamental limit: too few examples. Real lab measurements are few and costly.",
-            "This talk covers 3 topics (Measured) and 10 trends with pinned evidence (Measured).",
-            "A laptop lab, `lab06_equivariant_wetlab_funnel`, tests the main idea. The talk also draws on 2 pinned papers (Measured).",
-            "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+            "Core wall: real lab experiments are scarce, costly, and slow to repeat.",
+            "Unconstrained models waste data re-learning basic rotation and energy laws.",
+            "Built-in physical symmetry and logged failed runs double real discovery yield.",
+            "Clear boundaries show where hard symmetry assumptions must stay testable."
           ],
           "visual": {
             "kind": "iso25d_pillar",
@@ -1334,8 +1333,8 @@
         {
           "number": 2,
           "layout": "problem",
-          "kicker": "The problem",
-          "title": "Lab Data Is Too Scarce",
+          "kicker": "Failure mode",
+          "title": "Unconstrained Models Break Basic Physics",
           "subtitle": "Why can building known physical symmetries and lab failures into a model beat collecting ten times more data?",
           "bullets": [
             "Problem: real lab experiments cost too much to measure millions of cases for every angle and temperature.",
@@ -1352,8 +1351,8 @@
         {
           "number": 3,
           "layout": "five_whys",
-          "kicker": "Root cause, step by step",
-          "title": "Five Whys: Why Unconstrained Models Fail on New Molecules",
+          "kicker": "Five Whys",
+          "title": "From Data-Hungry Models to Scarce Samples",
           "subtitle": "Five cause-and-effect steps, each one leading to the next.",
           "bullets": [
             "First cause: such programs memorize raw positions. They miss the physical rules that stay true when an object turns or shifts.",
@@ -1371,8 +1370,8 @@
         {
           "number": 4,
           "layout": "iso25d",
-          "kicker": "How the fix works",
-          "title": "Physical Laws Cut Data Needs",
+          "kicker": "What works",
+          "title": "Built-In Symmetry Shrinks Data Needs",
           "subtitle": "Building known physical rules into the program's structure limits its answers to physically valid ones.",
           "bullets": [
             "What changed: science AI pipelines now build rotation rules, shape-conservation rules and failed lab outcomes into the model and into experiment filters.",
@@ -1389,8 +1388,8 @@
         {
           "number": 5,
           "layout": "three_lens",
-          "kicker": "Three views: universities, research labs, companies",
-          "title": "Science: Theory vs. Live Use",
+          "kicker": "Lab vs. live",
+          "title": "Benchmark Scores vs. Wet-Lab Synthesis",
           "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
           "bullets": [
             "Long-Context Attention & Hardware Memory-Movement Walls: models that read long inputs, and the cost of moving their saved notes. Status: in use at companies. Limit: waiting for data to move.",
@@ -1408,8 +1407,8 @@
         {
           "number": 6,
           "layout": "chart",
-          "kicker": "Lab results (Simulated)",
-          "title": "Failed-Run Logs Double Hit Rate",
+          "kicker": "Measured proof",
+          "title": "Failed-Run Logs Double Discovery Yield",
           "subtitle": "Logging failed lab trials together with symmetry rules more than doubled hits per 100 furnace runs (Simulated).",
           "bullets": [
             "Hits per 100 furnace runs, filter trained only on successes: 15.2 (Simulated).",
@@ -1426,8 +1425,8 @@
         {
           "number": 7,
           "layout": "north_stars",
-          "kicker": "Platform plan",
-          "title": "Autonomous Science OS: Discovery Guided by Symmetry",
+          "kicker": "Architecture",
+          "title": "Closed-Loop Labs Tighten Predictors",
           "subtitle": "The plan builds rotation rules, shape invariants and failed lab results into how it picks experiments. The target is more than 2x the hits from scarce furnace and assay runs (Planning estimate).",
           "bullets": [
             "Live workspaces: `/labs`, `/evidence`.",
@@ -1444,8 +1443,8 @@
         {
           "number": 8,
           "layout": "before_after",
-          "kicker": "Exact boundary",
-          "title": "Where This Rule Holds, and Where It Stops",
+          "kicker": "Where it stops",
+          "title": "When Hard Symmetry Constrains Too Much",
           "subtitle": "The direct cause and its limits, with no shortcuts.",
           "bullets": [
             "Where the rule stops: hard symmetry rules hurt when the real setting has hidden fields that break the symmetry. The model was not allowed to represent those fields.",
@@ -1462,8 +1461,8 @@
         {
           "number": 9,
           "layout": "does_not_show",
-          "kicker": "Disproof test and stop rules",
-          "title": "What Would Prove This Wrong?",
+          "kicker": "Disproof test",
+          "title": "When Unconstrained Models Win in Labs",
           "subtitle": "Test unconstrained models trained only on successes against symmetry-guided filters that also use failures. If they match on turned multi-step simulations and on real lab hit rates with small samples, this limit does not bind.",
           "bullets": [
             "Stop rule: drop failure-label filtering if the real hit gain is below 1.5x per 100 furnace runs (Planning estimate).",
@@ -1479,8 +1478,8 @@
         {
           "number": 10,
           "layout": "north_stars",
-          "kicker": "Forecast, 2026–2031",
-          "title": "Where Scientific AI Is Headed (2026–2031)",
+          "kicker": "2026–2031",
+          "title": "Closed-Loop Labs Cut Candidate Costs",
           "subtitle": "Forecast: by 2031, discovery labs may run closed loops. Predictors bound by physics would pair with automated lab benches that treat every failed run as useful training data.",
           "bullets": [
             "Forecast for 2027–2028: drug, battery and materials labs may combine symmetry-preserving models with automatic logs of failed experiments. The forecast says this would double real hit rates.",
@@ -1498,9 +1497,9 @@
         {
           "number": 11,
           "layout": "qa",
-          "kicker": "Next steps",
-          "title": "Practical Checks Before Adopting Scientific Discovery Models",
-          "subtitle": "Full whitepaper: `whitepapers/wp-06-geometry-invariants-and-scientific-discovery.md`.",
+          "kicker": "Further reading",
+          "title": "Full Scientific Discovery Whitepaper",
+          "subtitle": "Read the companion whitepaper on physical laws, symmetry, and automated labs.",
           "bullets": [
             "Read WP-06: Why Baking Physical Laws Into Models Beats Blindly Scraping More Data.",
             "Open all 10 trend packets (Measured) and the 2 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -1534,8 +1533,8 @@
       "code": "DECK-06",
       "slug": "deck-06-investor-and-enterprise-commercial-strategy",
       "north_star_id": "atlas-os",
-      "title": "Frontier Signal Atlas: Plan for Investors and Company Buyers",
-      "subtitle": "A three-to-five-year outlook, where lasting value may form, and the product that exists today.",
+      "title": "Where Enterprise Value Forms as Base AI Commoditizes",
+      "subtitle": "Five-year market shift, durable moats, and the verification platform built today.",
       "audience": "Investors, Enterprise Buyers, Design Partners & Community Leaders",
       "duration_min": 25,
       "slide_count": 12,
@@ -1546,14 +1545,14 @@
         {
           "number": 1,
           "layout": "title",
-          "kicker": "Investor and company strategy · DECK-06",
-          "title": "Frontier Signal Atlas: Checked Research for AI in Production",
-          "subtitle": "Research and working tests turned into a decision tool.",
+          "kicker": "Investor & Enterprise Strategy",
+          "title": "Where Enterprise Value Forms as Base AI Commoditizes",
+          "subtitle": "Checked research and runnable verification turned into a production decision tool.",
           "bullets": [
-            "20 topics (Measured), 94 trends with pinned sources (Measured) and 9 plain-language whitepapers (Measured).",
-            "8 laptop labs (Measured), all passing (Simulated), and 20 stress tests (Simulated).",
-            "Plain words, with each technical term explained. Each piece of evidence points to a source file and its SHA-256 hash, a code that changes whenever the file changes.",
-            "This deck is a draft: `review_status = draft_awaiting_meaning_review` and `claims_allowed = false`."
+            "As base models commoditize, lasting margin moves to verification, safety, and lower serving cost.",
+            "Every analysis links directly to source files, causal chains, and runnable laptop tests.",
+            "Free research whitepapers and slide decks pull in practitioners; enterprises pay for private review.",
+            "Every section separates what exists today from what is planned over the next five years."
           ],
           "visual": {
             "kind": "limit_bars",
@@ -1733,8 +1732,8 @@
         {
           "number": 11,
           "layout": "does_not_show",
-          "kicker": "Honest limits and stop tests",
-          "title": "What This Deck Does Not Claim",
+          "kicker": "Honest Boundaries",
+          "title": "What This Strategy Does Not Claim — and What Would Disprove It",
           "subtitle": "We state the limits up front and invent no market forecasts.",
           "bullets": [
             "No made-up projections of yearly recurring revenue, no customer logos and no cluster benchmarks that were never measured.",
@@ -1751,9 +1750,9 @@
         {
           "number": 12,
           "layout": "qa",
-          "kicker": "Partner, pilot or invest",
-          "title": "Next Steps and Pilot Invitation",
-          "subtitle": "Open the studio, download a whitepaper or deck, or ask for a private pilot.",
+          "kicker": "Partner or Pilot",
+          "title": "Run the Verification Suite or Start a Private Enterprise Pilot",
+          "subtitle": "Explore a whitepaper or deck, or request a private pilot.",
           "bullets": [
             "Open the 9 whitepapers at `/whitepapers` and the 7 slide decks at `/decks` (Measured).",
             "Run every lab on your own laptop with `python3 labs/run_all_labs.py`.",

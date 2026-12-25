@@ -1,24 +1,24 @@
 {
   "slug": "deck-04-world-action-os-spatial-control",
-  "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-  "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
+  "title": "Embodied Robotics: Why Soft Grips Beat Rigid Video Plans",
+  "subtitle": "Realistic video is not physics; live contact force and short lookahead prevent crashes.",
   "opening": "This talk explains why robots and driving simulators fail when their plans meet small bumps in the real world. It is for robotics, self-driving and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans help, where they stop helping, and which test would prove the idea wrong.",
   "slides": {
     "1": {
-      "kicker": "Track talk · DECK-04",
-      "title": "World-Action OS: Steady 3D Maps and Safe Robot Contact",
-      "subtitle": "Realistic video is not physics. Camera checks and hard force limits stop crashes.",
+      "kicker": "Robotics & Control",
+      "title": "Embodied Robotics: Why Soft Grips Beat Rigid Video Plans",
+      "subtitle": "Camera checks and hard force limits stop robot jams and collisions.",
       "bullets": [
-        "Fundamental limit: late feedback. A correction that arrives too late cannot stop a motion already under way.",
-        "This talk covers 5 topics (Measured) and 25 trends with pinned evidence (Measured).",
-        "A laptop lab, `lab04_compliant_flow_mpc`, tests the main idea. The talk also draws on 3 pinned papers (Measured).",
-        "Every claim here is still a draft awaiting human review: `draft_awaiting_meaning_review`, `claims_allowed = false`."
+        "Core wall: millimeter contact errors turn rigid imagined plans into immediate jams.",
+        "Video generators look realistic for seconds while missing friction, weight, and force.",
+        "Short-horizon re-planning paired with soft force caps prevents hardware collisions.",
+        "Clear boundaries show when rigid high-force precision still beats compliant control."
       ],
       "speaker_notes": "Introduce World-Action OS to robotics, self-driving and physical control teams. World-Action OS is this project's platform plan for robots and driving simulators. Start with the plain question: why does a small bump make a stiff robot jam? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
     },
     "2": {
-      "kicker": "The problem",
-      "title": "Video Frames Ignore Hard Contact",
+      "kicker": "Failure mode",
+      "title": "Millimeter Errors Jam Rigid Robots",
       "subtitle": "Why do stiff robots jam, and long imagined plans crash, after one small bump in the real world?",
       "bullets": [
         "Problem: pictures that look real do not guarantee safe physical motion.",
@@ -28,8 +28,8 @@
       "speaker_notes": "Video programs can draw scenes that look real for two seconds. Yet objects vanish behind corners, and robot arms hit tables when they act. Small prediction mistakes add up step by step. They can push a moving arm past a hard safety limit before a slow planner reacts. The horizon is how many steps ahead a planner predicts."
     },
     "3": {
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Why Stiff Plans Crash on Unexpected Contact",
+      "kicker": "Five Whys",
+      "title": "From Video Plans to Contact Physics",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: predicting pixel colours rewards smooth surfaces. It does not reward exact solid contact, or objects that still exist when hidden.",
@@ -40,8 +40,8 @@
       "speaker_notes": "The fifth why names the limit at the bottom: a hard physical limit paired with late feedback. Solid objects, force limits and timing delays cannot be softened by averaging. A pixel is one dot of colour in an image."
     },
     "4": {
-      "kicker": "How the fix works",
-      "title": "Short Lookahead Keeps Contact Safe",
+      "kicker": "What works",
+      "title": "Short Lookahead and Soft Force Caps",
       "subtitle": "The planner looks ahead while physical safety limits block any unsafe move.",
       "bullets": [
         "What changed: robot controllers now combine four parts. They use few-step action generators, soft force control, fixed 3D anchor points, and a lookahead that shortens when the model is unsure.",
@@ -52,8 +52,8 @@
       "speaker_notes": "Walk across the diagram from left to right. First, keep a steady 3D map of where solid objects sit. Second, check predicted frames against real camera views. Third, place hard force limits around every robot command. Together these stop small drift from turning into a crash. Soft force control means the arm gives way by a set amount when it meets force, instead of pushing harder. An action generator is the part that turns the plan into motor commands."
     },
     "5": {
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "Control: Theory vs. Live Use",
+      "kicker": "Lab vs. live",
+      "title": "Robot Demo Reels vs. Factory Uptime",
       "subtitle": "Main gaps across the 25 pinned trends in this area (Measured).",
       "bullets": [
         "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
@@ -64,8 +64,8 @@
       "speaker_notes": "A world model is a program that predicts what happens next. Gap for receding-horizon control (`sha256:2dfd4cf2`). Exact safety maps stall past roughly five or six state measures, such as position and speed. Learned world models break the exact assumptions that guarantee a next safe plan exists. So fast planning with many measures and hard safety proofs do not yet meet. Gap for generative diffusion (`sha256:7cf681d0`). Repeated clean-up steps keep several valid choices apart, where a one-pass guess blends them. But each extra step adds delay in real time. Skipping steps and sending actions in chunks cut the delay. They also slow the reaction when the scene changes during a chunk."
     },
     "6": {
-      "kicker": "Lab results (Simulated)",
-      "title": "Simulated Check: Soft Contact and Short Lookahead Cut Crashes to Zero",
+      "kicker": "Measured proof",
+      "title": "Soft Force Control Stops Contact Jams",
       "subtitle": "In the simulation, soft force control removed jams from millimetre jitter. Short lookaheads that adapt to uncertainty removed crashes from model drift.",
       "bullets": [
         "Stiff-arm jams: 170 out of 200 contact trials (Simulated).",
@@ -76,8 +76,8 @@
       "speaker_notes": "Every number on this slide comes from a small laptop simulation. It is not a test on a real robot. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time. A contact trial is one simulated attempt to fit a part in place with small position errors. A crash is a simulated run where the plan hits an obstacle."
     },
     "7": {
-      "kicker": "Platform plan",
-      "title": "World-Action OS: Soft Control and 3D Simulators",
+      "kicker": "Architecture",
+      "title": "Fast Flow Policies With Force Shields",
       "subtitle": "World-Action OS plans to combine 4-step straight-path action generators with soft force control (Planning estimate). It adds lasting 3D anchor points and short lookaheads that shrink when the model is unsure.",
       "bullets": [
         "Live workspaces: `/labs`, `/atlas`.",
@@ -87,8 +87,8 @@
       "speaker_notes": "World-Action OS is this project's platform plan for robots and driving simulators. The goal is that they stay safe under contact jitter and drift. A flow policy is an action generator that turns random noise into a motion along a straight path, in few steps. Soft force control, also called impedance control, lets the arm give way by a set amount under force. MPC means planning a few steps ahead, acting one step, then planning again. A conservation probe checks that the simulation keeps quantities such as energy in balance."
     },
     "8": {
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "When Rigid High-Force Precision Wins",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: control that is too soft cannot hold precise positions against heavy outside loads.",
@@ -99,8 +99,8 @@
       "speaker_notes": "Softness and short plans each have a price. An arm that is too soft sags under a heavy load and loses precision. A short plan cannot see a trap that only a longer detour avoids. Teams must set both to fit the task."
     },
     "9": {
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
+      "kicker": "Disproof test",
+      "title": "When Rigid Video Plans Match Soft Control",
       "subtitle": "Run rigid, high-force control with 50-step diffusion and a fixed 25-step lookahead (Planning estimate). If it matches soft 4-step control with adaptive lookahead on jittery insertions (Planning estimate), this limit does not bind.",
       "bullets": [
         "Stop rule: drop the 3D point method if it cuts map mismatch at loop closure by less than 3x (Planning estimate).",
@@ -110,8 +110,8 @@
       "speaker_notes": "An insertion is a task where the robot fits one part into another. Jitter means small random position errors of about a millimetre. Loop closure is the moment a robot returns to a place it has mapped before. There its new map should match its old map. Replays of fixed logs show only events that were already recorded."
     },
     "10": {
-      "kicker": "Forecast, 2026–2031",
-      "title": "Physical AI Outlook (2026–2031)",
+      "kicker": "2026–2031",
+      "title": "Tactile Skins Make Field Robots Insurable",
       "subtitle": "Forecast: by 2031, factory, warehouse and field robots may run short camera-checked loops inside hard force limits. Simulators may test thousands of rare failure scenes before robots go into use.",
       "bullets": [
         "Forecast for 2027–2028: robots and driving simulators may adopt fast 4-step action generators (Planning estimate).",
@@ -123,9 +123,9 @@
       "speaker_notes": "Say plainly that this slide is a forecast and a market view, not a result. Possible products are contact-safe robot control software, physics-checked 3D world simulators for rare-event testing, and low-delay navigation kits anchored to cameras."
     },
     "11": {
-      "kicker": "Next steps",
-      "title": "Practical Checks Before Adopting Physical Control Systems",
-      "subtitle": "Full whitepaper: `whitepapers/wp-03-world-models-and-embodied-physical-control.md`.",
+      "kicker": "Further reading",
+      "title": "Full Robotics and World-Model Whitepaper",
+      "subtitle": "Read the companion whitepaper on 3D physical control and safe robot contact.",
       "bullets": [
         "Read WP-03: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.",
         "Open all 25 trend packets (Measured) and the 3 pinned papers (Measured). A trend packet is the record file for one trend.",

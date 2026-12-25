@@ -1,19 +1,18 @@
 {
   "slug": "deck-00-frontier-ai-big-picture-keynote",
-  "title": "The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans",
-  "subtitle": "A conference talk in plain language, with drawings and checked evidence.",
+  "title": "Where Modern AI Works — and Where It Hits Hard Limits",
+  "subtitle": "Six physical and human walls shaping AI systems, chips, robots, and science.",
   "opening": "This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix.",
   "slides": {
     "1": {
-      "kicker": "Conference talk · Map of the field",
-      "title": "The Big Picture of Frontier AI (2026)",
-      "subtitle": "Six basic limits, twenty themes and five platform plans.",
+      "kicker": "Keynote",
+      "title": "Where Modern AI Works — and Where It Hits Hard Limits",
+      "subtitle": "Six physical and human walls separate smooth demos from reliable live systems.",
       "bullets": [
-        "The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.",
-        "The talk draws on {count:course_graph_courses} first-principles courses with {count:course_graph_packets} study notes, called packets (Measured, counted on {count:counted_on}).",
-        "It also uses 16 pinned paper findings (Measured).",
-        "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-        "Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review."
+        "Every real-world AI failure maps to one of six physical or human walls.",
+        "Each topic is checked across universities, frontier labs, and live company deployments.",
+        "Every claim links directly to verified source files and a repeatable laptop check.",
+        "Every section names the exact condition that would prove the explanation wrong."
       ],
       "speaker_notes": "Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained."
     },

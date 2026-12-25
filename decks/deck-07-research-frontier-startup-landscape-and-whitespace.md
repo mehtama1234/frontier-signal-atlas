@@ -1,12 +1,10 @@
-# DECK-07: Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps
+# Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps
 
-> **Where patents, funding, and customer spending are moving — and which hard problems stay open.**
->
-> **For:** Conferences, Investors, Company Leaders & Deep-Tech Founders · **Length:** about 35 minutes, 16 slides · `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` (no claim is approved until a person finishes the Meaning Review)
+> Where patents, funding, and customer spending are moving — and which hard problems stay open.
 
 ---
-## Slide 1: Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps
-*Research, Patents & Startups (2026–2031) · about 2.0 minutes*
+## 1. Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps
+*Research, Patents & Startups (2026–2031)*
 
 **Where patents, funding, and customer spending are moving — and which hard problems stay open.**
 
@@ -18,8 +16,8 @@
 > **Speaker Notes:** Set the stage without assuming technical background: this briefing shows where AI research is headed over the next 3 to 5 years, what startups are building, and which big gaps are still open.
 
 ---
-## Slide 2: Which Bottlenecks Take Over During the Next Five Years
-*Next 3–5 Years (2026–2031) · about 2.5 minutes*
+## 2. Which Bottlenecks Take Over During the Next Five Years
+*Next 3–5 Years (2026–2031)*
 
 **Generating text is getting cheap; checking answers, power limits, safe physical touch, and lab speed take over.**
 
@@ -30,8 +28,8 @@
 > **Speaker Notes:** Walk across the three columns of the 2026–2031 roadmap: each time one bottleneck gets fixed, the next physical or logical limit becomes the main opportunity.
 
 ---
-## Slide 3: Published Generative AI Patents Nearly Tripled From 2023 to 2025
-*Global Patent Counts · WIPO (July 2026) · about 2.5 minutes*
+## 3. Published Generative AI Patents Nearly Tripled From 2023 to 2025
+*Global Patent Counts · WIPO (July 2026)*
 
 **Over 56,000 new patent families appeared in 2024–2025 alone — more than the entire prior ten years.**
 
@@ -43,8 +41,8 @@
 > **Speaker Notes:** Cite WIPO's July 2026 report directly. Power utilities and industrial sensor makers filing AI patents proves the race has moved far beyond simple chat tools.
 
 ---
-## Slide 4: Funding Shifted Strongly Into Chips, Power & Physical Robots in 2026
-*Where Investors Put Money · Crunchbase (Dec 2026) · about 2.5 minutes*
+## 4. Funding Shifted Strongly Into Chips, Power & Physical Robots in 2026
+*Where Investors Put Money · Crunchbase (Dec 2026)*
 
 **Core AI funding outside the top two labs rose from $29B (2025) to $97B (2026).**
 
@@ -55,8 +53,8 @@
 > **Speaker Notes:** Cite Crunchbase Dec 9 & Dec 14, 2026 data. Investors are moving away from thin chat wrappers and funding teams that solve real hardware, power, and safety limits.
 
 ---
-## Slide 5: Checking & Reasoning Startups: Exact Pass-Fail Tests Beat Loose Judges
-*Exact Checkers · about 2.5 minutes*
+## 5. Checking & Reasoning Startups: Exact Pass-Fail Tests Beat Loose Judges
+*Exact Checkers*
 
 **Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.**
 
@@ -67,8 +65,8 @@
 > **Speaker Notes:** Buyers pay to get the right answer on the first try without spending hours manually checking confident-sounding mistakes.
 
 ---
-## Slide 6: Memory, Serving & Energy Startups: Moving Fewer Bytes & Using Less Power
-*Memory, Chips & Power · about 2.5 minutes*
+## 6. Memory, Serving & Energy Startups: Moving Fewer Bytes & Using Less Power
+*Memory, Chips & Power*
 
 **Problem: Fast chips sit waiting on memory wires while data centers hit cooling and electricity limits.**
 
@@ -79,8 +77,8 @@
 > **Speaker Notes:** Cutting memory wire traffic and watts per finished answer lowers monthly cloud bills immediately.
 
 ---
-## Slide 7: Software Factory Startups: Clearing the Human Code-Review Jam
-*Checked Code Factories · about 2.5 minutes*
+## 7. Software Factory Startups: Clearing the Human Code-Review Jam
+*Checked Code Factories*
 
 **Problem: Writing code ten times faster overwhelms engineers when quiet bugs slip through unchecked.**
 
@@ -91,8 +89,8 @@
 > **Speaker Notes:** Engineering leaders do not want more unchecked lines of code — they pay to cut review hours and stop outages.
 
 ---
-## Slide 8: Safety & Governance Startups: Hard Tool Locks Over Polite Instructions
-*Safe Tool Locks · about 2.5 minutes*
+## 8. Safety & Governance Startups: Hard Tool Locks Over Polite Instructions
+*Safe Tool Locks*
 
 **Problem: Polite text rules can be tricked; companies need hard locks before letting helpers touch live systems.**
 
@@ -103,8 +101,8 @@
 > **Speaker Notes:** Security teams treat live tool permissions like bank controls — hard locks and signed logs become permanent company infrastructure.
 
 ---
-## Slide 9: Physical AI & Sensing Startups: Soft-Touch Control Beats Pretty Video Demos
-*Robots & Real Sensors · about 2.5 minutes*
+## 9. Physical AI & Sensing Startups: Soft-Touch Control Beats Pretty Video Demos
+*Robots & Real Sensors*
 
 **Problem: Stiff robots jam on tiny bumps and long unchecked video guesses drift into crashes.**
 
@@ -115,8 +113,8 @@
 > **Speaker Notes:** Factories and warehouses pay for steady uptime and zero broken parts, not impressive demo videos.
 
 ---
-## Slide 10: Science & Bio Startups: Built-In Physical Laws & Failed-Run Data
-*Science, Bio & Materials · about 2.5 minutes*
+## 10. Science & Bio Startups: Built-In Physical Laws & Failed-Run Data
+*Science, Bio & Materials*
 
 **Problem: Real lab tests cost a lot, and models trained only on past wins fail in the real furnace.**
 
@@ -127,8 +125,8 @@
 > **Speaker Notes:** Recording both working and failed physical runs more than doubles real lab success per 100 furnace tests.
 
 ---
-## Slide 11: Where Power, Live Sensors & Real-World Testing Meet Next
-*Where Fields Meet · about 2.5 minutes*
+## 11. Where Power, Live Sensors & Real-World Testing Meet Next
+*Where Fields Meet*
 
 **The hardest-to-copy startups of 2027–2031 sit where electricity, live sensors, and real-world checks meet.**
 
@@ -139,8 +137,8 @@
 > **Speaker Notes:** Walk through the custom isometric drawing: power and chips feed live physical and bio sensors into a closed-loop check.
 
 ---
-## Slide 12: Where Startups Crowd vs. Where Open Problems Remain
-*Crowded vs. Open · about 2.5 minutes*
+## 12. Where Startups Crowd vs. Where Open Problems Remain
+*Crowded vs. Open*
 
 **Skip crowded wrapper tools; build where a real physical or logical bottleneck protects lasting value.**
 
@@ -151,8 +149,8 @@
 > **Speaker Notes:** Use this visual map when discussing startup strategy with investors or company leaders.
 
 ---
-## Slide 13: Lasting Value vs. Easy-to-Copy: Four Real Barriers
-*What Protects Each Startup · about 2.5 minutes*
+## 13. Lasting Value vs. Easy-to-Copy: Four Real Barriers
+*What Protects Each Startup*
 
 **Durable companies combine at least two hard barriers: exact checks, hardware/power, failure data, or patents.**
 
@@ -163,8 +161,8 @@
 > **Speaker Notes:** Walk row by row across the scorecard to show how patents, private failure records, and exact checks reinforce each other.
 
 ---
-## Slide 14: Five Plain Questions to Separate Real Engineering From Empty Claims
-*Buyer & Investor Checklist · about 2.5 minutes*
+## 14. Five Plain Questions to Separate Real Engineering From Empty Claims
+*Buyer & Investor Checklist*
 
 **Ask any startup or vendor these five direct questions before investing or buying.**
 
@@ -176,8 +174,8 @@
 > **Speaker Notes:** Question 5 on the flowchart: What exact test would prove your product wrong and make you stop?
 
 ---
-## Slide 15: What This Briefing Does Not Claim
-*Honest Limits · about 2.0 minutes*
+## 15. What This Briefing Does Not Claim
+*Honest Limits*
 
 **Stating exact limits up front builds far more trust than guessing unverified numbers.**
 
@@ -188,8 +186,8 @@
 > **Speaker Notes:** Point directly to the cited WIPO July 2026 and Crunchbase Dec 2026 reports so anyone can check every number.
 
 ---
-## Slide 16: How to Act on This Shift Today
-*Key Takeaway · about 2.5 minutes*
+## 16. How to Act on This Shift Today
+*Key Takeaway*
 
 **Generating text is no longer scarce. The next five years belong to teams that remove real physical and logical bottlenecks.**
 
@@ -198,3 +196,7 @@
 - Buyers: demand hard tool locks, clear cost per finished task, and repeatable proof before rolling out to live teams
 
 > **Speaker Notes:** Open for Q&A: invite anyone in the room to pick one of the six startup areas and walk through its bottleneck and open gap live.
+
+---
+
+*Draft under human review.*

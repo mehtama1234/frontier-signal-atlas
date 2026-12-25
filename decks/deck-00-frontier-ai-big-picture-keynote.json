@@ -3,8 +3,8 @@
   "code": "DECK-00",
   "slug": "deck-00-frontier-ai-big-picture-keynote",
   "north_star_id": "atlas-os",
-  "title": "The Big Picture of Frontier AI (2026): Six Limits, Twenty Themes, Five Platform Plans",
-  "subtitle": "A conference talk in plain language, with drawings and checked evidence.",
+  "title": "Where Modern AI Works — and Where It Hits Hard Limits",
+  "subtitle": "Six physical and human walls shaping AI systems, chips, robots, and science.",
   "audience": "AI Researchers, Systems Architects, Engineering Leaders & Conference Audiences",
   "duration_min": 45,
   "slide_count": 16,
@@ -15,15 +15,14 @@
     {
       "number": 1,
       "layout": "title",
-      "kicker": "Conference talk · Map of the field",
-      "title": "The Big Picture of Frontier AI (2026)",
-      "subtitle": "Six basic limits, twenty themes and five platform plans.",
+      "kicker": "Keynote",
+      "title": "Where Modern AI Works — and Where It Hits Hard Limits",
+      "subtitle": "Six physical and human walls separate smooth demos from reliable live systems.",
       "bullets": [
-        "The topic map lists 94 trends (Measured). Each trend is checked from three sides: universities, research labs and companies.",
-        "The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).",
-        "It also uses 16 pinned paper findings (Measured).",
-        "The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.",
-        "Every draft keeps the status `claims_allowed = false`. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called Meaning Review."
+        "Every real-world AI failure maps to one of six physical or human walls.",
+        "Each topic is checked across universities, frontier labs, and live company deployments.",
+        "Every claim links directly to verified source files and a repeatable laptop check.",
+        "Every section names the exact condition that would prove the explanation wrong."
       ],
       "visual": {
         "kind": "iso25d_pillar",
