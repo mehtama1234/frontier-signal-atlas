@@ -5,7 +5,7 @@
 
 ## 1. Four Physical Systems Limits That Break Working Lab Models in Production
 
-Running an AI program in production is a physical systems problem, not just a math problem. Even when a program's equations are fixed, four hardware and software realities decide whether a live service runs fast, stays consistent, and avoids silent failures:
+Running an AI program in production is a physical systems problem, not just a math problem. Even when a program's equations are fixed, four hardware and software realities decide whether a live service runs fast, stays consistent. Also, avoids silent failures:
 
 1. **Chip Memory Traffic:** Modern AI chips multiply numbers 100 times faster than their internal wires carry those numbers from main chip memory to the calculator cores.
 2. **Multi-Chip Waiting:** Splitting a training job across 1,000 chips forces machines to exchange updates over slower network cables. Any serial step or slow network wait stalls the whole cluster.
@@ -20,9 +20,9 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ### 2.1 Reusing Small On-Chip Memory Blocks Cuts Slow Wire Traffic Thirtyfold
 
-**Why It Is a Problem:** Chip calculator speed has grown far faster than main chip memory wire speed. Suppose a chip computes 1,000 math operations per nanosecond, while main memory wires deliver only 10 numbers per nanosecond. When software runs each math step separately and writes a huge 4,096 × 4,096 intermediate score table back to main memory, calculators sit idle waiting for bytes to move.
+**Why It Is a Problem:** Chip calculator speed has grown far faster than main chip memory wire speed. Suppose a chip computes 1,000 math operations per nanosecond. Meanwhile, main memory wires deliver only 10 numbers per nanosecond. When software runs each math step separately and writes a huge 4,096 × 4,096 intermediate score table back to main memory, calculators sit idle waiting for bytes to move.
 
-**What Physically Changes & Why It Works:** Memory-aware code combines chained math steps and slices matrix and attention work into small 64 × 64 tiles inside fast on-chip memory. Each loaded tile gets reused 16 to 32 times before leaving local chip memory, and full score tables never touch slow main memory. This cuts slow wire traffic by 16x to 32x while computing the exact same numbers.
+**What Physically Changes & Why It Works:** Memory-aware code combines chained math steps and slices matrix and attention work into small 64 × 64 tiles inside fast on-chip memory. Each loaded tile gets reused 16 to 32 times before leaving local chip memory. Also, full score tables never touch slow main memory. This cuts slow wire traffic by 16x to 32x while computing the exact same numbers.
 
 **Hard Limit:** `waiting_or_movement`. Main memory wire speed, not peak calculator speed, caps runtime whenever each loaded number gets reused too few times.
 
@@ -62,9 +62,9 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 ### 2.4 Shared Transform Code, Subgroup Gates, and Holdouts Catch Silent Production Failures
 
-**Why It Is a Problem:** Models that score high in offline tests routinely fail in live production without throwing a single software crash. Suppose a model scores 96% on 950 common cases and 50% on 50 rare cases. The overall average is (912 + 25) / 1,000 = 93.7%, hiding a 50% subgroup failure. Live pipelines also drift away from offline scripts (such as mixing meters and centimeters), and acting only on model choices blocks observing outcomes for rejected options.
+**Why It Is a Problem:** Models that score high in offline tests routinely fail in live production without throwing a single software crash. Suppose a model scores 96% on 950 common cases and 50% on 50 rare cases. The overall average is (912 + 25) / 1,000 = 93.7%, hiding a 50% subgroup failure. Live pipelines also drift away from offline scripts (such as mixing meters and centimeters). Also, acting only on model choices blocks observing outcomes for rejected options.
 
-**What Physically Changes & Why It Works:** Production engineering runs one shared transform codebase for both training and live serving and gates releases on subgroup-sliced test suites. Teams wrap outputs in hard safety checks and reserve a 5% randomized exploration holdout (50 of every 1,000 live requests). Shared code removes silent unit mismatches, sliced gates expose rare-group failures, and 5% exploration restores unbiased feedback.
+**What Physically Changes & Why It Works:** Production engineering runs one shared transform codebase for both training and live serving and gates releases on subgroup-sliced test suites. Teams wrap outputs in hard safety checks and reserve a 5% randomized exploration holdout (50 of every 1,000 live requests). Shared code removes silent unit mismatches, sliced gates expose rare-group failures. Also, 5% exploration restores unbiased feedback.
 
 **Hard Limit:** `feedback_or_delay`. Deployed models alter which outcomes get observed, creating closed-loop blindness and silent drift unless measurement stays independent.
 
@@ -80,7 +80,7 @@ Over the next 3 to 5 years, production AI systems shift from fragile notebook pr
 
 1. **Concrete Engineering Milestones:** Compilers will auto-generate tiled on-chip math loops and cross-server transfer overlap for most common model shapes. Enterprise agent platforms will embed durable request-ID tables and majority-vote state logs directly into every external tool call.
 2. **Walls That Move vs. Walls That Hold:** Automated on-chip tiling eases memory-wire waits (`waiting_or_movement`) for standard workloads. Network message ambiguity (`information`) and silent closed-loop data drift (`feedback_or_delay`) remain permanent engineering limits.
-3. **Measurable Test That Settles the Debate:** Run live fault-injection drills that drop network packets, reboot 2 of 5 servers, and shift 1 input unit. Suppose 1% of 100,000 daily $50 agent actions retry over flaky links, risking $50,000 per day in double charges. A production stack passes only when duplicate actions stay at 0 and subgroup release gates catch every unit shift.
+3. **Measurable Test That Settles the Debate:** Run live fault-injection drills that drop network packets, reboot 2 of 5 servers. Also, shift 1 input unit. Suppose 1% of 100,000 daily $50 agent actions retry over flaky links, risking $50,000 per day in double charges. A production stack passes only when duplicate actions stay at 0 and subgroup release gates catch every unit shift.
 4. **What Stalls:** Multi-agent workflows built on simple retry loops without durable request IDs, and deployment pipelines that track only 1 global average score while rare groups collapse.
 
 ---
@@ -89,7 +89,7 @@ Over the next 3 to 5 years, production AI systems shift from fragile notebook pr
 
 1. **Who Pays:** Payment networks, online retailers, banks, cloud operators, and enterprise software teams running live AI decisions across thousands of concurrent users.
 2. **Unit Economics in Plain Numbers:** Suppose silent input skew breaks 5% of orders on a $20,000,000 monthly transaction stream, costing $1,000,000 per month. Deploying a $60,000 shared-transform and subgroup-gate platform pays for itself in 2 days of avoided losses.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic retry scripts and simple average-score charts are free. Durable commercial value sits in durable-execution agent ledgers, unified training-and-serving transform engines, and automated 5% holdout audit platforms. Most product teams should buy durable state runtimes and parity monitors while defining domain-specific subgroup slices in-house.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic retry scripts and simple average-score charts are free. Durable commercial value sits in durable-execution agent ledgers, unified training-and-serving transform engines. Also, automated 5% holdout audit platforms. Most product teams should buy durable state runtimes and parity monitors while defining domain-specific subgroup slices in-house.
 4. **Concrete Product Wedges:**
    - **Durable Agent Action Ledgers:** Majority-replicated request-ID services that guarantee exactly-once payments, bookings, and database writes across retries and server crashes.
    - **Train-Serve Parity Checkers:** Automated replay tools that run live inputs through offline training code and block releases whenever any transformed value differs.

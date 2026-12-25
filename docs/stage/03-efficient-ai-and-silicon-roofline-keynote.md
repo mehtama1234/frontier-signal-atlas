@@ -145,7 +145,7 @@ review_status: draft_awaiting_meaning_review
 
 # What This Hardware Track Does Not Prove Yet — And Which Live Gates Stay on Hold
 
-- **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local Zero-GPU rehearsal; live NVIDIA hardware calibration remains on `HOLD`.
+- **No Live GPU Cluster Acceptance Yet (`claims_allowed: false`):** All catalog math and canary rollouts are verified in local local laptop rehearsal; live NVIDIA hardware calibration remains on `HOLD`.
 - **No Production OIDC Identity Provider Connected:** External operator/reviewer sign-in remains on `HOLD` (ready via `verify_oidc_readiness.py`).
 - **No Auto-Promoted Claims:** Only independent human review in `/blind` may flip `claims_allowed` to `true`.
 

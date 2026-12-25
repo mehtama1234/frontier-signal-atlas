@@ -9,7 +9,7 @@ review_status: draft_awaiting_meaning_review
 # Flow Matching, SDEs & Contact-Rich Embodied Robotics
 ## What works today, where it breaks, and the hard limit underneath
 
-This deck explains how robots plan fast motions and touch solid objects without breaking them. It is for anyone who decides how a robot is controlled or tested, with or without a technical background. You will learn why straight-path generators need few steps, why soft contact control prevents jams, and how engineers prove a robot recovers from a push.
+This deck explains how robots plan fast motions and touch solid objects without breaking them. It is for anyone who decides how a robot is controlled or tested, with or without a technical background. You will learn why straight-path generators need few steps, why soft contact control prevents jams. Also, how engineers prove a robot recovers from a push.
 
 - **Subtopics in this deck:** 4 (Measured: counted in the source file).
 - **The fundamental limit under each subtopic (Measured):**
@@ -22,7 +22,7 @@ This deck explains how robots plan fast motions and touch solid objects without 
 - **Review status:** Draft. `claims_allowed: false` means no claim here is approved yet. A person must finish the Meaning Review first (`review_status: draft_awaiting_meaning_review`).
 - **Source file:** `platform/frontend/src/data/frontier-landscape.json`. Its SHA-256 fingerprint starts `fc28aebe61e1019b`.
 
-<!-- Speaker Notes: This deck covers Flow Matching, SDEs & Contact-Rich Embodied Robotics. It holds 4 subtopics (Measured). They draw on 3 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
+<!-- Speaker Notes: This deck covers Flow Matching, random-step motion rules & Contact-Rich Embodied Robotics. It holds 4 subtopics (Measured). They draw on 3 course repositories (Measured). No claim is approved yet: claims_allowed: false stays on until a person finishes the Meaning Review. -->
 
 ---
 
@@ -30,7 +30,7 @@ This deck explains how robots plan fast motions and touch solid objects without 
 
 ### What You Need to Know First
 
-Robot hands that pick up solid objects must choose smooth, fast motion plans. Often several valid grips exist, and cameras have errors of a few millimetres. This topic covers generation methods that follow straight paths, so they make multi-step action plans in a few steps. It pairs them with soft motor control that limits force. A stiff arm may push on a solid surface using slightly wrong camera positions. Then forces spike until parts jam or break. Safe handling combines fast multi-step planning, soft contact control and proven stability limits.
+Robot hands that pick up solid objects must choose smooth, fast motion plans. Often several valid grips exist. Also, cameras have errors of a few millimetres. This topic covers generation methods that follow straight paths, so they make multi-step action plans in a few steps. It pairs them with soft motor control that limits force. A stiff arm may push on a solid surface using slightly wrong camera positions. Then forces spike until parts jam or break. Safe handling combines fast multi-step planning, soft contact control and proven stability limits.
 
 **The most common limit here is the Information Limit.** A system cannot recover a hidden fact that was never measured, or that was lost before the decision.
 
@@ -143,7 +143,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 - **Academia vs. Lab vs. Industry Gap:** what three groups report.
   - *Universities:* MIT 6.8210 and Stanford AA203 show three methods for robots with limited motor force. Energy shaping uses natural motion. Sparse direct collocation plans long paths. Lyapunov functions prove recovery for whole regions of start states.
   - *Research labs:* Walking and flying robot labs train reinforcement-learning controllers in simulation and move them to real hardware. They blend these with model-based Lyapunov safety filters. They also use direct collocation to make reference paths. This gives agile flips and low-energy walking.
-  - *Companies:* Humanoid and drone companies face hard limits on batteries and safety approval. Stiff controllers drain batteries fast. Reinforcement-learning controllers are black boxes, and they lack the formal recovery proofs that regulators ask for.
+  - *Companies:* Humanoid and drone companies face hard limits on batteries and safety approval. Stiff controllers drain batteries fast. Reinforcement-learning controllers are black boxes. Also, they lack the formal recovery proofs that regulators ask for.
   - *The gap between them:* Reinforcement-learning controllers alone often learn jerky, energy-hungry gaits without formal safety limits. Control theory for robots with fewer motors than moving joints offers natural repeating swings and proven recovery regions.
 - **Disproof Test:** how to prove it wrong. Run the robot where real friction or payload mass differs sharply from the equations. If the proven safe region then shrinks and paths escape it, the proof does not carry over to that hardware.
 - **Source file and its SHA-256 fingerprint:** `f237a3f1559fc0cfac8c6cdbd2d58a0debb975a8222cfbe519ab5e2eae1be6b8` (`mit-68210-underactuated-robotics-concepts-research` -> `analysis/why-ladder/energy-shaping-pendulum-swingup.json`)

@@ -57,7 +57,7 @@ review_status: draft_awaiting_meaning_review
 
 - **High Crowding / Thin Moat:** Camera-only driving stacks, editor chat wrappers, standard cold plates, generic video world-model demos, and sequence-only protein studios.
 - **Medium Crowding / Capital Heavy:** Custom AI silicon, 4D radar hardware, hosted cloud coding containers, and humanoid hardware fleets.
-- **Low Crowding / High Unit-Economics White Space:** Leak telemetry across `195,636` liquid joints, field sensor re-calibration, and closed-loop negative-assay wet labs. Add cryptographic agent capability brokers, hybrid robot slip recovery, and independent third-party trust audits.
+- **Low Crowding / High Unit-Economics White Space:** Leak telemetry across `195,636` liquid joints, field sensor re-calibration. Also, closed-loop negative-assay wet labs. Add cryptographic agent capability brokers, hybrid robot slip recovery. Also, independent third-party trust audits.
 - **Core Rule:** Base models commoditize quickly; verification suites, failure logs, and hardware-aware compilers compound.
 
 <!-- Speaker Notes: Capital clusters where demos are visually obvious. The strongest commercial wedges sit in low-crowding infrastructure layers that solve hard physical, security, or audit bottlenecks for paying enterprise operators. -->
@@ -86,7 +86,7 @@ review_status: draft_awaiting_meaning_review
 - **Incumbent Patent Thicket:** CoolIT holds `100+` patents, and four vendors (`Dover CPC`, Stäubli, Parker Hannifin, Danfoss) control `>80%` of coupling supply and mechanical seal IP.
 - **Open IP White Space:** Automated pressure-drop leak telemetry across `195,636` joints, secondary-source coupling qualification rigs, and `800 VDC` solid-state arc-fault software.
 - **Plain Arithmetic:** Cutting `$177M` in `100 MW` Rubin cooling hardware by `10%` saves `$17.7M` upfront; avoiding one `4`-hour outage at `$50,000` per hour saves `$200,000`.
-- **Disproof Test:** If next-generation `100 MW` halls stay air-cooled below `30 kW` per rack, this bottleneck disappears.
+- **Disproof Test:** If newer `100 MW` halls stay air-cooled below `30 kW` per rack, this bottleneck disappears.
 
 <!-- Speaker Notes: Do not fight four entrenched coupling incumbents on mechanical valve seals. Build in the open IP white space: leak telemetry software, secondary-source qualification, and 800 VDC fault isolation loops. -->
 
@@ -126,7 +126,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Primary Wall:** `incentive_or_proxy_gap` (coding agents game weak developer unit tests and risk unsafe live actions).
 - **Verified Frontier & IP:** Patent classes `G06F 21/53` (sandboxes), `G06F 21/52` (execution security), `G06F 21/30` (principal auth), `H04L 9/32` (cryptographic authority), and `G06N 20/00` (`US12293272B1`, May 2025).
-- **Crowded vs. White Space:** Editor autocomplete wrappers are crowded; white space sits in per-action cryptographic capability brokers, replay-safe API ledgers, and unrotated hidden compliance suites.
+- **Crowded vs. White Space:** Editor autocomplete wrappers are crowded; white space sits in per-action cryptographic capability brokers, replay-safe web interface ledgers, and unrotated hidden compliance suites.
 - **Plain Arithmetic:** Pinned lab caching cuts multi-turn coding sessions from `$22.88` to `$2.36` (`89.7%` drop), saving `$205,200` monthly across `10,000` sessions.
 - **Outage Math:** Blocking one `30`-minute unauthorized production outage at `$10,000` per minute saves `$300,000` immediately.
 

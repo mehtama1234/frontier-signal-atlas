@@ -21,7 +21,7 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 **Why It Is a Problem:** Suppose a mattress falls off a truck 1 time in 100,000 miles. Collecting 100 real examples requires 10,000,000 miles of fleet driving. Replaying old road video also fails when a new car controller steers 3 meters left, because the recorded camera stays stuck on the old lane.
 
-**What Physically Changes & Why It Works:** Driving teams adapt a broad visual predictor to draw matched camera frames and 3D laser distance maps. Steering commands, road layouts, and short text descriptions steer the virtual scene. Broad training supplies shapes for rare objects, and steering inputs shift nearby traffic to match the car's new path.
+**What Physically Changes & Why It Works:** Driving teams adapt a broad visual predictor to draw matched camera frames and 3D laser distance maps. Steering commands, road layouts. Also, short text descriptions steer the virtual scene. Broad training supplies shapes for rare objects. Also, steering inputs shift nearby traffic to match the car's new path.
 
 **Hard Limit (`sample_support`):** Real road miles leave huge empty gaps for rare emergencies. Virtual testing stops protecting real riders if the predictor reacts wrongly to hard braking or draws impossible 3D distances behind blocked trucks.
 
@@ -36,7 +36,7 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 **What Physically Changes & Why It Works:** Scientific world models learn step-by-step updates across coarse and fine globe grids from decades of past weather records. Jumping 12 hours at a time cuts a 10-day forecast to 20 steps, finishing in minutes. Sampling dozens of separate possible paths keeps sharp 120 mph storm peaks intact instead of collapsing them into one blurry average.
 
-**Hard Limit (`boundary_constraint`):** Air, water, and heat obey strict mass and energy conservation laws. Tiny starting errors grow fast over days. Speed turns into false confidence when weather moves outside past records and learned shortcuts create or destroy energy.
+**Hard Limit (`boundary_constraint`):** Air, water. Also, heat obey strict mass and energy conservation laws. Tiny starting errors grow fast over days. Speed turns into false confidence when weather moves outside past records and learned shortcuts create or destroy energy.
 
 **What Proves It Wrong:** Run multi-week forecasts on a learned weather or cell program and test climate conditions never seen in historical records. If the program drifts into mass or energy violations or trails physics solvers on new regimes, learned jumps alone cannot replace conservation equations.
 
@@ -72,11 +72,11 @@ Each arena hits a different hard limit. Rare road events lack real recordings. R
 
 ## 4. Replacing 80% of Ten-Million-Mile Hazard Screening With a $500,000 Simulator Saves $7,500,000
 
-**Who Pays:** Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers, and enterprise software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.
+**Who Pays:** Autonomous vehicle operators, commercial shipping and power-grid weather desks, property insurers. Also, enterprise software engineering teams pay for faster, safer testing. Each group faces high physical or financial losses when rare events go untested.
 
 **Unit Economics in Plain Numbers:** Suppose driving 10,000,000 real test miles to collect 100 rare hazards costs $1 per mile, or $10,000,000 total. Suppose a steering-controlled simulator costs $500,000 per year and handles 80% of rare-hazard screening before 2,000,000 targeted track miles ($2,000,000). Total spend drops from $10,000,000 to $2,500,000—a $7,500,000 net saving.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Generic open-weight video predictors are becoming widely available. Durable commercial advantage sits in proprietary multi-sensor fleet recordings, calibrated 3D geometry checkers, decade-long weather records, and regulator-accepted safety audit trails. Weather desks and software teams should buy specialized forecast feeds and runnable test suites. Large autonomous fleets must build or tightly own their closed-loop driving simulators.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Generic open-weight video predictors are becoming widely available. Durable commercial advantage sits in proprietary multi-sensor fleet recordings, calibrated 3D geometry checkers, decade-long weather records. Also, regulator-accepted safety audit trails. Weather desks and software teams should buy specialized forecast feeds and runnable test suites. Large autonomous fleets must build or tightly own their closed-loop driving simulators.
 
 **Concrete Product Wedges:**
 1. **Steering-Reactive Hazard Pack:** A service that turns 100 real fleet near-misses into 10,000 steering-reactive camera-and-laser test scenarios.

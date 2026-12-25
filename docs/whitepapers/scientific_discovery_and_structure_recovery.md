@@ -7,7 +7,7 @@
 
 ### What You Need to Know First
 
-Scientists want more than a black-box guess; they want short, exact math equations that hold across new experiments and different measurement units. This topic studies how programs extract clean physical laws from noisy sensor readings while respecting rules that stay true regardless of how you rotate or measure the system. Checking that a proposed formula stays consistent across coordinate changes prevents the program from memorizing sensor noise. Every proposed law still needs an experiment that can prove it wrong.
+Scientists want more than a black-box guess. they want short, exact math equations that hold across new experiments and different measurement units. This topic studies how programs extract clean physical laws from noisy sensor readings while respecting rules that stay true regardless of how you rotate or measure the system. Checking that a proposed formula stays consistent across coordinate changes prevents the program from memorizing sensor noise. Every proposed law still needs an experiment that can prove it wrong.
 
 This whitepaper explains **Scientific Discovery & Structure Recovery** across **3 pinned frontier subtopics** in direct everyday language.
 Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
@@ -50,7 +50,7 @@ Current maturity mix: `deploying`: 1, `emerging`: 1, `inflecting`: 1.
 - **Academia:** Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc). In addition, weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.
 - **Industrial Lab:** Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs). Testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.
 - **Industry:** Engineering teams in fluid dynamics, chemical reactors, structural vibration. In addition, model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.
-- **Gap Diagnosis:** Clean simulated runs like the Lorenz system recover exact equations. Yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.
+- **Gap Diagnosis:** Clean simulated runs like the Lorenz system recover exact equations. Yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms. Also, unmeasured external controls that easily inject false terms into the sparse fit.
 
 ### 2.2 Coordinate-Free Geometric Invariants in Physics & Scientific ML
 

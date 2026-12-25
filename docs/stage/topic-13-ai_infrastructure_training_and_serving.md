@@ -34,7 +34,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** One long user prompt can freeze word-by-word replies for every other user on the same server.
 - **What Changes:** Serving systems split prompt reading and word writing onto separate chip pools linked by fast memory cables.
-- **Concrete Math:** Suppose reading a 30,000-word prompt takes 400 milliseconds, while 20 active chats each need 1 word every 20 milliseconds. Putting both on 1 chip delays all 20 chats by 400 milliseconds. Splitting pools keeps chats at 20 milliseconds.
+- **Concrete Math:** Suppose reading a 30,000-word prompt takes 400 milliseconds. Meanwhile, 20 active chats each need 1 word every 20 milliseconds. Putting both on 1 chip delays all 20 chats by 400 milliseconds. Splitting pools keeps chats at 20 milliseconds.
 - **Why It Works:** Prompt reading fills math units, while word writing waits on memory wires. Separating them stops heavy reads from stalling live chats.
 - **Hard Limit:** `waiting_or_movement` — mixing heavy math jobs with wire-bound word loops causes severe wait-time stalls on shared chips.
 - **Disproof Test:** If shared chips match split pools in tail word delay under mixed 30,000-word prompts, splitting pools adds pure overhead.
@@ -50,7 +50,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Training chips sit mostly idle during test-checked practice while waiting for slow verification checks to finish.
 - **What Changes:** Stacks split answer generation and code checks onto serving chips. Finished examples stream asynchronously to training chips with bounded version lag.
-- **Concrete Math:** Suppose 63 practice runs finish in 2 seconds, while 1 coding run takes 40 seconds. In lockstep mode, 63 workers sit idle for 38 seconds each, wasting 2,394 worker-seconds per round. Async queues keep trainers busy continuously.
+- **Concrete Math:** Suppose 63 practice runs finish in 2 seconds. Meanwhile, 1 coding run takes 40 seconds. In lockstep mode, 63 workers sit idle for 38 seconds each, wasting 2,394 worker-seconds per round. Async queues keep trainers busy continuously.
 - **Why It Works:** Training chips update weights nonstop instead of pausing while one long coding run finishes its unit tests.
 - **Hard Limit:** `feedback_or_delay` — slow outlier runs starve lockstep barriers, yet letting model versions drift too far destabilizes updates.
 - **Disproof Test:** If all practice runs took an equal 2 seconds with zero checker delay, or 1-step lag broke updates, async training would not win.
@@ -66,7 +66,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Shrinking stored numbers to 8 bits or 4 bits cuts memory traffic, yet naive rounding causes training spikes and network stalls.
 - **What Changes:** Training scales small blocks separately (`128x128` weight tiles and `1x128` live-value tiles) and overlaps cable transfers with active math.
-- **Concrete Math:** Suppose 127 numbers sit between 0.1 and 2.0, while 1 rare spike equals 100. One shared scale crushes 0.1 down to 0. Splitting into small blocks keeps 0.1 accurate and halves memory bytes from 16 bits to 8 bits.
+- **Concrete Math:** Suppose 127 numbers sit between 0.1 and 2.0. Meanwhile, 1 rare spike equals 100. One shared scale crushes 0.1 down to 0. Splitting into small blocks keeps 0.1 accurate and halves memory bytes from 16 bits to 8 bits.
 - **Why It Works:** Small block scales isolate rare spikes so math stays accurate. Overlapped scheduling hides cable wait time behind active multiplication.
 - **Hard Limit:** `waiting_or_movement` — multi-thousand-chip training stalls on both off-chip memory traffic and cross-node expert routing cables.
 - **Disproof Test:** If whole-table 8-bit scaling matched blockwise stability at 600-billion-weight scale and cross-node routing never stalled steps, co-design would be unnecessary.
@@ -114,7 +114,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Printing one single number to the host screen inside a training loop can stall 1,000 AI chips at once.
 - **What Changes:** Systems compile whole math graphs, queue future steps asynchronously from the host processor, and schedule cross-chip transfers explicitly with `shard_map`.
-- **Concrete Math:** Suppose each training step takes 5 milliseconds, while pausing to print 1 number to the host processor adds a 2-millisecond stall. Printing every step wastes 200 milliseconds over 100 steps. Logging once every 50 steps wastes only 4 milliseconds.
+- **Concrete Math:** Suppose each training step takes 5 milliseconds. Meanwhile, pausing to print 1 number to the host processor adds a 2-millisecond stall. Printing every step wastes 200 milliseconds over 100 steps. Logging once every 50 steps wastes only 4 milliseconds.
 - **Why It Works:** Queuing work ahead keeps chip pipelines full. Explicit transfer placement overlaps network sync with math instead of triggering silent stalls.
 - **Hard Limit:** `feedback_or_delay` — forcing chips to pause and wait for host processor feedback drains the execution queue and wastes cluster time.
 - **Disproof Test:** If step-by-step host printing matched compiled async dispatch with overlapped transfers in a 100-step test, dispatch delay is not the cause.

@@ -5,7 +5,7 @@
 
 ## 1. Ten Linked Tool Steps Drop Ninety-Percent Step Accuracy to Thirty-Five Percent Overall
 
-A normal chat program reads one question and writes one reply. An AI agent runs in a loop. It reads a goal, picks an action, calls a software tool, reads the tool output, and chooses the next step.
+A normal chat program reads one question and writes one reply. An AI agent runs in a loop. It reads a goal, picks an action, calls a software tool, reads the tool output. Also, chooses the next step.
 
 Suppose each step has a 90% chance of being right. Over 10 linked steps, getting every step right drops to 35% (`0.9^10 = 0.35`). Because each step changes what happens next, small errors compound fast.
 
@@ -26,7 +26,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose 7 practice runs finish in 10 seconds while 1 slow run takes 100 seconds. Waiting for all 8 leaves expensive training chips idle for 90 seconds per round. Saving practice runs as plain text also breaks math updates when text splits back into different word-piece IDs.
 
-**What Physically Changes & Why It Works:** New training stacks send exact word-piece IDs (`TITO`) straight from practice servers to training chips. They stitch multi-turn histories into one shared starting sequence and group shared starts into prefix trees. Practice workers and training chips run in parallel with bounded delay. Exact IDs stop round-trip mismatch, stitched starts cut 12-turn work by 5.63x, and parallel queues lift chip use from 29.0% to 92.4% in the pinned CMU 11-768 lab.
+**What Physically Changes & Why It Works:** New training stacks send exact word-piece IDs (`TITO`) straight from practice servers to training chips. They stitch multi-turn histories into one shared starting sequence and group shared starts into prefix trees. Practice workers and training chips run in parallel with bounded delay. Exact IDs stop round-trip mismatch, stitched starts cut 12-turn work by 5.63x. Also, parallel queues lift chip use from 29.0% to 92.4% in the pinned CMU 11-768 lab.
 
 **Hard Limit:** Waiting or Movement (`waiting_or_movement`). Slow straggler runs and repeated start reads waste chip bandwidth unless transport and updates overlap.
 
@@ -36,9 +36,9 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ### 2.2 Thin Outer Control Code Patches Live Agent Bugs in Minutes, Not Weeks
 
-**Why It Is a Problem:** Suppose a live agent breaks on a new date format. Patching the outer control script takes 15 minutes, while retraining model weights takes 3 weeks and heavy chip spend. Yet piling up manual text rules creates fragile wrappers that break when a newer base model arrives.
+**Why It Is a Problem:** Suppose a live agent breaks on a new date format. Patching the outer control script takes 15 minutes. Meanwhile, retraining model weights takes 3 weeks and heavy chip spend. Yet piling up manual text rules creates fragile wrappers that break when a newer base model arrives.
 
-**What Physically Changes & Why It Works:** Teams keep the outer software wrapper thin and measurable. It freezes opening instructions, trims old chat turns while pinning hard rules, and logs clean failure records. Automated editor loops patch outer control rules from those logs in 15 minutes. Recurring fixes later move into weight training, and old rules get deleted on model upgrades.
+**What Physically Changes & Why It Works:** Teams keep the outer software wrapper thin and measurable. It freezes opening instructions, trims old chat turns while pinning hard rules. Also, logs clean failure records. Automated editor loops patch outer control rules from those logs in 15 minutes. Recurring fixes later move into weight training. Also, old rules get deleted on model upgrades.
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Product teams need fixes in minutes while model weight updates arrive on multi-week cycles.
 
@@ -50,7 +50,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose a cookie banner shifts a Submit button down by 40 pixels. An agent clicking old `(x, y)` coordinates hits empty space. In the same way, a single web search misses footnotes and linked facts buried 2 clicks away.
 
-**What Physically Changes & Why It Works:** Modern vertical agents pair screen images with the page's structured button and text tree before clicking. Research agents run multi-step searches that check 3 linked documents before answering. They test risky clicks inside isolated boxes before touching live accounts. Structured page lists locate controls by name despite 40-pixel shifts, and follow-up queries pull missing facts into view.
+**What Physically Changes & Why It Works:** Modern vertical agents pair screen images with the page's structured button and text tree before clicking. Research agents run multi-step searches that check 3 linked documents before answering. They test risky clicks inside isolated boxes before touching live accounts. Structured page lists locate controls by name despite 40-pixel shifts. Also, follow-up queries pull missing facts into view.
 
 **Hard Limit:** Information (`information`). An agent cannot click a shifted button accurately or cite a fact that never entered its grounded inputs.
 
@@ -86,7 +86,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose an agent writes 1,000 lines of code in 20 seconds for $0.10, yet a human needs 45 minutes to check every line. Faster raw drafting can actually slow a team down when review queues back up.
 
-**What Physically Changes & Why It Works:** Agent tools shift from silent 1,000-line dumps to upfront plan checks, small 40-line diffs, and attached pass-fail test proof. Review screens display step logs beside automated check results. Clarifying goals upfront stops wasted 20-turn runs, while concise diffs with test proof cut human review from 45 minutes to 2 minutes.
+**What Physically Changes & Why It Works:** Agent tools shift from silent 1,000-line dumps to upfront plan checks, small 40-line diffs. Also, attached pass-fail test proof. Review screens display step logs beside automated check results. Clarifying goals upfront stops wasted 20-turn runs. Meanwhile, concise diffs with test proof cut human review from 45 minutes to 2 minutes.
 
 **Hard Limit:** Information (`information`). When drafting becomes cheap, human review attention—not generation speed—limits safe delegation.
 
@@ -98,7 +98,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose 3 AI workers edit the same 200-line file at once inside separate working memories. Agent 3 cannot see Agent 1's edits and silently overwrites a fix, creating broken builds and conflicting logic.
 
-**What Physically Changes & Why It Works:** Production multi-agent setups split reading, writing, and reviewing. Only 1 worker edits shared files at a time. Parallel read-only scouts gather facts without touching code. Independent reviewers check finished work with 0 shared chat bias. Dual lists separate the overall Task Ledger from a Progress Ledger that spots 10-turn stalls and forces plan updates.
+**What Physically Changes & Why It Works:** Production multi-agent setups split reading, writing. Also, reviewing. Only 1 worker edits shared files at a time. Parallel read-only scouts gather facts without touching code. Independent reviewers check finished work with 0 shared chat bias. Dual lists separate the overall Task Ledger from a Progress Ledger that spots 10-turn stalls and forces plan updates.
 
 **Hard Limit:** Information (`information`). Every worker runs inside a partial context window, so uncoordinated writes let hidden assumptions silently collide.
 
@@ -110,7 +110,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose an agent attempts 50 file actions and 2 touch forbidden folders. Writing permission and retry rules in plain text fails once untrusted files enter the chat. Running slow human or model checks on all 50 basic checks also wastes budget.
 
-**What Physically Changes & Why It Works:** Teams move permission locks, retry caps, and objective assertions into fixed software code and isolated boxes. Testing runs in a 3-tier check stack: 100 fast code assertions in 2 seconds first, calibrated model graders second, and human review last. Software locks physically block 2 of 2 forbidden calls, while fast code checks catch basic bugs cheaply.
+**What Physically Changes & Why It Works:** Teams move permission locks, retry caps. Also, objective assertions into fixed software code and isolated boxes. Testing runs in a 3-tier check stack: 100 fast code assertions in 2 seconds first, calibrated model graders second. Also, human review last. Software locks physically block 2 of 2 forbidden calls. Meanwhile, fast code checks catch basic bugs cheaply.
 
 **Hard Limit:** Boundary Constraint (`boundary_constraint`). Safety holds only when runtime code blocks disallowed actions rather than asking a model to refuse them.
 
@@ -122,7 +122,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Why It Is a Problem:** Suppose an agent succeeds 50% of the time on a single try. Over 5 tries, getting at least 1 lucky win (`pass@5`) reaches 96.9%, yet succeeding on all 5 tries (`pass^5`) is only 3.1%. Headline `pass@k` demos hide severe flakiness until customers hit it.
 
-**What Physically Changes & Why It Works:** Strict benchmarks pin an exact 4-part spec: request, environment, stop rule, and scorer. They report every-time consistency (`pass^k`) beside human-checked judge agreement. Showing `3.1%` consistency next to a `96.9%` lucky peak exposes flaky workflows before launch and flags always-pass judges early.
+**What Physically Changes & Why It Works:** Strict benchmarks pin an exact 4-part spec: request, environment, stop rule. Also, scorer. They report every-time consistency (`pass^k`) beside human-checked judge agreement. Showing `3.1%` consistency next to a `96.9%` lucky peak exposes flaky workflows before launch and flags always-pass judges early.
 
 **Hard Limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`). Chasing `pass@k` or unchecked raw accuracy rewards lucky demos instead of dependable automation.
 
@@ -146,13 +146,13 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 ## 3. Over Three to Five Years, Zero-Key Boxes and Five-for-Five Gates Become Production Baselines
 
-**Concrete Engineering Milestones:** Over the next 3 to 5 years, production agent stacks will converge on four engineering defaults. Training pipelines will run parallel exact-ID queues to keep chip use above 90% instead of 29%. Runtime platforms will isolate every agent inside disposable OS boxes holding 0 host keys behind strict key proxies. Multi-agent workflows will standardize parallel read-only scouts feeding 1 single writer and 1 clean reviewer, while procurement gates will require 4-tuple benchmarks reporting every-time `pass^k` consistency.
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, production agent stacks will converge on four engineering defaults. Training pipelines will run parallel exact-ID queues to keep chip use above 90% instead of 29%. Runtime platforms will isolate every agent inside disposable OS boxes holding 0 host keys behind strict key proxies. Multi-agent workflows will standardize parallel read-only scouts feeding 1 single writer and 1 clean reviewer. Meanwhile, procurement gates will require 4-tuple benchmarks reporting every-time `pass^k` consistency.
 
 **Which Limits Move Next:** Parallel queues and trace-guided prompt editing (`GEPA`) ease `waiting_or_movement` and 100-run `sample_support` limits. Thin outer control code that folds recurring 15-minute fixes into 3-week weight cycles manages `feedback_or_delay`. Once execution and tuning get cheaper, the binding limits shift to `boundary_constraint` runtime security and human review time (`information`). Checking 1,000 generated lines still takes 45 minutes without proof-backed diffs.
 
-**Measurable Test That Settles the Debate:** Run an enterprise agent across 100 multi-step workflows containing shifted page banners and hostile hidden web text. Require `pass^5` every-time consistency above 90%, `macro-MCC` judge calibration verified against humans, and 0 unauthorized tool or secret calls. Passing all three settles whether an agent is production-ready.
+**Measurable Test That Settles the Debate:** Run an enterprise agent across 100 multi-step workflows containing shifted page banners and hostile hidden web text. Require `pass^5` every-time consistency above 90%, `macro-MCC` judge calibration verified against humans. Also, 0 unauthorized tool or secret calls. Passing all three settles whether an agent is production-ready.
 
-**What Stalls:** Text-only safety rules will keep failing whenever hostile text enters the same input stream. Uncoordinated parallel file writers will keep creating silent collisions, and vendors pitching lucky `pass@5` demo peaks will stall in enterprise security reviews.
+**What Stalls:** Text-only safety rules will keep failing whenever hostile text enters the same input stream. Uncoordinated parallel file writers will keep creating silent collisions. Also, vendors pitching lucky `pass@5` demo peaks will stall in enterprise security reviews.
 
 ---
 
@@ -162,7 +162,7 @@ Every subtopic below maps one real failure in this loop to its exact physical or
 
 **Unit Economics in Plain Numbers:** Suppose an operations team handles 1,000 multi-step cases per month. Each case takes 30 minutes of staff time at $60 per hour ($30 per case, or $30,000 per month). Suppose a sealed agent runtime with proof-backed review cuts human sign-off to 2 minutes per case ($2,000 per month). Adding $5,000 per month in compute and platform fees lowers total spend from $30,000 to $7,000, saving $23,000 per month ($276,000 per year).
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Standalone chat interfaces and hand-coded prompt chains face rapid price erosion. Durable commercial advantage sits in hard runtime infrastructure: disposable zero-key OS sandboxes, minimal-permission key proxies, live tool monitors, 3-tier check stacks, and trace-guided rule optimizers. Most enterprises should buy these runtime, security, and evaluation layers off the shelf while building only their private business rules and approval thresholds in-house.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Standalone chat interfaces and hand-coded prompt chains face rapid price erosion. Durable commercial advantage sits in hard runtime infrastructure: disposable zero-key OS sandboxes, minimal-permission key proxies, live tool monitors, 3-tier check stacks. Also, trace-guided rule optimizers. Most enterprises should buy these runtime, security. Also, evaluation layers off the shelf while building only their private business rules and approval thresholds in-house.
 
 **Concrete Product Wedges:**
 1. **Zero-Key Agent Sandbox & Proxy:** A drop-in execution container with 0 host keys, network allowlists, and live tool-call blocking that enterprise security teams can certify once.

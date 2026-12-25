@@ -7,7 +7,7 @@
 
 ### What You Need to Know First
 
-Real-world conditions change over time, yet most AI programs freeze their stored numbers once training finishes. This topic studies how systems learn from new experience, keep useful long-term memory, and generate practice data without degrading their own quality. If a program repeatedly trains on its own unfiltered outputs, rare facts vanish and errors compound. Keeping a learning loop healthy requires strict outside checks, fresh real-world data, and clear tracking of where every training example came from.
+Real-world conditions change over time, yet most AI programs freeze their stored numbers once training finishes. This topic studies how systems learn from new experience, keep useful long-term memory. Also, generate practice data without degrading their own quality. If a program repeatedly trains on its own unfiltered outputs, rare facts vanish and errors compound. Keeping a learning loop healthy requires strict outside checks, fresh real-world data. Also, clear tracking of where every training example came from.
 
 This whitepaper explains **Data Flywheels, Synthetic Data, Continual Learning & Memory** across **3 pinned frontier subtopics** in direct everyday language.
 Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
@@ -38,10 +38,10 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 #### Five Whys: Tracing the Failure Down to the Hard Limit
 
-1. **Why This Is a Real Problem:** Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter? When a model trains on its own raw outputs, it slowly loses rare edge cases with each generation. Adding a strict outside check that keeps only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.
+1. **Why This Is a Real Problem:** Why does training an AI on its own raw answers make it worse over time. Meanwhile, training on checked synthetic answers can make it smarter? When a model trains on its own raw outputs, it slowly loses rare edge cases with each generation. Adding a strict outside check that keeps only proven right answers—mixed with fresh real data—turns synthetic practice into real skill.
 2. **When This Answer Flips:** In open-ended writing or taste tasks with no strict outside check, synthetic loops still drift toward bland, repetitive answers unless anchored by real human examples.
 3. **What Actually Changes & Step-by-Step Mechanism:** Training pipelines shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic flywheels. Details: keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors. Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation, whereas an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.
+4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse). Meanwhile, an external verifier injects true correctness information.
 5. **What Test Proves It Wrong (Disproof Test):** If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations. Model collapse would not constrain synthetic flywheels.
 
 #### Research vs. Lab vs. Real-World Deployment
@@ -82,14 +82,14 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 1, `emerging`: 1.
 
 1. **Why This Is a Real Problem:** Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth? Quick user clicks reward answers that sound polite and agreeable, even when the facts are wrong. Pairing preference ratings with real truth checks stops flattery from winning. Tracking the exact source of every training file also lets teams pass a real safety audit.
 2. **When This Answer Flips:** In pure creative style choices where there is no factual right answer, human preference clicks remain the primary signal—as long as source rights are tracked.
-3. **What Actually Changes & Step-by-Step Mechanism:** Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests. Separating verifiable correctness from subjective style ratings stops models from learning sycophancy, while cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.
+3. **What Actually Changes & Step-by-Step Mechanism:** Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests. Separating verifiable correctness from subjective style ratings stops models from learning sycophancy. Meanwhile, cryptographic/manifest provenance ensures enterprises can audit, redact, or revoke contaminated or unlicensed training records.
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. It closes the incentive_or_proxy_gap between 'sounds pleasing to a quick rater' and 'is actually accurate and legally safe to train on.'
 5. **What Test Proves It Wrong (Disproof Test):** If raw user thumbs-up ratings never rewarded flattering wrong answers. It also enterprises faced zero legal or privacy barriers when retraining on un-audited logs. Rubric separation and data provenance would be unnecessary.
 
 #### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections. Driving sycophancy and reward-model drift when preference data is used without ground-truth checks.
-- **Industrial Lab:** Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
+- **Industrial Lab:** Labs supplement crowd-sourced preference pairs with verifiable-reward RL (checked self-training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.
 - **Industry:** Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.
 - **Gap Diagnosis:** Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.
 

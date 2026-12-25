@@ -1,11 +1,11 @@
 {
   "schemaVersion": "1.1.0",
-  "sourceDigest": "f7eebe89b4789e823af6b16fd7035f799f9729f993554bfc9de4cc2aac70d6df",
+  "sourceDigest": "c4364c6ed6d63ac57e1b0b01505d743fbb9ea443aea713f2824265784f45ce22",
   "counts": {
     "total": 46,
     "keynotes": 24,
     "whitepapers": 22,
-    "pdfs": 6,
+    "pdfs": 0,
     "visualPlates": 18
   },
   "items": [
@@ -25,7 +25,7 @@
       "sectionCount": 0,
       "htmlUrl": "/stage/decks/01-big-picture-frontier-ai-keynote.html",
       "pptxUrl": "/stage/pptx/01-big-picture-frontier-ai-keynote.pptx",
-      "pdfUrl": "/stage/pdf/01-big-picture-frontier-ai-keynote.pdf",
+      "pdfUrl": null,
       "sourceFile": "docs/stage/01-big-picture-frontier-ai-keynote.md"
     },
     {
@@ -44,7 +44,7 @@
       "sectionCount": 6,
       "htmlUrl": "/stage/whitepapers/02-big-picture-frontier-ai-whitepaper.html",
       "pptxUrl": null,
-      "pdfUrl": "/stage/pdf/02-big-picture-frontier-ai-whitepaper.pdf",
+      "pdfUrl": null,
       "sourceFile": "docs/stage/02-big-picture-frontier-ai-whitepaper.md"
     },
     {
@@ -63,7 +63,7 @@
       "sectionCount": 0,
       "htmlUrl": "/stage/decks/03-efficient-ai-and-silicon-roofline-keynote.html",
       "pptxUrl": "/stage/pptx/03-efficient-ai-and-silicon-roofline-keynote.pptx",
-      "pdfUrl": "/stage/pdf/03-efficient-ai-and-silicon-roofline-keynote.pdf",
+      "pdfUrl": null,
       "sourceFile": "docs/stage/03-efficient-ai-and-silicon-roofline-keynote.md"
     },
     {
@@ -76,13 +76,13 @@
       "visualPlateId": "iso_silicon_roofline",
       "reviewStatus": "draft_awaiting_meaning_review",
       "claimsAllowed": false,
-      "wordCount": 1657,
+      "wordCount": 1658,
       "evidencePinCount": 0,
       "slideCount": 12,
       "sectionCount": 0,
       "htmlUrl": "/stage/decks/04-investor-and-enterprise-pitch-deck.html",
       "pptxUrl": "/stage/pptx/04-investor-and-enterprise-pitch-deck.pptx",
-      "pdfUrl": "/stage/pdf/04-investor-and-enterprise-pitch-deck.pdf",
+      "pdfUrl": null,
       "sourceFile": "docs/stage/04-investor-and-enterprise-pitch-deck.md"
     },
     {
@@ -101,7 +101,7 @@
       "sectionCount": 0,
       "htmlUrl": "/stage/decks/05-frontier-startup-whitespace-and-patent-deck.html",
       "pptxUrl": "/stage/pptx/05-frontier-startup-whitespace-and-patent-deck.pptx",
-      "pdfUrl": "/stage/pdf/05-frontier-startup-whitespace-and-patent-deck.pdf",
+      "pdfUrl": null,
       "sourceFile": "docs/stage/05-frontier-startup-whitespace-and-patent-deck.md"
     },
     {
@@ -120,7 +120,7 @@
       "sectionCount": 5,
       "htmlUrl": "/stage/whitepapers/05-startup-landscape-whitespace-and-patent-whitepaper.html",
       "pptxUrl": null,
-      "pdfUrl": "/stage/pdf/05-startup-landscape-whitespace-and-patent-whitepaper.pdf",
+      "pdfUrl": null,
       "sourceFile": "docs/stage/05-startup-landscape-whitespace-and-patent-whitepaper.md"
     },
     {

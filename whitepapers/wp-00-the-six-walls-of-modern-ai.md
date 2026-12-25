@@ -10,19 +10,19 @@ No computer science or math background is needed to read this whitepaper:
 - **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
 - **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
 
-## 1. Plain-Language Executive Brief (Everyday Words First)
+## 1. Clear Everyday Executive Brief (Everyday Words First)
 
 **Everyday words used:** `wall`, `check`, `wire`, `delay`, `fence`, `shortcut`
 
-**Core Question:** Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with zero assumed background.
+**Core Question:** Why do AI programs look effortless in short demos yet stall, make quiet mistakes, overspend, or fail in real work? This master guide explains the entire field through six plain physical and logical limits — with no technical background.
 
 Every hard problem in modern AI hits one of six real walls. Some systems lose missing facts before they cross a wire. Others wait on slow memory wires, drift under feedback delay, or guess outside seen examples. Many fail when they cross a hard safety fence or chase a cheap shortcut score instead of the real goal. Once you name the exact wall blocking a system, you pick the right pass-fail check or design fix instead of blind size.
 
 ## 2. First-Principles Diagnosis: Problem, Challenge & Direct Mechanism
 
 - **Why It Is a Problem:** Teams spend millions making models bigger against problems that are actually capped by slow memory wires, delayed feedback, missing pass-fail checks, or loose scoring rules.
-- **Why It Is Challenging:** University proofs, research lab demos, and real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.
-- **Why the Modern Fix Works:** Checking every topic from three separate angles—what university math proves, what research labs build, and where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.
+- **Why It Is Challenging:** University proofs, research lab demos. Also, real company outages use different words for the same failures. Without one plain map from everyday cause-and-effect down to the real limit, hype hides where systems actually break.
+- **Why the Modern Fix Works:** Checking every topic from three separate angles—what university math proves, what research labs build. Also, where real companies hit failures—shows the real mechanism and the exact test that would prove it wrong.
 
 ## 3. Deep 5-Whys Chain (Down to the Hard Limit)
 
@@ -39,22 +39,22 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 
 ## 4. 5-Rung Why-Ladder Summary
 
-- **What Changed:** Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.
-- **Why It Helps (Direct Cause):** Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.
+- **What Changed:** Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs. Also, 8 university courses (Measured. latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.
+- **Why It Helps (Direct Cause):** Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires. Also, hard permission locks for safety boundaries—instead of blind scaling.
 - **Why That Matters:** Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front. (`information`)
 - **Direct Physical Reality:** Every real AI system is limited by six direct physical facts: what facts were recorded, how fast bytes cross wires, how quickly feedback arrives, how many real cases were observed, what hard physical or rule ceiling applies, and whether the score matches the real goal.
-- **Disproof Test (What Would Prove This Wrong):** If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
+- **Disproof Test (What Would Prove This Wrong):** If simply making a model bigger eliminates score gaming, memory-wire slowdowns. Also, delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
 
 ## 5. Exact Scope & Where This Rule Stops (No Analogies)
 
-- **Where This Rule Stops:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
+- **Where This Rule Stops:** If simply making a model bigger eliminates score gaming, memory-wire slowdowns. Also, delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong.
 
 ## 6. The 8 Frontier Pillars Covered in This Atlas
 
 | Whitepaper | Pillar | Binding Limit | Trends | Platform North Star |
 |---|---|---|---:|---|
 | `WP-01` | [Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed](wp-01-verifiable-reasoning-and-data-flywheels.md) | `incentive_or_proxy_gap` | 8 | AtlasOS — Evidence-Pinned Research & Claim Governance |
-| `WP-02` | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Roofline-Native Serving, KV Fabric & Quorum State |
+| `WP-02` | [Why Moving Data Costs More Time Than Doing the Math on Modern Chips](wp-02-memory-bandwidth-serving-and-hardware-codesign.md) | `waiting_or_movement` | 16 | FabricOS — Roofline-Native Serving, saved-memory Fabric & Quorum State |
 | `WP-03` | [Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World](wp-03-world-models-and-embodied-physical-control.md) | `feedback_or_delay` | 25 | World-Action OS — Compliant Embodied Control & 3D World Simulators |
 | `WP-04` | [Why Faster Code Generation Stalls Without Hard Checks and Authority Maps](wp-04-ai-native-software-factories-and-vericoding.md) | `boundary_constraint` | 10 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |
 | `WP-05` | [Why Hard Tool Locks Beat Reading a Model's Mind for Safety](wp-05-alignment-interpretability-and-tool-safety.md) | `boundary_constraint` | 11 | AgentOS — Verifier-Caged Software Factories & Bounded Execution |

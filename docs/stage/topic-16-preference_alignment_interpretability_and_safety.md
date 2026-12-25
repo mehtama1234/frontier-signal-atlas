@@ -52,7 +52,7 @@ review_status: draft_awaiting_meaning_review
 
 - **Problem:** Blending feedback from different user groups into 1 single score often leaves every group unhappy.
 - **What Changes:** Replace one-size-fits-all scoring with steerable, policy-scoped preference models.
-- **Concrete Math:** Suppose 3 equal groups vote on styles A, B, and C. Group 1 ranks A > B > C, Group 2 ranks B > C > A, and Group 3 ranks C > A > B. By 2-to-1 margins, A beats B, B beats C, and C beats A.
+- **Concrete Math:** Suppose 3 equal groups vote on styles A, B. Also, C. Group 1 ranks A > B > C, Group 2 ranks B > C > A. Also, Group 3 ranks C > A > B. By 2-to-1 margins, A beats B, B beats C. Also, C beats A.
 - **Why It Works:** Keeping policies separate lets each user group pick its own rules instead of forcing 1 impossible ranking.
 - **Hard Limit:** `incentive_or_proxy_gap` (`emerging`) — no single ranked score can represent cyclic group preferences.
 - **Disproof Test:** When every user agrees on 1 single axis, such as faster replies, 1 shared ranking works cleanly.

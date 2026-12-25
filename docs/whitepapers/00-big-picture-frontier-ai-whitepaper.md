@@ -1,7 +1,7 @@
 # Where Modern AI Works — and Where It Hits Hard Walls
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Purpose:** Plain-language, first-principles map of 20 frontier AI topics, 97 subtopics, 44 university course repositories, 582 plain-language study briefs, and 378 fast CPU verification labs.
+> **Purpose:** clear everyday, first-principles map of 20 frontier AI topics, 97 subtopics, 44 university course repositories, 582 clear everyday study briefs, and 378 fast CPU verification labs.
 > **Counts:** 97 subtopics (94 counted trends plus 3 draft notes outside the taxonomy; Measured, counted on 2026-12-24).
 > **Pinned Sources (SHA-256 digital file fingerprints):**
 > - `platform/frontend/src/data/frontier-landscape.json`: `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
@@ -44,9 +44,9 @@ No claim counts as approved truth until a human finishes an independent Meaning 
 
 | Metric | Exact Pinned Count | Source Dataset |
 | --- | ---: | --- |
-| University Course & Research Repositories | 44 (37 with plain-language study briefs) | `course-constellation.json` |
-| Plain-Language Study Briefs (5-Step Why-Ladder) | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
-| Fast CPU Verification Labs (Zero-GPU) | 378 | `course-constellation.json` |
+| University Course & Research Repositories | 44 (37 with clear everyday study briefs) | `course-constellation.json` |
+| Clear Everyday Study Briefs (5-Step Why-Ladder) | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
+| Fast CPU Verification Labs (local laptop) | 378 | `course-constellation.json` |
 | Deep Surveys | 188 | `course-constellation.json` |
 | Frontier AI Topics | 20 | `frontier-landscape.json` |
 | Frontier AI Subtopics | 97 | `frontier-landscape.json` |
@@ -57,7 +57,7 @@ No claim counts as approved truth until a human finishes an independent Meaning 
 
 Every one of the 97 frontier subtopics and 582 course study briefs bottoms out in one of six hard limits:
 
-| Fundamental Limit | Plain-Language Meaning | Frontier Subtopics (n=97) | Course Study Briefs (n=582) |
+| Fundamental Limit | Clear Everyday Meaning | Frontier Subtopics (n=97) | Course Study Briefs (n=582) |
 | --- | --- | ---: | ---: |
 | `information` (Information Limit) | A system cannot recover a hidden fact that was never measured, or that was lost before the decision. | 18 | 145 |
 | `boundary_constraint` (Boundary Constraint) | Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. | 18 | 130 |
@@ -83,15 +83,15 @@ Each subtopic is tagged with how close it is to everyday real-world use:
 This atlas compares **Academia** (university proofs), **Industrial Labs** (large-scale training recipes), and **Industry** (live cost and failure reality). Four repeating gaps appear across all 20 topics:
 
 1. **Missing Pass-Fail Checks (`incentive_or_proxy_gap`, 16 subtopics / 63 briefs):** Research labs advance fast when exact automated tests exist, such as code tests or math checks. Real business tasks often rely on loose ratings that programs can game.
-2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Chips multiply numbers much faster than wires can pull stored numbers from main memory. Splitting prompt reading from answer writing, reusing shared prompt starts, and shrinking number formats only help when wire movement is the real bottleneck.
-3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms, and multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.
-4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits, and strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits, and logs of failed runs.
+2. **Memory and Wire Waits (`waiting_or_movement`, 18 subtopics / 96 briefs):** Chips multiply numbers much faster than wires can pull stored numbers from main memory. Splitting prompt reading from answer writing, reusing shared prompt starts. Also, shrinking number formats only help when wire movement is the real bottleneck.
+3. **Error Pile-Up Over Time (`feedback_or_delay`, 16 subtopics / 75 briefs):** Video predictors, robot arms. Also, multi-step software tools look clean over a few steps. Over longer runs, each small mistake feeds into the next step and pushes the system off course.
+4. **Rare Cases and Hard Rules (`sample_support` 9 / `boundary_constraint` 18):** Rare edge cases, physical contact limits. Also, strict security rules cannot be solved by averaging common examples. They require hard permission locks, physical force limits. Also, logs of failed runs.
 
 ## 6. Five System Architectures Built Around Hard Limits
 
 These five system layers group the 20 frontier topics into clear engineering jobs:
 
-| Pillar | Category | Binding Limits | Plain-Language Role |
+| Pillar | Category | Binding Limits | Clear Everyday Role |
 | --- | --- | --- | --- |
 | **AtlasOS — Evidence-Pinned Research and Claim Review** | Core Platform OS | `information`, `incentive_or_proxy_gap` | Locks every paper, course proof, and failure report to its exact digital file fingerprint (SHA-256 hash) and holds every claim back until a human checks its meaning. This stops unverified summaries and weak score tricks from guiding real decisions. |
 | **FabricOS — Fast Model Serving and Safe Shared State** | Core Platform OS | `waiting_or_movement`, `information` | Splits reading a whole prompt at once from writing one word-piece at a time, reuses saved calculations from shared prompt starts across requests, stores model numbers in smaller formats, and logs every external tool action once in a majority-vote record across machines. This cuts memory waits and stops network retries from running the same action twice. |

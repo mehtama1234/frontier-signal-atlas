@@ -1,7 +1,11 @@
-# Frontier AI Research, Patent & Startup Landscape (2026–2031)
+# Research, Patent & Startup Landscape (2026–2031)
 
-> **Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-> **Purpose:** Source-pinned evidence base for `DECK-07` (*Where Frontier AI Is Headed: Research Frontier, Patents, Startup Landscape & Unclaimed Whitespace*). Every external metric cites its primary public report; zero startup valuations or revenue numbers are invented.
+> **Review Gate:** `claims_allowed: false` · Source-pinned evidence base. Every external number cites its primary public report; zero startup valuations or revenue numbers are invented.
+
+## Deep Why-Questions (Tracing Value to Hard Limits)
+1. **Why do simple chat add-ons lose pricing power while hardware, lab. Also, safety companies keep high margins?** Because anyone can rent the same public text model within days, driving simple interfaces into a price war.
+2. **Why are chip makers, power utilities. Also, industrial manufacturers now filing the fastest-growing AI patents?** Because durable legal protection covers physical wire limits, electrical safety caps. Also, closed-loop hardware verification — not generic text prompts.
+3. **What hard limits separate lasting businesses from easy-to-copy wrappers?** The six physical and logical limits: missing measurements (`information`), wire waits (`waiting_or_movement`), hard safety caps (`boundary_constraint`), delayed error pile-up (`feedback_or_delay`), missing failure logs (`sample_support`). Also, weak proxy scores (`incentive_or_proxy_gap`).
 
 ## 1. Global Patent Activity (WIPO SPARK Report, July 2026)
 
@@ -15,7 +19,7 @@
   - Text-mode patent families more than tripled from **~3,400 (2023)** to **nearly 11,800 (2025)**.
   - **Software/code generation** and **3D modeling** emerged among the fastest-growing patent categories.
 - **Industrial, Hardware & Energy Entrants:**
-  - New top filers such as **Nvidia, State Grid Corporation of China, Inspur Group, and Bosch** show that chip makers, electrical grid utilities, and industrial/automotive sensor manufacturers are actively filing AI patents alongside software firms.
+  - New top filers such as **Nvidia, State Grid Corporation of China, Inspur Group. Also, Bosch** show that chip makers, electrical grid utilities. Also, industrial/automotive sensor manufacturers are actively filing AI patents alongside software firms.
   - Geographic growth (2023–2025 CAGR): United States **92%** (`4,380` families in 2025), China **64%** (`>43,000` families across 2024–2025), Japan **210%**.
 - **Scope Boundary:** Patent publications carry an ~18-month filing-to-publication lag, so 2025 publications largely reflect inventions filed in 2023–2024.
 

@@ -39,7 +39,7 @@ Three hard walls govern number layouts across modern AI:
 
 ### Expanding State Into Derived Powers Straightens Curving Physics Until Finite Cutoffs Leak Error
 
-- **Why It Is a Problem:** Fluid flows, robots, and chemical reactions follow curving rules, such as `x_next = 0.5 * x + x^2`. Straight-line guesses work only near `1` starting point and break once the state moves away.
+- **Why It Is a Problem:** Fluid flows, robots. Also, chemical reactions follow curving rules, such as `x_next = 0.5 * x + x^2`. Straight-line guesses work only near `1` starting point and break once the state moves away.
 - **What Physically Changes & Why It Works:** State-space lifting expands raw state `x` into a richer list such as `[x, x^2, x^3]`. It then fits `1` fixed multiplication table on that lifted list. Because `x^2` now sits explicitly in the list, the next-step rule becomes flat addition and multiplication across a wide operating region.
 - **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** Exact flat closure requires an infinite list of derived numbers. Real computers must stop at a finite cutoff (like `x^3`), omitting `x^4` and higher terms. Missing terms leak error or blow-ups into multi-step rollouts, especially when mass or friction shifts.
 - **What Proves It Wrong:** Suppose expanding the lifted list fails to cut multi-step rollout error or blows up outside the training path. Then the finite list does not close under the physics.
@@ -65,7 +65,7 @@ Better number layouts attack two of the largest real-world bills in AI: long-doc
 
 - **Who Pays:** Legal, code-search, and medical-record platforms scanning `100,000`-word files, pharma and battery labs modeling 3D molecules, and aerospace or power-grid control teams.
 - **Unit Economics in Plain Numbers:** Suppose a biotech lab pays `$5,000` per wet-lab molecule assay across `1,000` candidate tests (`$5,000,000`). If a rotation-locked 3D model reaches the same screen rate in `200` tests (`5x` fewer), the lab saves `$4,000,000`. In text search, cutting lookup wire traffic `4x` on `100,000`-word documents lets `1` server handle `4x` as many concurrent readers.
-- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic lookup formulas and math theorems are public. Durable moats sit in curated 3D experimental datasets, fast chip-specific implementations, and validated physical error bounds.
+- **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic lookup formulas and math theorems are public. Durable moats sit in curated 3D experimental datasets, fast chip-specific implementations. Also, validated physical error bounds.
 - **Concrete Product Wedges:**
   1. **Compressed Long-Context Servers:** Serving software that shares lookup tables and tiles on-chip memory for `100,000`-word enterprise documents.
   2. **Low-Data 3D Molecular Screeners:** Symmetry-locked chemistry models built for labs with hundreds—not millions—of wet-lab labels.

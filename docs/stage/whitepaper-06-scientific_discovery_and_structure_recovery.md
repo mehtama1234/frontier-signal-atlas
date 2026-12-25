@@ -9,7 +9,7 @@ Most modern AI programs predict the next measurement by multiplying inputs throu
 
 Scientific discovery asks a stricter question. Instead of fitting a hidden grid of numbers, can a computer recover a 3-term formula that still holds under new conditions? Can it tell real surface bending apart from an accelerating measuring room? Can it prove a global pattern is impossible before wasting time searching for it?
 
-Every method in this topic replaces blind curve fitting with explicit arithmetic structure. Each approach still hits a hard physical or logical wall. No formula can recover a fact that sensor noise erased, and no local tweak can break a closed surface's locked integer count.
+Every method in this topic replaces blind curve fitting with explicit arithmetic structure. Each approach still hits a hard physical or logical wall. No formula can recover a fact that sensor noise erased. Also, no local tweak can break a closed surface's locked integer count.
 
 ---
 
@@ -32,7 +32,7 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 **Why It Is a Problem:** Watching 1 moving sensor can fake curvature easily. Inside a room accelerating upward at 10 meters per second squared, a single floating ball appears to curve downward even in flat empty space. A program trained on raw grid numbers mistakes frame acceleration for real physical bending.
 
-**What Physically Changes & Why It Works:** Paired-path methods track the changing gap between 2 neighboring straight paths in free fall. Start 2 straight paths side by side at the Earth's equator, 100 km apart, both heading due north. After 5,000 km (45 degrees north), their gap shrinks from 100 km to 70.7 km; at the North Pole (10,000 km), it hits 0 km. A uniform push shifts both paths equally so their 100 km gap stays fixed. Only true curvature changes the gap.
+**What Physically Changes & Why It Works:** Paired-path methods track the changing gap between 2 neighboring straight paths in free fall. Start 2 straight paths side by side at the Earth's equator, 100 km apart, both heading due north. After 5,000 km (45 degrees north), their gap shrinks from 100 km to 70.7 km. at the North Pole (10,000 km), it hits 0 km. A uniform push shifts both paths equally so their 100 km gap stays fixed. Only true curvature changes the gap.
 
 **Hard Limit (`information`):** Over a tiny patch, every curved space looks flat. Over 1 meter on a 6,371 km Earth, the gap between 2 straight paths shifts by less than 0.000000001 meters. Detecting true bending requires nonzero spacing and travel distance for gap drift to grow.
 
@@ -70,11 +70,11 @@ Every method in this topic replaces blind curve fitting with explicit arithmetic
 
 ## 4. Auditable Three-Term Plant Rules Return 4x by Preventing One $200,000 Shutdown Day
 
-**Who Pays:** Aerospace test groups, chemical process plants, power-grid operators, and regulated medical-device makers pay for transparent physical rules. These buyers cannot certify an unreadable grid of millions of stored numbers when safety regulators demand an inspectable cause for every alarm.
+**Who Pays:** Aerospace test groups, chemical process plants, power-grid operators. Also, regulated medical-device makers pay for transparent physical rules. These buyers cannot certify an unreadable grid of millions of stored numbers when safety regulators demand an inspectable cause for every alarm.
 
 **Unit Economics in Plain Numbers:** Suppose 1 unplanned turbine or reactor shutdown costs $200,000 per day in lost output. Suppose a plant buys a rule-recovery and sensor-audit package for $50,000 per year. Catching 1 drifting physical relationship and preventing 1 single-day shutdown returns 4x the annual software fee in year one.
 
-**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source sparse fitting scripts and geometry libraries are free and easy to copy. Durable commercial value sits in clean connectors for noisy industrial sensors, domain-verified candidate term menus, and audit logs accepted by safety inspectors. Most industrial teams should buy the rule-checking software layer and build only their proprietary plant-specific physical constraints.
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-source sparse fitting scripts and geometry libraries are free and easy to copy. Durable commercial value sits in clean connectors for noisy industrial sensors, domain-verified candidate term menus. Also, audit logs accepted by safety inspectors. Most industrial teams should buy the rule-checking software layer and build only their proprietary plant-specific physical constraints.
 
 **Concrete Product Wedges:**
 1. **Plant Rule Auditor:** A read-only tool that reads existing factory sensor historians and outputs 3-term operating formulas with explicit error bounds.

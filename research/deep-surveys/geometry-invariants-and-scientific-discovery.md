@@ -9,9 +9,9 @@
 
 **Why do standard AI predictors fail on new molecules, unseen weather extremes, or real lab benches even after reading millions of past examples?**
 
-- **Why the problem exists:** Standard models memorize raw coordinates and patterns from past wins. Turn a molecule sideways, change a chamber's temperature, or step outside historical records, and the model treats a familiar physical system like a brand-new puzzle—even breaking conservation of energy or proposing crystals that cannot be made in a furnace.
+- **Why the problem exists:** Standard models memorize raw coordinates and patterns from past wins. Turn a molecule sideways, change a chamber's temperature, or step outside historical records. Also, the model treats a familiar physical system like a brand-new puzzle—even breaking conservation of energy or proposing crystals that cannot be made in a furnace.
 - **Why naive fixes fail:** Scraping more public papers or generating millions of virtual candidates without physical constraints does not work, because the space of possible atomic arrangements grows explosively while real lab experiments cost time and money—and public literature hides failed recipes.
-- **What fundamental limit governs it:** **Too few real-world examples** (`sample_support`) paired with **hard physical boundaries** (`boundary_constraint`). Building known symmetries and conservation laws directly into the model lets one measurement cover every rotated or shifted copy, while logging failed lab runs keeps discovery grounded in reality.
+- **What fundamental limit governs it:** **Too few real-world examples** (`sample_support`) paired with **hard physical boundaries** (`boundary_constraint`). Building known symmetries and conservation laws directly into the model lets one measurement cover every rotated or shifted copy. Meanwhile, logging failed lab runs keeps discovery grounded in reality.
 
 ## 1. Covered Frontier Trends (3-Lens Triangulation)
 
@@ -21,8 +21,8 @@
 #### Long-Context Attention & Hardware Memory-Movement Walls (`analysis/trends/attention-memory-movement-wall.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-course-concepts-research/analysis/lectures/cme295-01.md` (`sha256:715a9984f5de`)
 - **Academia:** Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with token count.
-- **Industrial Lab:** Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
-- **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
+- **Industrial Lab:** Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing. Also, hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.
+- **Industry:** Cloud inference providers deploy paged key-value caches, prefix caching. Also, quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.
 - **Gap Diagnosis:** Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.
 - **Disproof Test:** If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.
 
@@ -39,7 +39,7 @@
 - **Academia:** Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.
 - **Industrial Lab:** Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots, and physical simulators advance by fixed linear updates.
 - **Industry:** Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.
-- **Gap Diagnosis:** The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.
+- **Gap Diagnosis:** The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables. finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.
 - **Disproof Test:** If expanding the lifted coordinate dictionary fails to reduce multi-step rollout error or causes fitted linear updates to diverge outside the narrow training trajectory, then the chosen finite subspace does not approximately close under the dynamics.
 
 ### Theme: Scientific Discovery & Structure Recovery
@@ -50,7 +50,7 @@
 - **Academia:** Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.
 - **Industrial Lab:** Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.
 - **Industry:** Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.
-- **Gap Diagnosis:** Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.
+- **Gap Diagnosis:** Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms. Also, unmeasured external controls that easily inject false terms into the sparse fit.
 - **Disproof Test:** If adding realistic sensor noise or omitting a required nonlinear term from the candidate library causes sparse regression to drop true terms or select fake ones—even when training error stays small—then sparse library recovery fails without cleaner rates or a better library.
 
 #### Coordinate-Free Geometric Invariants in Physics & Scientific ML (`analysis/trends/curvature-invariants-physical-models.json`)
@@ -80,17 +80,17 @@
 - **Gap Diagnosis:** Predicting a static 3D crystal-like pose became cheap, yet real drug discovery lives in dynamic water-filled cells where off-target toxicity, expression yield, and sparse experimental binding data limit transfer.
 - **Disproof Test:** If in-silico structure confidence scores predicted real wet-lab binding affinity, expression, and human toxicity with >95% precision without physical assays, wet-lab screening bottlenecks would disappear.
 
-#### Generative Materials Discovery & Quantum Energy (DFT) / Synthesizability Bottlenecks (`analysis/trends/generative-materials-discovery-and-dft-bottlenecks.json`)
+#### Generative Materials Discovery & Quantum Energy (atom-bonding physics) / Synthesizability Bottlenecks (`analysis/trends/generative-materials-discovery-and-dft-bottlenecks.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `feedback_or_delay` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Materials-informatics audits emphasize that thermodynamic stability on a zero-Kelvin energy hull from quantum calculations (density functional theory, or DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
+- **Academia:** Materials-informatics audits emphasize that thermodynamic stability on a zero-Kelvin energy hull from quantum calculations (density functional theory, or atom-bonding physics) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.
 - **Industrial Lab:** Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.
-- **Industry:** Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive quantum energy calculations (DFT), synthesis-recipe planning, and physical furnace runs validate only dozens per month.
-- **Gap Diagnosis:** Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into quantum-calculation (DFT) queues and wet-lab furnaces.
-- **Disproof Test:** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without quantum energy (DFT) filtering or recipe iteration, verification and synthesizability would not be the bottleneck.
+- **Industry:** Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive quantum energy calculations (atom-bonding physics), synthesis-recipe planning, and physical furnace runs validate only dozens per month.
+- **Gap Diagnosis:** Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into quantum-calculation (atom-bonding physics) queues and wet-lab furnaces.
+- **Disproof Test:** If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without quantum energy (atom-bonding physics) filtering or recipe iteration, verification and synthesizability would not be the bottleneck.
 
-#### Neural Weather, Climate & Physics Equation (PDE) Surrogates (`analysis/trends/neural-weather-climate-and-pde-surrogates.json`)
+#### Neural Weather, Climate & Physics Equation (physical-flow equation) Surrogates (`analysis/trends/neural-weather-climate-and-pde-surrogates.json`)
 - **Maturity:** `deploying` | **Limit:** `boundary_constraint` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical grid-based partial differential equation (PDE) solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
+- **Academia:** Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical grid-based partial differential equation (physical-flow equation) solvers, focusing on spectral bias, long-rollout drift, and conservation-law violations.
 - **Industrial Lab:** DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.
 - **Industry:** Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.
 - **Gap Diagnosis:** Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.
@@ -98,17 +98,17 @@
 
 #### Self-Driving Wet Labs & Closed-Loop Robotic Synthesis (`analysis/trends/self-driving-wet-labs-closed-loop-synthesis.json`)
 - **Maturity:** `emerging` | **Limit:** `feedback_or_delay` | **Pinned Source:** `frontier-signal-atlas/data/frontier-sources-2026.md` (`sha256:f16ae7a8c4d8`)
-- **Academia:** Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
+- **Academia:** Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/AI language model experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.
 - **Industrial Lab:** Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.
 - **Industry:** Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.
 - **Gap Diagnosis:** Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.
 - **Disproof Test:** If robotic synthesis setups spent more hours clearing jammed hardware and misreading noisy spectra than running valid assays compared with human chemists, closed-loop labs would not accelerate discovery.
 
-## 2. Collision Bet Memos & Measured Zero-GPU Benchmark Verdicts
+## 2. Collision Bet Memos & Measured local laptop Benchmark Verdicts
 
 ### Synthesizability-Gated Active-Learning Funnel for Generative Materials & Protein Design (`analysis/bets/closed-loop-dft-wetlab-active-verifiers.json`)
 - **Colliding Limits:** `feedback_or_delay` × `sample_support` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Inserting a cheap synthesizability + precursor-cost filter trained on logged negative wet-lab failures between generative crystal/protein proposals and quantum energy (DFT) or bench assays triples realized lab hit rate per furnace-week.
+- **Hypothesis:** Inserting a cheap synthesizability + precursor-cost filter trained on logged negative wet-lab failures between generative crystal/protein proposals and quantum energy (atom-bonding physics) or bench assays triples realized lab hit rate per furnace-week.
 - **Measured Simulation Summary (`data/bet-results.json`):** Logging both pass and fail furnace outcomes lifted realized physical hits per 100 runs from 16 (stability-only ranking) to 35 (2.19x lift).
 - **Kill-Criteria Check:** Pass: realized physical hit lift 2.19x (>=1.5x kill threshold).
 
