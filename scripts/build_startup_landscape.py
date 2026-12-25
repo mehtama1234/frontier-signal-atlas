@@ -244,7 +244,7 @@ AREAS: list[dict[str, Any]] = [
         "what_breaks_today": "Thousands of programs using the same base weights react together on delayed prices, causing sudden price crashes or quiet price fixing.",
         "fix_step": "Require held deposits, speed caps, and automatic market pause switches.",
         "startups_and_incumbents": [
-            {"company": "Stripe / Visa / Mastercard", "problem": "Safe payments made by automated shoppers", "uvp": "Capped payment tokens and clear dispute rules for automated buying.", "stage": "Incumbent"},
+            {"company": "Stripe / Visa / Mastercard", "problem": "Safe payments made by automated shoppers", "uvp": "Capped payment credentials and clear dispute rules for automated buying.", "stage": "Incumbent"},
             {"company": "Cloudflare / Akamai", "problem": "Automated bots flooding websites", "uvp": "Verified program identity and paid access controls at the network door.", "stage": "Incumbent"},
             {"company": "Early Clearinghouse Startups", "problem": "No deposit or penalty for flaky bot quotes", "uvp": "Held-deposit vaults and group crash simulators tested before launch.", "stage": "Early Startup"},
         ],

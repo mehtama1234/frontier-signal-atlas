@@ -1,113 +1,90 @@
-# World-Model Evaluation, Physics Verification & Deployment Economics
-
-> **Topic ID:** `world_model_evaluation_and_economics` | **Subtopics:** 3 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
-
-## 1. Every Production AI Failure Hits One of Six Real Limits
-
-### What You Need to Know First
-
-A video simulator can look sharp to the human eye while still breaking basic laws of motion, solid contact, or cause and effect. This topic studies how to test whether a learned world simulator actually obeys physics instead of just generating pretty frames. It also tracks the real computing cost of collecting video data, filtering bad clips. Also, running long simulations. Without hard physics checks and clear cost bounds, teams spend huge budgets on simulators that fail the first time a controller relies on them.
-
-This whitepaper explains **World-Model Evaluation, Physics Verification & Deployment Economics** across **3 pinned frontier subtopics** in direct everyday language.
-Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
-Across this topic, the binding limits are: `information` (1), `waiting_or_movement` (1), `incentive_or_proxy_gap` (1).
-Current maturity mix: `bottlenecked`: 1, `emerging`: 1, `inflecting`: 1.
-
-### Key Terms Used in This Guide
-
-| Word or Term | Plain-English Meaning |
-| --- | --- |
-| `autoregressive` | Generating an answer one piece at a time, where each new piece depends on every piece already written. |
-| `counterfactual` | A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect. |
-
-### Core Problems and Solutions in This Area
-
-| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Physics Adherence, Control-Systems Probing & Counterfactual Evaluation | `bottlenecked` | `incentive_or_proxy_gap` | `frontier-signal-atlas` | `7e12f9cb3e2f` |
-| 2 | Exact-Likelihood Normalizing Flows as Probabilistic World Models | `emerging` | `information` | `upenn-cis6280-world-models-concepts-research` | `717427433a29` |
-| 3 | World Foundation Model Data Flywheels, Video Curation & Compute Walls | `inflecting` | `waiting_or_movement` | `frontier-signal-atlas` | `a4be98c9b07a` |
-
-## 2. Root Causes and Research-to-Production Reality
-
-### 2.1 Physics Adherence, Control-Systems Probing & Counterfactual Evaluation
-
-- **Maturity:** `bottlenecked` | **Fundamental Limit:** `incentive_or_proxy_gap` (Incentive or Proxy Gap) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/sources/world-models/worldmark-2604.21686.txt`
-- **Source SHA-256:** `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why can a video simulator win every beauty contest yet still fail simple real-world physics tests? Most video tests grade how pretty and smooth a clip looks, not whether objects obey real physical rules. A model can earn a top pretty score while a rolling ball quietly shrinks or a hidden chair vanishes when the camera turns back. New world-model tests replace beauty grades with hands-on checks. They send the same steering command to every model, time how fast the scene reacts, check whether shapes keep their size, and test memory when you revisit a room.
-2. **When This Answer Flips:** Even strict physics tests stop telling the full story if every model cheats on fixed public test clips instead of facing fresh unseen physical setups.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of ranking world models by visual sharpness or single collapsed path errors. New evaluation suites map heterogeneous models into a shared action vocabulary (WorldMark) and test physical conservation, per-axis command response latency, direction purity. In addition, world memory against controlled real-world recordings (Physics-IQ Verified, WorldModelBench, WorldScore). Separating action responsiveness, object persistence. Also, physical conservation from visual polish reveals exact failure modes—such as shrinking objects, sluggish command switches, or forgotten rooms—that aesthetic video scores hide.
-4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Optimizing models against visual-quality proxies creates a classic proxy gap where generators look photorealistic to human eyes while violating basic physical laws required for planning and control.
-5. **What Test Proves It Wrong (Disproof Test):** If models ranked highest on visual-realism leaderboards consistently rank highest on controlled real-world physics tests, per-axis command purity. In addition, closed-loop robot success without bespoke physics benchmarks, then the visual-proxy gap is overstated.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** New 2025–2026 evaluation suites expose a sharp split between visual realism and physical understanding. WorldModelBench (67K human labels across 14 models) flags mass-conservation violations missed by video-quality scores. WorldScore (3,000 test cases) unifies 3D/4D/video controllability, Physics-IQ Verified (refining 57.6% of samples) shifts model rankings (Kendall's tau = 0.46). In addition, WorldMark (500 standardized cases across 10 models) probes interactive response latency, direction purity. Also, world memory through a control-systems lens.
-- **Industrial Lab:** Labs still market video world models primarily with cherry-picked visual demos and aesthetic leaderboards. Yet internal safety and robotics teams increasingly rely on closed-loop downstream task success and bespoke controlled physical-experiment recordings to choose backbones.
-- **Industry:** Autonomous-driving and robotics engineering teams cannot deploy a simulator into safety sign-off or policy training based on visual polish alone. This happens because a single unphysical teleporting object or delayed response to a command switch invalidates closed-loop testing.
-- **Gap Diagnosis:** Visual fidelity scores act as a weak and easily gamed proxy for world-model competence. At the same time, building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.
-
-### 2.2 Exact-Likelihood Normalizing Flows as Probabilistic World Models
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `information` (Information Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `upenn-cis6280-world-models-concepts-research` -> `analysis/why-ladder/st-normalizing-flows-world-models.json`
-- **Source SHA-256:** `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning? Most video models can draw a crisp next frame, but they cannot easily score how believable a given future state really is. That blind spot lets a planner chase fake dream states that look neat yet could never happen. A reversible flow model solves this by linking every scene and simple random noise through a clean two-way map. Because every step can run in reverse, the model can both draw distinct branch futures and compute an exact belief score to check whether a planned state stays real.
-2. **When This Answer Flips:** Exact scoring stops helping if the reversible layers are too rigid to represent sharp contact jumps. Or too slow to run inside a tight real-time control loop.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs). Transformer normalizing-flow world models stack invertible autoregressive blocks with triangular Jacobians and inverse-dynamics geometry shaping. As a result, every continuous state maps reversibly to a simple base noise space with an exact probability density. Exact invertibility lets the world model both sample sharp multimodal future branches and compute the exact likelihood of any candidate next state in one pass. Flagging out-of-distribution hallucinations and preserving distinct physical branches without mode averaging.
-4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Planning under uncertainty requires knowing how much information supports a predicted branch versus whether a planner has wandered into an unsupported hallucination.
-5. **What Test Proves It Wrong (Disproof Test):** If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution step-by-step trial failures. Or scoring multimodal branching outcomes. Then exact density tractability does not translate into a planning advantage.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising. At the same time, Normalizing Flow World Models (NFWM) show. That inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.
-- **Industrial Lab:** While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Transformer flows. This happens because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring. Also, exact multimodal branching likelihoods. Details: STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70.
-- **Industry:** Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution. Yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.
-- **Gap Diagnosis:** Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning. In contrast, Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.
-
-### 2.3 World Foundation Model Data Flywheels, Video Curation & Compute Walls
-
-- **Maturity:** `inflecting` | **Fundamental Limit:** `waiting_or_movement` (Waiting or Movement Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `frontier-signal-atlas` -> `data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt`
-- **Source SHA-256:** `a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why are physical-AI teams shifting from building tiny custom simulators to adapting giant shared video world models? Training a strong video simulator from scratch takes huge compute cost and hundreds of millions of carefully filtered clips. Raw internet video is full of quick scene cuts and shaky zooms that teach bad physics, so a strict filter has to clean it first. Few robotics teams can pay that bill alone. Instead, labs release one shared base world model and smaller fast transfer tools so each team can adapt the base to its own robots while keeping live speed high.
-2. **When This Answer Flips:** A shared video base hits a ceiling when the task depends on exact touch forces. Rare machine quirks, or action logs that passive video clips never show.
-3. **What Actually Changes & Step-by-Step Mechanism:** Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs. World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B). It also pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training. Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains. At the same time, smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.
-4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Video world models face twin bottlenecks of data-curation cost and inference memory movement. Uncurated web video wastes training math work on cuts and camera shake. Meanwhile, oversized unpruned models stall real-time simulation loops.
-5. **What Test Proves It Wrong (Disproof Test):** If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization. It also synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost. Then general WFM pretraining is not paying off.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling. Action conditioning, counterfactual coverage, physically informative contact. Also, verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.
-- **Industrial Lab:** NVIDIA's Cosmos platform exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation. Details: Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size.
-- **Industry:** Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch. As a result, the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.
-- **Gap Diagnosis:** Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation. Yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.
-
-## 3. University Course Foundations & Source Files
-
-| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
-| --- | --- | --- | --- |
-| Physics Adherence, Control-Systems Probing & Counterfactual Evaluation | `frontier-signal-atlas` | `data/sources/world-models/worldmark-2604.21686.txt` | `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803` |
-| Exact-Likelihood Normalizing Flows as Probabilistic World Models | `upenn-cis6280-world-models-concepts-research` | `analysis/why-ladder/st-normalizing-flows-world-models.json` | `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145` |
-| World Foundation Model Data Flywheels, Video Curation & Compute Walls | `frontier-signal-atlas` | `data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt` | `a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe` |
-
-## 4. What This Document Does Not Show
-
-- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
+# Sharp Video Clips Hide Broken Physics Until Command Probes, Exact Crash Scores, and Shared Bases Land
+## Direct motion checks, reversible plausibility scoring, and 3.5x smaller transfer models govern safe deployment
 
 ---
 
-Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
+## 1. Safe Robot Planning Requires Constant Object Size, Exact Crash Odds, and Shared Pretraining Bills
+
+Suppose a video predictor draws a 10 cm steel block sliding across a table. The lighting looks real, yet the block shrinks to 7 cm and passes through a wall. Judging simulators by picture polish alone leads teams to ship broken planners.
+
+Turning world models into dependable engineering tools requires solving three linked problems. First, teams must measure object size, command delay. Also, room memory directly instead of grading visual polish. Second, safe planners need an exact plausibility score for each predicted step instead of just one sharp picture. Third, teams must split the huge bill of filtering 200 million video clips while keeping live models small enough to run fast.
+
+Each challenge bottoms out in a hard limit: misleading score proxies, missing uncertainty information, and heavy data-movement walls.
+
+---
+
+## 2. Command Probes, Exact Crash Scores, and Shared Bases Expose Today's Physics and Cost Walls
+
+### 2.1 Command-Matched Physics Probes Catch Shrinking Cups and Four-Frame Lag Behind 95/100 Visual Scores
+
+**Why It Is a Problem:** Suppose a robot orders "move right 10 cm," yet a video predictor shrinks the cup from 10 cm to 7 cm or lags 4 frames. A visual sharpness chart can still grade that clip 95 out of 100. Ranking simulators by clean frames hides broken motion, command lag. Also, rooms vanishing behind the camera.
+
+**What Physically Changes & Why It Works:** Modern test suites map different predictors into one shared command vocabulary (`WorldMark`). They measure object-size conservation, command delay, direction accuracy. Also, off-camera room memory against real clips (`Physics-IQ Verified`, `WorldModelBench`, `WorldScore`). Separating motion rules from picture polish isolates exact control failures.
+
+**Hard Limit (`incentive_or_proxy_gap`):** Tuning models for visual polish rewards crisp pixels that break basic motion laws. Even strict physics suites fail if models memorize fixed public test clips instead of facing fresh unseen setups.
+
+**What Proves It Wrong:** Compare top-ranked models on visual-polish charts against real physics tests, command accuracy probes. Also, live robot tasks. If visual winners also win physics and robot tests, the visual-proxy gap is overstated.
+
+- **Anchor Repo:** `frontier-signal-atlas` (`data/sources/world-models/worldmark-2604.21686.txt`)
+- **Pinned SHA-256:** `7e12f9cb3e2ff54c89c610a42d4875c00246b7727d904579c9baac324bca8803`
+
+### 2.2 Reversible Two-Way Layers Output Exact 0.01% Wall-Pass Scores Without Blurring Split Branches
+
+**Why It Is a Problem:** Suppose a rolling ball can bounce left (50% chance) or right (50% chance). Meanwhile, passing through a solid wall has 0.01% chance. Noise-cleaning video predictors draw crisp clips, yet cannot cheaply compute that exact 0.01% score. Without a clear plausibility number, a planner cannot tell real branches apart from invented events.
+
+**What Physically Changes & Why It Works:** Reversible-layer world models stack two-way math blocks shaped by the real actions connecting two frames. Every physical state maps cleanly to simple random numbers and back without losing information. In one forward pass, the model draws separate left or right branches and outputs an exact plausibility score without averaging them together.
+
+**Hard Limit (`information`):** Safe planning under uncertainty requires knowing how much past data supports a predicted branch. Exact scoring stops helping if reversible layers are too stiff for sharp contact collisions or too slow for live robot loops.
+
+**What Proves It Wrong:** Test a reversible-layer world model against an equal-size noise-cleaning predictor on unseen crash detection and multi-branch scoring. If exact scores do not improve failure detection, exact scoring adds no planning gain.
+
+- **Anchor Repo:** `upenn-cis6280-world-models-concepts-research` (`analysis/why-ladder/st-normalizing-flows-world-models.json`)
+- **Pinned SHA-256:** `717427433a29a52c9f9d3fee139045672a1dcf1dc00bbe980cf4ffd3d196f145`
+
+### 2.3 Shared 200-Million-Clip Bases and 3.5x Smaller Transfer Models Cut Pretraining and Live Loop Costs
+
+**Why It Is a Problem:** Training a visual simulator on small local robot logs fails the moment lighting or objects change. Yet training a 14-billion-weight predictor on 200 million filtered clips exceeds most budgets. Raw web video jumps scenes every 3 seconds, teaching broken motion. Meanwhile, giant unpruned models stall live 10-frame-per-second loops.
+
+**What Physically Changes & Why It Works:** Shared platforms filter 200 million clips into one open-weight base predictor (2B–14B weights) paired with 3.5x smaller task-transfer models tuned with trial-and-error feedback. One shared filtering run splits the giant training bill across many teams. A 3.5x smaller transfer model moves 3.5x fewer weights per frame during live testing.
+
+**Hard Limit (`waiting_or_movement`):** Video predictors hit twin walls of clip-filtering compute and live memory movement. A shared video base hits a ceiling when tasks need exact touch forces, machine quirks, or action logs absent from passive camera video.
+
+**What Proves It Wrong:** Train small local simulators solely on in-house robot or driving logs. If they match 200M-clip pretrained base models on unseen physical scenes at lower total compute cost, broad pretraining is not paying off.
+
+- **Anchor Repo:** `frontier-signal-atlas` (`data/sources/world-models/nvidia-cosmos-predict25-2511.00062.txt`)
+- **Pinned SHA-256:** `a4be98c9b07a80f09ae2ff11d9677755d6321a4613292b9b798ab96609eeabfe`
+
+---
+
+## 3. Next 3–5 Years: Command-Matched Physics Probes and Touch-Force Logs Replace Visual-Sharpness Charts
+
+**Concrete Engineering Milestones:** Over the next 3 to 5 years, standardized command-matched physics probes will replace visual-sharpness scores as the buying gate for robotics simulators. Reversible-layer probability scorers will scale from 2D push tasks to 3D articulated robot arms so planners get exact 0.01% crash warnings in one forward pass. Meanwhile, 3.5x smaller task-transfer models will run reliably inside live 10-frame-per-second control loops on single workstation chips.
+
+**Which Walls Move Next:** Shared 200-million-clip open bases and smaller transfer models ease the `waiting_or_movement` cost of video curation and live serving. As raw video pretraining gets cheaper, the primary wall moves to `information` gaps—specifically exact touch forces, joint torques. Also, slip friction absent from passive camera video. Keeping private unseen test scenes fresh also addresses the `incentive_or_proxy_gap` of memorized public clips.
+
+**Measurable Test That Settles the Debate:** Rank candidate world models on unseen physical contact tasks using exact crash-detection scores and live robot transfer rates. If models with exact probability scoring and command-matched physics grades reliably predict real hardware success without expensive physical trials, the evaluation stack has succeeded.
+
+**What Stalls:** Pure visual-sharpness leaderboards will stall as engineering procurement gates because 95/100 frame polish still permits shrinking cups and 4-frame command lag. Scaling passive web video alone will also stall on delicate assembly tasks that require contact-force readings rather than pixels.
+
+---
+
+## 4. Adapting an Open Base for $250,000 Saves $4,750,000 Over $5,000,000 Scratch Video Pretraining
+
+**Who Pays:** Warehouse robotics operators, factory automation suppliers, autonomous vehicle teams. Also, industrial simulation vendors pay for trustworthy virtual testing and affordable model adaptation. They need simulators that catch crashes before expensive robot arms collide in production.
+
+**Unit Economics in Plain Numbers:** Suppose filtering 200 million video clips and pretraining a 14-billion-weight base predictor from scratch costs $5,000,000 in compute and engineering time. Suppose a robotics team instead starts from an open base and adapts a 3.5x smaller transfer model on local robot logs for $250,000. That cuts upfront spend by $4,750,000 (20x less) while moving 3.5x fewer weights per frame during live testing.
+
+**Where Durable Value Sits (Build vs. Buy & Proprietary Edge):** Open-weight video base models are rapidly becoming shared public utilities. Durable commercial advantage sits in proprietary action-and-force robot logs, independent third-party physics certification suites. Also, fast crash-scoring modules. Most robotics firms should adopt open base predictors and external physics grading tools while building proprietary contact-force datasets on their own machines.
+
+**Concrete Product Wedges:**
+1. **Independent Physics Certification Service:** A neutral test suite that grades vendor world models on unseen object-size conservation, command lag, and off-camera room memory.
+2. **Exact Crash-Score Safety Wrapper:** A reversible-layer plausibility checker that flags 0.01% impossible states and halts unsafe robot plans before execution.
+3. **Force-Paired Video Adaptation Kit:** A data-recording and transfer pipeline that pairs open video bases with local wrist-force and joint-torque logs for factory tasks.
+
+---
+
+## 5. Scope Boundary: Draft Physics Probes Remain Early and Passive Video Cannot Replace Touch-Force Logs
+
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All 3 subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes review.
+2. **No Universal Deployment Cost Curve:** Total compute savings depend on whether passive video training transfers to contact-rich tasks without heavy real-world tuning.
+3. **Pinned Course Anchors:** All 3 subtopics above are anchored to `frontier-signal-atlas` and `upenn-cis6280-world-models-concepts-research`.

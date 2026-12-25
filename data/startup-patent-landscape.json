@@ -333,7 +333,7 @@
         {
           "company": "Stripe / Visa / Mastercard",
           "problem": "Safe payments made by automated shoppers",
-          "uvp": "Capped payment tokens and clear dispute rules for automated buying.",
+          "uvp": "Capped payment credentials and clear dispute rules for automated buying.",
           "stage": "Incumbent"
         },
         {

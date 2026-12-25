@@ -59,7 +59,7 @@ Every hard problem in modern AI hits one of six real walls. Some systems lose mi
 - **What Changes First (2027–2028):** Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.
 - **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.
 - **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.
-- **Everyday 2031 Picture:** Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates.
+- **Everyday 2031 Picture:** Production AI shifts from one giant chatbot to a checked operating system with hard permission locks, live disproof tests, and clear human approval gates.
 
 ## Where Enterprise Budgets Move When Reliability Becomes Mandatory
 <!-- section:commercial -->

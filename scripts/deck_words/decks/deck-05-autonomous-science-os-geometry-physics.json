@@ -60,7 +60,7 @@
         "Operator Lifting & State-Space Linearization of Nonlinear Systems: describing tangled system behaviour with straight-line rules in a larger space. Status: early. Limit: hard boundaries.",
         "Sparse Symbolic & Equation Discovery from Noisy Measurements: finding short equations in noisy data. Status: in use at companies. Limit: what the data can tell."
       ],
-      "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than plain transformers, the common AI model design. So teams trade scarce data against chip speed."
+      "speaker_notes": "Gap for long-context attention (`sha256:715a9984`). Direct links between all parts of the input stopped early words from fading and allowed parallel training. Inputs now grow to whole codebases and long agent logs. Moving the model's saved notes between memory levels then becomes the main wait. Gap for symmetry priors (`sha256:805b4054`). Exact symmetry cuts the data needed in 3D problems. But custom symmetry math often runs slower on standard chips than standard attention-based AI models. So teams trade scarce data against chip speed."
     },
     "6": {
       "kicker": "Measured proof",

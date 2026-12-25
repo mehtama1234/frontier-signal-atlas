@@ -101,7 +101,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -177,12 +177,12 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Roofline-Native Serving, saved-context Fabric & Quorum State",
+      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
       ],
-      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix saved-context fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
+      "thesis": "Co-designs memory-bandwidth-aware serving (disaggregated prefill/decode, shared prefix KV fabric, low-bit quantization, regime-aware routing) with idempotent Raft state so agent fleets scale without stalling or duplicating side effects.",
       "studio_routes": [
         "/fabric",
         "/labs",
@@ -210,7 +210,7 @@
         "feedback_or_delay",
         "boundary_constraint"
       ],
-      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short short-horizon step planner horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
+      "thesis": "Combines 4-step straight optimal-transport flow policies, soft impedance compliance, 3D persistent point scaffolds, and uncertainty-gated short MPC horizons so physical robots and driving simulators stay safe under contact jitter and rollout drift.",
       "studio_routes": [
         "/labs",
         "/atlas"
@@ -234,18 +234,18 @@
     "what_changes_2027_2028": "Teams stop competing on raw chat quality alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and locked tool rooms.",
     "next_bottleneck_2028_2030": "Once cheap models handle routine drafts, the binding wall moves to verifying complex multi-step work, electrical power at data centers, and safe real-world physical contact.",
     "what_stays_hard_through_2031": "Missing facts cannot be guessed back, moving bytes over wires still costs time and energy, and loose test scores will always be gamed under heavy search.",
-    "horizon_2031_picture": "Production AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, live disproof tests, and clear human approval gates."
+    "horizon_2031_picture": "Production AI shifts from one giant chatbot to a checked operating system with hard permission locks, live disproof tests, and clear human approval gates."
   },
   "commercial_opportunities": {
     "who_buys": "Engineering leaders, cloud infrastructure teams, robotics and manufacturing operators, scientific R&D labs, and regulated enterprise buyers who need predictable reliability.",
     "winning_products": "Verification-first coding factories, memory-aware serving routers, locked agent permission gateways, physics-checked control stacks, and evidence-pinned research platforms.",
-    "moat_vs_commodity": "Plain text generation and simple prompt thin chat apps quickly become cheap easy-to-copy tools; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.",
+    "moat_vs_commodity": "Plain text generation and simple prompt wrappers quickly become cheap commodities; durable value stays with exact checkers, proprietary failure logs, hardware-matched serving, and verified trust records.",
     "value_driver": "Customers pay to cut human review time, stop silent production errors, and lower live serving cost per finished task rather than per raw word."
   },
   "sources": [
     {
       "path": "content/canonical/00-master-six-walls.md",
-      "sha256": "d17122ae65138a1bd28a07bbc00e144a1764c3d4453c59309d6e02b710355646",
+      "sha256": "08dfac6ed1946998b55f471a79467f87b32131f862235b0e9d4932dea1bc5e82",
       "inspection_scope": "complete_source_read"
     },
     {

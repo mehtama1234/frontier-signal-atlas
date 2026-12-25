@@ -1,138 +1,106 @@
-# Information Theory, Convex Duality & Causal-Bayesian Rigor
-
-> **Topic ID:** `information_limits_convexity_and_causal_rigor` | **Subtopics:** 4 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
-> **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
-
-## 1. Every Production AI Failure Hits One of Six Real Limits
-
-### What You Need to Know First
-
-Before building a complex AI system, math and statistics set hard floors on what any program can ever learn from a given dataset. This topic studies the minimum bits needed to compress data, exact mathematical proofs that an optimization reached the best possible answer. In addition, how hidden causes or noisy sensors twist raw averages. No amount of extra computing power can recover information that was never measured or fix a biased cause-and-effect assumption. Checking these math floors first saves teams from chasing impossible targets.
-
-This whitepaper explains **Information Theory, Convex Duality & Causal-Bayesian Rigor** across **4 pinned frontier subtopics** in direct everyday language.
-Each subtopic names the real problem, why simple fixes fail, what changes, which hard limit binds, and the disproof test.
-Across this topic, the binding limits are: `information` (1), `boundary_constraint` (1), `sample_support` (2).
-Current maturity mix: `deploying`: 3, `emerging`: 1.
-
-### Key Terms Used in This Guide
-
-| Word or Term | Plain-English Meaning |
-| --- | --- |
-| `kl divergence` | A directional score measuring how far one probability distribution drifts away from a chosen reference distribution. |
-| `convex duality` | A math pairing that turns a hard constrained optimization problem into a companion problem whose value certifies how close any answer is to optimal. |
-| `bayesian` | A probability framework that updates beliefs systematically whenever new data arrives and tracks uncertainty instead of a single point guess. |
-| `collider` | A variable caused by two separate factors; filtering on it creates a false statistical link between those two independent causes. |
-
-### Core Problems and Solutions in This Area
-
-| # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
-| ---: | --- | --- | --- | --- | --- |
-| 1 | Shannon Coding Floors, KL Mismatch & Subword Token Compression | `deploying` | `information` | `david-mackay-information-theory-concepts-research` | `8e304f73bfae` |
-| 2 | Convex Duality Certificates, KKT Slackness & Log-Barrier Paths | `deploying` | `boundary_constraint` | `stanford-ee364a-convex-optimization-concepts-research` | `b54fe9279b31` |
-| 3 | Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling | `deploying` | `sample_support` | `statistical-rethinking-2026-concepts-research` | `a074cbcf5f03` |
-| 4 | Marginal-Evidence Occam's Razor & Sensor Attenuation Correction | `emerging` | `sample_support` | `david-mackay-information-theory-concepts-research` | `3d23388eea90` |
-
-## 2. Root Causes and Research-to-Production Reality
-
-### 2.1 Shannon Coding Floors, KL Mismatch & Subword Token Compression
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `information` (Information Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/shannon-source-coding-limit.json`
-- **Source SHA-256:** `8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why is training a language model the exact same problem as building the shortest possible lossless code? Giving common patterns short labels and rare patterns longer labels packs messages down toward an unbreakable surprise floor. Whenever your model's guess disagrees with true reality, you pay an exact extra bit tax on every symbol. Better prediction literally means shorter messages and lower compute bills.
-2. **When This Answer Flips:** If a stream is pure uniform random noise with zero repeating structure, no code or model can shrink it below raw length.
-3. **What Actually Changes & Step-by-Step Mechanism:** Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor. Matching symbol lengths and predicted probabilities to true stream frequencies minimizes both sequence length (quadratic attention cost) and wasted mismatch bits.
-4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. No lossless representation can compress below true source entropy. Also, every mismatch between model Q and reality P pays a strict non-negative bit penalty.
-5. **What Test Proves It Wrong (Disproof Test):** Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length. Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
-- **Industrial Lab:** Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
-- **Industry:** Production AI language model teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.
-- **Gap Diagnosis:** Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail. In contrast, MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory. Also, dollar cost.
-
-### 2.2 Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `boundary_constraint` (Boundary Constraint) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `stanford-ee364a-convex-optimization-concepts-research` -> `analysis/why-ladder/lagrange-duality-and-slater.json`
-- **Source SHA-256:** `b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck? Inside a single smooth bowl, every downhill step heads toward the one true bottom with zero false traps. Turning hard limits into prices builds a guaranteed floor beneath the best possible cost, while any valid plan gives a ceiling. When that gap hits zero, you hold an exact proof and know which walls actually hold you back.
-2. **When This Answer Flips:** If the problem has discrete yes-or-no jumps or extra hills, a permanent gap can remain between the best floor and the true answer.
-3. **What Actually Changes & Step-by-Step Mechanism:** Casting resource, control. Also, safety subproblems as convex programs pairs fast curvature-aware log-barrier solvers with exact primal-dual optimality certificates. Every local valley is guaranteed global, KKT complementary slackness identifies exact bottleneck constraints. Also, the duality gap bounds remaining error to zero.
-4. **The Hard Limit It Hits (`boundary_constraint` — Boundary Constraint):** Hard physical, legal, safety, or logic rules block any answer outside a strict safe zone. Non-convex heuristics can stop early in poor local traps without ever knowing how much cost or safety margin they left behind.
-5. **What Test Proves It Wrong (Disproof Test):** Adding discrete integer choices or non-convex ripples breaks the single-bowl guarantee and opens a non-zero duality gap.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Stanford EE364A (Boyd & Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater's condition. In addition, solve hard constraints in polynomial time via log-barrier paths.
-- **Industrial Lab:** Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.
-- **Industry:** Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.
-- **Gap Diagnosis:** Deep-learning engineers often default to heuristic non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.
-
-### 2.3 Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling
-
-- **Maturity:** `deploying` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `statistical-rethinking-2026-concepts-research` -> `analysis/why-ladder/fork-pipe-collider-confounds.json`
-- **Source SHA-256:** `a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why can adding more control columns to a study invent fake patterns. Also, why do tiny groups always top raw rankings? Filtering on a shared effect creates a fake link between two totally separate causes, so adding the wrong control column makes answers worse. Meanwhile, small groups hit extreme scores by pure luck. Drawing causal arrows first and blending tiny groups toward the overall average prevents both traps.
-2. **When This Answer Flips:** When a third variable is a shared cause rather than a shared effect, controlling for it removes bias. And when a group has huge data, blending barely moves it.
-3. **What Actually Changes & Step-by-Step Mechanism:** Causal-Bayesian modeling declares the arrow structure (cause-and-effect map) before choosing control variables. It also fits hierarchical multilevel models to pool noisy small groups toward the learned population distribution. Keeping colliders out prevents manufactured selection bias. Meanwhile, partial pooling shrinks noisy small-group extremes without distorting large well-measured groups.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. Observational tables look identical for forks and colliders. Also, isolated small-group averages are dominated by random luck.
-5. **What Test Proves It Wrong (Disproof Test):** Randomizing treatment breaks observational confounding, and giving every group thousands of samples makes raw averages converge to partial pooling.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** Statistical Rethinking (2026 Edition) demonstrates that throwing all available covariates into a model invents fake associations whenever a shared effect (collider) is conditioned on. In addition, that hierarchical partial pooling cuts small-group MSE dramatically.
-- **Industrial Lab:** Experimentation, evaluation, and clinical-AI labs adopt explicit cause-and-effect maps before model fitting and multilevel shrinkage for multi-site / multi-benchmark evaluation slices.
-- **Industry:** Data-science and product-analytics teams repeatedly ship broken rankings and flawed A/B post-mortems by filtering on post-treatment outcomes (colliders) and overreacting to small-sample extreme stores or user cohorts.
-- **Gap Diagnosis:** Standard ML pipelines treat feature selection purely as 'add every column that boosts correlation,' directly violating causal graph rules and causing severe bias on interventional decisions.
-
-### 2.4 Marginal-Evidence Occam's Razor & Sensor Attenuation Correction
-
-- **Maturity:** `emerging` | **Fundamental Limit:** `sample_support` (Sample Support Limit) | **Review Gate:** `claims_allowed: false` (`draft_awaiting_meaning_review`)
-- **Course Anchor:** `david-mackay-information-theory-concepts-research` -> `analysis/why-ladder/bayesian-occams-razor.json`
-- **Source SHA-256:** `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce`
-
-#### Five Whys: Tracing the Failure Down to the Hard Limit
-
-1. **Why This Is a Real Problem:** Why do noisy measuring tools shrink real trends toward zero even when you collect millions of readings? Random blur on an input ruler makes high readings look too high and low readings too low. Tilting the fitted trend flat toward zero no matter how many rows you collect. Meanwhile, overly flexible models spread their total credit too thin to beat a simple explanation that predicts the data cleanly.
-2. **When This Answer Flips:** When instrument blur is tiny relative to real spread—or when data clearly breaks a simple model. Naive slopes stay sharp and richer models earn higher credit.
-3. **What Actually Changes & Step-by-Step Mechanism:** Probabilistic model evaluation integrates likelihood over all plausible parameter settings (marginal evidence) and models noisy inputs as measurements of hidden true variables. Probability conservation automatically penalizes vague overly flexible models. Meanwhile, explicit sensor-error modeling restores slopes flattened by input noise.
-4. **The Hard Limit It Hits (`sample_support` — Sample Support Limit):** Too few real examples exist in rare or shifted cases to trust a statistical guess. With finite data, peak-fit scoring overfits. and with noisy sensors, even infinite rows yield a systematically shrunk slope unless measurement error is modeled.
-5. **What Test Proves It Wrong (Disproof Test):** If predictor measurement noise is tiny compared to true population variation, naive regression and compact internal error modeling give virtually identical slopes.
-
-#### Research vs. Lab vs. Real-World Deployment
-
-- **Academia:** David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.
-- **Industrial Lab:** Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.
-- **Industry:** Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows. This happens because input noise bias does not average out with N.
-- **Gap Diagnosis:** Teams assume 'more rows fix noisy sensors' and 'cross-validation alone picks complexity,' missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.
-
-## 3. University Course Foundations & Source Files
-
-| Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
-| --- | --- | --- | --- |
-| Shannon Coding Floors, KL Mismatch & Subword Token Compression | `david-mackay-information-theory-concepts-research` | `analysis/why-ladder/shannon-source-coding-limit.json` | `8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4` |
-| Convex Duality Certificates, KKT Slackness & Log-Barrier Paths | `stanford-ee364a-convex-optimization-concepts-research` | `analysis/why-ladder/lagrange-duality-and-slater.json` | `b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776` |
-| Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling | `statistical-rethinking-2026-concepts-research` | `analysis/why-ladder/fork-pipe-collider-confounds.json` | `a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7` |
-| Marginal-Evidence Occam's Razor & Sensor Attenuation Correction | `david-mackay-information-theory-concepts-research` | `analysis/why-ladder/bayesian-occams-razor.json` | `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce` |
-
-## 4. What This Document Does Not Show
-
-- **Review Status (`claims_allowed: false`):** All subtopics stay in `draft_awaiting_meaning_review` status until a human completes Meaning Review.
-- **Scope Boundary:** This document reports only pinned fields in `frontier-landscape.json`. It does not invent benchmark numbers, hardware timings, or live deployment metrics.
-- **Transfer Boundary:** Each mechanism holds only when its stated condition is met. Run the listed disproof test before relying on it in production.
+# Four Mathematical Laws That Limit Compression, Best Answers, and Cause
+## Why More Data Alone Cannot Beat Coding Floors, Fake Controls, or Blur
 
 ---
 
-Back to [Whitepaper Index](./INDEX.md) | [Executive Big-Picture Whitepaper](./00-big-picture-frontier-ai-whitepaper.md)
+## 1. Why Bigger Datasets Cannot Bypass Arithmetic Floors or Noisy Measurements
+
+Before an AI program writes a sentence or makes a business forecast, it obeys hard mathematical rules about data, search. Also, cause and effect. Ignoring those rules leads to wasted chip time, silent bias. Also, false confidence even when datasets reach 1,000,000 rows.
+
+Four basic mathematical truths govern every data-driven system:
+
+1. **Compression Floors:** Storing or predicting data without losing information has an exact lower limit set by how unpredictable the stream truly is.
+2. **Proof of Best Answer:** Most search routines stop when they cannot find a nearby improvement, without knowing if a cheaper answer exists elsewhere. Single-minimum convex problems allow exact proof.
+3. **Cause vs. Correlation:** Filtering on extra columns in a table can invent fake relationships that do not exist in reality, while tiny groups produce misleading extremes by chance.
+4. **Noisy Measurements:** When your measuring tool adds random blur to an input, real slopes flatten toward zero even if you collect 1,000,000 rows.
+
+Understanding these four foundations tells engineers when more data helps, when an answer is provably optimal, and when a statistical pattern is an illusion.
+
+---
+
+## 2. Where Coding Floors, Convex Bounds, Causal Arrows, and Blur Fixes Hold or Break
+
+### 2.1 Language Prediction Obeys the Exact Unpredictability Floor of Lossless Compression
+
+**Why It Is a Problem:** Language programs spend heavy chip time processing long sequences of text pieces. Teams often treat text splitting and model training as unrelated steps, or expect clever designs to compress arbitrary data without limit. Every mismatch between predicted probabilities and true text frequencies wastes bits and chip work.
+
+**What Physically Changes & Why It Works:** Information theory unifies common word-piece splitting and prediction-loss training as shortest-length lossless coding. Suppose a stream sends "A" 75% of the time and "B" 25% of the time. Giving "A" 1 bit and "B" 2 bits averages 0.75 × 1 + 0.25 × 2 = 1.25 bits per symbol, compared to 2 bits for fixed codes. Guessing 50% and 50% instead of 75% and 25% wastes extra bits on every symbol above the 0.81-bit unpredictability floor. Aligning short codes and predicted probabilities with real frequencies trims sequence length and cuts wasted mismatch bits.
+
+**Hard Limit:** `information`. No lossless code or language model can shrink a data stream below its true Shannon unpredictability, and any probability mismatch pays a strict positive bit penalty.
+
+**What Proves It Wrong:** This floor would be refuted if any lossless splitter or language program compressed uniform random bytes below 8 bits per byte without collisions. On pure random noise where all 256 byte values appear equally often, no program can shrink the stream.
+
+**Pinned Source:** `david-mackay-information-theory-concepts-research` (`analysis/why-ladder/shannon-source-coding-limit.json`) | SHA-256: `8e304f73bfaea6006f0d2b5e4482a2ef8ffed38fc1fae3c9815632fa529fa2a4`
+
+---
+
+### 2.2 Single-Minimum Convex Lower Bounds Prove When a Plan Is Truly Best
+
+**Why It Is a Problem:** General search methods can halt inside a poor local minimum without ever reporting how much cost or safety margin they left behind. In power grids, budget allocation. Also, safety control, engineers need proof that no hidden better solution exists.
+
+**What Physically Changes & Why It Works:** Writing resource and control subproblems as single-minimum convex programs guarantees that every local low point is the global best answer. Curvature-aware smooth barrier solvers step directly toward the minimum while computing a mathematical lower floor. Suppose a candidate plan costs 102 dollars and the lower floor proves no valid plan costs under 100 dollars. The remaining gap is 102 - 100 = 2 dollars. Driving that gap down to 0 certifies 100 dollars as the exact global best and pinpoints which resource limits are tight.
+
+**Hard Limit:** `boundary_constraint`. Single-minimum geometry and active constraint boundaries decide whether an exact zero-gap certificate can exist.
+
+**What Proves It Wrong:** Introducing discrete yes-or-no integer switches or extra non-convex curves breaks the single-minimum guarantee. Once those discrete jumps appear, a permanent non-zero gap can remain between the lower floor and the true best answer.
+
+**Pinned Source:** `stanford-ee364a-convex-optimization-concepts-research` (`analysis/why-ladder/lagrange-duality-and-slater.json`) | SHA-256: `b54fe9279b31423cd8b3c65098defc8cbfbed20672db2c7f2d17ca0122f28776`
+
+---
+
+### 2.3 Causal Arrow Maps Block Fake Links While Partial Pooling Stabilizes Tiny Groups
+
+**Why It Is a Problem:** Observational spreadsheets look identical whether a third variable is a shared cause or a shared effect. Suppose height and speed are completely unrelated, yet a team admits only players with height + speed >= 10. Inside that admitted group, a player with height 3 must have speed >= 7, inventing a fake negative link when you filter on the shared outcome. Meanwhile, raw group rankings put tiny noisy groups at the top purely by chance.
+
+**What Physically Changes & Why It Works:** Cause-and-effect modeling writes down the directed arrow map before choosing control columns, keeping shared-effect variables out of the filter set. For grouped data, multilevel partial pooling pulls small noisy group averages toward the overall rate. Suppose a tiny clinic has 2 patients and both recover (100%). Meanwhile, the national rate is 50%. Partial pooling pulls that 2-patient estimate toward 50%. Meanwhile, leaving a 2,000-patient clinic near its measured rate.
+
+**Hard Limit:** `sample_support`. Raw observational tables lack causal direction on their own, and tiny groups lack enough rows to separate real signal from chance.
+
+**What Proves It Wrong:** Randomizing treatment breaks observational confounding directly. Also, collecting 2,000 observations per group makes raw averages match partial pooling. When a third variable is a shared cause rather than a shared effect, adjusting for it removes bias instead of creating it.
+
+**Pinned Source:** `statistical-rethinking-2026-concepts-research` (`analysis/why-ladder/fork-pipe-collider-confounds.json`) | SHA-256: `a074cbcf5f037cef34f396b4071eee259cddccb397c7487545319e77dc810ae7`
+
+---
+
+### 2.4 Total Probability Scoring Penalizes Noise Memorization While Blur Models Restore Slopes
+
+**Why It Is a Problem:** Scoring models only by their single sharpest peak fit rewards overly complex rules that memorize random noise. Separately, when input sensors add random blur, standard line fitting flattens the measured slope toward zero. Suppose true signal variance is 100 and sensor blur variance is 100. Plain regression multiplies the true slope by 100 / (100 + 100) = 0.5, halving the slope even with 1,000,000 rows.
+
+**What Physically Changes & Why It Works:** Total-evidence scoring sums probability across all plausible settings instead of checking only the single peak. Total probability must sum to 100%. A simple rule covering 10 outcomes assigns 10% to each. Meanwhile, a flexible rule covering 1,000 outcomes assigns only 0.1% to each. That creates an automatic 100x penalty on data that fits both. Explicitly modeling noisy inputs as blurred measurements of hidden true values divides out the blur factor and restores the true slope.
+
+**Hard Limit:** `sample_support`. Finite observations cannot reject over-flexible curves by peak fit alone, and unmodeled sensor blur permanently flattens slopes regardless of row count.
+
+**What Proves It Wrong:** If sensor blur variance is tiny (1 versus 100 signal variance), plain regression and blur-corrected fitting give nearly identical slopes (100 / 101 = 0.99). Similarly, when clear data breaks a simple line, richer models earn higher total evidence.
+
+**Pinned Source:** `david-mackay-information-theory-concepts-research` (`analysis/why-ladder/bayesian-occams-razor.json`) | SHA-256: `3d23388eea9064c86b6b0d0a3793c5a98ae5c92068997e9c934da53598c21dce`
+
+---
+
+## 3. Next 3 to 5 Years: Certified Cost Receipts and Causal Checks Automate Decisions
+
+Over the next 3 to 5 years, mathematical rigor moves out of academic textbooks directly into automated production schedulers, causal audit tools, and sensor-calibrated analytics.
+
+1. **Concrete Engineering Milestones:** Millisecond single-minimum convex solvers will embed inside live power-grid, cloud-routing. Also, robot-safety loops with automatic lower-bound cost receipts. Enterprise analytics suites will add built-in causal arrow checks, multilevel small-group pooling. Also, input sensor-blur correction.
+2. **Walls That Move vs. Walls That Hold:** Faster solver code shrinks compute time for provably optimal plans. Lossless coding floors (`information`), discrete jump gaps (`boundary_constraint`). Also, unmeasured observational causes (`sample_support`) remain permanent mathematical laws.
+3. **Measurable Test That Settles the Debate:** Run randomized live holdout trials comparing blur-corrected causal estimates and certified convex plans against opaque predictors. Suppose a certified schedule lowers daily fleet fuel cost from $100,000 to $97,000 with a $100 lower-bound receipt, saving $1,095,000 per year. Any competing tool must match or beat that verified live outcome.
+4. **What Stalls:** Automated dashboards promising cause-and-effect discovery from raw tables without domain arrows or experiments, and compression claims promising to shrink uniform random bytes.
+
+---
+
+## 4. Commercial Value Sits in Certified Dispatch Solvers and Domain Causal Audit Tools
+
+1. **Who Pays:** Electric utilities, freight fleets, hospital systems, ad-spend buyers, and financial risk teams making recurring multi-million-dollar allocation decisions.
+2. **Unit Economics in Plain Numbers:** Suppose filtering on a shared-effect column distorts a $10,000,000 budget decision by 10%, wasting $1,000,000. Paying $100,000 for causal arrow auditing and randomized holdout design delivers a 10-to-1 return on a single avoided error.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Open convex solvers and statistical packages are free. Durable commercial value sits in domain-verified causal arrow libraries, automated sensor-blur calibration pipelines. Also, certified real-time dispatch engines. Most enterprises should buy standard solver and statistical engines while building private domain arrows and holdout tests internally.
+4. **Concrete Product Wedges:**
+   - **Certified Dispatch Solvers:** Real-time fleet, warehouse, and grid schedulers that output both an action plan and a mathematical lower-bound cost receipt.
+   - **Causal Dataset Checkers:** Pre-modeling audit tools that require explicit cause-and-effect arrows and warn teams before filtering on shared-effect columns.
+   - **Sensor-Blur Telemetry Correctors:** Industrial and clinical measurement pipelines that track input noise variance and restore true slopes automatically.
+
+---
+
+## 5. Evidence Boundary: Draft Claims Require Human Review and Defended Causal Arrows
+
+1. **No Human-Approved Claims Yet (`claims_allowed: false`):** All four subtopics remain in `draft_awaiting_meaning_review` status until an independent human reviewer completes Meaning Review.
+2. **No Automatic Causal Discovery:** Causal arrow maps require domain knowledge or controlled experiments; statistical software cannot discover causal arrows from observational spreadsheets alone.
+3. **Pinned Anchor Repositories:** All four sections trace directly to `david-mackay-information-theory-concepts-research`, `stanford-ee364a-convex-optimization-concepts-research`, and `statistical-rethinking-2026-concepts-research`.

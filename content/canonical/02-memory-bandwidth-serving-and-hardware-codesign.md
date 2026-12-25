@@ -28,7 +28,7 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 
 ## Five Whys: From Slow Replies Down to Wire Bandwidth Physics
 <!-- section:whys -->
-*Tracing single-token latency to the physical limit of pulling billions of weights per word.*
+*Tracing single-word-piece wait time to the physical limit of pulling billions of weights per word.*
 
 1. **Why 1: Why does writing one word at a time leave fast chips mostly idle?**
    The chip must haul the entire set of stored numbers from main memory just to pick one single word.
@@ -45,12 +45,12 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 <!-- section:boundary -->
 *The exact latency and batch-size conditions that would disprove a memory-bound diagnosis.*
 
-- **What Changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
+- **What Changed:** Modern serving stacks fuse memory-bound chip programs, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
 - **Direct Cause:** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
 - **Why That Matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.
 - **Physical Reality:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
 - **Where This Rule Stops:** At very large batch sizes or long dense prefills, arithmetic units saturate first and memory compression stops speeding up execution.
-- **What Would Prove This Wrong:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
+- **What Would Prove This Wrong:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user word-piece wait time by nearly half, memory movement is not the bottleneck.
 
 ## 2026–2031: Memory-First Routing and Custom Inference Silicon Take Over
 <!-- section:outlook -->
@@ -59,14 +59,14 @@ Doing math inside a chip is fast, while hauling stored numbers over wires from m
 - **What Changes First (2027–2028):** Serving clusters standardize on splitting prompt reading from word-by-word writing, sharing saved prompt memory across users, and running compact 4-bit number formats by default.
 - **Next Bottleneck (2028–2030):** As chip math gets even faster, electrical wire limits between chips, rack cooling, and grid power supply become the main ceiling on total serving capacity.
 - **What Stays Hard Through 2031:** Fetching billions of numbers over physical wires for one user at a time will always cost far more time and energy than multiplying numbers already inside the chip.
-- **Everyday 2031 Picture:** AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.
+- **Everyday 2031 Picture:** AI serving routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users.
 
-## Who Pays: Teams Cutting Cost Per Million Tokens Own the Serving Margin
+## Who Pays: Teams Cutting Cost Per Million Word Pieces Own the Serving Margin
 <!-- section:commercial -->
 *High-volume software platforms buy memory-aware routers and shrunk-number serving stacks to protect gross margins.*
 
 - **Who Buys:** Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly AI chip bills.
-- **Winning Product Categories:** Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
+- **Winning Product Categories:** Memory-aware serving routers, shared prompt-memory fabrics, automated chip-program compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.
 - **Lasting Advantage vs. Commodity:** Renting raw unoptimized AI chip hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.
 - **How Buyers Measure Value:** Customers measure value directly in lower dollar cost per task and faster response times under peak user load.
 

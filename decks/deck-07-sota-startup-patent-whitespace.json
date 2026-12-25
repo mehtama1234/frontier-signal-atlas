@@ -202,7 +202,7 @@
       "subtitle": "Automated buying, pricing, and ad-bidding programs are rolling out with early spending caps and rate limits to curb spam.",
       "bullets": [
         "What still breaks: Thousands of programs using the same base weights react together on delayed prices, causing sudden price crashes or quiet price fixing.",
-        "Active companies: Stripe / Visa / Mastercard, Cloudflare / Akamai, Early Clearinghouse Startups — e.g., Stripe / Visa / Mastercard: Capped payment tokens and clear dispute rules for automated buying.",
+        "Active companies: Stripe / Visa / Mastercard, Cloudflare / Akamai, Early Clearinghouse Startups — e.g., Stripe / Visa / Mastercard: Capped payment credentials and clear dispute rules for automated buying.",
         "Open patent room: Early-warning swing detectors and automated deposit clearinghouses for program-to-program trade.",
         "Unsolved opportunity: Group stress-testing and deposit clearing software for online marketplaces, ad exchanges, and automated buying."
       ],
@@ -317,7 +317,7 @@
   "sources": [
     {
       "path": "data/startup-patent-landscape.json",
-      "sha256": "3892286016c37ff34982ddc8c9e3b46524506292d34cfaf6c7447ba4981a9819",
+      "sha256": "dba956f17c15a6767839cae4f3ccaeaa494398ed6e90430227508a129135e145",
       "inspection_scope": "complete_source_read"
     }
   ]

@@ -236,7 +236,7 @@
   "sources": [
     {
       "path": "content/canonical/00-master-six-walls.md",
-      "sha256": "d17122ae65138a1bd28a07bbc00e144a1764c3d4453c59309d6e02b710355646",
+      "sha256": "08dfac6ed1946998b55f471a79467f87b32131f862235b0e9d4932dea1bc5e82",
       "inspection_scope": "complete_source_read"
     },
     {

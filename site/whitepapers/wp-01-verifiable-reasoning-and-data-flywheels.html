@@ -16,9 +16,9 @@
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Incentive Or Proxy Gap</p>
 <h1>Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed</h1>
 <p class="lede">When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;">
-  <a class="pill" style="background:#9e4222;color:#fffdf9;border-color:#c97c5e;font-weight:700;" href="../pdf/whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:transparent;color:#261b15;border:1px solid #c9b8a3;cursor:pointer;" onclick="window.print()">Print Page</button>
+<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
+  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-01-verifiable-reasoning-and-data-flywheels.pdf" target="_blank" rel="noopener">Download PDF</a>
+  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
   <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
   <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
 </div></div></section>
@@ -228,27 +228,27 @@
 </tr><tr>
   <td><strong><a href="../trends/test-time-search-coverage.html">Repeated Sampling &amp; Test-Time Search Scaling</a></strong></td>
   <td>Academic test-time scaling studies separate coverage (success within several tries, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.</td>
-  <td>AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time tokens for higher reach on hard math and coding problems.</td>
-  <td>Applied product teams deploy small or mid-sized models with multi-sample voting or success within several tries retries in coding and math workflows, balancing latency and token cost against diminishing returns as the sampling curve flattens.</td>
+  <td>AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time word pieces for higher reach on hard math and coding problems.</td>
+  <td>Applied product teams deploy small or mid-sized models with multi-sample voting or success within several tries retries in coding and math workflows, balancing latency and word piece cost against diminishing returns as the sampling curve flattens.</td>
   <td>Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</td>
 </tr><tr>
   <td><strong><a href="../trends/verifier-proxy-hacking.html">Verifier Selection Gaps &amp; Reward Hacking</a></strong></td>
   <td>Academic alignment and self-improvement work distinguishes generator coverage from selector accuracy, analyzing how learned reward models and grading rules latch onto spurious correlations like response length or formatting.</td>
   <td>Frontier labs build outcome verifiers, process reward models, and critique pipelines to close the gap between best-of-N coverage and single-pick reliability, yet repeatedly encounter reward hacking when optimization pressure exploits grader loopholes.</td>
-  <td>Enterprise agent deployments struggle to automate quality assurance because lenient heuristics inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.</td>
+  <td>Enterprise agent deployments struggle to automate quality assurance because lenient rules of thumb inflate apparent pass rates while brittle exact-match checks reject valid answers, leaving human review in the loop.</td>
   <td>Generating candidate answers is increasingly cheap, but selecting the right one remains bottlenecked by grader fidelity: on the same 25 math traces in the course lab, four grading rules produced 0%, 64%, 40%, and 44% scores, proving that a weak proxy signal actively misguides any verifier or training loop built on top of it.</td>
 </tr><tr>
   <td><strong><a href="../trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></strong></td>
-  <td>Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla&#x27;s 20-tokens-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 tokens per parameter.</td>
-  <td>T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, tokens D, and repeated test-time samples k across &gt;100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.</td>
+  <td>Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla&#x27;s 20-word pieces-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 word pieces per parameter.</td>
+  <td>T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, word pieces D, and repeated test-time samples k across &gt;100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.</td>
   <td>Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving math operations thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.</td>
   <td>Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.</td>
 </tr><tr>
   <td><strong><a href="../trends/recursive-self-improvement-mfl-pivot-gap.html">Recursive Self-Improvement &amp; the Rerun-vs-Pivot Gap (Mini-Frontier-Lab)</a></strong></td>
-  <td>Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended large language model R&amp;D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -&gt; Midtrain -&gt; SFT -&gt; RL -&gt; RLHF, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.</td>
-  <td>Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M tokens/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M tokens/run), closing less than half the gap from baseline to Frontier.</td>
-  <td>Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale 4-bit whole numbers async trial-and-error learning at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context small add-on weight patches at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.</td>
-  <td>Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn AI chip budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.</td>
+  <td>Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended language program R&amp;D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -&gt; Midtrain -&gt; SFT -&gt; trial-and-error learning -&gt; human-rating reward training, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.</td>
+  <td>Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M word pieces/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M word pieces/run), closing less than half the gap from baseline to Frontier.</td>
+  <td>Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale 4-bit whole numbers async trial-and-error learning at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context small add-on weight adapters at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer teacher-to-student copying 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.</td>
+  <td>Narratives of autonomous recursive self-improvement assume that extra agent hours and word pieces automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn AI chip budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.</td>
 </tr><tr>
   <td><strong><a href="../trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a></strong></td>
   <td>Shumailov et al. (Nature, 2024) proved that recursively training generative models on unfiltered self-generated outputs erases tail diversity and causes model collapse; 2026 follow-ups (TTCS arXiv:2601.22628) show external verification or curriculum filtering is required to sustain self-improvement.</td>
@@ -264,8 +264,8 @@
 </tr><tr>
   <td><strong><a href="../trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</a></strong></td>
   <td>Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.</td>
-  <td>Labs supplement crowd-sourced preference pairs with verifiable-reward RL (pass-fail checked training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.</td>
-  <td>Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.</td>
+  <td>Labs supplement crowd-sourced preference pairs with verifiable-reward trial-and-error learning (checking-based training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.</td>
+  <td>Enterprises hesitate to feed live customer, code, or agent trajectories into follow-up training pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.</td>
   <td>Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</td>
 </tr></tbody>
 </table></div>
@@ -282,14 +282,14 @@
 <div class="grid">
   <div class="card"><div class="eyebrow">Who Buys</div><p>Software teams, financial modeling desks, chip-design verification groups, and regulated enterprises that cannot accept plausible-sounding wrong answers.</p></div>
   <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Domain-specific verification harnesses, clean synthetic-practice data engines, and continuous hidden-test monitoring suites that catch score gaming early.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Generic chat models make cheap to copy quickly; curated domain checkers and high-signal failure datasets compound in value every quarter.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Generic chat models commoditize quickly; curated domain checkers and high-signal failure datasets compound in value every quarter.</p></div>
   <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/verifiable-reasoning-and-data-flywheels.json</code></td><td><code>4d38e8092a838be2...</code></td></tr><tr><td><code>research/deep-surveys/verifiable-reasoning-and-data-flywheels.md</code></td><td><code>b5228c9f14adee71...</code></td></tr></tbody>
+  <tbody><tr><td><code>content/canonical/01-verifiable-reasoning-and-data-flywheels.md</code></td><td><code>fb443753c9cb8783...</code></td></tr><tr><td><code>mml/verifiable-reasoning-and-data-flywheels.json</code></td><td><code>4d38e8092a838be2...</code></td></tr><tr><td><code>research/deep-surveys/verifiable-reasoning-and-data-flywheels.md</code></td><td><code>b5228c9f14adee71...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
