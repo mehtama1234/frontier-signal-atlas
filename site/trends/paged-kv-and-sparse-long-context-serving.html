@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting on Wires · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · Growing fast</p>
 <h1>Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</h1>
 <p class="lede">How can serving systems handle book-length chats for many users without running out of GPU memory room?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Efficient AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -162,8 +162,8 @@
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Long-context systems studies in MIT 6.5940 show that score-to-probability attention dumps unused probability mass onto opening sink pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both reading the prompt and writing one word at a time memory traffic across 100k+ word-piece windows.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse SAVED PROMPT MEMORY paging (LServe) to cut both reading the prompt and writing one word at a time memory traffic across 100k+ word-piece windows.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Production LLM engines rely on paged SAVED PROMPT MEMORY blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level SAVED PROMPT MEMORY eviction is beginning to enter long-context agent serving.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU main chip memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
 </section>
@@ -179,13 +179,13 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).</li>
-    <li><strong>Why it helps:</strong> Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink pieces plus a recent window cuts KV bytes fetched per generated word piece.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> One-step-at-a-time decoding must haul the entire live saved prompt memory from main chip memory for every single generated word piece, so memory capacity and memory wire speed strictly cap concurrent users and speed.</li>
+    <li><strong>What changed:</strong> Replacing contiguous max-length SAVED PROMPT MEMORY buffers and dense all-head attention with non-contiguous paged SAVED PROMPT MEMORY blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).</li>
+    <li><strong>Why it helps:</strong> Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink pieces plus a recent window cuts SAVED PROMPT MEMORY bytes fetched per generated word piece.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> One-step-at-a-time decoding must haul the entire live saved prompt memory from main chip memory for every single generated word piece, so memory capacity and memory wire speed strictly cap concurrent users and speed.</li>
     <li><strong>Simple picture:</strong> A research team reads a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.</li>
-    <li><strong>What would prove this wrong:</strong> If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.</li>
+    <li><strong>What would prove this wrong:</strong> If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full SAVED PROMPT MEMORY history, then attention roles are not separable across heads.</li>
   </ol>
 </section>
 
@@ -197,7 +197,7 @@
   <p><strong>What flips the answer:</strong> If every chat is short, fixed-length, and demands all heads to cross-reference every word piece, static buffers work without paging or skipping.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Storing files on a disk in scattered 4 KB pages tracked by a table while keeping only the table of contents and current chapter open on your desk.</p>
-  <p><strong>Where the analogy stops working:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on accuracy check data.</p>
+  <p><strong>Where the analogy stops working:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered SAVED PROMPT MEMORY blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
   <p><strong>Try it in a new setting:</strong> A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and main chip memory fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
   <ul>
     <li><strong>Strong answer:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability attention sinks (keeping initial sink pieces + recent window as in StreamingLLM/DuoAttention).</li>
@@ -208,7 +208,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>PagedAttention &amp; Prefix Sharing</strong></td><td>Storing growing notes in small scattered blocks and sharing identical opening blocks</td><td>Eliminates contiguous max-length fragmentation and duplicates across parallel prompts.</td></tr><tr><td><strong>Attention Sinks (StreamingLLM)</strong></td><td>Keeping opening cover words permanently so attention has a stable anchor</td><td>Absorbs excess score-to-probability mass so infinite streaming stays numerically stable.</td></tr><tr><td><strong>DuoAttention &amp; LServe</strong></td><td>Letting local heads skip old pages while search heads keep full indexed blocks</td><td>Combines retrieval/streaming head separation with hierarchical paging for unified long-context serving.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lectures 13 and 15 on PagedAttention, StreamingLLM, DuoAttention, and LServe.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local KV paging simulation; exact retrieval-head fraction depends on model system design and task.</p>
+  <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local SAVED PROMPT MEMORY paging simulation; exact retrieval-head fraction depends on model architecture and task.</p>
 </section>
 
 <section class="panel">
@@ -217,7 +217,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 13 &amp; 15 covering PagedAttention, StreamingLLM attention sinks, DuoAttention, and LServe.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

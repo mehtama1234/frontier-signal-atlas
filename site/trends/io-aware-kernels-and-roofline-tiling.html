@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting on Wires · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · Used in products</p>
 <h1>IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Speed ceiling</h1>
 <p class="lede">Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Language Models from Scratch</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -163,8 +163,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating on-chip scratchpad-tiled `FlashAttention`, cache-blocked GEMM, and elementwise operator fusion.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>AI compiler and chip program teams (Triton, `FlashAttention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate main chip memory round-trips.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating on-chip scratchpad-tiled `Tiled fast-memory attention`, cache-blocked GEMM, and elementwise operator fusion.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>AI compiler and chip program teams (Triton, `Tiled fast-memory attention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate main chip memory round-trips.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip programs—without changing a single weight.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Practitioners still tune math operation counts on paper while ignoring main chip memory bytes moved; a layer with &#x27;fewer math operations&#x27; that reads main chip memory twice often runs slower than a fused chip program with more math operations that stays in on-chip scratchpad.</p>
@@ -181,11 +181,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip scratchpad/registers instead of writing large intermediates back to main chip memory.</li>
     <li><strong>Why it helps:</strong> Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> GPU compute work per second has outpaced memory wire speed by orders of magnitude, leaving unfused chip programs starved waiting on data movement.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> GPU compute work per second has outpaced memory wire speed by orders of magnitude, leaving unfused chip programs starved waiting on data movement.</li>
     <li><strong>Simple picture:</strong> Bringing a full tray of parts to the workbench and finishing all assembly in one stop instead of walking back to the storage room after tightening every single bolt.</li>
     <li><strong>What would prove this wrong:</strong> If a fused chip program overflows per-thread registers or on-chip scratchpad tile size, values spill back to slow memory and erase the speedup.</li>
   </ol>
@@ -209,17 +209,17 @@
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Tiled On-Chip Attention &amp; cache tiling</strong></td><td>Processing small desk-sized blocks in fast on-chip scratchpad so giant quadratic tables never hit main memory</td><td>Cuts attention main chip memory writes from O(N^2) to O(Nd) with exact output.</td></tr><tr><td><strong>Operator fusion</strong></td><td>Combining consecutive small steps into one pass while numbers stay in registers</td><td>Eliminates intermediate main chip memory round-trips and chip program launch overhead.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener"><strong>Language Models from Scratch</strong></a> — Pins CS336 `FlashAttention` 32x main chip memory write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener"><strong>Deep Learning Systems</strong></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener"><strong>Language Models from Scratch</strong></a> — Pins CS336 `Tiled fast-memory attention` 32x main chip memory write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener"><strong>Deep Learning Systems</strong></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
   <p><strong>Where this evidence stops:</strong> Grounded in CS336 Lecture 6, CMU 10-714, and CS149; exact speedup depends on hardware on-chip scratchpad capacity and batch/sequence shape.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating on-chip scratchpad-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI chip program speed, motivating on-chip scratchpad-tiled Tiled fast-memory attention, cache-blocked GEMM, and elementwise operator fusion.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

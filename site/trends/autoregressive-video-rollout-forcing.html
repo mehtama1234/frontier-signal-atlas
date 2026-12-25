@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Slow Feedback · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Physical AI, Control &amp; World Models · Feedback / Delay · Growing fast</p>
 <h1>One-step-at-a-time Video World Models: Self Forcing &amp; Fast Flow Sampling</h1>
 <p class="lede">Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>World Models</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -156,8 +156,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Formal analysis of one-step-at-a-time video generation isolates two coupled choke points: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling wait time, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal SAVED PROMPT MEMORY-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling wait time by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</p>
@@ -174,11 +174,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Slow Feedback)</h2>
+  <h2>Five Steps Down to the Root Limit (Feedback / Delay)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of training a video generator only on clean ground-truth past frames and running fifty denoising steps per frame, interactive world models train on their own autoregressively rolled-out frames (Self Forcing / Self-Forcing++) while distilling multi-step motion paths into few-step flow maps or distribution-matched generators.</li>
     <li><strong>Why it helps:</strong> Exposing the model to its own imperfect past frames during training teaches it to correct small drift before errors compound, while collapsing dozens of iterative refinement steps into a handful of direct jumps cuts per-frame wait time enough for live action feedback.</li>
-    <li><strong>Why that matters (Slow Feedback):</strong> Interactive control cannot wait seconds per frame, and any tiny error left uncorrected compounds over consecutive generated frames until the imagined world dissolves into artifacts.</li>
+    <li><strong>Why that matters (Feedback / Delay):</strong> Interactive control cannot wait seconds per frame, and any tiny error left uncorrected compounds over consecutive generated frames until the imagined world dissolves into artifacts.</li>
     <li><strong>Simple picture:</strong> Picture learning to balance a broomstick on your palm: studying still photos of a perfectly upright broom will not save you once it tilts, so you must practice catching your own wobbles in real time before the tilt runs away.</li>
     <li><strong>What would prove this wrong:</strong> If a video world model trained with Self Forcing and few-step flow teacher-to-student copying still drifts into unrecognizable frames at the exact same step-by-step trial step as a teacher-forced baseline of equal size, then exposure bias was not the main cause of step-by-step trial collapse.</li>
   </ol>
@@ -203,7 +203,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Teacher Forcing vs. Self Forcing</strong></td><td>Practicing on spotless real past frames versus practicing on your own live rollout frames</td><td>Self Forcing aligns training and running a trained model distributions by rolling out causal chunks with a rolling Saved Short-Term Memory and supervising the generated sequence via distribution matching.</td></tr><tr><td><strong>Flow Maps / MeanFlow / DMD</strong></td><td>Collapsing fifty slow polish steps into a few direct jumps without losing sharpness</td><td>Motion path-based (Flow Maps, MeanFlow, BOOT, pi-Flow) and distribution-matching (DMD, Drifting, FD-Loss) methods cut NFE to enable real-time interactive frame rates.</td></tr><tr><td><strong>Self-Forcing++</strong></td><td>Catching drift even far beyond the short training clip length</td><td>Supervises random K-chunk windows extracted from long L &gt;&gt; K self-generated rollouts so horizon stability extends beyond the teacher&#x27;s clip length.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l14-fast-sampling-self-forcing-interactive.json" target="_blank" rel="noopener"><strong>World Models</strong></a> — Derives DMD/Drifting/FD-Loss, Self Forcing rolling Saved Short-Term Memory, Causal Forcing future-noise averaging, and Self-Forcing++ long-horizon supervision.</li><li><a href="https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/HEAD/analysis/why-ladder/l13-video-world-models-diffusion-forcing.json" target="_blank" rel="noopener"><strong>World Models</strong></a> — Covers Diffusion Forcing, Flow Maps, BOOT, pi-Flow, Consistency Models, and MeanFlow.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Anchor CIS 6280 Lectures 13–14 establish exposure-bias mitigation and few-step teacher-to-student copying for causal video rollouts, while noting that pixel-only memory still struggles with 3D loop closure once scenes rotate out of the KV window.</p>
+  <p><strong>Where this evidence stops:</strong> Anchor CIS 6280 Lectures 13–14 establish exposure-bias mitigation and few-step teacher-to-student copying for causal video rollouts, while noting that pixel-only memory still struggles with 3D loop closure once scenes rotate out of the SAVED PROMPT MEMORY window.</p>
 </section>
 
 <section class="panel">
@@ -212,7 +212,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from World Models (feedback_or_delay).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

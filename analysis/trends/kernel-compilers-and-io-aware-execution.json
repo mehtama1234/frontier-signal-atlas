@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json",
-  "source_sha256": "c056346de6037c49e0b317618bf7c7962ac80ba4bcd9ebd1bfc44bba9a1eda46",
+  "source_sha256": "28a9d58729716b9ef2b83f468eb4503e80d6c6e9bd337261e437c3cb89a90055",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

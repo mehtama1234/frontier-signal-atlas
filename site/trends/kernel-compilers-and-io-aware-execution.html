@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting on Wires · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · Used in products</p>
 <h1>Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</h1>
 <p class="lede">Why do two programs running the exact same math finish at totally different speeds on the same chip?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Efficient AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -161,8 +161,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Speed ceiling analysis and IO-aware step-by-step rules (`FlashAttention`, MIT 6.reproducible local checks 1) prove that off-chip main chip memory transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Labs build warp-specialized on-chip scratchpad-tiled chip programs (`FlashAttention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip scratchpad.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Speed ceiling analysis and IO-aware algorithms (`Tiled fast-memory attention`, MIT 6.5940 Lab 1) prove that off-chip main chip memory transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Labs build warp-specialized on-chip scratchpad-tiled chip programs (`Tiled fast-memory attention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip scratchpad.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Production running a trained model servers capture static writing one word at a time steps into CUDA Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or main chip memory round-trips.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw setting counts.</p>
@@ -179,11 +179,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Replacing unfused eager chip program launches and main chip memory-materialized intermediate tables with on-chip scratchpad-tiled fused chip programs (`FlashAttention`/Triton) and replayable CUDA Graphs.</li>
+    <li><strong>What changed:</strong> Replacing unfused eager chip program launches and main chip memory-materialized intermediate tables with on-chip scratchpad-tiled fused chip programs (`Tiled fast-memory attention`/Triton) and replayable CUDA Graphs.</li>
     <li><strong>Why it helps:</strong> Keeping intermediate blocks in on-chip scratchpad eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> Off-chip main chip memory speed grows far slower than chip arithmetic work per second, leaving compute cores idle whenever intermediate number grids spill to main memory.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Off-chip main chip memory speed grows far slower than chip arithmetic work per second, leaving compute cores idle whenever intermediate number grids spill to main memory.</li>
     <li><strong>Simple picture:</strong> A carpenter who stops after every single nail waiting for instructions and walks half-built chairs back to a distant shed between screws loses hours, whereas keeping all parts on one workbench and following one printed work sheet finishes the job in one pass.</li>
     <li><strong>What would prove this wrong:</strong> If fusing elementwise ops into on-chip scratchpad tiles and capturing static CUDA Graphs fails to reduce main chip memory bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the slowest step.</li>
   </ol>
@@ -207,17 +207,17 @@
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>IO-Aware on-chip scratchpad Tiling (Tiled On-Chip Attention)</strong></td><td>Keeping small blocks on the fast local desk to avoid shed trips</td><td>Computes exact attention in fused on-chip passes without writing N x N tables to main chip memory.</td></tr><tr><td><strong>CUDA Graph Capture</strong></td><td>Recording a fixed sequence of tiny steps as one replayable bundle to remove pauses</td><td>Eliminates repeated host-side chip program dispatch overhead during low-wait time decoding.</td></tr><tr><td><strong>Speed ceiling Ridge Point</strong></td><td>The reuse threshold where memory waiting ends and raw math speed takes over</td><td>Ratio of peak FLOP/s to memory wire speed (bytes/s) determining memory-bound vs compute-bound regimes.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Speed ceiling profiling, CUDA Graphs, and `FlashAttention`.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Speed ceiling profiling, CUDA Graphs, and `Tiled fast-memory attention`.</li></ul>
   <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lecture 2, Lab 1, and local Speed ceiling verification; compiler portability across non-NVIDIA accelerators remains actively evolving.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 &amp; Lab 1 (Speed ceiling, CUDA Graphs, FlashAttention IO-awareness).</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 &amp; Lab 1 (Speed ceiling, CUDA Graphs, Tiled fast-memory attention IO-awareness).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

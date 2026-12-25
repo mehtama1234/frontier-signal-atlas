@@ -268,21 +268,23 @@ def esc_prose(val: str) -> str:
 
 def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 0, extra_js: str = "", extra_head: str = "", open_html: str = "") -> str:
     prefix = "../" * depth
-    nav_items = [
+    primary_nav = [
         ("index", f"{prefix}index.html", "Themes"),
-        ("world_models", f"{prefix}world-models.html", "World Models"),
-        ("matrix", f"{prefix}matrix.html", "Compare Views"),
+        ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
+        ("decks", f"{prefix}decks.html", "Slide Decks"),
         ("labs", f"{prefix}labs.html", "Interactive Demos"),
+        ("world_models", f"{prefix}world-models.html", "World Models"),
+        ("bridge", f"{prefix}course-bridge.html", "Course Guides"),
+        ("matrix", f"{prefix}matrix.html", "Compare Views"),
+        ("papers", f"{prefix}papers.html", "Papers"),
+    ]
+    secondary_nav = [
         ("workbench", f"{prefix}workbench.html", "Review Desk"),
         ("watchlist", f"{prefix}watchlist.html", "Open Risks"),
         ("opportunities", f"{prefix}opportunities.html", "Stress Tests"),
-        ("papers", f"{prefix}papers.html", "Papers"),
-        ("whitepapers", f"{prefix}whitepapers.html", "Whitepapers"),
-        ("decks", f"{prefix}decks.html", "Slide Decks"),
         ("prototypes", f"{prefix}prototypes.html", "Live Demos"),
         ("vision", f"{prefix}vision.html", "Vision"),
         ("digest", f"{prefix}digest.html", "Summary"),
-        ("bridge", f"{prefix}course-bridge.html", "Course Guides"),
         ("graph", f"{prefix}graph.html", "Topic Map"),
         ("search", f"{prefix}search.html", "Search"),
         ("fleet", f"{prefix}fleet.html", "Course Library"),
@@ -292,7 +294,11 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
     ]
     nav_html = "".join(
         f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
-        for key, href, label in nav_items
+        for key, href, label in primary_nav
+    )
+    footer_links = " · ".join(
+        f'<a href="{href}">{label}</a>'
+        for _, href, label in secondary_nav
     )
     js_line = f'\n  <script src="{prefix}{extra_js}"></script>' if extra_js else ""
     head_line = f"\n  {extra_head}" if extra_head else ""
@@ -315,7 +321,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
   </header>
   {opening}
   <main class="wrap">{main_html}</main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>{js_line}
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85">{footer_links}</div></footer>{js_line}
 </body>
 </html>
 """)
@@ -780,20 +786,6 @@ def build_digest(
     bn_lis = "".join(
         f'<li><a href="trends/{esc(t["slug"])}.html"><strong>{esc_plain(t["title"])}</strong></a> — {esc_plain(t["three_lenses"]["gap_diagnosis"])}</li>'
         for t in bottlenecks
-    )
-    mat_descriptions = {
-        "emerging": "Early university proofs & initial lab prototypes",
-        "inflecting": "Crossing from research demos into production trials",
-        "deploying": "Live enterprise adoption with active operational trade-offs",
-        "bottlenecked": "Stalled by a hard physical, memory, or verification wall",
-    }
-    mat_lis = "".join(
-        f"<li><strong>{esc(k)}</strong> — {esc(mat_descriptions.get(k, 'Active frontier stage'))}</li>"
-        for k in sorted(mat_counts.keys())
-    )
-    lim_lis = "".join(
-        f"<li><strong>{esc(LIMIT_INSIGHT_HEADINGS.get(k, LIMIT_LABELS.get(k, k)))}</strong></li>"
-        for k, _ in lim_counts.most_common()
     )
     main = f"""<div class="grid">
   <section class="card"><h3>Why Systems Stall Before Real-World Use</h3><ul>

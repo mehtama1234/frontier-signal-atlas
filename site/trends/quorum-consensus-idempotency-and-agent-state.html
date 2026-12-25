@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Missing Facts · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Information · Growing fast</p>
 <h1>Majority-Vote Consensus, Idempotency Keys &amp; Linearizable Agent State</h1>
 <p class="lede">Why do simple retry loops in AI agents and cloud apps cause double charges, and how do servers agree without split-brain?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Distributed Systems</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -179,11 +179,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
     <li><strong>What changed:</strong> Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft).</li>
     <li><strong>Why it helps:</strong> Unique request IDs let servers return cached results on retries instead of executing twice, while overlapping majority majority votes make split-brain rival leaders impossible.</li>
-    <li><strong>Why that matters (Missing Facts):</strong> Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.</li>
+    <li><strong>Why that matters (Information):</strong> Over real networks, a lost reply looks identical to a lost request, and a cable cut looks identical to a crashed server.</li>
     <li><strong>Simple picture:</strong> Writing a unique check number on every bank check so mailing a photocopy twice never pays twice, and needing 3 of 5 board votes so two split rooms cannot pass rival rules.</li>
     <li><strong>What would prove this wrong:</strong> If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.</li>
   </ol>
@@ -208,7 +208,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>At-most-once idempotency key</strong></td><td>Unique request stamp cached durably by the server so retries never execute twice</td><td>Essential safety primitive for every side-effecting AI agent tool.</td></tr><tr><td><strong>Raft majority majority vote</strong></td><td>Requiring &gt;N/2 votes so any two winning groups overlap and prevent split-brain</td><td>Provides fault-tolerant linearizable state across crashes and partitions.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/raft-majority-quorum-split-brain.json" target="_blank" rel="noopener"><strong>Distributed Systems</strong></a> — Pins MIT 6.5840 majority-majority vote split-brain lab.</li><li><a href="https://github.com/mehtama1234/mit-65840-distributed-systems-concepts-research/blob/HEAD/analysis/why-ladder/idempotency-and-duplicate-rpc-detection.json" target="_blank" rel="noopener"><strong>Distributed Systems</strong></a> — Pins MIT 6.5840 40%-reply-loss duplicate-charge lab.</li></ul>
-  <p><strong>Where this evidence stops:</strong> Grounded in MIT 6.5840; crash-stop consensus assumes non-malicious servers and requires cross-region RTT for linearizable freshness.</p>
+  <p><strong>Where this evidence stops:</strong> Grounded in MIT 6.5840; crash-stop consensus assumes non-malicious servers and requires cross-region ROUND-TRIP TIME for linearizable freshness.</p>
 </section>
 
 <section class="panel">
@@ -217,7 +217,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Supports</strong> (University research) — MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority majority votes for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

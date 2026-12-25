@@ -21,11 +21,11 @@ describe("CommunityReviewPortal", () => {
 
     expect(await screen.findByTestId("community-offline-banner")).toBeTruthy();
     expect(screen.getByText(/Live Community Disproof Feed/i)).toBeTruthy();
-    expect(screen.getByText(/Blind Meaning Review Queue/i)).toBeTruthy();
+    expect(screen.getByText(/Blind Human Review Queue/i)).toBeTruthy();
 
     const firstItem = screen.getByTestId("review-item-trend:attention-memory-movement-wall");
-    expect(firstItem.textContent).toContain("claims_allowed: false");
-    expect(firstItem.textContent).toContain("0/2 quorum");
+    expect(firstItem.textContent).toContain("Draft only (awaiting human sign-off)");
+    expect(firstItem.textContent).toContain("0/2 majority agreement");
   });
 
   it("submits a new disproof pin and enforces 2-reviewer quorum gating with duplicate-vote protection", async () => {
@@ -53,7 +53,7 @@ describe("CommunityReviewPortal", () => {
       { target: { value: "https://example.org/spec-decode-bench" } }
     );
     fireEvent.change(
-      screen.getByPlaceholderText(/64-char SHA-256 digest/i),
+      screen.getByPlaceholderText(/64-char verified source fingerprint/i),
       { target: { value: "c".repeat(64) } }
     );
     fireEvent.change(
@@ -79,14 +79,14 @@ describe("CommunityReviewPortal", () => {
     });
     fireEvent.click(acceptBtn);
 
-    expect(item.textContent).toContain("1/2 quorum");
-    expect(item.textContent).toContain("claims_allowed: false");
+    expect(item.textContent).toContain("1/2 majority agreement");
+    expect(item.textContent).toContain("Draft only (awaiting human sign-off)");
 
     // Same reviewer attempts duplicate vote -> blocked
     fireEvent.change(rationaleInput, { target: { value: "Trying again." } });
     fireEvent.click(acceptBtn);
     expect(await screen.findByText(/Duplicate vote blocked/i)).toBeTruthy();
-    expect(item.textContent).toContain("1/2 quorum");
+    expect(item.textContent).toContain("1/2 majority agreement");
 
     // 2nd distinct reviewer accepts -> 2/2 quorum, claims_allowed flips true
     const reviewerInput = screen.getByLabelText(/Active Reviewer ID/i);
@@ -96,7 +96,7 @@ describe("CommunityReviewPortal", () => {
     });
     fireEvent.click(acceptBtn);
 
-    expect(item.textContent).toContain("2/2 quorum");
-    expect(item.textContent).toContain("claims_allowed: true");
+    expect(item.textContent).toContain("2/2 majority agreement");
+    expect(item.textContent).toContain("Approved for sharing");
   });
 });

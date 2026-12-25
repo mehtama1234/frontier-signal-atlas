@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Waiting on Wires · Growing fast</p>
-<h1>Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Tuning Rebalancing</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · Waiting / Movement · Growing fast</p>
+<h1>Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Optimization Rebalancing</h1>
 <p class="lede">When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Multimodal AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -179,13 +179,13 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Waiting on Wires)</h2>
+  <h2>Five Steps Down to the Root Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with small add-on weight sheets, low-bit number packing, and linear-attention serving and OGR modality rebalancing.</li>
-    <li><strong>Why it helps:</strong> Activating only k shared experts per input piece keeps per-piece compute and weight movement sub-linear in total stored numbers, modality-agnostic routing prevents stranded expert capacity across shifting data mixtures, and adaptive masking prevents fast modalities from starving slower ones.</li>
-    <li><strong>Why that matters (Waiting on Wires):</strong> Removes the memory-movement and waiting compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.</li>
+    <li><strong>Why it helps:</strong> Activating only k shared experts per input piece keeps per-piece compute and weight movement sub-linear in total parameters, modality-agnostic routing prevents stranded expert capacity across shifting data mixtures, and adaptive masking prevents fast modalities from starving slower ones.</li>
+    <li><strong>Why that matters (Waiting / Movement):</strong> Removes the memory-movement and waiting compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.</li>
     <li><strong>Simple picture:</strong> Instead of hiring two separate teams who wait at the door to swap memos, you cross-train one flexible team of specialists and call only two specialists per ticket while pausing the fastest talker so quieter specialists get practice.</li>
-    <li><strong>What would prove this wrong:</strong> If modality-aware fixed-silo specialist blocks consistently beat modality-agnostic unified specialist pools at matched active math operations, or if dense full-precision models matched sparse quantized serving work per second at long multimodal context lengths, this system design shift would fail.</li>
+    <li><strong>What would prove this wrong:</strong> If modality-aware fixed-silo specialist blocks consistently beat modality-agnostic unified specialist pools at matched active math operations, or if dense full-precision models matched sparse low-bit packed serving work per second at long multimodal context lengths, this architecture shift would fail.</li>
   </ol>
 </section>
 
@@ -205,7 +205,7 @@
     <li><strong>Common trap:</strong> Assumes native early-fusion from scratch is always superior at every dataset size because it matches encoders at frontier scale.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Native Multimodal Scaling Laws</strong></td><td>How early-fusion models grow smoothly at huge scale</td><td>Measured laws (arXiv:2504.07951, ICCV 2025 Oral) showing L proportional to C^-0.049 and parity between encoder-free early fusion and late fusion at large scale.</td></tr><tr><td><strong>Modality-Agnostic Sparse MoE</strong></td><td>One shared team of specialists called selectively per input piece</td><td>Routes text and visual pieces into a unified specialist pool, beating siloed modality-aware specialists at equal active compute.</td></tr><tr><td><strong>Adaptive Modality Masking / OGR</strong></td><td>Pausing the fast stream so slow streams learn</td><td>Tracks per-modality noise-memorization-to-generalization ratios and masks dominant streams during training to prevent modality starvation.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Native Multimodal Scaling Laws</strong></td><td>How early-fusion models grow smoothly at huge scale</td><td>Empirical laws (arXiv:2504.07951, ICCV 2025 Oral) showing L proportional to C^-0.049 and parity between encoder-free early fusion and late fusion at large scale.</td></tr><tr><td><strong>Modality-Agnostic Sparse Routed-specialist</strong></td><td>One shared team of specialists called selectively per input piece</td><td>Routes text and visual pieces into a unified specialist pool, beating siloed modality-aware specialists at equal active compute.</td></tr><tr><td><strong>Adaptive Modality Masking / OGR</strong></td><td>Pausing the fast stream so slow streams learn</td><td>Tracks per-modality noise-memorization-to-generalization ratios and masks dominant streams during training to prevent modality starvation.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/analysis/why-ladder/native-multimodal-early-fusion-scaling.json" target="_blank" rel="noopener"><strong>Multimodal AI</strong></a> — Pins MIT MMAI Lectures 5.1, 5.2, and 14.1 on Native Multimodal Scaling Laws, modality-agnostic routed specialist blocks, and MMOE routing.</li><li><a href="https://github.com/mehtama1234/mit-mmai-concepts-research/blob/HEAD/analysis/why-ladder/efficient-lmm-adaptation-lora-quantization.json" target="_blank" rel="noopener"><strong>Multimodal AI</strong></a> — Pins small add-on weight sheets, 1.58-bit number packing, and chunked linear attention serving tradeoffs.</li></ul>
   <p><strong>Where this evidence stops:</strong> Grounded in MIT MMAI Spring 2026 Lectures 5.1 &amp; 14.1 and Shukor et al. (ICCV 2025, arXiv:2504.07951); does not claim sparse routed specialist blocks eliminates memory-capacity requirements for storing inactive experts.</p>
@@ -214,10 +214,10 @@
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Multimodal AI (waiting_or_movement).</li><li><code>2025-04-14</code> · <strong>Supports</strong> (Research labs) — Apple MLR Scaling Laws for Native Multimodal Models (ICCV 2025 Oral, arXiv:2504.07951) established L ~ C^-0.049 scaling parity between early-fusion NMMs and encoder-based VLMs plus modality-agnostic MoE superiority.</li></ul>
+  <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Multimodal AI (waiting_or_movement).</li><li><code>2025-04-14</code> · <strong>Supports</strong> (Research labs) — Apple MLR Scaling Laws for Native Multimodal Models (ICCV 2025 Oral, arXiv:2504.07951) established L ~ C^-0.049 scaling parity between early-fusion NMMs and encoder-based VLMs plus modality-agnostic Routed-specialist superiority.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

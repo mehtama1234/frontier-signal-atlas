@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust · Missing Facts · Growing fast</p>
-<h1>Multi-Agent Convergence: Single-Writer Orchestration, Dual Signed record books &amp; In-Model Swarms</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust · Information · Growing fast</p>
+<h1>Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</h1>
 <p class="lede">Why do teams of AI helpers break down when they edit the same work at once, yet succeed when they split reading, writing, and checking?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -167,11 +167,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
-    <li><strong>What changed:</strong> Production multi-agent system designs shifted from free-form parallel-writer swarms to explicit read/write separation (single-threaded writes + parallel read-only scouts + zero-shared-context reviewers), structured dual-signed record book orchestration (Task Signed record book vs. Progress Signed record book), typed stateful handoffs, and—at the model layer—single-call in-model 4-agent debate.</li>
-    <li><strong>Why it helps:</strong> Restricting state mutation to one writer eliminates conflicting implicit write decisions across isolated context windows, while parallel read-only workers gather independent evidence without mutating shared artifacts, zero-shared-context reviewers avoid inheriting the writer&#x27;s reasoning bias, and dual signed record books expose stalls so the outer loop revises facts and plans instead of looping.</li>
-    <li><strong>Why that matters (Missing Facts):</strong> It directly confronts the information limit in distributed agent coordination: every subagent runs in a partial context window, so unless system design governs what information is shared across writes, isolated during review, or persisted across typed handoffs and signed record books, hidden assumptions silently collide.</li>
+    <li><strong>What changed:</strong> Production multi-agent architectures shifted from free-form parallel-writer swarms to explicit read/write separation (single-threaded writes + parallel read-only scouts + zero-shared-context reviewers), structured dual-ledger orchestration (Task Ledger vs. Progress Ledger), typed stateful handoffs, and—at the model layer—single-call in-model 4-agent debate.</li>
+    <li><strong>Why it helps:</strong> Restricting state mutation to one writer eliminates conflicting implicit write decisions across isolated context windows, while parallel read-only workers gather independent evidence without mutating shared artifacts, zero-shared-context reviewers avoid inheriting the writer&#x27;s reasoning bias, and dual ledgers expose stalls so the outer loop revises facts and plans instead of looping.</li>
+    <li><strong>Why that matters (Information):</strong> It directly confronts the information limit in distributed agent coordination: every subagent runs in a partial context window, so unless architecture governs what information is shared across writes, isolated during review, or persisted across typed handoffs and ledgers, hidden assumptions silently collide.</li>
     <li><strong>Simple picture:</strong> A newsroom publishes a breaking story: ten reporters can search records in parallel, one lead editor writes the single master draft so facts do not contradict each other, a fresh copy editor who never sat in the drafting room checks the final text, and a wall board lists verified facts versus open questions.</li>
     <li><strong>What would prove this wrong:</strong> If an unconstrained parallel-writer agent swarm editing coupled software modules without a single-writer lock or shared decision signed record book matches the merge-conflict-free defect rate of a single-writer plus zero-shared-context reviewer workflow at equal word piece cost—or if removing Magentic-One&#x27;s Progress Signed record book stall counter leaves long-horizon task completion unchanged—then hidden-context write conflict is not the binding limit.</li>
   </ol>
@@ -180,8 +180,8 @@
 <section class="panel">
   <p class="eyebrow">Plain-English Explanation</p>
   <h2>The Core Answer in Everyday Words</h2>
-  <div class="chips"><span class="chip">notes</span><span class="chip">draft</span><span class="chip">check</span><span class="chip">split</span><span class="chip">signed record book</span></div>
-  <p><strong>Plain answer:</strong> When two helpers edit the same draft at the same time, each one makes hidden choices the other cannot see. Their changes clash because key notes never crossed the gap. Teams fix this by letting one writer change the draft while extra helpers gather notes in parallel. A fresh helper with no shared notes then runs a clean check on the result. A two-part source checks tracks facts and stalls so the team knows when to change plans.</p>
+  <div class="chips"><span class="chip">notes</span><span class="chip">draft</span><span class="chip">check</span><span class="chip">split</span><span class="chip">ledger</span></div>
+  <p><strong>Plain answer:</strong> When two helpers edit the same draft at the same time, each one makes hidden choices the other cannot see. Their changes clash because key notes never crossed the gap. Teams fix this by letting one writer change the draft while extra helpers gather notes in parallel. A fresh helper with no shared notes then runs a clean check on the result. A two-part ledger tracks facts and stalls so the team knows when to change plans.</p>
   <p><strong>What flips the answer:</strong> If the work can be split into separate parts with zero shared rules, parallel writers stop clashing because no hidden choice crosses from one part to another.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> An architectural firm sends several junior researchers to check zoning codes and site measurements in parallel, keeps one lead architect editing the master design sheet, tracks verified facts and stalled permits on two separate boards, and brings in an independent code inspector who was not part of the design meetings to audit the final plans.</p>
@@ -202,10 +202,10 @@
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-12-11</code> · <strong>Baseline</strong> (Real-world companies) — 2025-2026 Multi-Agent System design Convergence across 6 primary sources: Cognition single-threaded writes + parallel read-only intelligence &amp; zero-shared-context review (June 2025, April 2026); Anthropic orchestrator-worker read-only research (~15x token multiplier, June 2025); LangChain context-boundary guidance (June 2025); Microsoft Research Magentic-One dual-signed record book Orchestrator (arXiv:2411.04468); OpenAI Routines and typed stateful handoffs; and xAI Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, ~4x lower work per second at 9 RPS / 2.5M TPM vs 37 RPS / 10M TPM) (information).</li></ul>
+  <ul><li><code>2026-12-11</code> · <strong>Baseline</strong> (Real-world companies) — 2025-2026 Multi-Agent Architecture Convergence across 6 primary sources: Cognition single-threaded writes + parallel read-only intelligence &amp; zero-shared-context review (June 2025, April 2026); Anthropic orchestrator-worker read-only research (~15x word piece multiplier, June 2025); LangChain context-boundary guidance (June 2025); Microsoft Research Magentic-One dual-ledger Orchestrator (arXiv:2411.04468); OpenAI Routines and typed stateful handoffs; and xAI Grok 4.20 Multi-Agent (grok-4.20-multi-agent-0309, ~4x lower work per second at 9 RPS / 2.5M TPM vs 37 RPS / 10M TPM) (information).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

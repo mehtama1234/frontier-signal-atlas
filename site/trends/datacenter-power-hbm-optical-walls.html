@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Hard Safety &amp; Physics Rules · Blocked by a hard limit</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">AI Infrastructure, Distributed Training &amp; Running a trained model Serving · Boundary Constraint · Blocked by a hard limit</p>
 <h1>Datacenter Power, Cooling, main chip memory &amp; Interconnect Walls</h1>
 <p class="lede">When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -150,8 +150,8 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Computer-system design and systems studies show chip math operations scaled far faster than off-chip electrical signaling, main chip memory packaging yield, and grid-interconnection power capacity.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Labs design system designs explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing KV caches via MLA to cut main chip memory footprint, and co-locating clusters near dedicated power).</p></div>
+    <div class="lens"><h3>University Research</h3><p>Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, main chip memory packaging yield, and grid-interconnection power capacity.</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Labs design architectures explicitly around interconnect domains (keeping routed-specialist parallelism inside NVLink domains, compressing Saved prompt memories via MLA to cut main chip memory footprint, and co-locating clusters near dedicated power).</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Hyperscalers face multi-year electrical modern sequence network/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated running a trained model and 100K-GPU training fabrics.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, main chip memory capacity, and inter-node optical memory wire speed.</p>
@@ -168,11 +168,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, main chip memory capacity, NVLink domain topology, and optical networking.</li>
-    <li><strong>Why it helps:</strong> Designing model system designs (MLA, routed specialist blocks sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher word-pieces-per-watt and avoids cross-node communication cliffs.</li>
-    <li><strong>Why that matters (Hard Safety &amp; Physics Rules):</strong> It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.</li>
+    <li><strong>Why it helps:</strong> Designing model architectures (MLA, routed specialist blocks sparsity, FP8/FP4) directly against rack-power and NVLink boundaries extracts higher word-pieces-per-watt and avoids cross-node communication cliffs.</li>
+    <li><strong>Why that matters (Boundary Constraint):</strong> It hits a hard physical boundary_constraint: you cannot software-patch a missing electrical substation, an overheated rack, or a saturated copper link.</li>
     <li><strong>Simple picture:</strong> Buying ten faster sports cars does not speed up your commute when the bridge into town only has two lanes and one gas station.</li>
     <li><strong>What would prove this wrong:</strong> If scaling cluster size by 10× scaled training and serving work per second linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.</li>
   </ol>
@@ -206,7 +206,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Datacenter Power, Cooling, main chip memory &amp; Interconnect Walls pinned to data/frontier-sources-2026.md.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

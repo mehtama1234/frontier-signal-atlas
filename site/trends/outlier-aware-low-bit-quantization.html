@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Missing Facts · Used in products</p>
-<h1>Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant &amp; SVDQuant)</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Information · Used in products</p>
+<h1>Outlier-Aware Low-Bit Number Packing (AWQ, Scale-balancing rounding &amp; SVDQuant)</h1>
 <p class="lede">Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Efficient AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -160,7 +160,7 @@
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Low-bit number packing theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.</p></div>
-    <div class="lens"><h3>Research Labs</h3><p>Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</p></div>
+    <div class="lens"><h3>Research Labs</h3><p>Research labs migrate scale difficulty across mathematically equivalent transforms (Scale-balancing rounding), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 chip programs on cloud GPUs and laptops, cutting memory wire speed demand by 2x to 4x during one-step-at-a-time decoding.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</p>
@@ -177,13 +177,13 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
     <li><strong>What changed:</strong> Shifting from naive uniform rounding to mathematically equivalent per-channel scale migration (Scale-balancing rounding), activation-guided salient weight protection (AWQ), and low-rank outlier absorption (SVDQuant).</li>
     <li><strong>Why it helps:</strong> Dividing outlier input channels by a scale factor while multiplying matching weights preserves the exact dot product while shrinking activation dynamic range so 4-bit and 8-bit buckets retain signal resolution.</li>
-    <li><strong>Why that matters (Missing Facts):</strong> Low-bit integer formats have very few discrete levels; letting 1% of outlier channels dictate the shared scale crushes the information carried by the remaining 99% of channels.</li>
+    <li><strong>Why that matters (Information):</strong> Low-bit integer formats have very few discrete levels; letting 1% of outlier channels dictate the shared scale crushes the information carried by the remaining 99% of channels.</li>
     <li><strong>Simple picture:</strong> Picture splitting a heavy trunk between two hikers crossing a narrow bridge: moving part of the load from the overloaded hiker onto the light hiker keeps total weight identical while letting both cross cleanly.</li>
-    <li><strong>What would prove this wrong:</strong> If uniform per-array INT4 low-bit packing matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.</li>
+    <li><strong>What would prove this wrong:</strong> If uniform per-array INT4 low-bit packing matches Scale-balancing rounding or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.</li>
   </ol>
 </section>
 
@@ -195,27 +195,27 @@
   <p><strong>What flips the answer:</strong> If every channel in a layer stays flat with no large spikes, plain uniform rounding works without any scale shift.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Rewriting 100 times 0.02 as 10 times 0.20 so both numbers fit comfortably on a small pocket calculator display while giving the exact same product.</p>
-  <p><strong>Where the analogy stops working:</strong> A calculator rescales one pair of numbers on the spot, whereas SmoothQuant and AWQ must pick fixed offline per-channel scales across a accuracy check set that fold into adjacent layers.</p>
+  <p><strong>Where the analogy stops working:</strong> A calculator rescales one pair of numbers on the spot, whereas Scale-balancing rounding and AWQ must pick fixed offline per-channel scales across a calibration set that fold into adjacent layers.</p>
   <p><strong>Try it in a new setting:</strong> A team compresses a 13B model to 4 bits using weight size alone and chat quality collapses. Logs show 1% of input channels carry 60x larger values. What change restores 4-bit quality without reverting those weights to 16-bit?</p>
   <ul>
-    <li><strong>Strong answer:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or SmoothQuant migration to reduce relative rounding error without mixed-precision hardware stalls.</li>
+    <li><strong>Strong answer:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or Scale-balancing rounding migration to reduce relative rounding error without mixed-precision hardware stalls.</li>
     <li><strong>Partial answer:</strong> Notes that activation spikes hurt low-bit number packing and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</li>
     <li><strong>Common trap:</strong> Suggests clipping or zeroing out the 1% largest input channels, which erases core model features.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>SmoothQuant Migration</strong></td><td>Shifting spike scale from inputs onto matching weights to balance rounding</td><td>Applies diagonal scaling s^-1 to activations and s to weights so both fit cleanly into INT8/INT4.</td></tr><tr><td><strong>Activation-Aware Weight Quantization (AWQ)</strong></td><td>Protecting the ~1% salient weight channels guided by input spike size</td><td>Scales salient weights up before rounding so their rounding noise shrinks without mixed-precision overhead.</td></tr><tr><td><strong>SVDQuant (W4A4 + Low-Rank Branch)</strong></td><td>Absorbing extreme spikes in a tiny clean side branch so 4-bit math stays sharp</td><td>Uses a 16-bit low-rank branch to capture diffusion outliers while keeping main GEMMs in 4-bit.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>Scale-balancing rounding Migration</strong></td><td>Shifting spike scale from inputs onto matching weights to balance rounding</td><td>Applies diagonal scaling s^-1 to activations and s to weights so both fit cleanly into INT8/INT4.</td></tr><tr><td><strong>Activation-Aware Weight Quantization (AWQ)</strong></td><td>Protecting the ~1% salient weight channels guided by input spike size</td><td>Scales salient weights up before rounding so their rounding noise shrinks without mixed-precision overhead.</td></tr><tr><td><strong>SVDQuant (W4A4 + Low-Rank Branch)</strong></td><td>Absorbing extreme spikes in a tiny clean side branch so 4-bit math stays sharp</td><td>Uses a 16-bit low-rank branch to capture diffusion outliers while keeping main GEMMs in 4-bit.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lectures 5, 6, 13, and 18 on linear low-bit number packing, SmoothQuant, AWQ, QServe, and W4A4 SVDQuant.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json" target="_blank" rel="noopener"><strong>Efficient AI</strong></a> — Pins MIT 6.5940 Lectures 5, 6, 13, and 18 on linear low-bit number packing, Scale-balancing rounding, AWQ, QServe, and W4A4 SVDQuant.</li></ul>
   <p><strong>Where this evidence stops:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 5, 6, 13, 18 and local zero-GPU outlier MSE verification; task-specific perplexity under reasoning benchmarks still requires direct evaluation.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Evidence Timeline</p>
   <h3>Source-Checked Evidence Notes</h3>
-  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 5, 6, 13 &amp; 18 covering SmoothQuant, AWQ, QServe, and W4A4 SVDQuant.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 5, 6, 13 &amp; 18 covering Scale-balancing rounding, AWQ, QServe, and W4A4 SVDQuant.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

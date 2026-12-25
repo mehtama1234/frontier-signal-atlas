@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Missing Facts · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Autonomous Software Factories, Operations &amp; Economics · Information · Used in products</p>
 <h1>Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</h1>
 <p class="lede">Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Modern Software Engineering</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -148,7 +148,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Company teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test workflows rather than start to finish autonomous rewrites.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test workflows rather than full-loop autonomous rewrites.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show repeatable static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
 </section>
@@ -164,11 +164,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Facts)</h2>
+  <h2>Five Steps Down to the Root Limit (Information)</h2>
   <ol>
     <li><strong>What changed:</strong> Large-scale migration tooling decoupled target finding (repeatable AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites).</li>
     <li><strong>Why it helps:</strong> Static analysis enumerates every affected symbol across hundreds of millions of lines with zero missed callers, while the LLM handles messy local idioms that rigid codemods cannot express.</li>
-    <li><strong>Why that matters (Missing Facts):</strong> It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and guess-based search misses subtle cross-repo dependencies.</li>
+    <li><strong>Why that matters (Information):</strong> It overcomes the information limit of giant legacy codebases: no context window can safely hold 500M lines, and probabilistic search misses subtle cross-repo dependencies.</li>
     <li><strong>Simple picture:</strong> A city upgrading 10,000 buried water meters uses an exact utility map to pinpoint every pipe before sending skilled plumbers to adapt each quirky basement fitting.</li>
     <li><strong>What would prove this wrong:</strong> If a pure long-context LLM without repeatable AST/call-graph discovery matched hybrid AST+LLM workflows in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, repeatable discovery would be unnecessary.</li>
   </ol>
@@ -202,7 +202,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Google ACM FSE 2025 (arXiv:2504.09691): hybrid static discovery + LLM edits across 39 migrations (93,574 edits) generated 74.45% of code changes and cut migration time ~50%.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

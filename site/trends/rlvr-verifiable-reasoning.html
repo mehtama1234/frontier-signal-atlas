@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Wrong Scorecard · Growing fast</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Test-Time Compute, Search &amp; Self-Improvement · Incentive / Proxy Gap · Growing fast</p>
 <h1>Verifiable-Reward RL for Reasoning Models</h1>
 <p class="lede">When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Reinforcement Learning</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -149,7 +149,7 @@
   <p class="eyebrow">Compare Three Views</p>
   <h2>University Research · Research Labs · Real-World Companies</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>University Research</h3><p>Academic RL research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.</p></div>
+    <div class="lens"><h3>University Research</h3><p>Academic RL research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and DISTRIBUTION-DRIFT drift control.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a repeatable verifier, and updating against the prompt group mean under a reference-policy movement penalty.</p></div>
     <div class="lens"><h3>Real-World Companies</h3><p>Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.</p></div>
   </div>
@@ -167,11 +167,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Wrong Scorecard)</h2>
+  <h2>Five Steps Down to the Root Limit (Incentive / Proxy Gap)</h2>
   <ol>
     <li><strong>What changed:</strong> Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.</li>
     <li><strong>Why it helps:</strong> Comparing each sampled trace against other tries on the same prompt removes the need to train a separate critic network and directly reinforces reasoning steps that pass an objective check rather than mimicking human style preferences.</li>
-    <li><strong>Why that matters (Wrong Scorecard):</strong> It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy fast stand-in model preference model—yet any loophole in the checker reopens the same proxy gap.</li>
+    <li><strong>Why that matters (Incentive / Proxy Gap):</strong> It narrows the incentive_or_proxy_gap on tasks with exact checkers, because the training signal is tied to a rule-based correctness test instead of a noisy surrogate preference model—yet any loophole in the checker reopens the same proxy gap.</li>
     <li><strong>Simple picture:</strong> An automated math grader checks the final answer and scores eight attempts against each other; the model learns working steps that reach the right answer, unless the grader only checks whether the number appears anywhere in the text.</li>
     <li><strong>What would prove this wrong:</strong> If a model&#x27;s verifier reward climbs steadily during training while its score on a separate held-out evaluation set with stricter grading rules stalls or drops, then the update signal is exploiting checker quirks rather than building general reasoning.</li>
   </ol>
@@ -193,9 +193,9 @@
     <li><strong>Common trap:</strong> Claims the team only needs to sample more patches per bug report or train for more steps without inspecting what the test suite actually verifies.</li>
   </ul>
   <h3>Key Terms, Course Foundations &amp; Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>self-checking practice / GRPO</strong></td><td>Group-relative updates scored by an automated checker</td><td>Computes each sampled output&#x27;s advantage relative to the mean verifier reward of a prompt group, eliminating a separate learned value critic.</td></tr><tr><td><strong>KL / reference-policy penalty</strong></td><td>The leash preventing wild drift</td><td>Constrains policy movement away from a reference model so updates do not collapse language coherence or over-specialize to narrow reward patterns.</td></tr><tr><td><strong>Verifier overfit</strong></td><td>Learning shortcuts that fool the checker</td><td>Failure mode where verifier score rises while separate held-out evaluation correctness stagnates or degrades.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain-English Meaning</th><th>Role in This Topic</th></tr></thead><tbody><tr><td><strong>self-checking practice / GROUP-SCORED TRIAL LEARNING</strong></td><td>Group-relative updates scored by an automated checker</td><td>Computes each sampled output&#x27;s advantage relative to the mean verifier reward of a prompt group, eliminating a separate learned value critic.</td></tr><tr><td><strong>DISTRIBUTION-DRIFT / reference-policy penalty</strong></td><td>The leash preventing wild drift</td><td>Constrains policy movement away from a reference model so updates do not collapse language coherence or over-specialize to narrow reward patterns.</td></tr><tr><td><strong>Verifier overfit</strong></td><td>Learning shortcuts that fool the checker</td><td>Failure mode where verifier score rises while separate held-out evaluation correctness stagnates or degrades.</td></tr></tbody></table></div>
   <h4>Related Course Guides</h4>
-  <ul><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><strong>Reinforcement Learning</strong></a> — Pins the DeepSeek-R1 first-pass structure: prompt group, sampled outputs, verifier reward, group baseline, KL movement control, and separate held-out evaluation.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/rl-first-principles/blob/HEAD/source-passes/deepseek-r1.md" target="_blank" rel="noopener"><strong>Reinforcement Learning</strong></a> — Pins the DeepSeek-R1 first-pass structure: prompt group, sampled outputs, verifier reward, group baseline, DISTRIBUTION-DRIFT movement control, and separate held-out evaluation.</li></ul>
   <p><strong>Where this evidence stops:</strong> Grounded in the DeepSeek-R1 source-pass worksheet (arXiv:2501.12948 reference) in Reinforcement Learning; does not invent benchmark scores or claim that verifier-based RL generalizes to domains without checkable outcomes.</p>
 </section>
 
@@ -205,7 +205,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Reinforcement Learning (incentive_or_proxy_gap).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

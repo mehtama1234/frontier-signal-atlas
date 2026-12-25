@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:outlier-aware-low-bit-quantization`
 - **Theme**: `efficient_ai_systems_and_hardware_codesign`
-- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` (`sha256: 8b5328905efb9470...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` (`sha256: 54ab899867daa467...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

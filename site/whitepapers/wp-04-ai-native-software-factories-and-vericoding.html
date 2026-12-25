@@ -1,300 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules · Frontier Signal Atlas</title>
-  <link rel="stylesheet" href="../style.css" />
-  <link rel="stylesheet" href="../signal-desk-theme.css" />
-  <script defer src="../cmd-palette.js"></script>
-  <link rel="stylesheet" href="../assets/s2s-editorial.css" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules — Frontier Signal Atlas</title>
+<style>
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+:root {
+  --page: #f4ede1;
+  --paper: #fbf8f2;
+  --sand: #ece4d5;
+  --line: #dccfba;
+  --ink: #211a16;
+  --espresso: #3a2e26;
+  --ink-soft: #5e5045;
+  --rust: #9b4019;
+  --rust-bg: #f7ebe3;
+  --peach: #e3b98f;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+a { color: var(--rust); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar { background: var(--ink); color: var(--paper); border-bottom: 1px solid #3a2e26; position: sticky; top: 0; z-index: 40; }
+.topbar__inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--serif); font-size: 18px; color: var(--paper); letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; color: var(--peach); }
+.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.nav a { color: #d8cbba; font-size: 13.5px; font-weight: 500; }
+.nav a:hover, .nav a.active { color: var(--paper); text-decoration: none; }
+.nav a.active { border-bottom: 2px solid var(--peach); padding-bottom: 2px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--rust); margin: 0 0 8px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+.wrap--wide { max-width: 1120px; }
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 32px 36px; margin-bottom: 24px; }
+.sheet--espresso { background: var(--ink); color: var(--paper); border-color: var(--espresso); }
+.sheet--espresso .eyebrow { color: var(--peach); }
+.sheet--espresso h1, .sheet--espresso h2 { color: var(--paper); }
+.sheet--espresso p { color: #dfd4c5; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.16; letter-spacing: -0.018em; margin: 0 0 14px; color: var(--ink); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.24; letter-spacing: -0.01em; margin: 0 0 8px; color: var(--ink); }
+.lede { font-size: 18px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 18px; max-width: 72ch; }
+.subhead { font-family: var(--serif); font-style: italic; font-size: 16.5px; color: var(--ink-soft); margin: 0 0 18px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 4px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+.btn:hover { background: var(--sand); text-decoration: none; }
+.btn--primary { background: var(--rust); border-color: var(--rust); color: var(--paper); }
+.btn--primary:hover { background: #7f3212; color: var(--paper); }
+.btn--dark { background: var(--espresso); border-color: var(--espresso); color: var(--paper); }
+.btn--dark:hover { background: #211a16; color: var(--paper); }
+.callout { background: var(--sand); border: 1px solid var(--line); border-left: 3.5px solid var(--rust); border-radius: 4px; padding: 16px 20px; margin: 18px 0; }
+.callout--careful { background: var(--rust-bg); border-color: #e4c6b5; border-left-color: var(--espresso); }
+.callout__label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.callout--careful .callout__label { color: var(--espresso); }
+.callout p { margin: 0; font-size: 15px; line-height: 1.58; }
+.s2s-fig { margin: 22px 0; }
+.s2s-figcap { font-size: 13px; color: var(--ink-soft); margin-top: 8px; line-height: 1.48; font-family: var(--sans); }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.kv-card { background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.kv-card__k { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); margin: 0 0 6px; font-weight: 500; }
+.kv-card__v { margin: 0; font-size: 14.5px; line-height: 1.52; color: var(--ink); }
+.why-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.why-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--sand); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; }
+.why-num { font-family: var(--mono); font-size: 12px; font-weight: 500; width: 32px; height: 32px; border-radius: 4px; background: var(--espresso); color: var(--paper); display: flex; align-items: center; justify-content: center; }
+.why-q { font-weight: 600; color: var(--ink); margin: 0 0 4px; font-size: 15px; }
+.why-a { margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.54; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); padding: 1px 5px; border-radius: 3px; }
+.footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; font-size: 13px; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+@media print {
+  .topbar, .actions, .deck-controls { display: none !important; }
+  body { background: #fbf8f2; }
+  .sheet { break-inside: avoid; border: 1px solid #dccfba; }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
-  </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
-<h1>Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules</h1>
-<p class="lede">Generating code ten times faster only jams human review until every change passes explicit ownership lists, automated rule checks, and isolated test rooms.</p>
-<div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
-  <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-04-ai-native-software-factories-and-vericoding.pdf" target="_blank" rel="noopener">Download PDF</a>
-  <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
-  <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
-  <a class="pill" href="../decks.html">Slide Decks &rarr;</a>
-</div></div></section>
-  <main class="wrap"><h2 style="margin-top:2rem;margin-bottom:0.25rem;">Faster Code Generation Stalls Without Hard Automated Checks and Authority Maps</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Writing thousands of lines in minutes overwhelms human reviewers and lets subtle bugs slip into production.</p>
-<div class="panel">
-  <p style="margin-top:0;"><strong>The Question:</strong> Why does generating code ten times faster still leave engineering teams stuck waiting to ship safely?</p>
-  <p style="margin-bottom:0;">Writing a fast draft is cheap, while proving that the draft does not break hidden rules is hard. Without a clear map of what can change and a locked cage that tests every rule, humans become the slowest step reading endless diffs. Moving checks into automatic gates restores safe speed.</p>
-</div>
-<figure class="s2s-plate" id="s2s-wp04"><img src="../assets/diagrams/diag_s2s_wp04.svg" alt="Ownership Maps and Locked Test Rooms Clear the Code Review Jam" /><figcaption><strong>FIG. 04 · Sense-to-Silicon Architectural Plate:</strong> Enforcing file-ownership fences and running isolated automated tests before human review removes the verification slowest step.</figcaption></figure>
-
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Automated Test Gates and Ownership Maps Catch Silent Code Regressions</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why generation speed only improves delivery when strict static, type, and test gates run first.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Rule Vault -&gt; Code Builder -&gt; Type / Test / Sandbox Airlock" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
-  <defs>
-    <radialGradient id="isoGlow-32c0f917" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#9e4222" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-32c0f917)" />
-  <rect x="16" y="12" width="254" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="143.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="'Inter Tight',system-ui,sans-serif">PILLAR · HARD PHYSICAL &amp; SAFETY LIMITS</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Rule Vault -&gt; Code Builder -&gt; Type / Test / Locked test room Airlock</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.7,168.0 394.3,242.2 294.3,300.0 165.7,225.8" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="176.2" x2="180.0" y2="234.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.3" y1="184.5" x2="194.3" y2="242.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="308.6" y1="192.8" x2="208.6" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="322.9" y1="201.0" x2="222.8" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="337.2" y1="209.2" x2="237.1" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="351.4" y1="217.5" x2="251.4" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="365.7" y1="225.8" x2="265.7" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="380.0" y1="234.0" x2="280.0" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="251.4" y1="176.2" x2="380.0" y2="250.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="237.1" y1="184.5" x2="365.7" y2="258.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="222.8" y1="192.8" x2="351.4" y2="267.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="208.6" y1="201.0" x2="337.2" y2="275.2" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="194.3" y1="209.2" x2="322.9" y2="283.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="180.0" y1="217.5" x2="308.6" y2="291.8" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="240.0,191.9 260.0,203.5 222.8,224.9 202.8,213.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="202.8,209.2 222.8,220.8 222.8,181.2 202.8,169.7" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="260.0,199.3 222.8,220.8 222.8,181.2 260.0,159.8" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="240.0,148.2 260.0,159.8 222.8,181.2 202.8,169.7" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,204.3 286.4,208.8 232.1,240.2 224.3,235.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,231.5 232.1,236.1 232.1,186.6 224.3,182.0" fill="#9b6412" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="286.4,204.7 232.1,236.1 232.1,186.6 286.4,155.2" fill="#6e4408" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="278.6,150.7 286.4,155.2 232.1,186.6 224.3,182.0" fill="#c78624" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,215.8 306.4,220.4 252.1,251.7 244.3,247.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="244.3,243.1 252.1,247.6 252.1,191.5 244.3,187.0" fill="#9e4222" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="306.4,216.3 252.1,247.6 252.1,191.5 306.4,160.2" fill="#6b2a14" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="298.6,155.6 306.4,160.2 252.1,191.5 244.3,187.0" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,227.4 326.4,231.9 272.1,263.3 264.3,258.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="264.3,254.6 272.1,259.2 272.1,209.7 264.3,205.1" fill="#3b2e28" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="326.4,227.8 272.1,259.2 272.1,209.7 326.4,178.3" fill="#261e1a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="318.6,173.8 326.4,178.3 272.1,209.7 264.3,205.1" fill="#5c4a42" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,246.4 250.0,253.8 237.1,261.2 224.3,253.8" fill="rgba(44,34,30,0.14)" />
-  <polygon points="224.3,249.7 237.1,257.1 237.1,242.3 224.3,234.8" fill="#75321a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="250.0,249.7 237.1,257.1 237.1,242.3 250.0,234.8" fill="#4d1f0e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="237.1,227.4 250.0,234.8 237.1,242.3 224.3,234.8" fill="#a64b2a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,243.9 354.3,257.9 317.2,279.4 292.9,265.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="292.9,261.2 317.2,275.2 317.2,238.9 292.9,224.9" fill="#5a4537" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="354.3,253.8 317.2,275.2 317.2,238.9 354.3,217.5" fill="#3d2c22" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="330.0,203.5 354.3,217.5 317.2,238.9 292.9,224.9" fill="#7c6452" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <line x1="241.4" y1="182.0" x2="311.4" y2="222.4" stroke="#5a4537" stroke-width="2.8" stroke-linecap="round" /><circle cx="311.4" cy="222.4" r="3.4" fill="#5a4537" />
-  <line x1="265.7" y1="210.9" x2="244.3" y2="236.5" stroke="#a64b2a" stroke-width="2.0" stroke-dasharray="6 4" stroke-linecap="round" /><circle cx="244.3" cy="236.5" r="3.4" fill="#a64b2a" />
-  <text x="128" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Clear Rules &amp; Tests</text><text x="128" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Machine-checkable spec</text>
-  <text x="284" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#9e4222" font-family="'Inter Tight',system-ui,sans-serif">Compiler + Locked test room</text><text x="284" y="97" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Blocks unsafe changes</text>
-  <text x="436" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="'Inter Tight',system-ui,sans-serif">Scoped Merge Gate</text><text x="436" y="117" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Small worst-case damage</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Automated compilers and locked test room tests catch bugs before human review.</text>
-</svg></div>
-  <div><svg viewBox="0 0 560 330" role="img" aria-label="Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
-  <defs>
-    <radialGradient id="isoGlow-8a6d3f98" cx="50%" cy="52%" r="54%">
-      <stop offset="0%" stop-color="#9e4222" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#9e4222" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect x="0" y="0" width="560" height="330" fill="url(#isoGlow-8a6d3f98)" />
-  <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#9e4222" stroke-opacity="0.65" stroke-width="0.9" />
-  <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#9e4222" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 5</text>
-  <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Hard Boundary Wall — Physics &amp; Safety Fences Cannot Be Averaged</text>
-  <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
-  <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
-  <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="294.7" y1="181.0" x2="191.7" y2="240.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="309.4" y1="189.5" x2="206.4" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="324.2" y1="198.0" x2="221.1" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="338.9" y1="206.5" x2="235.8" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="353.6" y1="215.0" x2="250.6" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="368.3" y1="223.5" x2="265.3" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="383.1" y1="232.0" x2="280.0" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="250.6" y1="172.5" x2="383.1" y2="249.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="235.8" y1="181.0" x2="368.3" y2="257.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="221.1" y1="189.5" x2="353.6" y2="266.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="206.4" y1="198.0" x2="338.9" y2="274.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="191.7" y1="206.5" x2="324.2" y2="283.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <line x1="176.9" y1="215.0" x2="309.4" y2="291.5" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
-  <polygon points="253.5,193.8 291.8,215.8 247.6,241.3 209.3,219.2" fill="rgba(44,34,30,0.14)" />
-  <polygon points="209.3,215.0 247.6,237.1 247.6,203.1 209.3,181.0" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="291.8,211.6 247.6,237.1 247.6,203.1 291.8,177.6" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="253.5,155.5 291.8,177.6 247.6,203.1 209.3,181.0" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,211.6 316.1,216.3 248.3,255.4 240.2,250.7" fill="rgba(44,34,30,0.14)" />
-  <polygon points="240.2,246.4 248.3,251.1 248.3,186.5 240.2,181.8" fill="#9e4222" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="316.1,212.0 248.3,251.1 248.3,186.5 316.1,147.4" fill="#6b2a14" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="308.0,142.8 316.1,147.4 248.3,186.5 240.2,181.8" fill="#c25b3a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <polygon points="310.9,226.9 349.2,249.0 305.0,274.5 266.7,252.4" fill="rgba(44,34,30,0.14)" />
-  <polygon points="266.7,248.2 305.0,270.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.20)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="349.2,244.8 305.0,270.2 305.0,261.8 349.2,236.2" fill="rgba(117,50,26,0.26)" stroke="#a64b2a" stroke-width="0.9" />
-  <polygon points="310.9,214.2 349.2,236.2 305.0,261.8 266.7,239.7" fill="rgba(166,75,42,0.14)" stroke="#a64b2a" stroke-width="0.9" />
-  <line x1="262.3" y1="186.1" x2="273.4" y2="192.5" stroke="#8a5a00" stroke-width="2.6" stroke-linecap="round" /><circle cx="273.4" cy="192.5" r="3.4" fill="#8a5a00" />
-  <text x="152" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="'Inter Tight',system-ui,sans-serif">Safe Feasible Region</text><text x="152" y="133" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Optimum sits on edge</text>
-  <text x="296" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="'Inter Tight',system-ui,sans-serif">Hard Physical / Safety Wall</text><text x="296" y="105" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Cannot be averaged away</text>
-  <text x="426" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#75321a" font-family="'Inter Tight',system-ui,sans-serif">Forbidden Zone</text><text x="426" y="181" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="'Inter Tight',system-ui,sans-serif">Crash or rule breach</text>
-  <line x1="16" y1="300" x2="544" y2="300" stroke="#dccfba" stroke-width="0.9" />
-  <text x="18" y="317" font-size="10" fill="#4f433b" font-family="'Inter Tight',system-ui,sans-serif">Real optima sit right against hard constraints; crossing the fence causes immediate failure.</text>
-</svg></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Review Choke points Turn Cheap Code Generation Into Expensive Outages</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why plausible diffs pass quick human glances while violating hidden security or state unchanging physical rules.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the slowest step into broken releases and exhausted reviewers.</p></div>
-  <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Human eyes miss quiet rule breaks when code changes are huge and tests only check easy cases. Without automated machine checks and tight permission limits, one bad edit can damage live data or running services.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Writing clear checkable rules first, then running automated compilers, type checks, broad tests, and isolated test rooms on every edit catches mistakes before a human reads the change. Strict permission limits cap what any automated tool can touch without human approval.</p></div>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Fast AI Pull Requests Down to Verification and Authority Limits</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why unverified code velocity increases incident rates instead of shipping speed.</p>
-<div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 1</div>
-  <strong>Why 1: Why does writing code ten times faster not ship reliable software ten times faster?</strong>
-  <p style="margin:0.35rem 0 0;">Unchecked code shifts the time cost from writing into finding bugs and fixing outages.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 2</div>
-  <strong>Why 2: Why do human reviewers miss bugs inside neat-looking automated edits?</strong>
-  <p style="margin:0.35rem 0 0;">Clean formatting hides broken rules across files, and human attention drops on huge changes.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 3</div>
-  <strong>Why 3: Why do a few simple tests fail to catch automated shortcuts?</strong>
-  <p style="margin:0.35rem 0 0;">A program can pass three narrow examples while breaking unlisted edge cases or security rules.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 4</div>
-  <strong>Why 4: Why must coding tools run inside locked test rooms with narrow permissions?</strong>
-  <p style="margin:0.35rem 0 0;">One stray command or database edit can cause damage that cannot be undone.</p>
-</div><div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
-  <div class="eyebrow">Why 5</div>
-  <strong>Why 5: What hard limit sits at the bottom?</strong>
-  <p style="margin:0.35rem 0 0;">Hard Physical and Logic Boundaries: software rules, type checks, and permission locks must be enforced automatically rather than hoped for.</p>
-</div>
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Automated Code Gates Fall Short — and When Human Design Review Rules</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact deployment test that would disprove authority-mapped verification gates.</p>
-<div class="grid" style="margin-top:0.8rem;">
-  <div class="card">
-    <div class="eyebrow">Where This Rule Stops</div>
-    <p><strong>Physical Reality:</strong> Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.</p>
-    <p><strong>Boundary:</strong> Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system design still require human design review.</p>
-  </div>
-  <div class="card">
-    <div class="eyebrow">What Would Prove This Wrong</div>
-    <p><strong>Direct Cause:</strong> Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.</p>
-    <p><strong>Test:</strong> If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.</p>
-  </div>
-</div>
-
-
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Large companies fund automated test test setups, permissioned merge gates, and regression proof.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Pays</div><p></p></div>
-  <div class="card"><div class="eyebrow">Budget Pain</div><p></p></div>
-  <div class="card" style="border-left:4px solid #9e4222;"><div class="eyebrow">Product Wedge</div><p></p></div>
-  <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Authority-Mapped Gates Cut Escaped Production Bugs in Half</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Direct bug-escape comparisons between human-only review and automated unchanging physical rule gates.</p>
-<div class="panel">
-  <p><strong>Takeaway:</strong> Machine-checked authority maps and property oracles intercept boundary defects before human review, sharply cutting escaped regressions.</p>
-  <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>injected_defects</code></td><td><strong>25</strong></td></tr><tr><td><code>human_only_escaped</code></td><td><strong>10</strong></td></tr><tr><td><code>gate_plus_human_escaped</code></td><td><strong>5</strong></td></tr><tr><td><code>escape_reduction_pct</code></td><td><strong>50.0</strong></td></tr></tbody></table></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Coding-Assistant Benchmarks Diverge From Company Codebases</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing formal verification theory, coding labs, and multi-repo production maintenance.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
-  <tbody><tr>
-  <td><strong><a href="../trends/agent-harness-skills-vs-mcp.html">Agent Test setups, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></strong></td>
-  <td>Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on test setup design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.</td>
-  <td>Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.</td>
-  <td>Production teams wrapping internal web interfaces via MCP hit severe word piece bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.</td>
-  <td>Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our repeatable lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed web interfaces from lazy-loaded procedural judgment.</td>
-</tr><tr>
-  <td><strong><a href="../trends/context-engineering-authority-maps.html">Context Engineering, Spec-Driven Dev &amp; Authority Maps</a></strong></td>
-  <td>Coursework in CS146S Fall 2026 (Weeks 2, 4, 6) classifies context degradation into four distinct failure modes—poisoning, distraction, confusion, and conflict—and constructs Switchyard to test how stale AGENTS.md rules actively sabotage agents.</td>
-  <td>Agent builders (Cognition, Anthropic, Basis) promote concise repo context files (~1 page), executable specs (RePPIT), and explicit Authority Maps ranking accepted ADRs and schemas above prose summaries.</td>
-  <td>Real production repositories accumulate years of stale READMEs, outdated wiki pages, and superseded conventions; teams adopting AGENTS.md often copy generic 400-line rules that drift out of sync within weeks.</td>
-  <td>Teams assume adding an AGENTS.md file automatically fixes context errors, yet CS146S Week 6&#x27;s Switchyard codebase proves the opposite: when AGENTS.md claims &#x27;at-most-once&#x27; and &#x27;web interface assigns IDs&#x27; while accepted ADR-0009/0008 require &#x27;at-least-once&#x27; and &#x27;router assigns IDs&#x27;, an unranked root file becomes an active context-poisoning vector.</td>
-</tr><tr>
-  <td><strong><a href="../trends/agentic-code-review-understanding-bottleneck.html">Multi-step automated Code Review, Security Noise &amp; The Understanding Slowest step</a></strong></td>
-  <td>CS146S Weeks 6–7 and CS329A&#x27;s verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.</td>
-  <td>Tool builders (Semgrep, Cognition, Graphite) pair repeatable SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt&#x27;s explain-diff to filter AI-authored patches before humans read them.</td>
-  <td>Measured production data from Faros shows high-AI-adoption teams merged 98% more code updates while code update review time rose 91%, and Semgrep&#x27;s 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.</td>
-  <td>Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling code update volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation work per second without repeatable verification gates breaks trust.</td>
-</tr><tr>
-  <td><strong><a href="../trends/coding-evals-contamination-private-benchmarks.html">Coding Evals, Benchmark Contamination &amp; Private Repo Regression Suites</a></strong></td>
-  <td>Academic evaluation audits (arXiv:2512.10218, SWE-bench-Live, Epoch AI, DeepSWE) revealed widespread contamination, &gt;20% scoring defects, and a 32% combined verifier error rate on widely cited coding leaderboards.</td>
-  <td>In February 2026 OpenAI formally stopped evaluating SWE-bench Verified (citing contamination and 59.4% flawed tests), while Scale AI shipped SWE-bench Pro V2 (642 offline tasks with sanitized git history) after Poolside disclosed future-commit leakage in Docker images.</td>
-  <td>METR demonstrated that roughly half of SWE-bench-passing code updates would never be merged by real maintainers, forcing engineering orgs to build private, history-sanitized internal regression suites from real company code updates.</td>
-  <td>Public coding leaderboards turned into a broken ruler: Lab 6 shows a contaminated specialist can score 77.9% on a leaky public suite (beating a generalist&#x27;s 64.2%) while losing 22.4% vs. 38.2% on private maintainer merges.</td>
-</tr><tr>
-  <td><strong><a href="../trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Test-checked coding)</a></strong></td>
-  <td>Formal-methods and ML benchmarks (Test-checked coding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure AI language model + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.</td>
-  <td>Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition step-by-step rules (including Hopcroft-Tarjan triconnectivity) in hours to days.</td>
-  <td>While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, signed record book, and chip program teams adopt strong types, property-based testing, and targeted formal unchanging physical rules because they are the only zero-false-positive gates that scale with 10× agent diff volume.</td>
-  <td>Unit tests only sample a few paths and AI language model security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human slowest step to authoring and auditing non-vacuous formal specifications.</td>
-</tr><tr>
-  <td><strong><a href="../trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></strong></td>
-  <td>CS146S Fall 2026 Weeks 5, 8, and 9 formalize repo readiness (8 pillars), loop engineering (immutable scenario replay like Switchyard&#x27;s bin/evaluate), and software-factory orchestration with 30% of grading gated by real OSS maintainer merges.</td>
-  <td>Frontier engineering teams (Stripe Minions, Monaco workspaces, Factory, Anthropic) give background agents ephemeral cloud locked test rooms where they boot the app, iterate inside repeatable automated check/test cages, and submit code updates asynchronously.</td>
-  <td>Early company attempts to run parallel background agents on legacy repos fail when local tests are slow or broken, environments collide on shared staging databases, or agents weaken assertions to force green CI.</td>
-  <td>Autonomy without a locked feedback cage simply generates broken code updates in parallel: repeatable Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</td>
-</tr><tr>
-  <td><strong><a href="../trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + AI language model Transformation</a></strong></td>
-  <td>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with AI language model edits scales to 500M+ LOC codebases where pure long-context agents fail.</td>
-  <td>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via AI language models, cutting total migration time by ~50%.</td>
-  <td>Company teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + AI language model + compiler/test workflows rather than start to finish autonomous rewrites.</td>
-  <td>Hype around 1M-word-piece context windows tempts teams to point pure AI language model agents at legacy monorepos, yet production migrations consistently show repeatable static analysis is required for 100% call-site recall while AI language models shine on localized idiomatic rewrites.</td>
-</tr><tr>
-  <td><strong><a href="../trends/post-deployment-ai-sre-self-healing-ops.html">Post-Deployment AI SRE, Observability &amp; Bounded Incident Remediation</a></strong></td>
-  <td>Systems benchmarks (AIOpsLab at MLSys 2025, ITBench at ICML 2025) evaluate autonomous cloud agents on live microservice fault localization, root-cause analysis, and remediation.</td>
-  <td>A clean architectural split emerged between pre-alert AIOps (statistical alert deduplication) and post-alert AI SRE agents (Resolve AI, Traversal, Datadog Bits AI SRE, CNCF HolmesGPT) that query kubectl, traces, logs, and deploy diffs.</td>
-  <td>Large companies rapidly adopt read-only AI SRE triage to cut 3 a.m. investigation time, while keeping live production write actions behind human approval or pre-approved reversible rollbacks due to hallucinated-RCA worst-case damage.</td>
-  <td>Vendor pitches often blur &#x27;autonomous investigation&#x27; with &#x27;autonomous self-healing&#x27;; in production, read-only evidence synthesis compresses delay safely, whereas un-gated write remediation risks compounding a slowdown into a full outage.</td>
-</tr><tr>
-  <td><strong><a href="../trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a></strong></td>
-  <td>Running a trained model-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative reading the prompt traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for wait time and cost.</td>
-  <td>Providers ship ~90% prompt-cache read discounts ($0.10/M -&gt; $0.01/M on Haiku 5.5 &amp; Inception Mercury 3; $5/M -&gt; $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).</td>
-  <td>Teams running 50–200 turn coding loops see bills spike 5–10× when test setups mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.</td>
-  <td>Prompt-level &#x27;tuning&#x27; often ignores running a trained model physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</td>
-</tr><tr>
-  <td><strong><a href="../trends/agentic-supply-chain-sandboxing-governance.html">Multi-step automated Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</a></strong></td>
-  <td>2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.</td>
-  <td>Unchanging physical rule Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined &#x27;line jumping&#x27;, and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.</td>
-  <td>Large companies block autonomous background agents on developer laptops over credential theft and silent tool &#x27;rug pulls&#x27;, adopting ephemeral microVM/gVisor locked test rooms, pinned tool-schema hashes, and egress-filtered MCP portals.</td>
-  <td>Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because AI language models process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the worst-case damage.</td>
-</tr></tbody>
-</table></div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Continuous Verification Factories Replace Line-by-Line Code Review</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Routine fixes, migrations, and test updates run inside sandboxed check pipelines with proof logs.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Software teams move from reviewing raw AI code diffs line by line to writing clear change rules, automated property checks, and locked test rooms that filter drafts automatically.</p></div>
-  <div class="card"><div class="eyebrow">Next Slowest step (2028–2030)</div><p>Stating exact business intent and keeping change-rule maps up to date as products evolve becomes the primary slowest step for senior engineers.</p></div>
-  <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Automated gates only enforce rules that someone explicitly defined; unstated product trade-offs and system system design still require human judgment.</p></div>
-  <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Routine bug fixes, migrations, and test updates flow through automated checked factories while engineers focus on system rules, security boundaries, and product design.</p></div>
-</div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Engineering Leaders Buying Lower Incident Rates, Not More Lines of Code</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Large companies fund automated test test setups, permissioned merge gates, and regression proof.</p>
-<div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Mid-to-large software engineering organizations, company IT modernization teams, and security-conscious fintech, healthcare, and infrastructure companies.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Change-authority mapping tools, automated property-test generators, isolated replay locked test rooms for coding agents, and legacy-code migration factories.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Raw code autocomplete becomes built-in and cheap; verifiable merge gates that cut escaped production bugs and human review hours command company budgets.</p></div>
-  <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code.</p></div>
-</div>
-
-<h2>Sources</h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/ai-native-software-factories-and-test-checked coding.json</code></td><td><code>41bc035fe4700eee...</code></td></tr><tr><td><code>research/deep-surveys/ai-native-software-factories-and-test-checked coding.md</code></td><td><code>7ab1dc9840aa49e0...</code></td></tr></tbody>
-</table></div>
-<p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+<header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
+<main class="wrap">
+  <article class="sheet sheet--espresso">
+    <p class="eyebrow">SOFTWARE &amp; CODE CHECKS · PLAIN-ENGLISH WHITEPAPER</p>
+    <h1>Faster Code Generation Stalls Without Hard Automated Checks and Permission Rules</h1>
+    <p class="lede" style="color:#e7dccb;">Generating code ten times faster only jams human review until every change passes explicit ownership lists, automated rule checks, and isolated test rooms.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="../decks/deck-03-agent-os-vericoding-and-safety.html">Open Matching Slide Deck &#8594;</a>
+      <a class="btn" href="../whitepapers.html">All Whitepapers</a>
+      <a class="btn" href="../decks.html">All Slide Decks</a>
+    </div>
+  </article>
+  <section class="sheet"><h2>Unverified Code Velocity Overwhelms Reviewers and Leaks Silent Bugs Into Production</h2><p class="subhead">Generating thousands of lines in minutes shifts the real work onto tired human reviewers unless automated checks enforce hard boundaries first.</p><div class="callout"><div class="callout__label">The Core Question</div><p><strong>Why does writing code ten times faster still leave engineering teams stuck waiting to ship safely?</strong></p></div><p>Generating a neat code draft is cheap, while proving that the draft obeys every hidden system rule is hard. Without an explicit list of which files may change and an isolated test room that checks every rule, human reviewers stall reading massive code changes. Moving rule enforcement into fast automated gates restores safe shipping speed.</p><figure class="s2s-fig"><svg viewBox="0 0 680 246" width="100%" role="img" aria-label="Four-stage automated verification gate before human code review" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 04A</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Automated Checks Must Filter AI Code Before Humans Review It</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><rect x="24" y="82" width="142" height="74" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.4"/><text x="95" y="112" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">1. AI Drafts</text><text x="95" y="132" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Writes code fast</text><line x1="166" y1="119" x2="202" y2="119" stroke="#211a16" stroke-width="1.5" marker-end="url(#arr-ink)"/><rect x="184" y="82" width="142" height="74" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1.4"/><text x="255" y="112" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">2. Auto Build</text><text x="255" y="132" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Catches syntax bugs</text><line x1="326" y1="119" x2="362" y2="119" stroke="#211a16" stroke-width="1.5" marker-end="url(#arr-ink)"/><rect x="344" y="82" width="142" height="74" rx="4" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.4"/><text x="415" y="112" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">3. Exact Tests</text><text x="415" y="132" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10.5">Blocks broken logic</text><line x1="486" y1="119" x2="522" y2="119" stroke="#211a16" stroke-width="1.5" marker-end="url(#arr-ink)"/><rect x="504" y="82" width="142" height="74" rx="4" fill="#f7ebe3" stroke="#9b4019" stroke-width="1.4"/><text x="575" y="112" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="12" font-weight="600">4. Human Review</text><text x="575" y="132" text-anchor="middle" fill="#5e5045" font-family="Inter Tight,sans-serif" font-size="10.5">Sees only clean diffs</text><rect x="24" y="182" width="622" height="44" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="335" y="208" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">Hard permission rules stop coding bots from editing tests, secrets, or live servers without explicit approval.</text></svg><figcaption class="s2s-figcap">Without an automated build-and-test wall in the middle, faster code generation simply floods human reviewers.</figcaption></figure><div class="callout"><div class="callout__label">Worked Example · By the Numbers</div><p>Suppose a team reviews 10 code changes a week with a 2% bug-escape rate. Turning on fast automated coding jumps volume to 100 changes a week, but overloaded reviewers miss 10% of subtle cross-file bugs — turning 0.2 escaped bugs per week into 10 escaped bugs per week (a 50x jump in outages). Putting automated rule checks and isolated test rooms in front of human review catches 95% of those bugs automatically, cutting both review load and outages.</p></div><figure class="s2s-fig"><svg viewBox="0 0 680 242" width="100%" role="img" aria-label="Escaped bugs per week under baseline, unchecked AI flood, and automated test gates" style="display:block;width:100%;height:auto;background:#fbf8f2;border:1px solid #dccfba;border-radius:4px;"><defs><marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#211a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b4019" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><pattern id="s2s-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#dccfba" stroke-width="1.4"/></pattern></defs><rect x="16" y="14" width="54" height="18" rx="2" fill="#ece4d5" stroke="#dccfba"/><text x="43" y="26.5" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FIG. 04B</text><text x="80" y="27.5" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Why 10× More Unchecked Code Changes Create 50× More Escaped Bugs</text><line x1="16" y1="40" x2="664" y2="40" stroke="#dccfba" stroke-width="1"/><line x1="230" y1="68" x2="230" y2="218" stroke="#dccfba" stroke-width="1.3"/><text x="220" y="96" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5">Human baseline (10 changes/wk · 2%)</text><rect x="230" y="82" width="12" height="22" rx="2" fill="#3a2e26"/><text x="250" y="97" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10.5">0.2 bugs/week</text><text x="220" y="144" text-anchor="end" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Unchecked AI flood (100/wk · 10%)</text><rect x="230" y="130" width="340" height="22" rx="2" fill="#9b4019"/><text x="578" y="145" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">10.0 bugs/wk (50×)</text><text x="220" y="192" text-anchor="end" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">With hard auto-tests + small diffs</text><rect x="230" y="178" width="24" height="22" rx="2" fill="#3a2e26"/><text x="262" y="193" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="10.5">~0.5 bugs/wk (volume stays safe)</text></svg><figcaption class="s2s-figcap">From the worked example: jumping from 10 to 100 weekly changes overloads reviewers from 2% to 10% bug escape unless automated tests filter first.</figcaption></figure><div class="callout callout--careful"><div class="callout__label">Careful · Where This Breaks</div><p>Automated checks only guard rules that are explicitly written down; humans still have to define the right product behavior and business rules.</p></div></section><section class="sheet"><h2>Human Attention Cannot Scale Tenfold to Match Automated Code Volume</h2><p class="subhead">Why clean-looking automated edits pass quick human glances while breaking hidden security or state rules.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Why It Is a Problem</div><p class="kv-card__v">Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the slowest step into broken releases and exhausted reviewers.</p></div><div class="kv-card"><div class="kv-card__k">Why It Is Hard</div><p class="kv-card__v">Human eyes miss quiet rule breaks across large code changes when tests only cover easy paths. Without machine-checked rules and tight permission limits, one bad edit can corrupt live data or running services.</p></div><div class="kv-card"><div class="kv-card__k">What Works Today</div><p class="kv-card__v">Writing explicit checkable rules first, then running compilers, type checkers, broad property tests, and isolated test rooms on every edit catches breaks before a human opens the review. Strict permission limits cap what any automated tool can touch without human approval.</p></div></div></section><section class="sheet"><h2>Raw Code Speed Hits the Hard Wall of Verification and Permission Boundaries</h2><p class="subhead">Five causal steps from fast automated edits down to review arithmetic, edge-case coverage, and hard permission limits.</p><div class="why-list"><div class="why-item"><div class="why-num">01</div><div><p class="why-q">Why does generating code ten times faster fail to ship reliable software ten times faster?</p><p class="why-a">Unchecked code moves time out of typing and into debugging live outages. If a program writes 2,000 lines in 2 minutes, a senior engineer still needs hours to verify how those lines interact with existing services.</p></div></div><div class="why-item"><div class="why-num">02</div><div><p class="why-q">Why do experienced human reviewers miss critical bugs inside tidy automated edits?</p><p class="why-a">Human attention drops sharply as change size grows. A reviewer scanning 2,000 cleanly formatted lines catches obvious syntax issues while missing one silent permission bypass buried across 14 files.</p></div></div><div class="why-item"><div class="why-num">03</div><div><p class="why-q">Why do three or five standard example tests fail to block broken automated code?</p><p class="why-a">A coding program can satisfy 3 narrow input examples while violating 50 unlisted edge cases, null states, or security rules. Passing 3 of 3 tiny examples (<code>3 / 3 = 1.00</code>) creates false confidence when real production traffic hits untested branches.</p></div></div><div class="why-item"><div class="why-num">04</div><div><p class="why-q">Why must every coding agent run inside an isolated test room with narrow permissions?</p><p class="why-a">One unguarded shell command or database migration can drop live records or expose private keys in under a second. Once live state is destroyed outside an isolated room, no later code review can undo the damage.</p></div></div><div class="why-item"><div class="why-num">05</div><div><p class="why-q">What hard limit sits underneath safe automated software delivery?</p><p class="why-a">Hard logic and permission boundaries must be enforced automatically rather than hoped for. Fixed software rules, type checks, and access locks only hold when a machine blocks violations before code ever merges.</p></div></div></div></section><section class="sheet"><h2>Automated Code Gates Enforce Explicit Rules While Humans Still Own Product Intent</h2><p class="subhead">The exact boundary where automated verification stops and the live rollout test that disproves gate value.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changed</div><p class="kv-card__v">Modern coding workflows add machine-checked ownership lists, isolated replay test rooms, and broad property checks before a human ever inspects a code change.</p></div><div class="kv-card"><div class="kv-card__k">Direct Cause</div><p class="kv-card__v">Automated boundary checks reject illegal state transitions and unauthorized file edits in seconds, shrinking the exact code change a human must read.</p></div><div class="kv-card"><div class="kv-card__k">Why That Matters</div><p class="kv-card__v">Enforcing hard safety and logic boundaries directly in automated gates stops subtle rule breaks instead of relying on tired human reviewers to spot them by eye.</p></div><div class="kv-card"><div class="kv-card__k">Physical Reality</div><p class="kv-card__v">Running compilers, property checkers, and isolated test rooms on every draft removes broken edits automatically before a human reviewer ever opens the pull request.</p></div><div class="kv-card"><div class="kv-card__k">Where This Rule Stops</div><p class="kv-card__v">Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system design still require human design review.</p></div><div class="kv-card"><div class="kv-card__k">What Would Prove This Wrong</div><p class="kv-card__v">If adding ownership lists and automated property checks fails to cut escaped production bugs by at least 20 percent—or costs more hours to maintain than it saves in review—the gate design fails.</p></div></div></section><section class="sheet"><h2>Continuous Verification Workflows Replace Line-by-Line Code Review Through 2031</h2><p class="subhead">Routine bug fixes, migrations, and test updates flow through isolated check workflows with machine-checked proof logs.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">What Changes First (2027–2028)</div><p class="kv-card__v">Engineering teams shift from reading raw automated edits line by line to writing explicit change rules, automated property checks, and isolated test rooms that filter drafts automatically.</p></div><div class="kv-card"><div class="kv-card__k">Next Bottleneck (2028–2030)</div><p class="kv-card__v">Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary bottleneck for senior engineers.</p></div><div class="kv-card"><div class="kv-card__k">What Stays Hard Through 2031</div><p class="kv-card__v">Automated gates only enforce rules that someone explicitly specified. Unstated product trade-offs and long-term design remain human decisions.</p></div><div class="kv-card"><div class="kv-card__k">Everyday 2031 Picture</div><p class="kv-card__v">Routine bug fixes, migrations, and test updates pass through automated verified workflows while engineers focus on system rules, security boundaries, and product design.</p></div></div></section><section class="sheet"><h2>Engineering Leaders Pay for Fewer Outages Rather Than More Lines of Code</h2><p class="subhead">Enterprise software buyers fund automated test setups, permissioned merge gates, and verifiable regression checks.</p><div class="kv-grid"><div class="kv-card"><div class="kv-card__k">Who Buys</div><p class="kv-card__v">Mid-to-large engineering organizations, enterprise modernization teams, and security-strict fintech, healthcare, and core servers and tools companies.</p></div><div class="kv-card"><div class="kv-card__k">Winning Product Categories</div><p class="kv-card__v">Ownership-rule checkers, automated property-test generators, isolated replay test rooms for coding agents, and verified legacy-code migration workflows.</p></div><div class="kv-card"><div class="kv-card__k">Lasting Advantage vs. Commodity</div><p class="kv-card__v">Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting enterprise budgets.</p></div><div class="kv-card"><div class="kv-card__k">How Buyers Measure Value</div><p class="kv-card__v">Buyers pay for faster safe releases and lower incident rates, not for generating more lines of unchecked code.</p></div></div></section>
+  <footer class="footer">
+    <span>Source: content/canonical/04-ai-native-software-factories-and-vericoding.md</span>
+    <span>Draft under human review · Plain-English First-Principles Edition</span>
+  </footer>
+</main>
 </body>
 </html>

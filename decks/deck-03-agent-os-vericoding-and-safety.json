@@ -22,12 +22,7 @@
       "kicker": "Deep Dive",
       "title": "Hard Permission Limits and Automatic Checks Keep Coding Agents Safe",
       "subtitle": "*AgentOS Architecture Brief*",
-      "bullets": [
-        "Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.",
-        "This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.",
-        "A exact, repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.",
-        "Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review."
-      ],
+      "bullets": [],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"

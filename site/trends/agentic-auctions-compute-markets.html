@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Wrong Scorecard · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Strategic Agents, Markets &amp; Incentive Design · Incentive / Proxy Gap · Used in products</p>
 <h1>Ad, Attention &amp; Compute Auctions for Automated Bidders</h1>
 <p class="lede">Can a seller write simple sale rules so selfish buyers tell the truth about what an item is worth to them, and when do those rules break?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Game Theory</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -161,11 +161,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Wrong Scorecard)</h2>
+  <h2>Five Steps Down to the Root Limit (Incentive / Proxy Gap)</h2>
   <ol>
     <li><strong>What changed:</strong> Auction designers decouple what a winner pays from the winner&#x27;s own submitted bid—charging the runner-up&#x27;s bid in a Vickrey rule rather than the winner&#x27;s bid—or add quality scores and thresholds to govern allocation.</li>
     <li><strong>Why it helps:</strong> In the single-item private-value setting, charging the runner-up&#x27;s price means a bidder&#x27;s own number decides only whether they win, not what they pay conditional on winning, removing the incentive to guess rivals&#x27; bids and shade below true value.</li>
-    <li><strong>Why that matters (Wrong Scorecard):</strong> It directly addresses the incentive_or_proxy_gap between a bidder&#x27;s private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.</li>
+    <li><strong>Why that matters (Incentive / Proxy Gap):</strong> It directly addresses the incentive_or_proxy_gap between a bidder&#x27;s private valuation and their reported bid, while proving that any change to the payment rule, value structure, or budget constraint reopens strategic shading.</li>
     <li><strong>Simple picture:</strong> In a sealed-bid compute auction where the top bidder wins GPU time and pays the second-highest bid, bidding below true value risks losing needed capacity, while bidding above true value risks overpaying for the slot.</li>
     <li><strong>What would prove this wrong:</strong> If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner&#x27;s curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.</li>
   </ol>
@@ -199,7 +199,7 @@
   <ul><li><code>2026-11-29</code> · <strong>Baseline</strong> (Course Anchor) — Baseline mechanism pinned from Game Theory (incentive_or_proxy_gap).</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

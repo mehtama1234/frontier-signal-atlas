@@ -12,9 +12,9 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Hard Safety &amp; Physics Rules · Used in products</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Boundary Constraint · Used in products</p>
 <h1>Hardware-Co-Designed Edge Search, Patch on-chip scratchpad &amp; Ahead-of-Time Codegen</h1>
 <p class="lede">Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Efficient AI</strong> (full source read) · <a href="../workbench.html">Review in Review Desk →</a></div>
@@ -152,7 +152,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>University Research</h3><p>TinyML co-design in MIT 6.5940 proves that peak early-layer activation on-chip scratchpad—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.</p></div>
     <div class="lens"><h3>Research Labs</h3><p>Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).</p></div>
-    <div class="lens"><h3>Real-World Companies</h3><p>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</p></div>
+    <div class="lens"><h3>Real-World Companies</h3><p>Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and low-bit packed subnetworks to hit millisecond budgets under tight watt and kilobyte caps.</p></div>
   </div>
   <p><strong>Where it breaks in real use:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss wait time targets on-device.</p>
 </section>
@@ -168,11 +168,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Hard Safety &amp; Physics Rules)</h2>
+  <h2>Five Steps Down to the Root Limit (Boundary Constraint)</h2>
   <ol>
     <li><strong>What changed:</strong> Co-designing weight-sharing system design search (OFA / TinyNAS), patch-based early-layer running a trained model (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).</li>
     <li><strong>Why it helps:</strong> Slicing early high-resolution feature maps into patches cuts peak live on-chip scratchpad by 4x to 8x, while ahead-of-time codegen strips generic interpreter metadata and eliminates duplicate activation buffers.</li>
-    <li><strong>Why that matters (Hard Safety &amp; Physics Rules):</strong> Microcontrollers and tight edge chips have fixed on-chip scratchpad walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.</li>
+    <li><strong>Why that matters (Boundary Constraint):</strong> Microcontrollers and tight edge chips have fixed on-chip scratchpad walls with no DRAM swap; exceeding the ceiling on even one layer crashes execution completely.</li>
     <li><strong>Simple picture:</strong> Picture painting a giant mural on a tiny desk by unrolling one small square patch at a time with custom stencils instead of spreading the whole canvas and a 200-page generic manual across the floor.</li>
     <li><strong>What would prove this wrong:</strong> If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB on-chip scratchpad without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.</li>
   </ol>
@@ -186,8 +186,8 @@
   <p><strong>What flips the answer:</strong> If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.</p>
   <h3>Familiar Analogy &amp; Practice Puzzle</h3>
   <p><strong>Familiar situation:</strong> Editing a huge panoramic photo on an old phone by filtering one cropped strip at a time instead of loading the entire uncompressed canvas into RAM.</p>
-  <p><strong>Where the analogy stops working:</strong> Convolutional chip programs overlap across patch borders, so patch-based running a trained model must either recompute border pixels or redistribute receptive fields during system design search.</p>
-  <p><strong>Try it in a new setting:</strong> An IoT camera chip has 1 MB Flash and 256 KB on-chip scratchpad. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
+  <p><strong>Where the analogy stops working:</strong> Convolutional chip programs overlap across patch borders, so patch-based running a trained model must either recompute border pixels or redistribute receptive fields during architecture search.</p>
+  <p><strong>Try it in a new setting:</strong> An IoT camera chip has 1 MB Flash and 256 KB on-chip scratchpad. A low-bit packed model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
   <ul>
     <li><strong>Strong answer:</strong> Separates Flash (weights) from on-chip scratchpad (peak live activations), identifies early-layer activation overflow, and recommends patch-based running a trained model (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</li>
     <li><strong>Partial answer:</strong> Notes that intermediate activations exceed on-chip scratchpad even though weights fit in Flash, without naming patch-based execution or compiler codegen.</li>
@@ -206,7 +206,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (Course Anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lectures 8, 10 &amp; 11 covering OFA, TinyNAS, MCUNetV2 patch on-chip scratchpad budgeting, and TinyEngine codegen.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>

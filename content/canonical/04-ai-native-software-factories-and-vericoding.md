@@ -67,7 +67,7 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 
 ## Engineering Leaders Pay for Fewer Outages Rather Than More Lines of Code
 <!-- section:commercial -->
-*Company software buyers fund automated test test setups, permissioned merge gates, and verifiable regression checks.*
+*Enterprise software buyers fund automated test setups, permissioned merge gates, and verifiable regression checks.*
 
 - **Who Buys:** Mid-to-large engineering organizations, company modernization teams, and security-strict fintech, healthcare, and core servers and tools companies.
 - **Winning Product Categories:** Ownership-rule checkers, automated property-test generators, isolated replay test rooms for coding agents, and verified legacy-code migration workflows.

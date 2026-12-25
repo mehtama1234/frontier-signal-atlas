@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json",
-  "source_sha256": "8b5328905efb9470f0ba5f62b3d11572b80ed39017849bc93690281ca787e88f",
+  "source_sha256": "54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

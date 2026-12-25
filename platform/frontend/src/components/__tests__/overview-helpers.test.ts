@@ -184,7 +184,7 @@ describe("overviewHelpers", () => {
       expect(gates.map((g) => g.name)).toEqual([
         "External GPU Hardware",
         "Production OIDC/JWKS",
-        "Independent Human Meaning Review",
+        "Independent Human Review",
       ]);
 
       for (const gate of gates) {

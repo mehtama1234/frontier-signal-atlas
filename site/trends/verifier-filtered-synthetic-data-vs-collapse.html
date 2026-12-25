@@ -12,10 +12,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
-    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models</a><a href="../matrix.html" class="">Compare Views</a><a href="../labs.html" class="">Interactive Demos</a><a href="../workbench.html" class="">Review Desk</a><a href="../watchlist.html" class="">Open Risks</a><a href="../opportunities.html" class="">Stress Tests</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../prototypes.html" class="">Live Demos</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Summary</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../graph.html" class="">Topic Map</a><a href="../search.html" class="">Search</a><a href="../fleet.html" class="">Course Library</a><a href="../opportunities-radar.html" class="">2027–2031 Outlook</a><a href="../studio.html" class="">Practice Studio</a><a href="../os/index.html" class="">Workspace</a></nav>
+    <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Slide Decks</a><a href="../labs.html" class="">Interactive Demos</a><a href="../world-models.html" class="">World Models</a><a href="../course-bridge.html" class="">Course Guides</a><a href="../matrix.html" class="">Compare Views</a><a href="../papers.html" class="">Papers</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory · Missing Rare Cases · Used in products</p>
-<h1>Verifier-Filtered Synthetic Data Self-feeding loops vs. Model Collapse</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Data Flywheels, Synthetic Data, Continual Learning &amp; Memory · Sample Support · Used in products</p>
+<h1>Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</h1>
 <p class="lede">Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Status:</strong> Draft — awaiting human review · Source: <strong>Frontier Signal Atlas</strong> (key sections read) · <a href="../workbench.html">Review in Review Desk →</a></div>
 
@@ -170,11 +170,11 @@
 
 <section class="panel">
   <p class="eyebrow">Root-Cause Breakdown</p>
-  <h2>Five Steps Down to the Root Limit (Missing Rare Cases)</h2>
+  <h2>Five Steps Down to the Root Limit (Sample Support)</h2>
   <ol>
     <li><strong>What changed:</strong> Training workflows shifted from scraping raw web text or naively reusing model outputs to verifier-filtered synthetic self-feeding loops (keeping only synthetic traces that pass compilers, unit tests, math checkers, or real-data anchors).</li>
     <li><strong>Why it helps:</strong> Unfiltered self-generated outputs drop rare edge cases and amplify errors every generation, whereas an external verifier discards wrong traces and preserves valid hard solutions that enrich the training set.</li>
-    <li><strong>Why that matters (Missing Rare Cases):</strong> It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.</li>
+    <li><strong>Why that matters (Sample Support):</strong> It navigates the sample_support and information limits: a closed loop with no external signal obeys data-processing decay (collapse), while an external verifier injects true correctness information.</li>
     <li><strong>Simple picture:</strong> Photocopying a photocopy ten times turns text into unreadable gray mush, whereas re-typing each page and checking every word against an original dictionary keeps it crisp.</li>
     <li><strong>What would prove this wrong:</strong> If recursively training on 100% unfiltered self-generated text with zero real-data retention or external verifiers preserved tail accuracy over 10 generations, model collapse would not constrain synthetic self-feeding loops.</li>
   </ol>
@@ -208,7 +208,7 @@
   <ul><li><code>2026-11-30</code> · <strong>Baseline</strong> (University research) — Baseline 2024-2026 multi-lens signal for Verifier-Filtered Synthetic Data Self-feeding loops vs. Model Collapse pinned to data/frontier-sources-2026.md.</li></ul>
   <p><a href="../watchlist.html">Open all Open Risks &amp; Evidence Notes →</a></p>
 </section></main>
-  <footer>Frontier Signal Atlas · Draft — awaiting human review.</footer>
+  <footer><div>Frontier Signal Atlas · Draft — awaiting human review.</div><div style="margin-top:8px;font-size:12px;opacity:.85"><a href="../workbench.html">Review Desk</a> · <a href="../watchlist.html">Open Risks</a> · <a href="../opportunities.html">Stress Tests</a> · <a href="../prototypes.html">Live Demos</a> · <a href="../vision.html">Vision</a> · <a href="../digest.html">Summary</a> · <a href="../graph.html">Topic Map</a> · <a href="../search.html">Search</a> · <a href="../fleet.html">Course Library</a> · <a href="../opportunities-radar.html">2027–2031 Outlook</a> · <a href="../studio.html">Practice Studio</a> · <a href="../os/index.html">Workspace</a></div></footer>
   <script src="../labs.js"></script>
 </body>
 </html>
