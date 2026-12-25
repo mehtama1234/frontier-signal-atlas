@@ -61,11 +61,13 @@ def main() -> int:
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Why Modern AI Stalls in the Real World · Briefings &amp; Deep Guides</title>
 <meta name="description" content="Visual briefings and deep guides explaining why AI chips sit idle, why loose scorecards get gamed, why rigid robots jam, and what actually fixes each bottleneck." />
+<link rel="stylesheet" href="house-kit/fonts.css" />
+<link rel="stylesheet" href="house-kit/tokens.css" />
 <style>
   :root {{ --page:#f4ede1; --card:#fbf8f2; --sand:#ece3d3; --line:#dccfba; --ink:#211a16; --mute:#54493f; --rust:#9b4019; }}
-  body {{ margin:0; background:var(--page); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; line-height:1.58; }}
+  body {{ margin:0; background:var(--page); color:var(--ink); font-family:"Inter Tight",Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; line-height:1.58; }}
   main {{ max-width:1080px; margin:0 auto; padding:2.4rem 1.25rem 4rem; }}
-  h1,h2 {{ font-family:"Source Serif 4",Georgia,serif; margin-top:0; font-weight:600; }}
+  h1,h2 {{ font-family:"Fraunces","Source Serif 4",Georgia,serif; margin-top:0; font-weight:600; }}
   h1 {{ font-size:2.2rem; line-height:1.18; margin-bottom:0.65rem; max-width:26ch; }}
   h2 {{ font-size:1.35rem; margin:2.2rem 0 0.75rem; }}
   .eyebrow {{ text-transform:uppercase; letter-spacing:0.12em; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:0.74rem; font-weight:600; color:var(--rust); }}

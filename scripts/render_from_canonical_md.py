@@ -199,14 +199,14 @@ def render_keynote(h1: str, lead_sub: str, sections: list[dict]):
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
 {FONT_FACES}
-    body.projector-mode {{ --s2s-page:#ffffff; --s2s-paper:#ffffff; --s2s-sand:#f4f4f4; --s2s-ink:#000000; --s2s-espresso:#000000; --s2s-muted:#222222; --s2s-line:#111111; }}
+    body.projector-mode {{ --s2s-page:#fbf8f2; --s2s-paper:#fbf8f2; --s2s-sand:#f4ede1; --s2s-ink:#000000; --s2s-espresso:#000000; --s2s-muted:#222222; --s2s-line:#111111; }}
     * {{ box-sizing:border-box; }}
     html, body {{ margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }}
     .topbar {{ background:var(--s2s-espresso); color:#f4ede1; height:48px; padding:0 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; white-space:nowrap; overflow-x:auto; }}
     .topbar .brand {{ font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; }}
     .ctrls {{ display:flex; align-items:center; gap:6px; }}
     .ctrls a, .ctrls button, .ctrls select {{ font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.75rem; text-decoration:none; cursor:pointer; }}
-    .ctrls button.on {{ background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fff; }}
+    .ctrls button.on {{ background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }}
     .ctrls select {{ background:var(--s2s-espresso); max-width:170px; }}
     .prog-track {{ height:3px; background:#473d35; width:100%; }}
     .prog-fill {{ height:3px; background:var(--s2s-rust); width:5%; transition:width 0.2s var(--s2s-ease); }}
@@ -336,7 +336,7 @@ def render_whitepaper(h1: str, lead_sub: str, sections: list[dict]):
     .topbar .brand {{ font-family:var(--s2s-serif); font-size:1rem; }}
     .topbar nav {{ display:flex; gap:14px; font-family:var(--s2s-mono); font-size:0.78rem; }}
     .topbar nav a {{ color:var(--s2s-peach); text-decoration:none; }}
-    .topbar nav a.active {{ color:#fff; text-decoration:underline; }}
+    .topbar nav a.active {{ color:#fbf8f2; text-decoration:underline; }}
     .wrap {{ max-width:1020px; margin:0 auto; padding:26px 20px 64px; }}
     .hero, .sec {{ background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-radius:var(--s2s-radius); padding:24px 28px; margin-bottom:20px; }}
     .hero {{ border-top:5px solid var(--s2s-rust); }}
@@ -354,7 +354,7 @@ def render_whitepaper(h1: str, lead_sub: str, sections: list[dict]):
     .plate-img {{ max-height:360px; width:auto; max-width:100%; height:auto; margin:8px auto; border-radius:var(--s2s-radius); border:1.5px solid var(--s2s-line); display:block; }}
     .fbar {{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }}
     .pill {{ font-family:var(--s2s-mono); background:var(--s2s-page); border:1px solid var(--s2s-line); color:var(--s2s-ink); padding:5px 10px; border-radius:999px; cursor:pointer; font-size:0.76rem; }}
-    .pill[aria-pressed="true"] {{ background:var(--s2s-rust); color:#fff; border-color:var(--s2s-rust); }}
+    .pill[aria-pressed="true"] {{ background:var(--s2s-rust); color:#fbf8f2; border-color:var(--s2s-rust); }}
     .sbox {{ width:100%; max-width:420px; padding:8px 12px; border:1.5px solid var(--s2s-line); border-radius:var(--s2s-radius); background:var(--s2s-page); font-size:0.9rem; margin-bottom:8px; }}
     .twrap {{ overflow-x:auto; }}
     table {{ width:100%; border-collapse:collapse; font-size:0.82rem; }}
@@ -392,7 +392,7 @@ def render_whitepaper(h1: str, lead_sub: str, sections: list[dict]):
       <div class="twrap"><table><thead><tr><th>IDP</th><th>Disclosure Title</th><th>Specialist Review State</th></tr></thead><tbody>{idp_rows}</tbody></table></div>
     </section>
   </main>
-  <footer class="site-footer"><span>frontier-signal-atlas · Sense-to-Silicon Design Kit · Single Source of Truth: content/first-principles-canonical.md</span><span><a href="master-keynote.html" style="color:#fff;">Open 20-Slide Keynote</a></span></footer>
+  <footer class="site-footer"><span>frontier-signal-atlas · Sense-to-Silicon Design Kit · Single Source of Truth: content/first-principles-canonical.md</span><span><a href="master-keynote.html" style="color:#fbf8f2;">Open 20-Slide Keynote</a></span></footer>
   <script>
     (function () {{
       let cl='all'; const box=document.getElementById('sBox'), pills=document.querySelectorAll('.pill'), rows=document.querySelectorAll('.s-row');

@@ -296,10 +296,12 @@ def render_deck_html(deck: dict[str, Any], areas: list[dict[str, Any]]) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(deck['title'])}</title>
+  <link rel="stylesheet" href="../house-kit/fonts.css" />
+  <link rel="stylesheet" href="../house-kit/tokens.css" />
   <style>
-    :root {{ --cream:#faf6f0; --paper:#fffdf9; --latte:#efe7dc; --espresso:#261b15; --roast:#69574a; --rust:#9e4222; --border:#d2c2ae; }}
+    :root {{ --cream:#f4ede1; --paper:#fbf8f2; --latte:#ece3d3; --espresso:#2a1f19; --roast:#54493f; --rust:#9b4019; --border:#dccfba; }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:#ebe1d3; color:var(--espresso); font-family:Georgia,"Times New Roman",serif; }}
+    body {{ margin:0; background:#ece3d3; color:var(--espresso); font-family:"Fraunces",Georgia,"Times New Roman",serif; }}
     .toolbar {{ position:sticky; top:0; z-index:20; background:var(--espresso); color:var(--cream); padding:0.55rem 1.2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.82rem; }}
     .toolbar a {{ color:#e4d3be; text-decoration:none; font-weight:600; }}
     .toolbar button, .toolbar .dl-btn {{ background:#3d2c22; color:var(--cream); border:1px solid rgba(250,246,240,0.26); padding:0.3rem 0.65rem; border-radius:6px; cursor:pointer; font-size:0.78rem; text-decoration:none; }}
@@ -423,10 +425,12 @@ def render_landscape_explorer_html(landscape: dict[str, Any]) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Frontier Signal Atlas · Where Modern Technology Is Headed (2026–2031)</title>
+  <link rel="stylesheet" href="house-kit/fonts.css" />
+  <link rel="stylesheet" href="house-kit/tokens.css" />
   <style>
-    :root {{ --cream:#faf6f0; --paper:#fffdf9; --latte:#efe7dc; --espresso:#261b15; --roast:#69574a; --rust:#9e4222; --rust-soft:#f4e5de; --border:#d2c2ae; }}
+    :root {{ --cream:#f4ede1; --paper:#fbf8f2; --latte:#ece3d3; --espresso:#2a1f19; --roast:#54493f; --rust:#9b4019; --rust-soft:#f6e9dc; --border:#dccfba; }}
     * {{ box-sizing:border-box; }}
-    body {{ margin:0; background:var(--cream); color:var(--espresso); font-family:Georgia,"Times New Roman",serif; line-height:1.55; }}
+    body {{ margin:0; background:var(--cream); color:var(--espresso); font-family:"Fraunces",Georgia,"Times New Roman",serif; line-height:1.55; }}
     .nav {{ background:var(--espresso); color:var(--cream); padding:0.7rem 1.5rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; font-size:0.84rem; }}
     .nav a {{ color:#e4d3be; text-decoration:none; font-weight:600; margin-right:0.9rem; }}
     .hero {{ background:var(--espresso); color:var(--cream); padding:2rem 1.5rem 2.2rem; border-bottom:4px solid var(--rust); }}

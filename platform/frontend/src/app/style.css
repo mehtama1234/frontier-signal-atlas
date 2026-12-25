@@ -1928,8 +1928,8 @@ html[data-theme="research-light"] aside {
 }
 html[data-theme="pitch"] {
   color-scheme: light;
-  --bg: #ffffff;
-  --panel: #f8f6f2;
+  --bg: #fbf8f2;
+  --panel: #f4ede1;
   --line: #2b2622;
   --muted: #4b433b;
   --teal: #9a4a22;
@@ -1937,7 +1937,7 @@ html[data-theme="pitch"] {
 html[data-theme="pitch"] body {
   background: var(--bg);
   color: #1a1613;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
 }
 html[data-theme="pitch"] aside {
   background: #f3ede2;
@@ -2139,7 +2139,7 @@ html[data-theme="coffee-cream"] aside a.active {
 }
 
 .sd-board-room-node:focus-visible rect {
-  stroke: #ffffff;
+  stroke: #fbf8f2;
   stroke-width: 2.5;
 }
 
@@ -2957,7 +2957,7 @@ html[data-theme="coffee-cream"] aside a.active {
     margin: 0 !important;
   }
   body {
-    background: #ffffff !important;
+    background: #fbf8f2 !important;
     color: #2b2622 !important;
   }
   .sd-deck-stage,

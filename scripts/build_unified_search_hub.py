@@ -423,20 +423,22 @@ def main() -> int:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Signal-Desk OS · Cross-Course Master Search &amp; Limit Matrix</title>
+  <link rel="stylesheet" href="house-kit/fonts.css">
+  <link rel="stylesheet" href="house-kit/tokens.css">
   <style>
-    :root {{ --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#3a2e26; --ink:#241c17; --muted:#5e5045; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }}
+    :root {{ --cream:#f4ede1; --sheet:#fbf8f2; --espresso:#2a1f19; --ink:#211a16; --muted:#54493f; --rust:#9b4019; --crema:#e3b98f; --forest:#266541; --border:#dccfba; }}
     * {{ box-sizing:border-box; }}
-    html, body {{ margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }}
+    html, body {{ margin:0; padding:0; background:var(--cream); color:var(--ink); font-family:"Inter Tight",Inter,system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:hidden; }}
     .topbar {{ background:var(--espresso); color:var(--cream); padding:14px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }}
-    .topbar .brand {{ font-weight:700; font-size:1.06rem; }}
+    .topbar .brand {{ font-family:"Fraunces",Georgia,serif; font-weight:700; font-size:1.06rem; }}
     .topbar nav {{ display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; }}
     .topbar nav a {{ color:var(--crema); text-decoration:none; font-weight:600; }}
-    .topbar nav a.active {{ color:#fff; text-decoration:underline; }}
+    .topbar nav a.active {{ color:#fbf8f2; text-decoration:underline; }}
     .wrap {{ max-width:1180px; margin:0 auto; padding:26px 20px 64px; }}
     .hero {{ background:var(--sheet); border:1px solid var(--border); border-top:5px solid var(--rust); border-radius:10px; padding:24px; margin-bottom:22px; }}
     .eyebrow {{ text-transform:uppercase; letter-spacing:0.08em; font-size:0.78rem; font-weight:700; color:var(--rust); margin:0 0 6px; }}
-    h1 {{ margin:0 0 10px; font-size:clamp(1.5rem,3vw,2.2rem); color:var(--espresso); }}
-    h2 {{ margin:0 0 10px; font-size:1.2rem; color:var(--espresso); }}
+    h1 {{ margin:0 0 10px; font-family:"Fraunces",Georgia,serif; font-size:clamp(1.5rem,3vw,2.2rem); color:var(--espresso); }}
+    h2 {{ margin:0 0 10px; font-family:"Fraunces",Georgia,serif; font-size:1.2rem; color:var(--espresso); }}
     .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px; }}
     .stat {{ background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:10px 12px; }}
     .stat .val {{ font-size:1.45rem; font-weight:700; color:var(--espresso); }}
@@ -446,26 +448,26 @@ def main() -> int:
     table.matrix {{ width:100%; border-collapse:collapse; font-size:0.84rem; }}
     table.matrix th, table.matrix td {{ border-bottom:1px solid var(--border); padding:8px 6px; text-align:center; }}
     table.matrix th:first-child {{ text-align:left; font-weight:700; color:var(--espresso); min-width:170px; }}
-    table.matrix thead th {{ font-family:Consolas,monospace; font-size:0.74rem; color:var(--muted); background:var(--cream); }}
+    table.matrix thead th {{ font-family:"JetBrains Mono",Consolas,monospace; font-size:0.74rem; color:var(--muted); background:var(--cream); }}
     .m-cell {{ border:1px solid var(--border); border-radius:6px; padding:4px 10px; font-weight:700; cursor:pointer; min-width:36px; }}
     .m-cell.nonzero {{ background:#e6f2ea; color:var(--forest); border-color:#b5d5c1; }}
-    .m-cell.nonzero:hover {{ background:var(--forest); color:#fff; }}
+    .m-cell.nonzero:hover {{ background:var(--forest); color:#fbf8f2; }}
     .m-cell.zero {{ background:var(--cream); color:var(--muted); opacity:0.6; }}
     .search-row {{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 12px; }}
     .search-row input {{ flex:1; min-width:220px; padding:11px 14px; border:1px solid var(--border); border-radius:8px; background:var(--sheet); color:var(--ink); font-size:0.95rem; }}
-    .reset-btn {{ background:var(--rust); color:#fff; border:none; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:0.88rem; }}
+    .reset-btn {{ background:var(--rust); color:#fbf8f2; border:none; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; font-size:0.88rem; }}
     .filter-label {{ font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:10px 0 5px; }}
     .filter-bar {{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:8px; }}
     .pill {{ background:var(--sheet); border:1px solid var(--border); color:var(--espresso); padding:6px 12px; border-radius:999px; cursor:pointer; font-weight:600; font-size:0.82rem; }}
     .pill[aria-pressed="true"] {{ background:var(--espresso); color:var(--cream); border-color:var(--espresso); }}
-    .type-pill[aria-pressed="true"] {{ background:var(--rust); border-color:var(--rust); color:#fff; }}
-    .limit-pill[aria-pressed="true"] {{ background:var(--forest); border-color:var(--forest); color:#fff; }}
+    .type-pill[aria-pressed="true"] {{ background:var(--rust); border-color:var(--rust); color:#fbf8f2; }}
+    .limit-pill[aria-pressed="true"] {{ background:var(--forest); border-color:var(--forest); color:#fbf8f2; }}
     .result-bar {{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:16px 0 12px; font-size:0.9rem; color:var(--muted); }}
     .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:14px; }}
     .card {{ background:var(--sheet); border:1px solid var(--border); border-left:4px solid var(--forest); border-radius:10px; padding:15px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }}
     .card-top {{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center; }}
     .tag {{ font-size:0.73rem; font-weight:700; padding:2px 8px; border-radius:999px; background:#efe6d7; color:var(--espresso); }}
-    .tag.type {{ background:var(--rust); color:#fff; }}
+    .tag.type {{ background:var(--rust); color:#fbf8f2; }}
     .tag.limit {{ font-family:Consolas,monospace; background:#e6f2ea; color:var(--forest); border:1px solid #b5d5c1; }}
     .card h3 {{ margin:0; font-size:1.02rem; color:var(--espresso); }}
     .card p {{ margin:0; font-size:0.89rem; color:var(--ink); }}

@@ -7,8 +7,8 @@ Every whitepaper (`WP-00`–`WP-08`) and conference slide deck (`DECK-00`–`DEC
 | Code | Title | PDF Pages | Avg / Max Sent | 5-Whys | Clichés / Circular | Trends | Review Gate | Verdict |
 |---|---|---:|---:|---:|---:|---:|---|---|
 | **WP-00** | Six Physical and Logical Walls Explain Why Mod | 8 | 15.8 / 22 | 5/5 | 0 / 0 | 94 | `claims_allowed=false` | **PASS** |
-| **WP-01** | Why Spending More Thinking Time Fails When the | 14 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
-| **WP-02** | Moving Stored Numbers Over Wires Costs More Ti | 17 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
+| **WP-01** | Why Spending More Thinking Time Fails When the | 13 | 16.3 / 19 | 5/5 | 0 / 0 | 8 | `claims_allowed=false` | **PASS** |
+| **WP-02** | Moving Stored Numbers Over Wires Costs More Ti | 16 | 18.0 / 23 | 5/5 | 0 / 0 | 16 | `claims_allowed=false` | **PASS** |
 | **WP-03** | Soft Grips and Short Lookahead Beat Rigid Moti | 25 | 18.0 / 23 | 5/5 | 0 / 0 | 25 | `claims_allowed=false` | **PASS** |
 | **WP-04** | Faster Code Generation Stalls Without Hard Aut | 15 | 16.3 / 23 | 5/5 | 0 / 0 | 10 | `claims_allowed=false` | **PASS** |
 | **WP-05** | Hard Tool Permission Checks Beat Internal Mode | 16 | 15.7 / 21 | 5/5 | 0 / 0 | 11 | `claims_allowed=false` | **PASS** |

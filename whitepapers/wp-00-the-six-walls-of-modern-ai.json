@@ -275,7 +275,7 @@
     },
     {
       "heading": "Where Engineering Budgets and Bottlenecks Shift Between 2026 and 2031",
-      "body": "**Why will the primary competitive edge in AI move away from raw model size over the next five years?**\n\n- **What Changes First (2027–2028):** Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and hard tool permission locks.\n- **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the main limits move to checking complex multi-step work, data-center electricity and cooling, and safe physical contact in the real world.\n- **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and electricity, and loose scores will always be gamed under heavy search.\n- **Everyday 2031 Picture:** Live AI looks less like a single giant chatbot and more like a checked operating system with hard permission locks, automated pass-fail tests, and clear human approval gates."
+      "body": "**Why will the primary competitive edge in AI move away from raw model size over the next five years?**\n\n- **What Changes First (2027–2028):** Teams stop competing on raw chat fluency alone and shift budgets toward automated pass-fail checkers, memory-saving serving systems, and hard tool permission locks.\n- **Next Bottleneck (2028–2030):** Once cheap models handle routine drafts, the main limits move to checking complex multi-step work, data-center electricity and cooling, and safe physical contact in the real world.\n- **What Stays Hard Through 2031:** Missing facts cannot be guessed back, moving bytes over wires still costs time and electricity, and loose scores will always be gamed under heavy search.\n- **Everyday 2031 Picture:** Live AI operates not as a single giant chatbot, but as a checked operating system with hard permission locks, automated pass-fail tests, and clear human approval gates."
     },
     {
       "heading": "Where Durable Commercial Value Accumulates",
@@ -283,7 +283,7 @@
     },
     {
       "heading": "Evidence & Provenance Ledger",
-      "body": "| Source File | Fingerprint |\n|---|---|\n| `content/canonical/00-master-six-walls.md` | `7a2e7a38f09a2c0f` |\n| `data/taxonomy.json` | `6798bd707f2c2da6` |\n| `data/vision-map.json` | `9622a0e0e092addc` |\n| `data/bet-results.json` | `6b68c82efaac68ef` |\n| `data/exports/lab-verification-results.json` | `16660b867960caec` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
+      "body": "| Source File | Fingerprint |\n|---|---|\n| `content/canonical/00-master-six-walls.md` | `7a2e7a38f09a2c0f` |\n| `data/taxonomy.json` | `6798bd707f2c2da6` |\n| `data/vision-map.json` | `20b373558550c37e` |\n| `data/bet-results.json` | `6b68c82efaac68ef` |\n| `data/exports/lab-verification-results.json` | `16660b867960caec` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
     }
   ],
   "answer_changing_condition": "When a task is purely limited by how many patterns a model can hold in memory, making the model bigger still helps directly."
