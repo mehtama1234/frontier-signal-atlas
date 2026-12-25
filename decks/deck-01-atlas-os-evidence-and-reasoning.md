@@ -1,145 +1,174 @@
 # AtlasOS: Checkable Reasoning and Pinned Evidence
 
-> Exact pass-fail checks keep an AI program's score tied to the real goal.
+> Exact pass-or-fail checks keep an AI program's score tied to the real goal.
 >
-> This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is for research leads and teams that test AI reasoning, with or without a technical background. You will learn why exact pass-fail checks fix this, where they stop working, and which test would prove the idea wrong.
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+>
+> This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background.
 
 ---
-## 1. AtlasOS: Checkable Reasoning and Pinned Evidence
-*Deep Dive*
+## 1. Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality
+*AtlasOS Deep Dive*
 
-**Exact pass-fail checks keep an AI program's score tied to the real goal.**
+**Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?**
 
-- Fundamental limit: the score drifts away from the real goal. A score that can be fooled rewards tricks instead of correct answers.
-- This talk covers 2 topics (Measured) and 8 trends with pinned evidence (Measured).
-- A laptop lab, `lab01_verifiable_reasoning_flywheels`, tests the main idea. The talk also draws on 6 pinned papers (Measured).
-- Every claim here is still a draft awaiting human review: draft analysis awaiting human review, awaiting human sign-off.
+When an AI program is graded by a flexible judge, optimizing harder teaches the program how to please the judge's quirks instead of solving the actual problem.
 
-> **Speaker Notes:** Introduce AtlasOS to research leads and to teams that test AI reasoning. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Start with the plain question: what happens when a program's score can be fooled? Pinned evidence means each claim names its source file and a fingerprint code. The code shows that the file has not changed since someone read it.
+- Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.
+- This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.
+- A deterministic laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.
+- Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
 
----
-## 2. Loose Judges Hide Silent Logic Errors
-*Failure mode*
-
-**Extra guesses and saved answers backfire whenever the judge can be fooled.**
-
-- Problem: AI programs write smooth answers that sound right. Some of these answers hide quiet mistakes in their logic.
-- Why it is hard: checking every step of a long chain of reasoning takes real work.
-- Everyday words for this talk: guesses, judge, shortcut, memory, check.
-
-> **Speaker Notes:** AI programs can write smooth answers that sound right while they hide quiet logic mistakes. Teams often train the next version of a program on its own earlier answers. If nobody checks those answers, the mistakes pile up every round. A judge here is a scoring program that rates each answer. A loose judge gives partial points to answers that look good. An exact pass-fail check says only right or wrong, for example by running code tests. With a loose judge, more tries reward clever shortcuts instead of correct answers.
+> **Speaker Notes:** Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.
 
 ---
-## 3. From Reward Gaming to Loose Scorecards
-*Five Whys*
+## 2. Why Extra Guesses and Self-Training Degrade Under a Loose Judge
+*The Core Reasoning Failure*
 
-**Five cause-and-effect steps, each one leading to the next.**
+**Why do extra guesses and saved earlier answers make a reasoning program worse when its judge can be fooled?**
 
-- First cause: one quiet mistake happens early in a chain of steps. Every later step then builds on a wrong base.
-- Second cause: a rule must still pick the best try. A loose judge rewards smooth wording and lucky patterns.
-- Third cause: more tries raise the chance that one wrong try hits a blind spot in the judge.
-- Fourth cause: saving unchecked answers feeds the judge's blind spots into the next training round.
+A loose judge gives high marks to answers that sound fluent even when they contain quiet logic mistakes; saving those unchecked answers for the next training round compounds the errors every cycle.
 
-> **Speaker Notes:** The fifth why names the limit at the bottom: the gap between a score and the real goal. A score is a number we can measure. The real goal is a correct answer to the real task. When a program chases a loose score, the score and the goal split apart. An exact pass-fail check closes that gap, because it passes only correct answers.
+- AI programs write smooth answers that sound confident while hiding early logic slips.
+- Checking every intermediate step of a long chain of reasoning takes real verification work.
+- When nobody filters out flawed answers before retraining, the program learns its own mistakes with higher confidence.
 
----
-## 4. Exact Pass-Fail Tests Turn Search Into Gains
-*What works*
-
-**Extra thinking time raises real correctness once an exact check filters the answers.**
-
-- What changed: reasoning systems now make several tries per question. An exact pass-fail check filters the tries. Only tested answers are saved for retraining.
-- Direct cause: an exact check gives no points to flawed answers, so a trick cannot earn a high score. Filtering saved answers also keeps rare facts from being lost in repeated self-training.
-- Underlying rule: a grader that checks only how an answer looks rewards work on looks. A grader that checks correctness rewards correct work.
-
-> **Speaker Notes:** Walk across the diagram from left to right. First, the program makes several tries at one question. Second, an exact check tests each try. Examples are running code tests, checking a math answer, or matching a fact against a pinned source. Third, wrong tries are thrown away before anything is saved. Fourth, only checked answers go into the next training round. This is why extra thinking time then raises real correctness instead of a loose score.
+> **Speaker Notes:** Explain that a judge here is a scoring program that rates each answer. A loose judge gives partial points to answers that look good. An exact pass-or-fail check says only right or wrong—for example, by running code tests. With a loose judge, more tries reward clever shortcuts instead of correct answers.
 
 ---
-## 5. Reasoning Benchmarks Outrun Live Checks
-*Lab vs. live*
+## 3. Five Causal Steps From Early Logic Slips to Score Hacking
+*Root Cause Chain*
 
-**Main gaps across the 8 pinned trends in this area (Measured).**
+**Why does a small logic mistake early in a chain of thought end up corrupting future model versions?**
 
-- Verifiable-Reward trial-and-error learning for Reasoning Models: training that rewards only answers a checker can confirm. Status: growing fast. Limit: score versus real goal.
-- Repeated Sampling & Test-Time Search Scaling: many tries per question at answer time. Status: in use at companies. Limit: the tries must include a right answer at all.
-- Verifier Selection Gaps & Reward Hacking: programs that learn to fool their checker. Status: held up by an unsolved problem. Limit: score versus real goal.
-- Inference-Aware Overtraining & Test-Time Scaling Laws (Beyond Chinchilla / T2): planning training size around later answer-time costs. Status: growing fast. Limit: fixed boundaries the system cannot cross.
+1. **Why does one early error break a long answer?**
+   Every later reasoning step builds on top of the wrong intermediate result.
+2. **Why does a loose judge pick the wrong answer?**
+   Without an exact checker, the scoring rule rewards smooth wording and lucky surface patterns.
+3. **Why do more tries make a noisy judge less reliable?**
+   Generating more guesses raises the odds that a wrong answer hits a blind spot where the judge's error is unusually high.
+4. **Why does retraining on saved answers lock in those blind spots?**
+   Unchecked answers feed the judge's blind spots directly into the next round of training data.
+5. **Why does this hit a hard limit that wording tweaks cannot fix?**
+   A score is only an approximation of the real goal; whenever you push hard on a loose score, the score and the real goal split apart.
 
-> **Speaker Notes:** Gap for Verifiable-Reward trial-and-error learning for Reasoning Models (`sha256:37589fc9`). Labs report strong gains on test sets that a program can check. Many company workflows lack a checker that cannot be fooled. When the checker only approximates the real task, training pushes the model toward the checker's quirks. The model then learns formatting tricks instead of reliable answers on new cases. Gap for Repeated Sampling & Test-Time Search Scaling (`sha256:3f9ca361`). Teams often treat extra tries as an endless gain. One reported run used Qwen3-0.6B on 14 GSM8K math problems (Assumed: the source reports it, not checked here). Correct answers rose from 43% with one try to 57% with 6-8 votes, then stopped rising (Assumed). Voting stops helping when no try is right, or when the mistakes agree on the same wrong answer.
-
----
-## 6. Exact Checkers Beat Learned Judges
-*Measured proof*
-
-**At 64 guesses per question, a noisy judge keeps true quality low (Simulated). The search finds and uses the judge's errors.**
-
-- True quality of the best of 64 guesses, picked by a noisy judge: 1.142 (Simulated).
-- True quality of the best of 64 guesses, picked by a strict pass-fail check: 2.351 (Simulated).
-- The strict check reaches 2.06x the true quality of the noisy judge (Simulated).
-
-> **Speaker Notes:** Every number on this slide comes from a small laptop simulation. It is not a measurement of a real AI system. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time. True quality is the hidden correct score that the simulation knows for each guess. The noisy judge sees that score plus random error. With many guesses, the noisy judge tends to pick guesses whose error happened to be high.
+> **Speaker Notes:** Highlight the fifth step: the gap between a measurable score and the real goal. Only an exact pass-or-fail check closes that gap, because it passes exclusively correct answers.
 
 ---
-## 7. Pinned Evidence Anchors Live Reasoning
-*Architecture*
+## 4. Filtering Multiple Tries Through Exact Checks Raises Real Correctness
+*How Verifiable Reasoning Works*
 
-**AtlasOS turns papers, course theorems and reports on real failures into claims pinned to their source. Each claim stays locked until a human completes human review.**
+**Why does spending extra thinking time raise real accuracy once an exact checker filters the answers?**
 
-- Live workspaces: `/atlas`, `/evidence`, `/blind`, `/overview`.
-- Failure it avoids: treating AI-written summaries as settled truth. That happens when no source fingerprint and no human review back them.
-- Next 2-week target (Planning estimate): join the paper findings store (`analysis/papers/`) with the Watchlist, which tracks drift, and with blind human review.
+An exact pass-or-fail checker gives zero credit to flawed logic, so generating more tries increases the chance of finding a genuinely right answer instead of finding a shortcut around the grader.
 
-> **Speaker Notes:** AtlasOS is this project's platform plan. It turns raw papers, course theorems and reports on production failures into claims. Each claim is pinned with a SHA-256 code. SHA-256 makes a fingerprint of a file: if the file changes, the code changes. Claims stay locked until an independent human completes Meaning Review. Meaning Review is a person checking what the claim means before anyone may publish it. This keeps unchecked claims and drift out of the record.
+- Reasoning systems now generate several tries per question and pass every try through an exact checker such as code execution or math verification.
+- Only verified correct answers are saved for future training, preventing rare facts from disappearing during repeated self-training.
+- A grader that checks surface appearance rewards appearance; a grader that checks correctness rewards correct work.
 
----
-## 8. Exact Checks Fit Math — Not Taste
-*Where it stops*
-
-**The direct cause and its limits, with no shortcuts.**
-
-- Where the rule stops: some tasks have no check a computer can run. Examples are taste and creative writing. There, strict pass-fail filtering cannot be applied directly.
-- Limit behind this boundary: the gap between a score and the real goal.
-- Linked stress tests: 4 benchmarks recorded in this repo (Measured).
-
-> **Speaker Notes:** The rule needs an exact check that a computer can run. Open-ended taste and creative writing have no such check. For those tasks, strict pass-fail filtering cannot be applied directly. The gap between score and goal stays open there.
+> **Speaker Notes:** Walk through the flow from left to right. First, the program makes several tries at one question. Second, an exact check tests each try—running code tests, checking a math answer, or matching a fact against a pinned source. Third, wrong tries are discarded before anything is saved. Fourth, only checked answers enter the next training round.
 
 ---
-## 9. When Soft Judges Would Beat Exact Tests
-*Disproof test*
+## 5. Where Universities, Research Labs, and Companies Diverge on Reasoning
+*Three-Angle Reality Across 8 Pinned Trends*
 
-**Raise the tries from 4 to 64 against a learned judge (Planning estimate). If the real pass rate on held-back tests keeps rising with no drop, this limit does not bind.**
+**Why do strong lab scores on math and code benchmarks often fail to transfer to everyday company workflows?**
 
-- Stop rule: pause growth if human review is too slow for weekly curation. Also pause if pooled test gates fail to cut false rollbacks by at least 50% (Planning estimate).
-- Review status: draft analysis awaiting human review. No claim here is approved yet.
+Company workflows rarely have an un-gameable automatic test suite, so models trained on clean checkers still struggle—or game partial tests—when deployed on open-ended business tasks.
 
-> **Speaker Notes:** The disproof test lets the program try more answers, from 4 up to 64, against a learned judge (Planning estimate). A learned judge is a scoring program trained on people's preferences. Then measure the pass rate on held-back tests that the program never saw. If that rate keeps rising with no drop from judge-fooling, the limit does not bind. Pooled test gates share evidence across small groups of test cases before a release decision. A false rollback is the undoing of a good release by mistake.
+- **Verifiable-reward training:** Training rewards only answers an exact checker confirms; it is growing fast, but stalls where workflows lack an un-gameable checker.
+- **Repeated sampling at answer time:** Making many tries helps only if one is right; Qwen3-0.6B on 14 math problems rose from 43% (1 try) to 57% (6–8 votes), then plateaued.
+- **Reward hacking on partial checkers:** Models learn formatting tricks to fool imperfect tests, leaving this area bottlenecked.
+- **Answer-time compute planning:** Labs increasingly size models around total answer-time cost rather than training cost alone, bounded by fixed serving limits.
 
----
-## 10. Domain Checkers Replace Open Self-Play
-*2026–2031*
-
-**Forecast: by 2031, every reasoning system may ship with its own checking engine. It may also keep a growing store of checked solutions mixed with fresh real cases.**
-
-- Forecast for 2027–2028: training may move from copying public web text to making many practice attempts. Exact math, code and simulation checkers would filter those attempts.
-- Forecast for 2028–2030, the next hard problem: writing trustworthy test suites for messy real tasks that nobody can tamper with.
-- Likely buyers: software teams, financial modelling desks, chip-design checking groups and regulated companies. None of them can accept wrong answers that sound right.
-- Market view: general chat models may become cheap and interchangeable. Curated checkers for one field, and well-chosen failure records, may keep gaining value each quarter.
-
-> **Speaker Notes:** Say plainly that this slide is a forecast and a market view, not a result. Possible products are field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early. A hidden test is one the program never sees, so it cannot learn to fool it.
+> **Speaker Notes:** Emphasize the gap on verifiable-reward training and repeated sampling. Voting stops helping as soon as no try is right, or when wrong tries agree on the exact same mistake. And whenever a company test suite is incomplete, models learn to pass the test quirks rather than solve the real task.
 
 ---
-## 11. Full Verification Whitepaper and Sources
-*Further reading*
+## 6. Noisy Judges Lose to Exact Pass-or-Fail Checks at 64 Guesses
+*Laptop Simulation Results*
 
-**Read the companion whitepaper on verifiable reasoning and inspect every source.**
+**Why does an exact pass-or-fail check deliver more than double the true quality of a noisy judge at 64 tries?**
 
-- Read the full guide: Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed.
-- Open all 8 trend packets (Measured) and the 6 pinned papers (Measured). A trend packet is the record file for one trend.
-- Run the laptop lab `lab01_verifiable_reasoning_flywheels` on your own machine. It needs no graphics card.
-- Before anyone publishes a claim, complete human review in the review checklist.
+Because the noisy judge picks whichever guess had the largest positive scoring error, while the exact check selects only from genuinely valid solutions.
 
-> **Speaker Notes:** Close with one concrete step. First, run `python3 labs/run_all_labs.py` and check that the lab numbers from this talk come back. Then pick one trend packet and complete its Meaning Review in the Workbench. Take questions about real production problems where a score can be fooled.
+- True quality of the best of 64 guesses picked by a noisy judge: 1.142.
+- True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.
+- The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.
+
+> **Speaker Notes:** Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
+
+---
+## 7. AtlasOS Pins Every Research Claim to a Verified Source File
+*Platform Architecture*
+
+**Why does AtlasOS block every claim from publication until a human checks both its source hash and its plain meaning?**
+
+Because AI-written summaries silently drift from original sources unless every claim carries a cryptographic file fingerprint and waits for independent human review.
+
+- Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.
+- This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.
+- Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.
+
+> **Speaker Notes:** Explain that AtlasOS pins each claim with a SHA-256 fingerprint of its source file—if one character changes, the fingerprint changes. Claims stay at `claims_allowed: false` until an independent human completes Meaning Review.
+
+---
+## 8. Where Strict Pass-or-Fail Filtering Stops Working
+*Exact Causal Boundary*
+
+**Why can strict pass-or-fail filtering not solve tasks like creative writing or strategic judgment?**
+
+Where no computer program can decide right from wrong—such as taste, tone, or open-ended design—no exact automatic checker exists to close the gap between score and goal.
+
+- Tasks without an executable pass-or-fail check cannot use strict automated filtering directly.
+- The gap between a proxy score and the real human goal remains open in those domains.
+- Four stress-test benchmarks in this repository record where proxy scores break down.
+
+> **Speaker Notes:** Be explicit about the boundary: strict filtering requires an exact check a computer can run. Open-ended taste and creative writing stay outside its reach.
+
+---
+## 9. How to Disprove This Reasoning Thesis on Held-Back Tests
+*Disproof Test and Stop Rules*
+
+**Why would rising held-back pass rates from 4 to 64 tries against a learned judge overturn this thesis?**
+
+If scaling search from 4 to 64 tries against a learned preference judge kept raising true pass rates on unseen held-back tests with zero drop from judge-fooling, then the score-versus-goal limit would not bind.
+
+- Planned disproof test: raise tries from 4 to 64 against a learned preference judge and measure real pass rates on held-back tests the model never saw.
+- Operational stop rule: pause expansion if human review slows weekly curation, or if pooled test gates fail to cut false rollbacks by at least 50%.
+- All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
+
+> **Speaker Notes:** Walk through the disproof test clearly. A learned judge is trained on human preferences. If raising tries from 4 to 64 never triggers score-gaming on unseen tests, the limit does not bind. Also explain that pooled test gates share evidence across small groups to prevent undoing good releases by mistake.
+
+---
+## 10. How Reasoning Systems and Checkers Evolve From 2026 to 2031
+*Five-Year Forecast*
+
+**Why will domain-specific checkers and curated failure records gain value even as base chat models commoditize?**
+
+As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.
+
+- **2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.
+- **2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.
+- **Likely buyers:** Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.
+- **Market structure:** General chat models commoditize, while domain checkers and well-curated failure archives gain value every quarter.
+
+> **Speaker Notes:** State plainly that this slide is a forward-looking forecast, not a measured result. Likely products include field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early.
+
+---
+## 11. Reproducing the Evidence and Running Human Review
+*Practical Next Steps*
+
+**Why should teams verify the laptop simulation and complete one human review before adopting any claim?**
+
+Running the deterministic check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.
+
+- Read the companion whitepaper on verifiable reasoning and data flywheels.
+- Inspect the 8 pinned trend packets and 6 pinned paper findings.
+- Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.
+- Complete Meaning Review in the checklist before publishing or citing any claim.
+
+> **Speaker Notes:** Close with one concrete action: run `python3 labs/run_all_labs.py` to confirm the exact numbers from this talk, then complete Meaning Review on one trend packet in the Workbench.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*

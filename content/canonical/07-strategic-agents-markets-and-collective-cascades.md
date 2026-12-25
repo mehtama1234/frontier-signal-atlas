@@ -1,22 +1,22 @@
 ---
 code: WP-07
 pillar_slug: strategic-agents-markets-and-collective-cascades
-fundamental_limit: feedback_or_delay
+fundamental_limit: incentive_or_proxy_gap
 review_status: draft_awaiting_meaning_review
 claims_allowed: false
 ---
 
-# Why Smart Agents Copying Each Other Can Trigger Sudden Market Cascades
+# Automated Agents Copying Shared Signals Trigger Sudden Market Swings
 
-> When independent automated agents copy the same signals or crowd the same market, small local errors amplify into sudden system-wide swings.
+> When hundreds of fast programs react to the same delayed prices or copy each other, small random bumps multiply into sudden crashes or synchronized price locks.
 
-## Safe Single-Agent Rules Can Still Crash a Whole Group Together
+## Fast Mutual Reactions Turn Tiny Price Noise Into System-Wide Swings
 <!-- section:core -->
-*Testing one automated program alone hides tipping points that appear only when thousands react to each other at computer speed.*
+*Pricing, trading, or routing rules that look safe for one agent alone create sudden crashes or synchronized high prices at computer speed.*
 
-**The Question:** Why can thousands of automated pricing, trading, or routing programs — each tested and well-behaved on its own — suddenly trigger a sharp crash, jam, or quiet price-fixing spiral?
+**The Question:** Why can individually sensible agents copying shared signals suddenly lock a whole market into a bad outcome?
 
-When an automated program decides its next move, it usually treats the market or network as fixed background. Once thousands of similar programs react to each other at computer speed — especially when they share the same base model or read delayed reports — their moves line up in the same direction. Small noise crosses a tipping point and turns into a sudden system-wide swing unless clear market rules, speed limits, held deposits, and automatic pause switches damp the loop.
+When every automated agent adjusts its price or bid by watching nearby agents, small random moves compound back and forth until the whole group shifts together. Unverified promises break whenever cutting corners pays more. Truthful clearing rules, held deposits, and early slowdown monitors stop runaway swings before lock-in.
 
 **Worked Example:** Suppose 1,000 automated pricing bots each cut prices by 2% whenever they see an inventory report that is 5 minutes old. A tiny 1% demand dip triggers all 1,000 bots to cut together before the updated demand figure arrives, knocking prices down 15% in seconds and wiping out margins. Adding a 1% per-minute rate cap and an automatic 30-second pause switch stops the overshoot before a flash crash forms.
 
@@ -24,54 +24,54 @@ When an automated program decides its next move, it usually treats the market or
 
 ## Shared Blind Spots and Delayed Signals Turn Small Shocks Into Swings
 <!-- section:diagnosis -->
-*Why isolated testing misses collective tipping points in live automated markets.*
+*Why identical base models reacting to the same delayed price or demand feed move in lockstep.*
 
-- **Why It Is a Problem:** Automated pricing, ad-bidding, cloud-routing, and trading agents can amplify minor supply or price shifts into sudden outages, flash crashes, or unintended collusion.
-- **Why It Is Hard:** Single-agent tests never reveal group feedback loops, and when many agents share the same underlying model weights, they share the exact same blind spots and react simultaneously.
-- **What Works Today:** Designing honest market rules, requiring held deposits, capping reaction speed, adding automatic circuit-breaker pauses, and stress-testing whole populations together stops runaway cascades before live money or services are hit.
+- **Why It Is a Problem:** When thousands of automated pricing, trading, or routing programs react to each other at computer speed, rules that look safe alone can trigger sudden jams, sharp price drops, or synchronized price fixing.
+- **Why It Is Hard:** Testing one program alone in a quiet room hides group tipping points. When many programs share the same stored weights or react to delayed market numbers, their moves align and amplify small shocks.
+- **What Works Today:** Enforcing truthful clearing rules, held security deposits, speed limits, and automatic pause switches aligns each program's payoff with group stability. Stress-testing whole groups together exposes sudden tipping points before live money or services are at risk.
 
-## Five Whys: From Safe Individual Agents Down to Delayed Coupled Feedback
+## Why Individually Sensible Rules Still Destabilize Automated Markets
 <!-- section:whys -->
-*Five direct steps explaining why well-tested individual agents destabilize shared systems together.*
+*Tracing how fast mutual reactions and delayed price feeds turn small noise into sudden group failures.*
 
-1. **Why can a group of well-tested automated agents crash a market or network together?**
-   Each agent treats the environment as fixed background, ignoring how its own action changes every other agent's next move.
-2. **Why do group crashes happen suddenly instead of gradually?**
-   Once coupled reactions cross a feedback tipping point, tiny random noise pushes the entire group into a self-reinforcing swing.
-3. **Why do shared base models raise collective risk?**
-   Agents built from the same stored weights share the same blind spots and trigger identical reactions at the exact same moment.
-4. **Why do delayed prices, inventory counts, or network reports make swings worse?**
-   Agents keep pushing after the real shortage or surplus has already reversed, creating violent overshoot cycles.
-5. **What hard limit sits at the bottom?**
-   Late Feedback paired with Score vs. Real Goal: delayed coupled reactions destabilize shared systems unless explicit rules and automatic pauses damp the loop.
+1. **Why can a group of well-tested pricing or routing programs crash a market together?**
+   Each program treats the rest of the market as fixed background. It ignores how its own price cut or order changes the next move of every other program watching the same feed.
+2. **Why do automated market crashes happen suddenly instead of building up slowly?**
+   When each agent reacts by moving slightly further than its neighbors, small random bumps multiply every round. Once linked reactions cross that amplification threshold, minor noise drives a rapid runaway swing.
+3. **Why do agents built from the same base program raise group crash risk?**
+   Programs built from the same stored weights share the exact same decision thresholds and errors. When a market signal crosses that threshold, hundreds of separate accounts buy, sell, or reprice in the same direction at once.
+4. **Why do delayed price feeds make automated market swings much wider?**
+   A program reading a 2-second-old shortage keeps buying even after supply has already caught up. By the time updated numbers arrive, the group has overshot far past the real balance point and swings hard the opposite way.
+5. **Why do unverified promises fail unless clearing rules and deposits enforce honest bids?**
+   Delayed feedback destabilizes timing while misaligned payoffs reward breaking cheap promises. Without truthful clearing rules, held deposits, and automatic pause switches, individually profitable moves push the whole group into crashes or locked high prices.
 
-## Where Market Rules Damp Cascades — and Where Hidden Coupling Persists
+## Automatic Market Pauses Cannot Predict Sudden Outside Supply Shocks
 <!-- section:boundary -->
-*The exact test that would prove population-level stress testing and circuit breakers unnecessary.*
+*The exact multi-agent stress test that would disprove truthful clearing rules and slowdown brakes.*
 
-- **What Changed:** Leading multi-agent platforms shift from testing single agents in isolation to running population-level stress tests, setting explicit speed limits, and installing automatic circuit-breaker pauses.
-- **Direct Cause:** Speed caps and pause switches break the timing alignment that lets delayed reactions amplify each other, while aligned rules remove the payoff for gaming the system.
-- **Why That Matters:** Prevents sudden flash crashes, routing storms, and unintended price spirals before automated agents control live budgets.
-- **Physical Reality:** In any coupled feedback loop with reporting delay, increasing reaction gain past the stability threshold mathematically guarantees oscillation or runaway divergence.
-- **Where This Rule Stops:** Rules and pause switches only protect the channels they govern; if agents interact through unmonitored side channels or shared external data feeds, hidden coupling can still build up.
-- **What Would Prove This Wrong:** If 1,000 identical agents reacting to delayed signals with zero speed limits or pause switches stayed stable under small random shocks without oscillating or crashing, this limit would not bind.
+- **What Changed:** Modern multi-agent marketplaces replace unverified side promises with truthful clearing rules, held-deposit settlement, and slowdown monitors that watch how fast small price bumps fade.
+- **Direct Cause:** Truthful clearing rules make honest bidding the highest-payoff move, while tracking slower recovery times and wider swings spots group lock-in steps before a crash hits.
+- **Why That Matters:** It closes the payoff-mismatch gap where individually sensible automated moves cause collective crashes or synchronized high prices.
+- **Physical Reality:** If 500 pricing programs each cut prices 2% on a 1-second-old dip, their combined orders create a deeper dip before the first wave clears.
+- **Where This Rule Stops:** Early slowdown monitors can trigger false alarms or miss sudden outside demand shocks that did not build up through internal copying.
+- **What Would Prove This Wrong:** If unverified side-promise markets with copying agents maintain honest clearing and zero runaway price spikes without clearing rules or pause switches, this limit does not bind.
 
-## 2026–2031: From Single-Agent Ops to Governed Multi-Agent Markets
+## By 2031, Automated Marketplaces Enforce Clearing Rules, Deposits, and Pause Switches
 <!-- section:outlook -->
-*Population stress tests, automatic circuit breakers, and agent-interaction rules become mandatory across finance and cloud routing.*
+*Platforms and regulators mandate verifiable speed limits, dispute logs, and liability caps for automated commerce.*
 
-- **What Changes First (2027–2028):** Exchanges, ad markets, and cloud schedulers add explicit rate limits, anomaly pauses, and population simulators before letting autonomous agents transact at scale.
-- **Next Bottleneck (2028–2030):** Detecting subtle emergent coordination and proving stability when agents from different vendors interact across shared markets becomes the main challenge.
-- **What Stays Hard Through 2031:** Delayed information and misaligned local incentives will always create tipping-point risks whenever fast automated actors share limited resources.
-- **Everyday 2031 Picture:** Every automated marketplace or routing grid runs continuous population stress tests and automatic pause switches alongside strict per-agent rate caps.
+- **What Changes First (2027–2028):** Automated pricing, procurement, ad-bidding, and compute-scheduling agents spread rapidly, pushing platforms to add early synchronization monitors and automatic pause switches.
+- **Next Bottleneck (2028–2030):** Designing clearing rules that prevent independent agents from synchronizing into sudden price spikes, dry order books, or quiet price alignment becomes a core platform challenge.
+- **What Stays Hard Through 2031:** Whenever many fast agents react to the same shared signals, small feedback delays still trigger sudden group swings unless explicit dampers and commitment rules sit inside the market.
+- **Everyday 2031 Picture:** Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic pause switches engineered for machine participants.
 
-## Who Pays: Exchanges, Cloud Platforms, Supply Chains, and Regulators
+## Exchanges, Compute Markets, and Pricing Platforms Pay to Stop Flash Swings
 <!-- section:commercial -->
-*Operators pay to stop flash outages, routing storms, and compliance failures before automated agents go live.*
+*Platform operators fund real-time synchronization monitors, deposit-backed clearing engines, and automatic pause controls.*
 
-- **Who Buys:** Financial exchanges, automated ad and commerce marketplaces, cloud traffic-routing teams, and energy-grid dispatch operators.
-- **Winning Product Categories:** Multi-agent population stress-testing suites, automated circuit-breaker gateways, and market-rule verification tools.
-- **Lasting Advantage vs. Easy-to-Copy Tools:** Generic single-agent monitors miss group dynamics; proven population simulators and real incident-tested stability controls build lasting trust with operators and regulators.
-- **How Buyers Measure Value:** Measured in zero flash crashes or routing storms, faster recovery from external shocks, and clear proof of market stability for regulators.
+- **Who Buys:** Cloud compute exchanges, travel and retail pricing platforms, financial trading venues, supply-chain procurement networks, and multi-agent platform operators.
+- **Winning Product Categories:** Multi-agent stability monitors, truthful compute-auction engines, held-deposit clearing layers, and automatic crash-pause switches.
+- **Lasting Advantage vs. Commodity:** Simple bidding bots commoditize quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.
+- **How Buyers Measure Value:** Buyers pay to prevent costly flash swings, bot-driven margin drops, and failed automated settlements.
 
 *Draft under human review.*

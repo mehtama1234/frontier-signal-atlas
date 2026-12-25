@@ -48,6 +48,13 @@ BANNED_CLICHES: tuple[str, ...] = (
     "seamless",
     "game-changer",
     "synergy",
+    "cutting-edge",
+    "transformative",
+    "next-gen",
+    "best-in-class",
+    "world-class",
+    "supercharge",
+    "leverage",
 )
 
 BANNED_VAGUE_WORDS: tuple[str, ...] = (
@@ -68,9 +75,13 @@ BANNED_ANALOGY_PHRASES: tuple[str, ...] = (
     "just like a",
     "like a",
     "like an",
+    "student practicing",
     "chef",
     "kitchen",
     "pantry",
+    "vase",
+    "lighthouse",
+    "blueprint",
     "grading machine",
     "shower-temperature",
     "shower temperature",
@@ -79,6 +90,49 @@ BANNED_ANALOGY_PHRASES: tuple[str, ...] = (
     "train station",
     "analogy",
     "analogies",
+)
+
+BANNED_JARGON: tuple[str, ...] = (
+    "backpropagation",
+    "gradient descent",
+    "transformer",
+    "attention head",
+    "quantization",
+    "kv-cache",
+    "softmax",
+    "autoregressive",
+    "latent space",
+    "embedding",
+    "token",
+    "hallucination",
+    "hyperparameter",
+    "overfitting",
+    "stochastic",
+    "heuristic",
+    "manifold",
+    "eigenvalue",
+    "tensor",
+    "kernel",
+    "inference engine",
+    "distillation",
+    "fine-tuning",
+    "rlhf",
+    "lora",
+    "moe",
+    "rag",
+    "gqa",
+    "rope",
+    "flashattention",
+    "speculative decoding",
+    "mechanistic",
+)
+
+BANNED_RAW_ENUMS: tuple[str, ...] = (
+    "incentive_or_proxy_gap",
+    "waiting_or_movement",
+    "feedback_or_delay",
+    "sample_support",
+    "boundary_constraint",
 )
 
 CLICHE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
@@ -98,7 +152,7 @@ LABEL_JARGON_REPLACEMENTS: tuple[tuple[str, str], ...] = (
 )
 
 BANNED_REGEX = re.compile(
-    "|".join(re.escape(term) for term in BANNED_CLICHES),
+    r"(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(term) for term in BANNED_CLICHES) + r")(?![A-Za-z0-9_])",
     flags=re.IGNORECASE,
 )
 
@@ -111,6 +165,17 @@ ANALOGY_REGEX = re.compile(
     r"\b(?:" + "|".join(re.escape(term) for term in BANNED_ANALOGY_PHRASES) + r")\b",
     flags=re.IGNORECASE,
 )
+
+JARGON_REGEX = re.compile(
+    r"(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(term) for term in BANNED_JARGON) + r")(?![A-Za-z0-9_])",
+    flags=re.IGNORECASE,
+)
+
+RAW_ENUM_REGEX = re.compile(
+    r"(?<![A-Za-z0-9_])(?:" + "|".join(re.escape(term) for term in BANNED_RAW_ENUMS) + r")(?![A-Za-z0-9_])",
+    flags=re.IGNORECASE,
+)
+
 
 ROOFLINEOS_FAMILIES: tuple[dict[str, str], ...] = (
     {
@@ -334,6 +399,17 @@ def sanitize_label(text: str) -> str:
     return result
 
 
+def strip_non_prose(text: str) -> str:
+    """Strip quote/SHA-256 lines and inline code spans before prose checks."""
+    kept: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith(">") or "SHA-256" in line:
+            continue
+        kept.append(re.sub(r"`[^`\n]+`", " ", line))
+    return "\n".join(kept)
+
+
 def find_cliches(text: str) -> list[str]:
     return [m.group(0) for m in BANNED_REGEX.finditer(text)]
 
@@ -344,6 +420,15 @@ def find_vague_words(text: str) -> list[str]:
 
 def find_analogy_phrases(text: str) -> list[str]:
     return [m.group(0) for m in ANALOGY_REGEX.finditer(text)]
+
+
+def find_jargon(text: str) -> list[str]:
+    return [m.group(0) for m in JARGON_REGEX.finditer(text)]
+
+
+def find_raw_enums(text: str) -> list[str]:
+    return [m.group(0) for m in RAW_ENUM_REGEX.finditer(text)]
+
 
 
 def load_sources() -> tuple[dict[str, Any], dict[str, Any], dict[str, str], int, int]:
@@ -595,21 +680,30 @@ def verify_curriculum() -> tuple[bool, list[str]]:
 
     cc, fl, hashes, wp_count, deck_count = load_sources()
     text = OUTPUT_PATH.read_text(encoding="utf-8")
+    prose = strip_non_prose(text)
 
-    # 1. Zero banned marketing cliches, zero vague circular words, zero analogies
-    hits = find_cliches(text)
+    # 1. Zero banned marketing cliches, zero vague circular words, zero analogies, zero jargon, zero raw enums
+    hits = find_cliches(prose)
     if hits:
         errors.append(f"Banned marketing cliches found: {sorted(set(hits))}")
-    vague_hits = find_vague_words(text)
+    vague_hits = find_vague_words(prose)
     if vague_hits:
         errors.append(f"Banned vague circular words found: {sorted(set(vague_hits))}")
-    analogy_hits = find_analogy_phrases(text)
+    analogy_hits = find_analogy_phrases(prose)
     if analogy_hits:
         errors.append(f"Banned analogy phrases found: {sorted(set(analogy_hits))}")
+    jargon_hits = find_jargon(prose)
+    if jargon_hits:
+        errors.append(f"Banned unexplained jargon found: {sorted(set(jargon_hits))}")
+    enum_hits = find_raw_enums(prose)
+    if enum_hits:
+        errors.append(f"Unbackticked snake_case enums found in prose: {sorted(set(enum_hits))}")
 
     # 2. Review gate & non-claim boundary
     if "claims_allowed: false" not in text:
         errors.append("Missing 'claims_allowed: false' review gate marker.")
+    if "draft_awaiting_meaning_review" not in text:
+        errors.append("Missing 'draft_awaiting_meaning_review' review status marker.")
     if "What This Curriculum Does Not Claim" not in text:
         errors.append("Missing 'What This Curriculum Does Not Claim' boundary section.")
 
@@ -618,13 +712,30 @@ def verify_curriculum() -> tuple[bool, list[str]]:
         if digest not in text:
             errors.append(f"Missing pinned SHA-256 hash for {name}: {digest}")
 
-    # 4. All 6 modules present
+    # 4. All 6 modules present with declarative headings and >= 2 deep Why-questions per module
+    module_matches = list(re.finditer(r"^### Module (\d+):\s+(.+)$", text, flags=re.MULTILINE))
+    found_nums = [int(m.group(1)) for m in module_matches]
     for mod in MODULES:
-        heading = f"### {mod['title']}"
-        if heading not in text:
-            errors.append(f"Missing required module heading: '{heading}'")
+        num = mod["number"]
+        if num not in found_nums:
+            errors.append(f"Missing required module heading starting with '### Module {num}:'")
         if f"`{mod['limit']}`" not in text:
-            errors.append(f"Missing fundamental limit key '{mod['limit']}' for {mod['title']}")
+            errors.append(f"Missing fundamental limit key '{mod['limit']}' for Module {num}")
+
+    for idx, match in enumerate(module_matches):
+        mod_num = int(match.group(1))
+        start = match.end()
+        if idx + 1 < len(module_matches):
+            end = module_matches[idx + 1].start()
+        else:
+            next_h2 = re.search(r"^## ", text[start:], flags=re.MULTILINE)
+            end = start + next_h2.start() if next_h2 else len(text)
+        section_body = text[start:end]
+        why_qs = re.findall(r"^\d+\.\s+\*\*Why [^*]+\?\*\*", section_body, flags=re.MULTILINE)
+        if len(why_qs) < 2:
+            errors.append(
+                f"Module {mod_num} must include at least 2 deep 'Why ...?' questions, found {len(why_qs)}"
+            )
 
     # 5. All 5 RooflineOS hardware families present
     for fam in ROOFLINEOS_FAMILIES:
@@ -696,7 +807,7 @@ def main() -> int:
             return 1
         print(
             "Verification PASSED: docs/MASTER_COURSE_CURRICULUM.md verified "
-            "(6 modules, 0 banned cliches, 0 vague words, 0 analogies, claims_allowed: false, SHA-256 pins intact)."
+            "(6 modules, deep Why-questions, 0 cliches, 0 vague words, 0 analogies, 0 jargon, 0 raw enums, claims_allowed: false, SHA-256 pins intact)."
         )
 
     return 0

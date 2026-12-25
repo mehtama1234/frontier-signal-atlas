@@ -1,29 +1,29 @@
 # Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World
 
-> Stiff motion plans jam on tiny real-world bumps and long unchecked video guesses drift; short lookahead, live camera checks, and gentle force limits keep robots safe.
+> **Stiff motion plans jam on tiny millimeter bumps and long unchecked video forecasts drift; short lookahead, live camera checks, and gentle force limits keep physical robots safe.**
 
-## Before You Start
+## Why Do Stiff Robots Jam and Long Imagined Plans Crash on Tiny Real-World Bumps?
 
-- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
-- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
-- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+**Why does a video generator that produces realistic two-second clips still fail when steering a real robot arm, and why does a rigid position plan crash on a one-millimeter mismatch?**
 
-## 1. Realistic Video Is Not Physics: Soft Grips and Short Lookahead Beat Rigid Plans
-*Robots jam and break parts when they trust long imagined video rollouts instead of live contact force.*
+1. **Predicting pixel colors rewards smooth surfaces, not solid contact.** A video model can blur an edge or let an object vanish behind a corner without paying a heavy pixel penalty, whereas a real robot arm hits a solid table.
+2. **Tiny position errors grow exponentially over long lookahead horizons.** When each future step is predicted from the previous predicted state, a small error compounds step by step until the planned path drifts far from physical reality.
+3. **Averaging two safe paths produces a collision.** When a robot can go either left or right around an obstacle, a single-point average between the two paths aims straight into the obstacle.
+4. **Rigid position tracking turns millimeter errors into destructive contact forces.** High-stiffness joints push harder and harder to reach a blocked millimeter target, while slow remote planners let motion carry the arm past recovery before a correction arrives.
+5. **Feedback delay and hard physical boundaries govern embodied control.** Solid objects, friction limits, and actuator timing delays cannot be averaged away; they require fast local compliance and short, re-checked lookahead.
 
 **The Question:** Why do AI programs that generate convincing video still jam, drop objects, or hit tables when asked to move a real robot arm?
 
 A video predictor learns to paint plausible next frames, not to obey solid contact and force limits. In the real world, a two-millimeter position error on a stiff metal arm turns into a sudden force spike that breaks the part or trips a safety stop. Keeping a steady 3D map of solid objects, planning only a few steps ahead with fresh camera checks, and wrapping every command in gentle spring-like force limits stops small errors from becoming crashes. **Worked Example:** Suppose a rigid robot arm has a stiffness of 50,000 newtons per meter. Missing a tabletop height by just 3 millimeters (0.003 meters) generates 150 newtons of sudden downward impact — enough to shatter glassware or trip an emergency halt. Dropping local contact stiffness to 1,000 newtons per meter turns that exact same 3-millimeter error into a gentle 3-newton touch, giving the live camera and force sensor time to adjust safely. **Careful:** Soft compliance alone cannot solve long-horizon navigation or recover when cameras are blocked by dust or glare; both fresh sensing and local force limits must work together.
 
-## 2. Millimeter Contact Errors Turn Rigid Plans Into Immediate Jams
-*Why video generators lose object permanence behind corners and miss friction, weight, and stiffness.*
+- **Scope Boundary:** Overly soft spring control cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.
+- **Falsifiable Disproof Condition:** If rigid high-gain control with 50-step iterative denoising and a fixed 25-step lookahead matches compliant 4-step flow and adaptive short lookahead on millimeter-jitter insertions, then feedback delay and contact stiffness do not bind here.
 
 - **Why It Is a Problem:** Robots guided by long unchecked predictions drift off target, and rigid position controllers jam or damage parts whenever an object sits slightly out of place.
 - **Why It Is Hard:** Physical contact is sharp and unforgiving — you cannot average going left around a pillar and going right around a pillar without driving straight into it, and slow remote planners react too late once a slip begins.
 - **What Works Today:** Pairing fast short-horizon motion plans with live 3D camera checks, tactile force sensors, and hard physical safety limits keeps arms gentle on contact and steady over long tasks.
 
-## 3. Five Whys: From Pretty Video Demos Down to Delayed Feedback and Contact Physics
-*Tracing why open-loop robot trajectories fail the moment a gripper touches a real surface.*
+**Why do rigid controllers jam `170` times out of `200` and fixed 25-step planners crash `106` times out of `200`, while compliant short-horizon control hits `0` jams and `0` crashes?**
 
 1. **Why do realistic video programs fail when asked to steer a real robot?**
    Training on pixel similarity rewards smooth textures rather than exact solid boundaries, weight, and friction.
@@ -36,8 +36,7 @@ A video predictor learns to paint plausible next frames, not to obey solid conta
 5. **What hard limit sits at the bottom?**
    Hard Physical Ceiling paired with Late Feedback: solid objects, force limits, and sensor-to-motor delay cannot be softened by bigger video models.
 
-## 4. Where Short-Horizon Soft Control Fails — and When High-Force Precision Wins
-*The exact physical experiment that would disprove compliant short-horizon control.*
+## Why Control Theory, World-Model Labs, and Fleet Deployments Split Across 25 Fronts
 
 - **What Changed:** Leading physical AI stacks replace long open-loop video rollouts with short-horizon motion generators anchored to live 3D sensors and local spring-like force limits.
 - **Direct Cause:** Short lookahead resets drift on every fresh camera frame, and local force limits absorb small millimeter bumps before they spike into collisions or jams.
@@ -46,14 +45,14 @@ A video predictor learns to paint plausible next frames, not to obey solid conta
 - **Where This Rule Stops:** Soft compliance alone cannot plan complex multi-room navigation or rare recovery sequences when sensors are blocked by dust, glare, or occlusion.
 - **What Would Prove This Wrong:** If an open-loop video predictor with rigid position control completed 1,000 varied real-world contact tasks with zero jams or force spikes without local force limits or live replanning, this limit would not bind.
 
-## 5. Measured Proof: Soft Force Limits Eliminate Jams Under Millimeter Jitter
-*Simulated contact benchmarks compare rigid position tracking against compliant force-capped control.*
+## How Embodied Control Evolves from 2026 to 2031
 
-- **Takeaway:** Compliant spring-like force eliminates millimeter-jitter contact jams while uncertainty-gated short horizons prevent compounding world-model drift crashes.
-- **Measured Results:** `{"adaptive_h6_crashes_out_of_200": 0, "compliant_jams_out_of_200": 0, "fixed_h25_crashes_out_of_200": 106, "rigid_jams_out_of_200": 170}`
+**Why will collecting rare physical contact failures replace video generation speed as the main bottleneck in robotics?**
 
-## 6. Where Robot Demo Reels Outrun Factory and Warehouse Reliability
-*Comparing control theory, frontier world models, and real factory floor uptime requirements.*
+1. **Fast 4-step action flows and soft wrists become standard first (2027–2028).** Robots and driving simulators adopt few-step action generators paired with soft force laws and live 3D camera anchors so millimeter bumps stop causing jams.
+2. **Rare physical contact data becomes the next bottleneck (2028–2030).** Capturing slippery parts, deformable cables, and sudden human movements replaces raw video generation speed as the hardest hurdle.
+3. **Fast local re-checking stays mandatory through 2031.** Long unchecked forecasts still drift whenever real friction, weight, and contact forces shift by a single millimeter.
+4. **Factory and field robots run short camera-checked loops inside hard force limits.** Deployed systems run fast local safety loops while physics-verified simulators stress-test thousands of rare failure scenes beforehand.
 
 | Topic | Academia | Research Lab | Real-World Deployment | Open Gap |
 |---|---|---|---|---|
@@ -99,7 +98,7 @@ A video predictor learns to paint plausible next frames, not to obey solid conta
 - **Lasting Advantage vs. Commodity:** Glossy video demos are easy to copy; private records of real physical contact failures, custom sensor loops, and hardware-safety patents compound every month.
 - **How Buyers Measure Value:** Measured in uninterrupted operating hours, zero damaged parts, fast recovery from bumps, and safe operation alongside human workers.
 
-## Sources
+## Evidence & Provenance Ledger
 
 | Source File | Fingerprint |
 |---|---|

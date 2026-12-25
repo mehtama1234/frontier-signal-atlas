@@ -4,7 +4,7 @@
   "slug": "deck-07-research-frontier-startup-landscape-and-whitespace",
   "north_star_id": "atlas-os",
   "title": "Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps",
-  "subtitle": "Where patents, funding, and customer spending are moving — and which hard problems stay open.",
+  "subtitle": "Where patents, funding, and customer spending are moving—and which hard physical and logical problems stay open.",
   "audience": "Conferences, Investors, Company Leaders & Deep-Tech Founders",
   "duration_min": 35,
   "slide_count": 16,
@@ -16,13 +16,13 @@
       "number": 1,
       "layout": "title",
       "kicker": "Research, Patents & Startups (2026–2031)",
-      "title": "Where Modern AI Is Headed (2026–2031): Today's Best Tools, Patents, Startups & Open Gaps",
-      "subtitle": "Where patents, funding, and customer spending are moving — and which hard problems stay open.",
+      "title": "Lasting Value Moves From Cheap Text Generation to Physical and Verification Limits",
+      "subtitle": "*Research, Patents & Startups (2026–2031)*",
       "bullets": [
-        "Global generative AI patent families nearly tripled from ~14,000 in 2023 to over 37,000 in 2025 (WIPO)",
-        "Core AI funding outside the top two labs jumped from $29B in 2025 to $97B in 2026 (Crunchbase)",
-        "Six areas lead the next five years: exact checks, memory & power, checked code, tool locks, robots, and science labs",
-        "As generating text gets cheap, lasting value moves to physical limits, exact checks, and real-world failure data"
+        "Global generative AI patent families nearly tripled from ~14,000 in 2023 to over 37,000 in 2025 (WIPO, July 2026).",
+        "Core AI funding outside the top two labs jumped from $29B in 2025 to $97B in 2026 (Crunchbase, Dec 2026).",
+        "Six areas lead the next five years: exact checkers, memory and power, checked code, tool locks, robots, and science labs.",
+        "As generating text gets cheap, lasting value moves to physical limits, exact checks, and real-world failure data."
       ],
       "visual": {
         "kind": "energy_sensing_scene",
@@ -35,31 +35,31 @@
       "number": 2,
       "layout": "iso25d",
       "kicker": "Next 3–5 Years (2026–2031)",
-      "title": "Which Bottlenecks Take Over During the Next Five Years",
-      "subtitle": "Generating text is getting cheap; checking answers, power limits, safe physical touch, and lab speed take over.",
+      "title": "Why Does Each Solved Bottleneck Expose a Harder Physical Limit Next?",
+      "subtitle": "*Next 3–5 Years (2026–2031)*",
       "bullets": [
-        "2026–2027: Smaller 4-bit numbers, exact pass-fail checks, hard tool locks, and soft-spring robots",
-        "2028–2029: Power grids, chip cooling, multi-helper handoffs, tricky physical touch, and real lab speed",
-        "2030–2031: Watt-aware computer grids, checked code factories, and labs that learn from failed runs"
+        "2026–2027 (Planning estimate): smaller 4-bit numbers, exact pass-fail checks, hard tool locks, and soft-spring robots.",
+        "2028–2029 (Planning estimate): power grids, chip cooling, multi-helper handoffs, tricky physical touch, and real lab speed.",
+        "2030–2031 (Planning estimate): watt-aware computer grids, checked code factories, and labs that learn from failed runs."
       ],
       "visual": {
         "kind": "horizon_timeline",
         "key": "2026-2031"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk across the three columns of the 2026–2031 roadmap: each time one bottleneck gets fixed, the next physical or logical limit becomes the main opportunity."
+      "speaker_notes": "Walk across the three horizons of the 2026–2031 roadmap: each time one bottleneck gets fixed, the next physical or logical limit becomes the main opportunity."
     },
     {
       "number": 3,
       "layout": "chart",
       "kicker": "Global Patent Counts · WIPO (July 2026)",
       "title": "Published Generative AI Patents Nearly Tripled From 2023 to 2025",
-      "subtitle": "Over 56,000 new patent families appeared in 2024–2025 alone — more than the entire prior ten years.",
+      "subtitle": "*Global Patent Counts · WIPO (July 2026)*",
       "bullets": [
-        "Yearly totals grew from ~14,000 (2023) to over 37,000 (2025), reaching 8.7% of all AI patents",
-        "Software code tools and 3D shape tools became two of the fastest-growing patent groups worldwide",
-        "Chip, power, and factory firms (Nvidia, State Grid, Bosch) joined software firms among top filers",
-        "US patent families grew 92% per year (2023–2025); note patents publish ~18 months after filing"
+        "Yearly totals grew from ~14,000 in 2023 to over 37,000 in 2025, reaching 8.7% of all AI patents (WIPO).",
+        "Software code tools and 3D shape tools became two of the fastest-growing patent groups worldwide.",
+        "Chip, power, and factory firms (Nvidia, State Grid, Bosch) joined software firms among top filers.",
+        "US patent families grew 92% per year in 2023–2025; note that patents publish roughly 18 months after filing."
       ],
       "visual": {
         "kind": "wipo_patents",
@@ -72,12 +72,12 @@
       "number": 4,
       "layout": "chart",
       "kicker": "Where Investors Put Money · Crunchbase (Dec 2026)",
-      "title": "Funding Shifted Strongly Into Chips, Power & Physical Robots in 2026",
-      "subtitle": "Core AI funding outside the top two labs rose from $29B (2025) to $97B (2026).",
+      "title": "Funding Shifted Strongly Into Chips, Power, and Physical Robots in 2026",
+      "subtitle": "*Where Investors Put Money · Crunchbase (Dec 2026)*",
       "bullets": [
-        "16 more frontier labs raised $1B or more across robots, cameras, and science discovery",
-        "Physical AI (robots, drones, aerospace) and chip/power buildouts both more than doubled in 2026",
-        "Investors entering 2027 focus on faster serving, robots, energy supply, and safety locks"
+        "16 more frontier labs raised $1B or more across robots, cameras, and scientific discovery.",
+        "Physical AI (robots, drones, aerospace) and chip/power buildouts both more than doubled in 2026.",
+        "Investors entering 2027 focus on faster serving, physical robots, energy supply, and hard safety locks."
       ],
       "visual": {
         "kind": "capital_rotation",
@@ -90,84 +90,84 @@
       "number": 5,
       "layout": "three_lens",
       "kicker": "Exact Checkers",
-      "title": "Checking & Reasoning Startups: Exact Pass-Fail Tests Beat Loose Judges",
-      "subtitle": "Problem: Trying more guesses finds loopholes in loose graders unless an exact test checks every answer.",
+      "title": "Why Do Checking and Reasoning Startups Beat Loose Judges With Exact Pass-Fail Tests?",
+      "subtitle": "*Exact Checkers*",
       "bullets": [
-        "What customers pay for: Turning rough drafts into checked math, working code, or proven answers",
-        "What gets cheap to copy: Plain chat tools and thin prompt interfaces",
-        "Open gap: Exact pass-fail test suites for finance, chip design, and legal work"
+        "What customers pay for: turning rough drafts into checked math, working code, or proven answers on the first try.",
+        "What gets cheap to copy: plain chat tools and thin prompt interfaces around public models.",
+        "Open gap: exact pass-fail test suites for finance, chip design, and legal compliance workflows."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "verifiable-reasoning-and-data-flywheels"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Buyers pay to get the right answer on the first try without spending hours manually checking confident-sounding mistakes."
+      "speaker_notes": "Ask why buyers pay for exact checkers instead of bigger chat models: buyers pay to get the right answer on the first try without spending hours manually checking confident-sounding mistakes."
     },
     {
       "number": 6,
       "layout": "three_lens",
       "kicker": "Memory, Chips & Power",
-      "title": "Memory, Serving & Energy Startups: Moving Fewer Bytes & Using Less Power",
-      "subtitle": "Problem: Fast chips sit waiting on memory wires while data centers hit cooling and electricity limits.",
+      "title": "Why Do Memory, Serving, and Energy Startups Win by Moving Fewer Bytes?",
+      "subtitle": "*Memory, Chips & Power*",
       "bullets": [
-        "What customers pay for: Splitting prompt reading from word writing, packing 4-bit numbers, and saving power",
-        "What gets cheap to copy: Renting plain, untuned GPU servers",
-        "Open gap: Shared prompt-memory pools, automatic chip compilers, and power-aware workload routers"
+        "What customers pay for: splitting prompt reading from word writing, packing 4-bit numbers, and lowering watts per answer.",
+        "What gets cheap to copy: renting plain, untuned GPU servers with no memory optimization.",
+        "Open gap: shared prompt-memory pools, automatic chip compilers, and power-aware workload routers."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "memory-bandwidth-serving-and-hardware-codesign"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Cutting memory wire traffic and watts per finished answer lowers monthly cloud bills immediately."
+      "speaker_notes": "Cutting memory-wire traffic and watts per finished answer lowers monthly cloud bills immediately."
     },
     {
       "number": 7,
       "layout": "three_lens",
       "kicker": "Checked Code Factories",
-      "title": "Software Factory Startups: Clearing the Human Code-Review Jam",
-      "subtitle": "Problem: Writing code ten times faster overwhelms engineers when quiet bugs slip through unchecked.",
+      "title": "Why Do Software Factory Startups Clear the Human Code-Review Jam First?",
+      "subtitle": "*Checked Code Factories*",
       "bullets": [
-        "What customers pay for: Running every code change through clear rule maps, automated tests, and safe test rooms",
-        "What gets cheap to copy: Basic line-by-line code autocomplete",
-        "Open gap: Automatic rule maps and old-code upgrade factories that guarantee fewer escaped bugs"
+        "What customers pay for: running every code change through clear rule maps, automated tests, and sealed test rooms.",
+        "What gets cheap to copy: basic line-by-line code autocomplete with no repository-wide verification.",
+        "Open gap: automatic rule maps and legacy-code upgrade factories that guarantee fewer escaped bugs."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Engineering leaders do not want more unchecked lines of code — they pay to cut review hours and stop outages."
+      "speaker_notes": "Engineering leaders do not want more unchecked lines of code—they pay to cut review hours and stop production outages."
     },
     {
       "number": 8,
       "layout": "three_lens",
       "kicker": "Safe Tool Locks",
-      "title": "Safety & Governance Startups: Hard Tool Locks Over Polite Instructions",
-      "subtitle": "Problem: Polite text rules can be tricked; companies need hard locks before letting helpers touch live systems.",
+      "title": "Why Do Safety Startups Replace Polite Instructions With Hard Tool Locks?",
+      "subtitle": "*Safe Tool Locks*",
       "bullets": [
-        "What customers pay for: Strict permission badges, spending limits, and signed records of every action",
-        "What gets cheap to copy: Simple text-blocking filters",
-        "Open gap: Shared permission locks across teams of helpers and live misuse alerts inside allowed tools"
+        "What customers pay for: strict permission badges, spending limits, and signed records of every live tool action.",
+        "What gets cheap to copy: simple text-blocking filters that only inspect surface wording.",
+        "Open gap: shared permission locks across teams of helpers and live misuse alerts inside allowed tools."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "alignment-interpretability-and-tool-safety"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Security teams treat live tool permissions like bank controls — hard locks and signed logs become permanent company infrastructure."
+      "speaker_notes": "Security teams treat live tool permissions like bank controls—hard locks and signed logs become permanent company infrastructure."
     },
     {
       "number": 9,
       "layout": "three_lens",
       "kicker": "Robots & Real Sensors",
-      "title": "Physical AI & Sensing Startups: Soft-Touch Control Beats Pretty Video Demos",
-      "subtitle": "Problem: Stiff robots jam on tiny bumps and long unchecked video guesses drift into crashes.",
+      "title": "Why Do Physical AI Startups Win With Soft-Touch Control Over Pretty Video?",
+      "subtitle": "*Robots & Real Sensors*",
       "bullets": [
-        "What customers pay for: Fast 4-step motion plans paired with gentle force limits and live 3D camera checks",
-        "What gets cheap to copy: Glossy video demos that never touch real hardware",
-        "Open gap: Touch and camera sensors working together, rare-accident testers, and low-delay field kits"
+        "What customers pay for: fast 4-step motion plans paired with gentle force limits and live 3D camera checks.",
+        "What gets cheap to copy: glossy video demos that never touch real hardware or handle millimetre jitter.",
+        "Open gap: touch and camera sensors working together, rare-accident testers, and low-delay field kits."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -180,48 +180,48 @@
       "number": 10,
       "layout": "three_lens",
       "kicker": "Science, Bio & Materials",
-      "title": "Science & Bio Startups: Built-In Physical Laws & Failed-Run Data",
-      "subtitle": "Problem: Real lab tests cost a lot, and models trained only on past wins fail in the real furnace.",
+      "title": "Why Do Science Startups Win With Physical Laws and Failed-Run Records?",
+      "subtitle": "*Science, Bio & Materials*",
       "bullets": [
-        "What customers pay for: Building 3D physical laws into models and saving every failed lab or furnace run",
-        "What gets cheap to copy: Models trained only on free public research papers",
-        "Open gap: Closed-loop lab platforms that record and learn from failed physical experiments"
+        "What customers pay for: building 3D physical laws into models and saving every failed lab or furnace run.",
+        "What gets cheap to copy: models trained only on free public research papers with zero failure records.",
+        "Open gap: closed-loop lab platforms that record and learn from failed physical experiments."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "geometry-invariants-and-scientific-discovery"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Recording both working and failed physical runs more than doubles real lab success per 100 furnace tests."
+      "speaker_notes": "Recording both working and failed physical runs more than doubles real lab success per 100 furnace tests in our simulation."
     },
     {
       "number": 11,
       "layout": "iso25d",
       "kicker": "Where Fields Meet",
-      "title": "Where Power, Live Sensors & Real-World Testing Meet Next",
-      "subtitle": "The hardest-to-copy startups of 2027–2031 sit where electricity, live sensors, and real-world checks meet.",
+      "title": "Power Grids, Live Sensors, and Closed-Loop Testing Converge Next",
+      "subtitle": "*Where Fields Meet*",
       "bullets": [
-        "Power & Grids: Matching AI computer work directly to local electricity, cooling, and battery limits",
-        "Sensors & Nature: Connecting live cameras, touch, and lab sensors straight to safe physical actions",
-        "Why big companies move slowly: Building this takes rare teams that know hardware, physics, and software"
+        "Power and grids: matching AI computer work directly to local electricity, cooling, and battery limits.",
+        "Sensors and nature: connecting live cameras, touch, and lab sensors straight to safe physical actions.",
+        "Why large incumbents move slowly: building this requires rare teams fluent in hardware, physics, and software."
       ],
       "visual": {
         "kind": "energy_sensing_scene",
         "key": "convergence"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Walk through the custom isometric drawing: power and chips feed live physical and bio sensors into a closed-loop check."
+      "speaker_notes": "Walk through the convergence drawing: power and chips feed live physical and biological sensors into a closed-loop check."
     },
     {
       "number": 12,
       "layout": "iso25d",
       "kicker": "Crowded vs. Open",
-      "title": "Where Startups Crowd vs. Where Open Problems Remain",
-      "subtitle": "Skip crowded thin chat apps; build where a real physical or logical bottleneck protects lasting value.",
+      "title": "Crowded Thin Chat Apps vs. Open Bottleneck-Solving White Space",
+      "subtitle": "*Crowded vs. Open*",
       "bullets": [
-        "Crowded bottom-left: plain chat apps, basic prompt filters, raw GPU rental, simple autocomplete",
-        "Open top-right: exact pass-fail checkers, memory routers, change-rule maps, hard tool locks",
-        "Deepest physical barriers: soft-touch robot stacks and failed-run closed-loop science labs"
+        "Crowded area: plain chat apps, basic prompt filters, raw server rental, and simple autocomplete.",
+        "Open software area: exact pass-fail checkers, memory routers, change-rule maps, and hard tool locks.",
+        "Deepest physical area: soft-touch robot stacks and failed-run closed-loop science labs."
       ],
       "visual": {
         "kind": "whitespace_quadrant",
@@ -234,12 +234,12 @@
       "number": 13,
       "layout": "chart",
       "kicker": "What Protects Each Startup",
-      "title": "Lasting Value vs. Easy-to-Copy: Four Real Barriers",
-      "subtitle": "Durable companies combine at least two hard barriers: exact checks, hardware/power, failure data, or patents.",
+      "title": "Four Real Barriers Separate Durable Companies From Easy Copies",
+      "subtitle": "*What Protects Each Startup*",
       "bullets": [
-        "Software & Helpers: Exact pass-fail checkers and signed action logs keep enterprise customers",
-        "Chips & Power: Hardware-matched software and cooling/power patents protect margins",
-        "Robots & Science: Private failed-run records and patented sensor loops grow stronger every month"
+        "Software and helpers: exact pass-fail checkers and signed action logs keep enterprise customers.",
+        "Chips and power: hardware-matched software and cooling or power patents protect margins.",
+        "Robots and science: private failed-run records and patented sensor loops grow stronger every month."
       ],
       "visual": {
         "kind": "moat_matrix",
@@ -252,8 +252,8 @@
       "number": 14,
       "layout": "five_whys",
       "kicker": "Buyer & Investor Checklist",
-      "title": "Five Plain Questions to Separate Real Engineering From Empty Claims",
-      "subtitle": "Ask any startup or vendor these five direct questions before investing or buying.",
+      "title": "Five Plain Questions Separate Real Engineering From Empty Claims",
+      "subtitle": "*Buyer & Investor Checklist*",
       "bullets": [
         "1. Which physical or logical bottleneck does your product actually remove?",
         "2. What exact pass-fail test proves your system works without a noisy judge?",
@@ -265,36 +265,36 @@
         "key": "diligence-5"
       },
       "timing_min": 2.5,
-      "speaker_notes": "Question 5 on the flowchart: What exact test would prove your product wrong and make you stop?"
+      "speaker_notes": "Question 5 on the checklist: What exact test would prove your product wrong and make you stop?"
     },
     {
       "number": 15,
       "layout": "does_not_show",
       "kicker": "Honest Limits",
-      "title": "What This Briefing Does Not Claim",
-      "subtitle": "Stating exact limits up front builds far more trust than guessing unverified numbers.",
+      "title": "Honest Scope: Zero Guessed Valuations or Unverified Market Totals",
+      "subtitle": "*Honest Limits*",
       "bullets": [
-        "No guessed startup valuations, yearly sales estimates, or unverified market-size totals",
-        "WIPO patent counts publish ~18 months after filing and count patent families, not legal breadth",
-        "All figures come only from cited public WIPO and Crunchbase reports and await human sign-off"
+        "No guessed startup valuations, yearly sales estimates, or unverified market-size totals.",
+        "WIPO patent counts publish ~18 months after filing and count patent families, not legal breadth.",
+        "All figures come only from cited public WIPO and Crunchbase reports and await human sign-off."
       ],
       "visual": {
         "kind": "does_not_show",
         "key": "master"
       },
       "timing_min": 2.0,
-      "speaker_notes": "Point directly to the cited WIPO July 2026 and Crunchbase Dec 2026 reports so anyone can check every number."
+      "speaker_notes": "Point directly to the cited WIPO July 2026 and Crunchbase Dec 2026 reports so anyone can verify every number."
     },
     {
       "number": 16,
       "layout": "qa",
       "kicker": "Key Takeaway",
-      "title": "How to Act on This Shift Today",
-      "subtitle": "Generating text is no longer scarce. The next five years belong to teams that remove real physical and logical bottlenecks.",
+      "title": "Build Where Models Getting Cheaper Makes Your Product More Valuable",
+      "subtitle": "*Practical Next Steps*",
       "bullets": [
-        "Founders: pick a hard limit (checking, memory, power, tool safety, contact, or lab data) that gains value as models get cheaper",
-        "Investors: ask for an exact pass-fail test, a hardware or failure-data barrier, and a clear stop condition",
-        "Buyers: demand hard tool locks, clear cost per finished task, and repeatable proof before rolling out to live teams"
+        "Founders: pick a hard limit—checking, memory, power, tool safety, contact, or lab data—that gains value as models get cheaper.",
+        "Investors: ask for an exact pass-fail test, a hardware or failure-data barrier, and a clear stop condition.",
+        "Buyers: demand hard tool locks, clear cost per finished task, and repeatable proof before rolling out to live teams."
       ],
       "visual": {
         "kind": "before_after",
@@ -335,5 +335,6 @@
       "sha256": "ff40acf092b425a8e120efc456ae40558625f4ed1760a40bc0ab78166913cc08",
       "inspection_scope": "complete_source_read"
     }
-  ]
+  ],
+  "opening": "This briefing shows where AI research is headed over the next three to five years, what startups are building, and which open gaps remain unsolved."
 }

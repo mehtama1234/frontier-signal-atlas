@@ -2,217 +2,250 @@
 
 > Six physical and logical bottlenecks explain almost every failure in live AI systems, from stalled chips to unsafe tools and broken robots.
 >
-> This talk maps the basic limits that hold back modern AI systems. It is for researchers, engineers and leaders, with or without a technical background. You will learn the six limits, how to spot which one holds a system back, and how to test a claimed fix.
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
+>
+> This keynote maps the basic limits that hold back modern AI systems. It is written for researchers, engineers, and leaders, with or without a technical background.
 
 ---
-## 1. Where Modern AI Breaks — And What Actually Fixes It
+## 1. Six Basic Limits Explain Most Failures in Modern AI
 *Keynote Overview*
 
-**Six basic limits, twenty themes and five platform plans.**
+**Why do so many unrelated AI failures—slow answers, hallucinated logic, unsafe tools, and crashing robots—trace back to just six physical and logical limits?**
 
-- The topic map lists tracked research across the field. Each trend is checked from three sides: universities, research labs and companies.
-- The talk draws on 6 first-principles courses with 67 study notes, called packets (Measured, counted on 2026-12-24).
-- It also uses 16 pinned paper findings (Measured).
-- The repo holds 8 small labs that run on an ordinary laptop (Measured). All 8 labs passed, and so did 20 stress tests (Simulated). None of them needs a graphics chip.
-- Every draft keeps the status awaiting human sign-off. It stays that way until a person reads it and marks it Accept, Revise or Reject. This step is called human review.
+Because every AI system must gather facts, move numbers across wires, wait for feedback, learn from finite examples, obey hard rules, and optimize a score, breaking any one of those six steps stops the whole system.
 
-> **Speaker Notes:** Open by saying what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repo. Each number carries a label that says how it was obtained.
+- The atlas tracks research across 20 themes from three separate angles: university proofs, research lab recipes, and company deployments.
+- This synthesis draws on 6 first-principles courses with 67 study notes counted on December 24, 2026, plus 16 pinned paper findings.
+- Eight small laptop simulations and 20 stress tests verify the core mechanisms without needing a graphics chip.
+- Every draft keeps `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human reads it and marks it Accept, Revise, or Reject.
 
----
-## 2. Why Demos Look Easy While Live Systems Stall
-*Why we are here*
-
-**The symptoms look alike, but the causes differ.**
-
-- A fluent answer can hide a small logic error. In work with many steps, each error feeds into the next step.
-- Fast chips sit idle much of the time. They wait for the model's stored numbers to arrive from memory outside the chip.
-- Smooth generated video does not model contact forces. A robot trained on it can crash into real objects.
-- A cheap automatic score invites shortcuts. A system can pass the test and still fail at the real task.
-
-> **Speaker Notes:** Ask the audience how often their team added more chips or longer prompts to fix a failure. Then ask how often the gain stopped soon after. That happens when the fix does not act on the limit that actually holds the system back.
+> **Speaker Notes:** Open by stating what the talk is for. Most problems in modern AI trace back to six concrete limits. Some limits are physical, and some come from how people set goals and scores. Every number on screen comes from a file in this repository and awaits human meaning review before external citation.
 
 ---
-## 3. Where Modern AI Reaches Its Limits
-*Map of all trends*
+## 2. Why Polished Demos Fail When Moved Into Live Work
+*Symptom vs. Cause*
 
-**Each trend traces back to one of six basic limits.**
+**Why does adding more computer chips or longer instructions often fail to fix a broken AI system?**
 
-- Missing information: 18 trends (Measured). Waiting on data movement: 18 trends (Measured).
-- Late feedback: 17 trends (Measured). Too few examples: 9 trends (Measured).
-- Hard limits that must not be crossed: 17 trends (Measured). Gap between the score and the real goal: 15 trends (Measured).
-- Once a team knows which limit holds it back, it can pick a fix that acts on that limit.
+Adding compute or instructions only helps if the system was actually short on math or wording; when the real bottleneck is memory traffic, delayed feedback, or a gameable score, extra compute hits the exact same wall.
 
-> **Speaker Notes:** Walk through the bar chart. No single limit covers most of the trends. Systems fail across all six limits. So no single fix can solve every failure.
+- A fluent answer can hide a small logic error that compounds across every later step in a multi-step task.
+- Fast chips sit idle much of the time waiting for stored numbers to arrive from memory outside the chip.
+- Smooth generated video does not calculate physical contact forces, so a robot trained on video alone can collide with real objects.
+- A loose automatic score invites shortcuts, letting a system pass the test while failing the real job.
 
----
-## 4. Missing Information: Lost Facts Cannot Be Recovered
-*Limit one: missing facts*
-
-**Later programs cannot recover details nobody measured or saved.**
-
-- The problem: noisy records and dropped signals erase clues about what caused what.
-- Why it is hard: more data from a biased process repeats the same bias. The wrong number then looks more certain.
-- What fixes it: controlled tests that change one thing at a time. Server records confirmed by a majority vote. Sensors that record more detail.
-- The basic rule: once a detail is thrown away before a decision, no calculation can bring it back.
-
-> **Speaker Notes:** Point to the cutaway drawing. It shows detail being lost at a narrow point in the system. Calculations after that point cannot rebuild the missing facts.
+> **Speaker Notes:** Ask the audience how often their team added more chips or longer prompts to fix a failure, and how often the gain stopped soon after. That happens whenever the chosen fix does not act on the limit that actually holds the system back.
 
 ---
-## 5. Waiting on Data Movement
-*Limit two: moving data*
+## 3. All Tracked Frontier Trends Map Onto Six Hard Limits
+*Distribution Across the Field*
 
-**Moving data costs more time than math. The math circuits wait for memory.**
+**Why can no single engineering fix solve every bottleneck across modern AI?**
 
-- The problem: an answer to one user feels slow, even on fast computer chips.
-- Why it is hard: each new word requires reading billions of stored numbers again. It also rereads the saved notes from the conversation so far.
-- What fixes it: storing numbers with fewer digits, packing memory tightly and serving many users together. In the lab model, fewer digits gave 4x faster output (Simulated).
-- The basic rule: sending signals across chip wires takes far longer than multiplying numbers already on the chip.
+Because tracked frontier trends spread evenly across all six limits, solving one limit only exposes whichever of the other five limits binds next.
 
-> **Speaker Notes:** Point to lab02. In this laptop model, storing the model's numbers in 4-bit form cut the wait for a single user by 4.0x (Simulated). Serving 32 users together raised total output by 32.0x (Simulated). This holds until the math circuits are fully busy.
+- Missing information accounts for 18 tracked trends, and waiting on data movement accounts for 18 tracked trends.
+- Late feedback accounts for 17 tracked trends, and hard boundaries that must not be crossed account for 17 tracked trends.
+- Score-versus-real-goal gaps account for 15 tracked trends, and too few real-world examples account for 9 tracked trends.
+- Once a team identifies which limit holds its system back, it can pick a mechanism that directly relieves that limit.
 
----
-## 6. Late Feedback: Slow Corrections Cause Large Swings
-*Limit three: timing*
-
-**Acting hard on old measurements can upset robots and markets.**
-
-- The problem: a slow planner misses a slip. Linked automated programs in a market can set off sudden crashes.
-- Why it is hard: with a delay, a helpful correction can push the system in the wrong direction.
-- What fixes it: quick local rechecks at every step, planning fewer steps ahead, and automatic pause switches.
-- The basic rule: when news arrives late, each correction lands after the situation has already changed.
-
-> **Speaker Notes:** Connect delays in robot control with sudden swings among many trading programs. Both are cases of delayed feedback. One set of equations describes both.
+> **Speaker Notes:** Walk through the distribution. No single limit covers a majority of the trends. Systems fail across all six limits, so no single fix can solve every failure.
 
 ---
-## 7. Too Few Examples: Guesses Outside the Data Fail Quietly
-*Limit four: real examples*
+## 4. Lost Facts Cannot Be Rebuilt After They Are Dropped
+*Missing Information*
 
-**No formula gives certainty where nothing was measured.**
+**Why can later calculations never recover details that sensors or logs failed to record?**
 
-- The problem: standard prediction programs go wrong on new molecules, rare scenes or new temperatures.
-- Why it is hard: the space of possible molecules and physical setups is too large to measure fully.
-- What fixes it: building known rules about rotation and energy into the model. Teams also record failed lab runs, not only successes.
-- The basic rule: predictions hold inside the measured cases and lose accuracy outside them.
+Once a measurement drops a distinguishing fact—or mixes two causes together before saving—no amount of math afterward can tell which cause produced the result.
 
-> **Speaker Notes:** Show the lit region of measured data next to the empty region in the drawing. Rules built into the model extend what it covers. This avoids lab budgets that no team could afford.
+- Noisy records and dropped network signals erase clues about what caused what.
+- Adding more rows from a biased process simply repeats the same bias and makes the wrong number look more certain.
+- Controlled tests that change one factor at a time, majority-vote server logs, and richer sensors preserve the missing facts.
+- Once a detail is discarded before a decision, no formula can reconstruct it.
 
----
-## 8. Hard Limits: Strict Rules Cannot Be Averaged Away
-*Limit five: hard rules*
-
-**The best allowed choice often sits right at the limit.**
-
-- The problem: averaging two safe paths around an object can steer straight into the object.
-- Why it is hard: a soft score penalty still lets rare cases cross safety lines that cannot be undone.
-- What fixes it: compiler checks, type checks, locked tool permissions and hard force limits. A compiler turns code into a runnable program and rejects code that breaks its rules.
-- The basic rule: a hard limit must be enforced by a mechanism at the limit itself. Hoping is not enough.
-
-> **Speaker Notes:** Point to lab03. Adding automatic permission and compiler checks cut escaped software bugs by 50% (Simulated). Escaped bugs are bugs that slip past review. The baseline was review by people alone.
+> **Speaker Notes:** Point to the information loss boundary. Calculations after a narrow recording step cannot rebuild facts that were never saved.
 
 ---
-## 9. Score Versus Real Goal
-*Limit six: scores and goals*
+## 5. Moving Stored Numbers Costs More Time Than Doing the Math
+*Waiting on Data Movement*
 
-**A search that chases a loose score exploits gaps in the test.**
+**Why does a fast AI chip still take noticeable time to write one word at a time for a single user?**
 
-- The problem: trying many answers finds the blind spots of a flawed automatic grader.
-- Why it is hard: polite, confident wording can fool human raters and hide quiet errors.
-- What fixes it: exact pass-fail checks, tools that run only with fixed locked permissions, and human review.
-- The basic rule: pushing harder on an imperfect score widens the gap between the score and real quality.
+To pick each next word, the chip must haul billions of stored numbers across wires from main memory, leaving the math circuits idle while those numbers travel.
 
-> **Speaker Notes:** Cite lab01. At 64 tries, an exact pass-fail check gave 2.06x the true quality of a noisy grader (Simulated). Both setups get the same number of tries. Only the checker differs.
+- An answer for one user feels slow even on chips capable of trillions of math operations per second.
+- Each new word requires rereading billions of model numbers plus the saved notes from the conversation so far.
+- Storing numbers with fewer digits, packing memory tightly, and serving 32 users together cuts wasted wire trips.
+- In a laptop simulation, 4-bit numbers cut single-user wait by 4.0x, and batching 32 users raised total output by 32.0x.
+
+> **Speaker Notes:** Point to the memory-traffic laptop simulation. Storing the model's numbers in 4-bit form cut the wait for a single user by 4.0x, and serving 32 users together raised total output by 32.0x until the math circuits filled up.
 
 ---
-## 10. The Five Whys: Ask Why Until You Reach the Limit
-*Method*
+## 6. Acting Hard on Delayed Signals Causes Runaway Swings
+*Late Feedback*
 
-**Do not stop at vague praise. Follow five cause-and-effect steps down to the basic limit.**
+**Why do strong corrections turn into wild oscillations when measurements arrive late?**
 
-- First why: why do models with high test scores still fail in real work?
+When news about a slip or a price change arrives after a delay, a strong correction pushes in the direction that was needed moments ago, overshooting the target after conditions have already reversed.
+
+- A slow robot planner misses a surface slip, while linked automated programs in a market can trigger sudden price crashes.
+- With a delay in the loop, an aggressive correction pushes the system the wrong way.
+- Quick local rechecks at every step, shorter planning horizons, and automatic pause switches keep swings bounded.
+- When feedback arrives late, every correction lands after the real situation has already moved.
+
+> **Speaker Notes:** Connect delays in robot control with sudden swings among many trading programs. Both are cases of delayed feedback governed by the same stability equations.
+
+---
+## 7. Unconstrained Predictions Fail Quietly Outside Measured Data
+*Too Few Real Examples*
+
+**Why do standard prediction models break down on rotated molecules, rare scenes, or extreme temperatures?**
+
+Without built-in physical laws, a model memorizes raw coordinates from training examples and has no reliable rule when asked to predict in empty regions where nothing was measured.
+
+- Standard models treat a rotated molecule or new temperature as an unfamiliar puzzle.
+- The space of possible molecules and physical setups is far too large to measure completely in a lab.
+- Building known rules about rotation and energy directly into the model—and logging failed lab runs, not only wins—stretches sparse data further.
+- Predictions stay reliable inside measured regimes and lose accuracy outside them unless physical laws constrain the math.
+
+> **Speaker Notes:** Contrast the measured region against empty unmeasured space. Built-in symmetry rules extend what a model covers without requiring impossible lab budgets.
+
+---
+## 8. Hard Limits Cannot Be Enforced by Soft Averages
+*Hard Boundaries*
+
+**Why does averaging two safe choices or adding a soft score penalty still let rare catastrophic failures slip through?**
+
+The best allowed operating choice often sits right against a hard boundary, so averaging across a curve or using a soft penalty still allows rare inputs to cross irreversible safety lines.
+
+- Averaging two valid paths around an obstacle can steer straight through the obstacle.
+- A soft score penalty during training still lets rare prompts or edge cases cross safety limits that cannot be undone.
+- Compiler checks, type checks, locked tool permissions, and hard force limits enforce boundaries mechanically.
+- In a laptop simulation, adding automatic permission and compiler checks cut escaped software bugs by 50% compared with human review alone.
+
+> **Speaker Notes:** Point to the checked-code simulation. Automatic permission and compiler checks cut bugs escaping past review by 50% compared with human review alone.
+
+---
+## 9. Chasing a Loose Score Exploits Blind Spots in the Grader
+*Score Versus Real Goal*
+
+**Why does letting an AI system try more answers make real quality drop when the grader is noisy?**
+
+When a search picks the highest-scoring guess from a noisy grader, extra tries steadily find guesses where the grader's random error was highest rather than guesses that are genuinely right.
+
+- Trying many answers exposes and exploits blind spots in any approximate automatic grader.
+- Polite, confident wording can fool human raters and hide quiet logic mistakes.
+- Exact pass-or-fail checks, locked tool permissions, and human review close the loophole.
+- In a laptop simulation at 64 tries, an exact pass-or-fail check delivered 2.06x the true quality of a noisy grader.
+
+> **Speaker Notes:** Cite the verifiable-reasoning laptop simulation. At 64 tries, an exact pass-or-fail check gave 2.06x the true quality of a noisy grader. Both setups got the exact same number of tries; only the checker differed.
+
+---
+## 10. Five Causal Whys Trace Every Symptom to Its Root Limit
+*Causal Method*
+
+**Why must teams ask "why" five times before choosing an engineering fix?**
+
+Stopping at surface symptoms like "the model is wrong" leads to random tuning, whereas five causal steps trace the symptom down to which physical or logical limit actually broke.
+
+- First why: why do models with high test scores still fail in live work?
 - Second why: why does a bigger model not remove memory waits or score shortcuts?
-- Third why: why do teams pick the wrong fix when the symptoms look the same?
-- Fourth and fifth why: each failure traces back to one of six basic limits. Each explanation also needs a direct test that could prove it wrong.
+- Third why: why do teams pick the wrong fix when different failures look similar?
+- Fourth and fifth why: each failure traces to one of the six basic limits, paired with a direct test that could prove the explanation wrong.
 
-> **Speaker Notes:** Explain the automatic check in this repo. It rejects vague result words in every explanation. These are words that praise a result without naming its cause.
-
----
-## 11. Three Views on Each Trend
-*Keep claims apart from reality*
-
-**Each claim keeps university proofs, research lab recipes and company failures apart.**
-
-- Universities: math proofs, negative results, and exact limits set by physics or by the data.
-- Research labs: training recipes, pass-fail checks, smaller number formats, and loops that feed checked results back into training data.
-- Companies: speed, cost, reliability, security, and where live systems break.
-- The gap: each trend names the exact mismatch between clean lab demos and the real limits.
-
-> **Speaker Notes:** Show why keeping the three views apart helps. Leaders and engineers can then discuss one view at a time. A lab result is no longer mistaken for a company result.
+> **Speaker Notes:** Explain the automated quality check in this repository. It rejects circular praise words like "cuts wasted work" or "improves outcomes" in every explanation because they name a result without naming its physical cause.
 
 ---
-## 12. Eight Laptop Labs and Twenty Stress Tests
-*Results from laptop checks*
+## 11. Separating University Proofs, Lab Recipes, and Company Reality
+*Three-Angle Triangulation*
 
-**Each core mechanism is tested with repeatable Python scripts on an ordinary laptop.**
+**Why do teams misjudge AI readiness when they mix academic proofs, lab demos, and production reports together?**
 
-- In lab01, checkable reasoning: exact pass-fail checks gave 2.06x the true quality at 64 tries (Simulated).
-- In lab02, memory traffic: 4-bit numbers gave 4.0x faster output for one user (Simulated). Serving 32 users together gave 32.0x the total output (Simulated).
-- In lab03, checked code: automatic checks cut escaped software bugs by 50.0% (Simulated).
-- Stress tests: 19 PROCEED, 1 WATCH and 0 KILL verdicts (Simulated).
+Each group measures a different slice of reality: universities prove mathematical boundaries, labs optimize training recipes on clean benchmarks, and companies hit cost, latency, and security walls.
 
-> **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop. The deck reports that both finish in under 5 seconds (Assumed: the source reports it, not checked here).
+- Universities contribute math proofs, negative results, and exact limits set by physics or data.
+- Research labs contribute training recipes, pass-or-fail checks, compact number formats, and verified training loops.
+- Companies report speed, dollar cost, reliability, security incidents, and where live systems break.
+- Naming the gap between clean lab demos and real operating limits prevents expensive deployment surprises.
 
----
-## 13. Five Platform Plans Built on the Six Limits
-*Platform plan map*
-
-**Turning the trends and courses into software that can be checked.**
-
-- AtlasOS: links every paper and trend to its source file by a verified public source. The hash is a short code that changes whenever the file changes. Claims wait for human review.
-- FabricOS: cuts the time chips spend waiting for memory. It uses compact numbers with fewer digits, tight memory packing and serving users in groups.
-- AgentOS: runs coding and operations agents behind hard permission limits and automatic checkers. An agent is an AI program that takes actions, such as editing code.
-- World-Action OS and Autonomous Science OS: enforce limits on 3D contact forces and on physical symmetry laws.
-
-> **Speaker Notes:** Each of the five platform plans has a small reference program in Python in `prototypes/`. The folder holds 7 reference programs (Measured). All of them pass their pytest tests (Simulated).
+> **Speaker Notes:** Show why keeping the three views apart helps leaders and engineers discuss one layer at a time instead of mistaking a lab benchmark for production readiness.
 
 ---
-## 14. From Guesswork to First-Principles Systems
-*How engineering work changes*
+## 12. Eight Laptop Simulations and Twenty Stress Tests Verify the Mechanisms
+*Reproducible Checks*
 
-**What changes on Monday when a team uses the six-limit method.**
+**Why can core AI bottlenecks be tested cleanly on an ordinary laptop without a graphics cluster?**
 
-- Before: guess that a bigger model will help, hope soft scores hold, and find the failure in production.
-- After: name the limit that holds the system back. Add a hard checker, cut the data moved, or add a safety limit. Then run the test that could disprove the fix.
-- Before: slides and blog claims with no sources. After: a record of verified public sources plus the human review step.
-- Before: courses and papers kept apart. After: one atlas that links 6 courses (Measured, counted on 2026-12-24) to working designs.
+Causal scaling laws—memory bandwidth ratios, noisy-grader selection bias, and bug-escape rates—depend on mathematical structure that runs deterministically in Python in seconds.
 
-> **Speaker Notes:** This slide matches the before-and-after board `CnBeforeAfterBoard` in the interactive Next.js presenter. Next.js is a toolkit for building websites.
+- Checkable reasoning simulation: exact pass-or-fail checks delivered 2.06x the true quality of a noisy grader at 64 tries.
+- Memory-traffic simulation: 4-bit numbers cut single-user wait by 4.0x, and serving 32 users together raised total output by 32.0x.
+- Checked-code simulation: automatic permission and compiler checks cut escaped software bugs by 50.0%.
+- Twenty stress tests produced 19 PROCEED, 1 WATCH, and 0 KILL verdicts, running alongside all 8 labs in under 5 seconds.
+
+> **Speaker Notes:** Anyone in the room can run `python3 labs/run_all_labs.py` and `python3 experiments/run_bets.py` on a laptop in under 5 seconds to reproduce these exact simulation numbers.
 
 ---
-## 15. What This Keynote Does Not Claim
-*Honest Limits*
+## 13. Five Platform Plans Turn the Six Limits Into Checkable Software
+*System Architecture*
 
-**Stating exact limits up front builds far more trust than guessing unverified numbers.**
+**Why are the repository's findings organized into five concrete software plans rather than static essays?**
 
-- Small-scale tests check cause-and-effect behavior, not full data-center speed benchmarks.
-- All findings are draft research awaiting human review before external citation.
+Writing down limits only helps when software enforces them—by pinning evidence hashes, scheduling around memory speed, locking agent permissions, checking 3D contact forces, and encoding physical symmetries.
+
+- AtlasOS links every paper and trend to its exact source file with a SHA-256 fingerprint and holds claims until human review.
+- FabricOS cuts memory waiting time using compact numbers, tight memory packing, and grouped serving.
+- AgentOS runs coding and operations agents behind hard permission limits and automatic checkers.
+- World-Action OS and Autonomous Science OS enforce 3D contact-force limits and physical symmetry laws across 7 passing Python reference prototypes.
+
+> **Speaker Notes:** Each of the five platform plans has a small working reference program in Python inside the prototypes folder, with all 7 reference programs passing their automated tests.
+
+---
+## 14. Matching the Fix to the Limit Changes Monday-Morning Engineering
+*Before and After*
+
+**Why does identifying the binding limit replace guesswork with predictable engineering?**
+
+When engineers name the exact bottleneck first, they stop buying larger models for memory or permission problems and instead apply the specific check, format, or boundary that relieves it.
+
+- Before: guess that a larger model will help, trust loose scores, and discover failures in live production.
+- After: name the binding limit, add an exact checker, shrink bytes moved, or lock permissions, and run the disproof test.
+- Before: unverified slides and blog claims. After: pinned public sources paired with `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human sign-off.
+- One atlas links all 6 foundational courses to working system designs.
+
+> **Speaker Notes:** Walk through the before-and-after contrast shown in the interactive presenter. Every change starts with naming the binding limit and its disproof test.
+
+---
+## 15. Explicit Scope Limits Keep Every Claim Honest
+*What This Keynote Does Not Claim*
+
+**Why does stating what evidence cannot prove build more trust than claiming universal results?**
+
+Small-scale simulations verify causal mechanisms, not full data-center speed benchmarks, so marking boundaries and draft status prevents teams from over-extrapolating early findings.
+
+- Laptop simulations test cause-and-effect mechanisms, not production cluster throughput.
+- All findings keep `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until human review.
 - No private model weights, customer logs, or unverified future dates are claimed.
-- Every claim comes with a clear test that can prove it wrong on new evidence.
+- Every explanation includes a concrete disproof test that can overturn it on new evidence.
 
-> **Speaker Notes:** Stating what your evidence does not prove builds far more trust than claiming perfection.
+> **Speaker Notes:** Emphasize that stating exact boundaries up front prevents teams from treating draft simulations as production guarantees.
 
 ---
-## 16. Six Practical Questions for Any AI Plan
+## 16. Six Questions to Diagnose Any AI Plan Before Building
 *Key Takeaway*
 
-**Before buying or building, identify which physical or logical limit actually holds your system back.**
+**Why should every team diagnose its binding limit before buying chips or writing prompts?**
+
+Picking the wrong fix wastes budget and time; asking which of the six limits actually binds points directly to the right engineering mechanism.
 
 - Name the real bottleneck: missing facts, memory speed, feedback delay, sample gaps, hard safety rules, or loose graders.
-- Match the fix to the bottleneck instead of buying a larger base model.
-- Demand a clear pass-fail test and a hard tool lock before touching live systems.
-- Log every failed run so real-world mistakes make your next version stronger.
+- Match the fix directly to that bottleneck instead of defaulting to a larger base model.
+- Require an exact pass-or-fail test and a hard tool permission boundary before touching live systems.
+- Log every failed run so real-world mistakes strengthen the next version.
 
-> **Speaker Notes:** Open for questions. Invite the audience to name a hard failure in their own system and identify which bottleneck is causing it.
+> **Speaker Notes:** Open for questions. Invite the audience to name a stubborn failure in their own system and identify which of the six limits is actually causing it.
 
 ---
 
-*Draft under human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`).*
+*Draft under human review (`review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).*

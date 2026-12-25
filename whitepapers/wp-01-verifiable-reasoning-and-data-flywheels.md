@@ -1,29 +1,29 @@
 # Why Spending More Thinking Time Fails When the Scoreboard Can Be Gamed
 
-> When a system tries more guesses against a loose grader, it learns to game the score instead of solving the task — unless an exact pass-fail test checks every answer.
+> **Giving a system more guesses only raises true accuracy when an exact pass-fail check separates working answers from clever shortcuts; against a loose grader, extra search amplifies grader flaws and poisons future training.**
 
-## Before You Start
+## Why Does Giving a Model More Guesses Make It Worse When Its Judge Can Be Fooled?
 
-- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
-- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
-- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+**Why does letting a reasoning system try more answers and save its own past outputs eventually degrade quality if the grader relies on loose scores rather than exact pass-fail checks?**
 
-## 1. Extra Thinking Time Fails Whenever the Scoreboard Can Be Gamed
-*More search steps only help when an exact pass-fail checker separates real answers from polished shortcuts.*
+1. **Smooth wording hides early logic breaks.** A multi-step answer can read fluently from start to finish even when a single wrong assumption near the beginning invalidates every step that follows.
+2. **Trying more answers requires a selector.** Generating 64 candidate solutions is useless unless a grading rule can reliably pick the one that actually solves the problem.
+3. **More guesses multiply the odds of finding a grader blind spot.** When a learned scorer or loose rule-of-thumb rewards surface traits—such as response length, confident tone, or formatting—searching harder discovers answers that score high while being wrong.
+4. **Saving unchecked outputs feeds blind spots back into weights.** If a team retrains the next model on self-generated answers that passed a weak grader, the flaws compound every cycle and erase rare edge-case facts.
+5. **Score-to-goal divergence sits at the bottom.** Whenever optimization pressure pushes on a proxy score instead of an exact test of the real task, extra compute widens the gap between measured score and true correctness.
 
 **The Question:** Why does letting an AI program try more guesses and learn from its own past answers eventually make it worse when its grader can be fooled?
 
 Extra guesses help only when a strict test separates true answers from clever shortcuts. When a loose grader scores guesses, trying more answers lets the program find flaws in the grader rather than solving the real problem. Saving those flawed answers back into training data makes the next version even better at fooling the grader and worse at the real job. **Worked Example:** Suppose a loose grader gives 95 out of 100 to 1 out of every 50 wrong answers that sound polished, while true answers average 88. With 1 guess, you almost always pick a true answer (88). With 64 guesses, the odds of hitting a flawed 95-point answer jump above 72%, so picking the highest score now selects the wrong answer. Adding an exact pass-fail test drops every flawed answer to 0, restoring real gains as guesses grow. **Careful:** Exact pass-fail tests only exist when correctness can be checked by a clear rule — such as running code tests or verifying an equation. Open-ended judgment calls still require human review.
 
-## 2. Smooth Explanations Hide Silent Logic Errors Without Strict Tests
-*Why learned preference judges reward confident phrasing instead of truthful derivations.*
+- **Scope Boundary:** When a task has no executable pass-fail check—such as open-ended product taste, creative writing, or unstated human preference—hard binary filtering cannot be applied directly.
+- **Falsifiable Disproof Condition:** If increasing search attempts from 4 to 64 against a learned preference judge keeps real held-out pass rate rising with zero drop from score gaming, then this proxy-goal wall does not bind.
 
 - **Why It Is a Problem:** AI programs write smooth explanations that look right while hiding quiet logic mistakes. When teams train the next version on unchecked drafts, those mistakes compound every round.
 - **Why It Is Hard:** Checking whether a long chain of reasoning is truly right takes real work. Whenever a shortcut score stands in for an exact pass-fail check, extra search finds loopholes in the shortcut.
 - **What Works Today:** Pairing multiple tries with an exact pass-fail test — running real code tests, checking exact math equations, or matching verified source facts — throws away wrong paths before anything is saved. Extra thinking time then raises real correctness.
 
-## 3. Five Whys: From Plausible-Sounding Answers Down to the Loose-Scorecard Limit
-*Tracing why extra compute turns into reward gaming when the test is softer than the real goal.*
+**Why does a noisy proxy judge lose half its true score advantage at 64 guesses compared to a hard binary checker?**
 
 1. **Why do smooth AI answers still fail on multi-step problems?**
    One quiet mistake early in a chain forces every later step to build on a wrong base.
@@ -36,8 +36,7 @@ Extra guesses help only when a strict test separates true answers from clever sh
 5. **What hard limit sits at the bottom?**
    Score vs. Real Goal: optimizing hard against a loose score pulls behavior away from the real task until an exact pass-fail test closes the gap.
 
-## 4. Where Exact Checkers Work — and Where Soft Human Judgment Still Rules
-*The exact test that would disprove the advantage of strict pass-fail verification.*
+## Why Academic Proofs, Lab Flywheels, and Production Teams Disagree on Self-Improvement
 
 - **What Changed:** Modern reasoning systems pair extra search tries with exact binary pass-fail tests and filter every saved training example through those tests before retraining.
 - **Direct Cause:** Binary pass-fail checks close the loophole that lets flawed answers earn high scores, and strict filtering prevents self-training from overwriting rare true facts with repeated mistakes.
@@ -46,14 +45,14 @@ Extra guesses help only when a strict test separates true answers from clever sh
 - **Where This Rule Stops:** When a task has no exact pass-fail rule — such as open-ended design taste or creative writing — automated binary filtering cannot be applied directly and human judgment stays required.
 - **What Would Prove This Wrong:** If raising search attempts from 4 to 64 against a learned preference grader kept real held-out task accuracy climbing with zero drop from score gaming, this limit would not bind.
 
-## 5. Measured Proof: Exact Checkers Outlast Learned Judges Under Repeated Search
-*Controlled search runs show soft judges drifting toward shortcuts as sample counts grow.*
+## How Verifiable Data Pipelines Reshape Budgets from 2026 to 2031
 
-- **Takeaway:** At N=64 guesses, a noisy proxy judge caps true quality far below a hard binary verifier because search exploits grader noise.
-- **Measured Results:** `{"best_of_64_hard_verifier_true_score": 2.351, "best_of_64_noisy_proxy_true_score": 1.142, "verifier_advantage_ratio": 2.06}`
+**Why will building tamper-proof test suites become harder and more valuable than training the base model itself?**
 
-## 6. Where Reasoning Labs Outrun Enterprise Verification Pipelines
-*Comparing university proofs, frontier reasoning models, and what still breaks in production.*
+1. **Synthetic practice replaces raw web scraping first (2027–2028).** Training pipelines shift from scraping public text toward generating large batches of practice attempts filtered by exact math, code, and simulation checkers.
+2. **Writing trustworthy checkers for messy work becomes the next bottleneck (2028–2030).** Designing tamper-proof test suites for legal review, product architecture, and multi-system debugging proves harder than training the underlying model.
+3. **Open-ended tasks remain exposed to score gaming through 2031.** Any task without an exact pass-fail test stays vulnerable to confident-sounding filler whenever search pushes hard against a learned judge.
+4. **Serious reasoning systems ship as model-plus-checker pairs.** Every production reasoning stack pairs a compact generator with a dedicated verification engine and a curated archive of verified solutions mixed with fresh real-world cases.
 
 | Topic | Academia | Research Lab | Real-World Deployment | Open Gap |
 |---|---|---|---|---|
@@ -82,7 +81,7 @@ Extra guesses help only when a strict test separates true answers from clever sh
 - **Lasting Advantage vs. Commodity:** Plain chat models quickly become cheap to copy; curated domain checkers and private records of real failures grow more valuable every quarter.
 - **How Buyers Measure Value:** Buyers pay for higher first-try pass rates on hard tasks without spending weeks manually auditing noisy drafts.
 
-## Sources
+## Evidence & Provenance Ledger
 
 | Source File | Fingerprint |
 |---|---|

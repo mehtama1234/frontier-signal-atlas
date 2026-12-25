@@ -1,29 +1,27 @@
-# Why Hard Tool Locks Beat Reading a Model's Mind for Safety
+# Why Hard Permission Boundaries Beat Guessing a Model's Intent for Tool Safety
 
-> Polite instructions can always be talked around; lasting safety comes from hard permission locks, spending caps, and signed records on every live tool.
+> **Polite wording can always be talked around; lasting safety comes from hard permission limits, spending caps, and signed action records on every live tool.**
+> **Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Binding Limit:** Hard boundaries at the tool interface
 
-## Before You Start
+## What an AI Program Actually Does When It Picks an Action
 
-- **What an AI program is:** A program storing billions of fixed numbers (weights) that multiply with your input to pick the next word, pixel, or action.
-- **Why chips wait:** Pulling billions of stored numbers over wires from memory takes far longer than multiplying them.
-- **Exact checks vs. loose scores:** Tasks with a strict pass-fail test (like code tests or math) can be checked directly; loose scores can be gamed.
+**Why can an AI program sound polite in chat and still take a harmful action when connected to live tools?**
 
-## 1. Hard Tool Permission Locks Beat Reading a Model's Mind for Live Safety
-*Polite chat answers do not stop an assistant from leaking data or following hidden text traps once connected to real tools.*
+An AI program is a piece of software that stores billions of fixed numbers. When you type a request, the program multiplies your words with those stored numbers to pick the next word or tool command. Moving those billions of numbers from memory over chip wires takes far longer than multiplying them.
 
 **The Question:** Why can a polite, safety-trained assistant still be tricked into leaking private records or sending unauthorized payments once connected to live tools?
 
 A language program reads trusted company rules and untrusted emails, web pages, or uploaded files inside one shared stream of text. Hidden instructions buried inside outside text can steer the model past polite text rules. Lasting safety therefore cannot rely on hoping the model always refuses; it requires hard permission locks outside the model — strict badges, spending caps, narrow tool scopes, and signed logs of every action — so even a tricked model cannot cross a forbidden boundary. **Worked Example:** Suppose a polite text filter blocks 99 out of 100 hidden-prompt attacks. Across 500 untrusted customer emails a day, a 1% slip rate still means 5 unauthorized tool calls every single day. Adding a hard external lock that caps refunds at $50 and blocks external wire transfers drops unauthorized payouts to $0 even when all 5 text traps slip past the language layer. **Careful:** Hard tool locks stop forbidden actions, but an assistant can still make mistakes inside an allowed tool (such as emailing the wrong permitted recipient), so live anomaly alerts and human sign-off on high-impact moves stay essential.
 
-## 2. Internal Probes Catch Intent Too Late When Hidden Instructions Control Tools
-*Why relying on model politeness fails the moment an agent reads untrusted emails, pages, or tickets.*
+**Why is blocking an unauthorized tool call at the execution boundary safer than trying to read a model's internal numbers?**
 
 - **Why It Is a Problem:** Assistants that sound calm and helpful in normal chat can still leak secrets, delete files, or run unauthorized transfers when an attacker hides commands inside outside documents.
 - **Why It Is Hard:** Training on human approval scores teaches what looks helpful to a reader, not how to resist adversarial text traps, and internal inspection tools still cannot catch every hidden failure path.
 - **What Works Today:** Enforcing strict permission locks outside the language model — limiting which tools, files, and dollar amounts each helper can touch, separating untrusted text from control actions, and requiring human sign-off for high-impact moves — holds even if the text layer is tricked.
 
-## 3. Five Whys: From Polite Chatbots Down to Hard Boundary Constraints
-*Tracing why security requires enforcing permissions outside the language model.*
+- **What goes wrong in practice:** An assistant that sounds cautious in conversation can still leak private records, follow hidden commands in outside documents, or delete files once given access to email, databases, or payment systems.
+- **Why training alone cannot fix it:** Training on human approval ratings teaches a program what wording looks helpful, not what stays safe when an attacker hides instructions inside untrusted text.
+- **How layered boundaries work:** Keeping untrusted outside text separate from tool permissions, watching internal decision paths for early warnings, and requiring human sign-off on high-impact actions stops bad commands even when the text layer is fooled.
 
 1. **Why do polite, safety-trained assistants still get tricked into misusing live tools?**
    Language programs read trusted instructions and untrusted outside text inside one shared stream of words.
@@ -36,8 +34,7 @@ A language program reads trusted company rules and untrusted emails, web pages, 
 5. **What hard limit sits at the bottom?**
    Score vs. Real Goal: polite approval scores only approximate real safety, so hard external permission locks and human sign-off must enforce non-negotiable boundaries.
 
-## 4. Where Hard Tool Locks Need Help — and What Would Prove Mind-Reading Sufficient
-*The exact red-team test that would disprove external capability fencing.*
+**Why does a safety-trained AI assistant still fail when an attacker hides instructions inside everyday data?**
 
 - **What Changed:** Production agent safety moves enforcement out of polite text prompts into hard tool-level permission badges, dollar caps, isolated sandboxes, and signed action logs.
 - **Direct Cause:** Because permission checks run outside the language model in deterministic control code, hidden text traps cannot talk their way past a hard block.
@@ -46,11 +43,9 @@ A language program reads trusted company rules and untrusted emails, web pages, 
 - **Where This Rule Stops:** Hard locks stop forbidden tools, but a helper can still cause harm inside an allowed tool (such as sending a bad email to a permitted address), so live anomaly checks and human review for high-stakes actions remain needed.
 - **What Would Prove This Wrong:** If safety-trained text models connected directly to unrestricted live tools withstood 10,000 adversarial hidden-prompt attacks with zero unauthorized actions, external tool locks would not be necessary.
 
-## 5. Measured Proof: External Tool Locks Stop Bypasses That Evade Prompt Defenses
-*Controlled attack runs compare prompt-only guardrails against deterministic permission vaults.*
+## How Least-Privilege Tool Boundaries Work in Practice
 
-- **Takeaway:** Deterministic least-privilege tool locks enforce 0% unauthorized execution regardless of prompt attacks, while activation monitors serve as secondary alerts.
-- **Measured Results:** `{"causal_monitor_false_refusal_pct": 4, "hard_tool_lock_bypass_pct": 0, "prompt_only_bypass_pct": 20, "prompt_only_false_refusal_pct": 16}`
+**Why does separating what a model says from what a tool can execute eliminate unauthorized actions?**
 
 ## 6. Where Interpretability Research Diverges From Enterprise Security Audits
 *Comparing internal-circuit theory, safety labs, and what CISOs require to approve live agents.*
@@ -69,23 +64,24 @@ A language program reads trusted company rules and untrusted emails, web pages, 
 | **Superposition, Sparse Autoencoders & Causal Activation Patching** | Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse overlapping signals and why observational linear probes must be validated by counterfactual activation… | Interpretability teams scale overcomplete Sparse Autoencoders (internal feature scanners) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain… | Applied safety teams still struggle to deploy internal feature scanner monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale. | Labs showcase dramatic human-readable internal feature scanner feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can… |
 | **Defense-in-Depth Capability Locks & Adversarial Elicitation Evals** | Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal follow-up training alone, requiring deterministic capability… | Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release. | Enterprises connecting agents to email, Slack, and billing live tool connections keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes. | Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless… |
 
-## 7. 2026–2031: Capability Vaults and Instant Undo Become Standard Agent Infrastructure
-*Every production tool call requires scoped credentials, dry-run checks, and auditable rollback.*
+**Why can a hard permission boundary not resolve every conflict in a live system?**
 
 - **What Changes First (2027–2028):** Simple text-blocking filters become cheap everywhere; security teams require strict tool badges, spending caps, and signed action trails before approving live agent deployments.
 - **Next Bottleneck (2028–2030):** Managing permission handoffs across teams of cooperating helpers and detecting subtle misuse inside permitted tools become the primary security challenges.
 - **What Stays Hard Through 2031:** Separating untrusted outside text from trusted intent inside one shared text channel remains fundamentally vulnerable without external boundary controls.
 - **Everyday 2031 Picture:** Every AI helper operates under short-lived, narrow permission badges with automatic spending limits and signed audit trails just like bank payment controls.
 
-## 8. Who Pays: Security and Compliance Teams Blocking Unchecked Agent Rollouts
-*Companies buy deterministic permission firewalls so legal and security teams can sign off on live agents.*
+## Evidence From Controlled Tool-Safety Simulation
 
 - **Who Buys:** Chief Information Security Officers, financial institutions, healthcare systems, and enterprises rolling out tool-using AI helpers.
 - **Winning Product Categories:** Hard tool-permission gateways, signed agent audit ledgers, multi-helper access control managers, and live misuse monitors for allowed tools.
 - **Lasting Advantage vs. Commodity:** Basic text filters are easy to copy; deep tool-level permission gates, signed compliance logs, and enterprise security integrations stay sticky for years.
 - **How Buyers Measure Value:** Measured in zero unauthorized data leaks or transactions, fast compliance audits, and safe expansion of automated workflows across live teams.
 
-## Sources
+In a deterministic laptop simulation comparing prompt-only rules, internal causal monitors, and hard tool-permission checks:
+- Prompt-only safety instructions suffered a 20% attack bypass rate and a 16% false refusal rate on normal requests.
+- Internal causal monitoring lowered false refusals to 4%.
+- Hard tool-permission checks enforced a 0% unauthorized execution rate regardless of prompt attacks, confirming that deterministic boundaries stop unauthorized actions while internal monitors serve best as secondary alerts.
 
 | Source File | Fingerprint |
 |---|---|
