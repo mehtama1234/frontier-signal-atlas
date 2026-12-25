@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Distributed Consensus, Parallel Silicon & Production AI Assurance
-## A plain-words slide deck on one frontier topic (`distributed_consensus_parallel_silicon_and_production_ai`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how live AI services run across many chips and servers without losing speed, data or correctness. It is for anyone who runs, pays for or depends on such a service, with or without a technical background. You will learn where chips wait on memory, how servers agree on one record, and which checks catch silent failures after launch.
 
@@ -26,9 +26,9 @@ This deck explains how live AI services run across many chips and servers withou
 
 ---
 
-# Plain-Language Big Picture: Distributed Consensus, Parallel Silicon & Production AI Assurance
+# Distributed Consensus, Parallel Silicon & Production AI Assurance: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Production AI services run across many chips and servers at once. They must handle flaky networks, retries and shifting user traffic. This topic covers how to arrange reads from chip memory. It covers how to keep shared state in step across machines, so a retried action never runs twice. It also covers how to test live models on narrow groups of users. A small mismatch between training data and live data can silently break a service. So can a single uncoordinated retry. Dependable systems combine memory layouts fitted to the hardware, strict majority-vote state logs and constant real-world checks.
 
@@ -41,7 +41,7 @@ Production AI services run across many chips and servers at once. They must hand
 | 3 | Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State | `inflecting` | Information Limit (`information`) |
 | 4 | Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops | `deploying` | Feedback or Delay Limit (`feedback_or_delay`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (4 terms)
 
 | Word or term | What it means |
@@ -68,7 +68,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 4: IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline
+# IO-Aware Kernels, Cache Tiling & Operator Fusion at the Roofline
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-cs336-lm-from-scratch-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A kernel is a small program that runs one math step on an AI chip. An IO-aware kernel is written to cut how often data moves between the chip's large slow memory and its small fast memory. The roofline is a chart of the two speed limits: math speed and memory speed.
@@ -89,7 +89,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 4: Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality
+# Sharded State Parallelism, Amdahl Ceilings & Surface-to-Volume Locality
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-cs149-parallel-computing-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Sharded training splits a model's training state across many chips, so no chip holds a full copy. Amdahl's law says the part of a job that must run in sequence caps the total speedup. Surface-to-volume locality means cutting work so chips share little data at the edges of their pieces.
@@ -110,7 +110,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 4: Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State
+# Majority-Vote Consensus, Idempotency Keys & Linearizable Agent State
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-65840-distributed-systems-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Consensus is how several servers agree on one shared record. A quorum is a majority of the servers. An idempotency key is a unique ID on a request, so a retried request does not run twice.
@@ -131,7 +131,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 4: Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops
+# Production AI Assurance: Feature Parity, Sliced Evals & Exploration Loops
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `cmu-mlip-ai-engineering-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Production AI assurance is the set of checks that keep a live AI model working after launch. It covers matching data paths, tests on small user groups, and fixed limits on outputs.

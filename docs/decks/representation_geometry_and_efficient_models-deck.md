@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Representation, Geometry & Efficient Sequence/Field Models
-## A plain-words slide deck on one frontier topic (`representation_geometry_and_efficient_models`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how the way an AI program stores data as numbers shapes its speed and its accuracy. It is for anyone who wants to follow these choices without a technical background. You will learn what each method does, where it stops working, and which test would show that it stops working.
 
@@ -27,9 +27,9 @@ This deck explains how the way an AI program stores data as numbers shapes its s
 
 ---
 
-# Plain-Language Big Picture: Representation, Geometry & Efficient Sequence/Field Models
+# Representation, Geometry & Efficient Sequence/Field Models: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Before an AI program can calculate anything, it stores text, shapes, molecules or motion as lists of numbers. This topic studies how the layout of those numbers affects both computer speed and physical accuracy. Long inputs are slow to read for one main reason. The chip must move many saved numbers back and forth from memory. A symmetry rule says, for example, that a turned molecule is still the same molecule. Building such rules into the maths lets a program learn from far fewer examples.
 
@@ -41,7 +41,7 @@ Before an AI program can calculate anything, it stores text, shapes, molecules o
 | 2 | Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields | `inflecting` | Sample Support Limit (`sample_support`) |
 | 3 | Operator Lifting & State-Space Linearization of Nonlinear Systems | `emerging` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (2 terms)
 
 | Word or term | What it means |
@@ -66,7 +66,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Long-Context Attention & Hardware Memory-Movement Walls
+# Long-Context Attention & Hardware Memory-Movement Walls
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-course-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Attention is the step in a modern language model where each word looks back at earlier words to decide what it means. This subtopic is about why that step makes long documents slow. The slowness comes from moving stored data inside the chip, not from the arithmetic.
@@ -87,7 +87,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
+# Symmetry-Preserving & Geometric Priors for Molecules, Graphs & 3D Fields
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `ammi-geometric-deep-learning-2022` | `claims_allowed: false`
 
 - **What this is:** A symmetry rule says that turning or reordering the input must change the answer only in a known way. A turned molecule is still the same molecule. This subtopic is about building such rules into the model itself, so it needs fewer training examples.
@@ -108,7 +108,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: Operator Lifting & State-Space Linearization of Nonlinear Systems
+# Operator Lifting & State-Space Linearization of Nonlinear Systems
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `eigensteve-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Many real systems are nonlinear: doubling a push does not double the result. This subtopic asks whether tracking a longer list of measurements can turn such a system into a straight-line rule. Koopman operator theory is the mathematics behind this idea.

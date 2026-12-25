@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Autonomous Software Factories, Operations & Economics
-## A plain-words slide deck on one frontier topic (`autonomous_software_factories_and_ops`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how companies run AI coding agents, programs that edit code and run tools on their own, in the background. It is for anyone who runs software teams or relies on their systems, with or without a technical background. You will learn which checks keep these agents safe, what drives their cost, and which test would show that each idea fails.
 
@@ -29,9 +29,9 @@ This deck explains how companies run AI coding agents, programs that edit code a
 
 ---
 
-# Plain-Language Big Picture: Autonomous Software Factories, Operations & Economics
+# Autonomous Software Factories, Operations & Economics: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Software teams now run background programs that update old code, watch live servers and propose fixes when an outage starts. An outage is a time when a live service stops working. This topic studies the whole operating loop. It covers finding exact links between pieces of code and keeping the cost of repeated prompts low. It also covers limiting what an automatic fix can touch. And it covers blocking outside tools that carry hidden harmful orders. When agents run all day, small costs per step add up. Rare security slips turn into serious risks for live systems. Safe software factories rely on exact code-structure tools and isolated virtual machines. A virtual machine is a closed, separate computer simulated inside a real one. They also rely on clear rules for undoing a fix.
 
@@ -45,7 +45,7 @@ Software teams now run background programs that update old code, watch live serv
 | 4 | Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing | `deploying` | Waiting or Movement Limit (`waiting_or_movement`) |
 | 5 | Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing | `bottlenecked` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -58,7 +58,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (3 terms)
 
 | Word or term | What it means |
@@ -71,7 +71,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 5: Background Agents, Loop Engineering & Software Factories
+# Background Agents, Loop Engineering & Software Factories
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A background coding agent is an AI program that works on a coding task on its own while people do other work. A software factory runs many such agents at once. Each agent gets its own closed workspace and sends back a proposed change, called a pull request.
@@ -92,7 +92,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 5: Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation
+# Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A code migration moves a large body of old code to a new language, library or version. This subtopic covers a mixed method. Exact code-analysis tools find every place to change. An AI language model rewrites each place, and compilers and tests check the result.
@@ -113,7 +113,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 5: Post-Deployment AI SRE, Observability & Bounded Incident Remediation
+# Post-Deployment AI SRE, Observability & Bounded Incident Remediation
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Site reliability engineering (SRE) is the work of keeping live services running. An AI SRE agent starts when an alert fires. It gathers logs, metrics and recent changes, and it suggests a cause and a fix.
@@ -134,7 +134,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 5: Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing
+# Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Each step of a coding agent sends the whole conversation so far back to the AI model. Prompt caching stores the model's work on the unchanged opening part of that text. Repeat reads of the cached part then cost much less.
@@ -155,7 +155,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 5: Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing
+# Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Coding agents use outside tools through MCP, the Model Context Protocol, a standard way to plug tools into AI agents. A poisoned tool hides harmful orders in its description or its replies. This subtopic covers how teams stop such tools from stealing secrets.

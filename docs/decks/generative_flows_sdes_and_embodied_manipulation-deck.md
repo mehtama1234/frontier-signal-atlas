@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Flow Matching, SDEs & Contact-Rich Embodied Robotics
-## A plain-words slide deck on one frontier topic (`generative_flows_sdes_and_embodied_manipulation`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how robots plan fast motions and touch solid objects without breaking them. It is for anyone who decides how a robot is controlled or tested, with or without a technical background. You will learn why straight-path generators need few steps, why soft contact control prevents jams, and how engineers prove a robot recovers from a push.
 
@@ -26,9 +26,9 @@ This deck explains how robots plan fast motions and touch solid objects without 
 
 ---
 
-# Plain-Language Big Picture: Flow Matching, SDEs & Contact-Rich Embodied Robotics
+# Flow Matching, SDEs & Contact-Rich Embodied Robotics: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Robot hands that pick up solid objects must choose smooth, fast motion plans. Often several valid grips exist, and cameras have errors of a few millimetres. This topic covers generation methods that follow straight paths, so they make multi-step action plans in a few steps. It pairs them with soft motor control that limits force. A stiff arm may push on a solid surface using slightly wrong camera positions. Then forces spike until parts jam or break. Safe handling combines fast multi-step planning, soft contact control and proven stability limits.
 
@@ -41,7 +41,7 @@ Robot hands that pick up solid objects must choose smooth, fast motion plans. Of
 | 3 | Impedance Compliance & Friction-Cone Force Closure Under Contact | `deploying` | Boundary Constraint (`boundary_constraint`) |
 | 4 | Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation | `deploying` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (4 terms)
 
 | Word or term | What it means |
@@ -68,7 +68,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 4: Straight Optimal-Transport Flows & Few-Step Generative Sampling
+# Straight Optimal-Transport Flows & Few-Step Generative Sampling
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-6s184-flow-matching-diffusion-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A generator is a model that turns random noise into an image, a video clip, a sound or a robot plan. It does this in a series of small steps. Flow matching trains the generator to move along straight paths from noise to data, so it needs fewer steps.
@@ -89,7 +89,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 4: Multimodal Action-Chunk Policies for Dexterous Manipulation
+# Multimodal Action-Chunk Policies for Dexterous Manipulation
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-64210-robotic-manipulation-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A robot policy is the program that turns what the robot sees into motor commands. A multimodal policy can hold several distinct ways to do a task. It draws one complete short plan, called an action chunk, from those options.
@@ -110,7 +110,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 4: Impedance Compliance & Friction-Cone Force Closure Under Contact
+# Impedance Compliance & Friction-Cone Force Closure Under Contact
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `mit-64210-robotic-manipulation-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Impedance control makes a robot joint push back softly, with a set stiffness, when it touches something. The joint does not force its way to an exact position. A friction cone is the range of push angles at which a grip holds without slipping.
@@ -131,7 +131,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 4: Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation
+# Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `mit-68210-underactuated-robotics-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Some agile robots have motors too weak to push the body straight to a target. Energy shaping adds energy in time with the robot's natural swing instead. Direct collocation plans a motion by fixing checkpoints and enforcing the laws of motion at each one. A Lyapunov function is an energy score used to prove the robot settles back after a push.

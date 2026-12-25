@@ -64,6 +64,8 @@ CLICHE_CLEANUPS = [
     ("Coffee & Cream Edition", "2026–2030 Field Edition"),
     ("SHA-256 pinned", "verified"),
     ("sha-256 pinned", "verified"),
+    ("Zero-GPU Labs", "Local Labs"),
+    ("local laptop Labs", "Local Labs"),
     ("Zero-GPU", "local laptop"),
     ("zero-GPU", "local laptop"),
     ("zero-gpu", "local laptop"),
@@ -142,12 +144,64 @@ def _clean_text_segment(seg: str) -> str:
     return out
 
 
+S2S_AI_HARDWARE_PLATE_WP = (
+    '\n<figure class="s2s-plate" id="s2s-hw-roofline">'
+    '<img src="../assets/diagrams/diag_s2s_ai_hardware_roofline.svg" '
+    'alt="Sense-to-Silicon 2.5D isometric drawing of the AI hardware memory wall and measured 70B decode speed gain" />'
+    '<figcaption><strong>FIG. HW-01 · Sense-to-Silicon Architectural Plate:</strong> '
+    'Hauling stored weights across off-chip memory wires stalls math cores during single-word writing. '
+    'Packing weights to 4-bit and sharing prompt trees cuts wait time from 42.5 ms to 11.2 ms per word (3.8x faster).</figcaption>'
+    '</figure>\n'
+)
+
+S2S_AI_HARDWARE_PLATE_DECK = (
+    '<figure class="hk-figure s2s-plate" id="s2s-hw-roofline">'
+    '<img src="../assets/diagrams/diag_s2s_ai_hardware_roofline.svg" '
+    'alt="Sense-to-Silicon 2.5D isometric drawing of the AI hardware memory wall and measured 70B decode speed gain" />'
+    '<figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 5</b>'
+    '<span class="hk-figplate__t">Sense-to-Silicon hardware view: shrinking off-chip memory trips cuts 70B decode wait 3.8x</span>'
+    '<span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption>'
+    '</figure>'
+)
+
+
+def _inject_s2s_css(txt: str, path: Path) -> str:
+    """Ensure every public deck, whitepaper, explorer & handout loads self-hosted S2S fonts & archival palette."""
+    rel_css = "assets/s2s-editorial.css" if path.parent == SITE else "../assets/s2s-editorial.css"
+    link_tag = f'  <link rel="stylesheet" href="{rel_css}" />\n'
+    if "s2s-editorial.css" in txt:
+        return txt
+    return txt.replace("</head>", link_tag + "</head>", 1)
+
+
+def _inject_ai_hardware_plate(txt: str, path: Path) -> str:
+    """Embed the handcrafted S2S 2.5D AI Hardware Memory Wall drawing sheet in wp-02 and deck-02."""
+    if "diag_s2s_ai_hardware_roofline.svg" in txt:
+        return txt
+    if path.name == "wp-02-memory-bandwidth-serving-and-hardware-codesign.html":
+        anchor = '<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Why Fast Chips Stall on Memory Wires During Live Generation</h2>'
+        if anchor in txt:
+            return txt.replace(anchor, S2S_AI_HARDWARE_PLATE_WP + anchor, 1)
+    elif path.name == "deck-02-fabric-os-memory-and-hardware.html":
+        # Replace the duplicated FIG. 5 inside Slide #s7 with the bespoke S2S hardware roofline plate
+        pat = re.compile(
+            r'(<section class="dv-slide" id="s7"[^>]*>.*?<div class="dv-slide__fig">)<figure.*?</figure>(</div>)',
+            flags=re.S,
+        )
+        if pat.search(txt):
+            return pat.sub(r"\1" + S2S_AI_HARDWARE_PLATE_DECK + r"\2", txt, count=1)
+    return txt
+
+
 def polish_html(path: Path) -> None:
     txt = path.read_text(encoding="utf-8")
     parts = re.split(r"(<(?:style|script)[^>]*>.*?</(?:style|script)>)", txt, flags=re.S)
     for idx in range(0, len(parts), 2):
         parts[idx] = _clean_text_segment(parts[idx])
-    path.write_text("".join(parts), encoding="utf-8")
+    out = "".join(parts)
+    out = _inject_s2s_css(out, path)
+    out = _inject_ai_hardware_plate(out, path)
+    path.write_text(out, encoding="utf-8")
 
 
 def main() -> int:
@@ -162,7 +216,7 @@ def main() -> int:
     for p in targets:
         if p.is_file():
             polish_html(p)
-    print(f"Polished {len([p for p in targets if p.is_file()])} public HTML writeups cleanly (preserving all URLs/assets).")
+    print(f"Polished and S2S-styled {len([p for p in targets if p.is_file()])} public HTML writeups cleanly.")
     return 0
 
 

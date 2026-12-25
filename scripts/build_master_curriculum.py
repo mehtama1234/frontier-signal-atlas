@@ -380,7 +380,7 @@ def build_curriculum_markdown(
             topics_by_limit[lim].append((topic, count))
 
     lines: list[str] = [
-        "# Frontier Signal Atlas: Master End-to-End Course Curriculum",
+        "# Master Course Curriculum: From First Principles to Production AI",
         "",
         "> **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`",
         f"> **Atlas Scale:** {cc_summary['total_repos']} repositories ({cc_summary['repos_with_packets']} with Why-Ladder packets) | "
@@ -392,7 +392,7 @@ def build_curriculum_markdown(
         f"> - `platform/frontend/src/data/course-constellation.json`: `{hashes['course-constellation.json']}`",
         f"> - `platform/frontend/src/data/frontier-landscape.json`: `{hashes['frontier-landscape.json']}`",
         "",
-        "## 1. Plain-Language Curriculum Overview",
+        "## 1. Why Every Modern AI Failure Maps Back to Six Core Course Foundations",
         "",
         "**Everyday Words Used Here:** `clue`, `wall`, `wait`, `drift`, `sample`, `check`.",
         "",
@@ -405,7 +405,7 @@ def build_curriculum_markdown(
         "",
         "**Answer-Changing Condition:** A module order or lab conclusion changes if a hardware shift removes a memory wall, or if a human Meaning Review rejects a draft brief.",
         "",
-        "## 2. Verified End-to-End Inventory (Pinned Counts)",
+        "## 2. How Courses, Research Briefs, and Verification Labs Connect",
         "",
         "| Curriculum Layer | Exact Pinned Count | Source Anchor |",
         "| --- | ---: | --- |",
@@ -419,7 +419,7 @@ def build_curriculum_markdown(
         f"| RooflineOS Hardware Families | {len(ROOFLINEOS_FAMILIES)} (`Serving`, `Quantization`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |",
         "| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts remain `claims_allowed: false` pending Meaning Review) | Both pinned datasets |",
         "",
-        "## 3. Five RooflineOS Hardware Families",
+        "## 3. Five Hardware Families and the Memory Limits They Hit",
         "",
         "Every curriculum module pairs first-principles theory with one or more of the 5 RooflineOS hardware families:",
         "",
@@ -435,7 +435,7 @@ def build_curriculum_markdown(
     lines.extend(
         [
             "",
-            "## 4. Six-Module Progressive Syllabus",
+            "## 4. Six-Module Course Sequence: From Information Theory to Live Systems",
             "",
             "| Module | Fundamental Limit | Course Repos (with Limit) | Course Packets | Frontier Topics | Frontier Subtopics | RooflineOS Hardware Target |",
             "| --- | --- | ---: | ---: | ---: | ---: | --- |",
@@ -480,7 +480,7 @@ def build_curriculum_markdown(
                 f"- **RooflineOS Hardware Family Target:** {', '.join(mod['roofline_targets'])}",
                 f"- **Capstone Disproof Check:** {mod['capstone_disproof']}",
                 "",
-                "#### Anchored Course Repositories",
+                "#### Core University Courses",
                 "",
                 "| Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |",
                 "| --- | --- | ---: | ---: | ---: |",
@@ -503,7 +503,7 @@ def build_curriculum_markdown(
         lines.extend(
             [
                 "",
-                "#### Linked Frontier Whitepapers & Slide Decks",
+                "#### Companion Whitepapers & Slide Decks",
                 "",
                 "| Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |",
                 "| --- | ---: | --- | --- |",
@@ -528,7 +528,7 @@ def build_curriculum_markdown(
     )
     lines.extend(
         [
-            "## 5. Complete 44-Repository Constellation Index",
+            "## 5. Complete Course Directory",
             "",
             "Every repository in `course-constellation.json` is listed below with its exact pinned packet and Zero-GPU lab counts:",
             "",
@@ -547,7 +547,7 @@ def build_curriculum_markdown(
     lines.extend(
         [
             "",
-            "## 6. Conference Whitepapers & Slide Decks Quick Links",
+            "## 6. Whitepapers & Slide Decks",
             "",
             "- Big-Picture Executive Whitepaper: [`docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md`](./whitepapers/00-big-picture-frontier-ai-whitepaper.md)",
             "- Complete Whitepapers Index (21 files): [`docs/whitepapers/INDEX.md`](./whitepapers/INDEX.md)",

@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Efficient AI Systems, Compression & Hardware Co-Design
-## A plain-words slide deck on one frontier topic (`efficient_ai_systems_and_hardware_codesign`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how engineers make AI programs run faster and cheaper on real chips. It is for anyone who pays for, plans or judges AI systems, with or without a technical background. Across 10 subtopics (Measured), you will learn what each method changes, which limit it meets, and which test would show that it fails.
 
@@ -29,9 +29,9 @@ This deck explains how engineers make AI programs run faster and cheaper on real
 
 ---
 
-# Plain-Language Big Picture: Efficient AI Systems, Compression & Hardware Co-Design
+# Efficient AI Systems, Compression & Hardware Co-Design: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Running modern AI programs costs a lot of time and electricity. Most of that cost comes from chips moving stored numbers out of memory, not from the multiplication itself. This topic studies four ways to cut that cost. Engineers store numbers in fewer bits. They reuse calculations that many requests share. They skip entries that are zero. They also shape software loops to fit the exact layout of the chip. Every speed trick gives up something: precision, memory space or extra routing work. A speedup helps in real use only when it removes the exact wire or memory wait that slows the chip now.
 
@@ -50,7 +50,7 @@ Running modern AI programs costs a lot of time and electricity. Most of that cos
 | 9 | Efficient Multimodal, Video & Diffusion Generation (DC-AE, SANA & Radial Attention) | `inflecting` | Information Limit (`information`) |
 | 10 | Matrix-Orthogonalized Optimization (Muon & Spectral Steepest Descent) | `inflecting` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -63,7 +63,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (13 terms)
 
 | Word or term | What it means |
@@ -86,7 +86,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 10: Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant)
+# Outlier-Aware Low-Bit Quantization (AWQ, SmoothQuant & SVDQuant)
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Quantization means storing a model's numbers with fewer bits, so each number takes less memory. A bit is one on-off digit. This subtopic covers three methods that keep answers intact at 4 or 8 bits: SmoothQuant, AWQ and SVDQuant.
@@ -107,7 +107,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 10: Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving
+# Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A serving system is the software that runs a trained model and answers many users at once. While it writes, the model keeps saved notes on every earlier word, called the KV cache. This subtopic is about storing those notes in small blocks, and skipping notes that most parts of the model never read.
@@ -128,7 +128,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 10: Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen
+# Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A microcontroller is a tiny cheap chip found in watches, sensors and appliances. This subtopic is about running image models on such chips. It combines three parts. One is a search for a model shape that fits the chip. The others are running images in small patches, and code compiled for one model ahead of time.
@@ -149,7 +149,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 10: Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution
+# Kernel Compilers, CUDA Graphs & IO-Aware Hardware Execution
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A GPU is a chip built to do many multiplications at once. A kernel is one small program that the GPU runs for one math step. This subtopic is about tools that merge kernels, keep data in fast on-chip memory, and cut waiting between kernel launches.
@@ -170,7 +170,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 10: Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning
+# Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Weights are the fixed numbers a model learned. Pruning means deleting some weights by setting them to zero. This subtopic is about deleting them in a fixed pattern that chips can skip fast. The main pattern is called 2:4: in every group of four numbers, two are kept and two are zero.
@@ -191,7 +191,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 6 of 10: Sparse Mixture-of-Experts Routing & All-to-All Expert Parallelism
+# Sparse Mixture-of-Experts Routing & All-to-All Expert Parallelism
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A mixture-of-experts model splits part of its network into many small blocks called experts. A router sends each word-piece to only a few experts. Weights are the fixed numbers the model learned. So the model holds many weights but uses a small share for each word-piece.
@@ -212,7 +212,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 7 of 10: 3D/4D Distributed Parallelism & Native FP8/FP4 Pretraining
+# 3D/4D Distributed Parallelism & Native FP8/FP4 Pretraining
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Training a large model runs on thousands of GPUs at once. GPUs are chips built for many multiplications at once. This subtopic covers how the work is split across chips, along three or four directions. It also covers training with numbers stored in 8 or 4 bits (FP8 and FP4).
@@ -233,7 +233,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 8 of 10: Speculative Decoding, Prefill/Decode Disaggregation & Serving Goodput
+# Speculative Decoding, Prefill/Decode Disaggregation & Serving Goodput
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A serving system runs a trained model and answers many users. This subtopic covers two methods. One puts prompt reading and answer writing on separate groups of GPUs. The other lets a small helper guess several next words, which the main model checks in one pass.
@@ -254,7 +254,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 9 of 10: Efficient Multimodal, Video & Diffusion Generation (DC-AE, SANA & Radial Attention)
+# Efficient Multimodal, Video & Diffusion Generation (DC-AE, SANA & Radial Attention)
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `mit-65940-efficient-ai-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic covers making pictures and video with AI on ordinary hardware. A token is one small patch of an image that the model handles as a unit. DC-AE compresses each frame into far fewer tokens. SANA and Radial Attention look mainly at nearby positions. SVDQuant stores numbers in 4 bits with a small 16-bit side path.
@@ -275,7 +275,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 10 of 10: Matrix-Orthogonalized Optimization (Muon & Spectral Steepest Descent)
+# Matrix-Orthogonalized Optimization (Muon & Spectral Steepest Descent)
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `d2l-dive-into-deep-learning-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Weights are the numbers a model learns. An optimizer is the rule that updates the weights after each training step. Muon is an optimizer that updates each whole table of weights together. For those tables, it replaces AdamW, which scales each number on its own.

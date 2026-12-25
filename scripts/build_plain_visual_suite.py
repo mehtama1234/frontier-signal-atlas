@@ -14,16 +14,20 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 DIAG = SITE / "assets" / "diagrams"
 
-# Strict Coffee, Cream & Espresso palette (rust used sparingly <= 8% for single focal highlight)
-C_CREAM = "#f5efe6"
-C_SHEET = "#fbf7f0"
-C_SAND = "#ebe2d3"
-C_LATTE = "#cbbba6"
-C_TAUPE = "#8a7968"
-C_MOCHA = "#5a4d42"
-C_ESPRESSO = "#2e241f"
-C_DARK = "#1f1814"
-C_RUST = "#9a4a22"  # occasional focal accent only
+# Exact Sense-to-Silicon printed archival palette (rust used sparingly <= 8% for single focal highlight)
+C_CREAM = "#f4ede1"
+C_SHEET = "#fbf8f2"
+C_SAND = "#ece4d5"
+C_LATTE = "#dccfba"
+C_TAUPE = "#7d7166"
+C_MOCHA = "#54493f"
+C_ESPRESSO = "#3a2e26"
+C_DARK = "#211a16"
+C_RUST = "#9b4019"  # occasional focal accent only
+
+F_SERIF = "'Fraunces',Georgia,serif"
+F_SANS = "'Inter Tight',system-ui,sans-serif"
+F_MONO = "'JetBrains Mono',ui-monospace,monospace"
 
 
 def _write(path: Path, text: str) -> None:
@@ -40,72 +44,72 @@ def svg_plain_01_three_lab_bars(labs: list[dict]) -> str:
   <rect x="16" y="60" width="928" height="12" fill="{C_SAND}"/>
   <line x1="16" y1="72" x2="944" y2="72" stroke="{C_LATTE}" stroke-width="1"/>
   <rect x="34" y="26" width="132" height="22" rx="4" fill="{C_ESPRESSO}"/>
-  <text x="100" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="{C_CREAM}" letter-spacing="0.08em">MEASURED RESULTS</text>
-  <text x="180" y="41" font-family="Georgia,serif" font-size="19" font-weight="700" fill="{C_DARK}">Before vs. After: Three Local Experiments Anyone Can Re-Run</text>
-  <text x="180" y="58" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="{C_MOCHA}">Plain everyday comparison of ordinary setups (latte) against hard-checked designs (espresso / rust)</text>
+  <text x="100" y="41" text-anchor="middle" font-family="{F_MONO}" font-size="10" font-weight="700" fill="{C_CREAM}" letter-spacing="0.08em">MEASURED RESULTS</text>
+  <text x="180" y="41" font-family="{F_SERIF}" font-size="19" font-weight="700" fill="{C_DARK}">Before vs. After: Three Local Experiments Anyone Can Re-Run</text>
+  <text x="180" y="58" font-family="{F_SANS}" font-size="12" fill="{C_MOCHA}">Plain everyday comparison of ordinary setups (latte) against hard-checked designs (espresso / rust)</text>
 
   <!-- Panel 1: Power Grid -->
   <rect x="34" y="92" width="286" height="240" rx="8" fill="{C_CREAM}" stroke="{C_LATTE}" stroke-width="1.1"/>
   <circle cx="58" cy="116" r="14" fill="{C_ESPRESSO}"/>
   <polygon points="59,108 53,117 58,117 56,125 64,115 59,115" fill="{C_CREAM}"/>
-  <text x="80" y="114" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">Power Grid Storage</text>
-  <text x="80" y="129" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Times the power line overloaded</text>
+  <text x="80" y="114" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">Power Grid Storage</text>
+  <text x="80" y="129" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Times the power line overloaded</text>
   <!-- Bar 1a -->
-  <text x="50" y="164" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">Simple price rule</text>
+  <text x="50" y="164" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">Simple price rule</text>
   <rect x="50" y="172" width="220" height="24" rx="4" fill="{C_SAND}"/>
   <rect x="50" y="172" width="220" height="24" rx="4" fill="{C_TAUPE}"/>
-  <text x="278" y="188" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="{C_DARK}">4</text>
+  <text x="278" y="188" font-family="{F_MONO}" font-size="12" font-weight="700" fill="{C_DARK}">4</text>
   <!-- Bar 1b -->
-  <text x="50" y="222" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="{C_DARK}">Look-ahead hard cap</text>
+  <text x="50" y="222" font-family="{F_SANS}" font-size="11.5" font-weight="700" fill="{C_DARK}">Look-ahead hard cap</text>
   <rect x="50" y="230" width="220" height="24" rx="4" fill="{C_SAND}"/>
   <rect x="50" y="230" width="8" height="24" rx="4" fill="{C_RUST}"/>
-  <text x="278" y="246" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="{C_RUST}">0</text>
-  <text x="50" y="286" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Pre-charging before evening</text>
-  <text x="50" y="302" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">peak stopped every overload.</text>
+  <text x="278" y="246" font-family="{F_MONO}" font-size="12" font-weight="700" fill="{C_RUST}">0</text>
+  <text x="50" y="286" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Pre-charging before evening</text>
+  <text x="50" y="302" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">peak stopped every overload.</text>
 
   <!-- Panel 2: Smart Edge Sensors -->
   <rect x="337" y="92" width="286" height="240" rx="8" fill="{C_CREAM}" stroke="{C_LATTE}" stroke-width="1.1"/>
   <circle cx="361" cy="116" r="14" fill="{C_ESPRESSO}"/>
   <circle cx="361" cy="116" r="6" fill="none" stroke="{C_CREAM}" stroke-width="1.8"/>
   <circle cx="361" cy="116" r="2.2" fill="{C_CREAM}"/>
-  <text x="383" y="114" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">Smart Edge Sensors</text>
-  <text x="383" y="129" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Chip memory needed (256 limit)</text>
+  <text x="383" y="114" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">Smart Edge Sensors</text>
+  <text x="383" y="129" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Chip memory needed (256 limit)</text>
   <!-- Bar 2a -->
-  <text x="353" y="164" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">Full camera frame (overflows)</text>
+  <text x="353" y="164" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">Full camera frame (overflows)</text>
   <rect x="353" y="172" width="210" height="24" rx="4" fill="{C_SAND}"/>
   <rect x="353" y="172" width="210" height="24" rx="4" fill="{C_TAUPE}"/>
-  <text x="570" y="188" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="{C_DARK}">512</text>
+  <text x="570" y="188" font-family="{F_MONO}" font-size="11.5" font-weight="700" fill="{C_DARK}">512</text>
   <!-- Bar 2b -->
-  <text x="353" y="222" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="{C_DARK}">Sliced small tiles (fits easily)</text>
+  <text x="353" y="222" font-family="{F_SANS}" font-size="11.5" font-weight="700" fill="{C_DARK}">Sliced small tiles (fits easily)</text>
   <rect x="353" y="230" width="210" height="24" rx="4" fill="{C_SAND}"/>
   <rect x="353" y="230" width="28" height="24" rx="4" fill="{C_RUST}"/>
-  <text x="570" y="246" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700" fill="{C_RUST}">64</text>
-  <text x="353" y="286" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Also cut wasted pixel work 15x</text>
-  <text x="353" y="302" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">and cut heat drift error 20x.</text>
+  <text x="570" y="246" font-family="{F_MONO}" font-size="11.5" font-weight="700" fill="{C_RUST}">64</text>
+  <text x="353" y="286" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Also cut wasted pixel work 15x</text>
+  <text x="353" y="302" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">and cut heat drift error 20x.</text>
 
   <!-- Panel 3: Lab Discovery -->
   <rect x="640" y="92" width="286" height="240" rx="8" fill="{C_CREAM}" stroke="{C_LATTE}" stroke-width="1.1"/>
   <circle cx="664" cy="116" r="14" fill="{C_ESPRESSO}"/>
   <path d="M660,108 L668,108 M662,108 L662,114 L657,123 L671,123 L666,114 L666,108" fill="none" stroke="{C_CREAM}" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="686" y="114" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">Materials &amp; Lab Discovery</text>
-  <text x="686" y="129" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Real working recipes per 100 runs</text>
+  <text x="686" y="114" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">Materials &amp; Lab Discovery</text>
+  <text x="686" y="129" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Real working recipes per 100 runs</text>
   <!-- Bar 3a -->
-  <text x="656" y="164" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">Published papers only</text>
+  <text x="656" y="164" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">Published papers only</text>
   <rect x="656" y="172" width="206" height="24" rx="4" fill="{C_SAND}"/>
   <rect x="656" y="172" width="52" height="24" rx="4" fill="{C_TAUPE}"/>
-  <text x="870" y="188" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="{C_DARK}">25</text>
+  <text x="870" y="188" font-family="{F_MONO}" font-size="12" font-weight="700" fill="{C_DARK}">25</text>
   <!-- Bar 3b -->
-  <text x="656" y="222" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="700" fill="{C_DARK}">Physics check + failure log</text>
+  <text x="656" y="222" font-family="{F_SANS}" font-size="11.5" font-weight="700" fill="{C_DARK}">Physics check + failure log</text>
   <rect x="656" y="230" width="206" height="24" rx="4" fill="{C_SAND}"/>
   <rect x="656" y="230" width="206" height="24" rx="4" fill="{C_RUST}"/>
-  <text x="870" y="246" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="{C_RUST}">100</text>
-  <text x="656" y="286" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Recording failed lab runs lifted</text>
-  <text x="656" y="302" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">real lab success rate by 4.0x.</text>
+  <text x="870" y="246" font-family="{F_MONO}" font-size="12" font-weight="700" fill="{C_RUST}">100</text>
+  <text x="656" y="286" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Recording failed lab runs lifted</text>
+  <text x="656" y="302" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">real lab success rate by 4.0x.</text>
 
   <!-- Footer -->
   <rect x="34" y="348" width="892" height="24" rx="5" fill="{C_ESPRESSO}"/>
-  <text x="48" y="364" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="{C_LATTE}">VERIFIED</text>
-  <text x="118" y="364" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_CREAM}">All numbers come directly from local Python experiments stored in data/vertical-sota-labs.json.</text>
+  <text x="48" y="364" font-family="{F_MONO}" font-size="10" font-weight="700" fill="{C_LATTE}">VERIFIED</text>
+  <text x="118" y="364" font-family="{F_SANS}" font-size="11" fill="{C_CREAM}">All numbers come from reproducible local Python checks across energy, sensing, and materials.</text>
 </svg>"""
 
 
@@ -132,36 +136,36 @@ def svg_plain_02_startup_moat_map(docket: dict) -> str:
   <rect x="16" y="58" width="928" height="12" fill="{C_SAND}"/>
   <line x1="16" y1="70" x2="944" y2="70" stroke="{C_LATTE}" stroke-width="1"/>
   <rect x="34" y="26" width="126" height="22" rx="4" fill="{C_ESPRESSO}"/>
-  <text x="97" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="{C_CREAM}" letter-spacing="0.08em">30 COMPANIES</text>
-  <text x="174" y="41" font-family="Georgia,serif" font-size="19" font-weight="700" fill="{C_DARK}">How 30 Real Companies Protect Profit Across 6 Fields</text>
-  <text x="174" y="57" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="{C_MOCHA}">Counted directly from data/startup-patent-docket.json — zero companies rely on simple chat wrappers</text>
+  <text x="97" y="41" text-anchor="middle" font-family="{F_MONO}" font-size="10" font-weight="700" fill="{C_CREAM}" letter-spacing="0.08em">30 COMPANIES</text>
+  <text x="174" y="41" font-family="{F_SERIF}" font-size="19" font-weight="700" fill="{C_DARK}">How 30 Real Companies Protect Profit Across 6 Fields</text>
+  <text x="174" y="57" font-family="{F_SANS}" font-size="12" fill="{C_MOCHA}">Counted across six tracked industries — zero companies rely on simple chat wrappers</text>
 
   <!-- Stacked Proportion Bar -->
-  <text x="34" y="102" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="{C_MOCHA}">SHARE OF THE 30 TRACKED COMPANIES BY PRIMARY DEFENSE LAYER</text>
+  <text x="34" y="102" font-family="{F_MONO}" font-size="10.5" font-weight="700" fill="{C_MOCHA}">SHARE OF THE 30 TRACKED COMPANIES BY PRIMARY DEFENSE LAYER</text>
   <rect x="34" y="114" width="{w4}" height="40" rx="5" fill="{C_ESPRESSO}"/>
   <rect x="{34 + w4 + 4}" y="114" width="{max(40, w3 - 4)}" height="40" rx="5" fill="{C_MOCHA}"/>
   <rect x="{34 + w4 + w3 + 4}" y="114" width="{max(30, w2 - 4)}" height="40" rx="5" fill="{C_LATTE}"/>
   <rect x="568" y="114" width="358" height="40" rx="5" fill="{C_CREAM}" stroke="{C_LATTE}" stroke-dasharray="4 3"/>
-  <text x="747" y="138" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="{C_TAUPE}">0 OF 30 ARE SIMPLE CHAT WRAPPERS</text>
+  <text x="747" y="138" text-anchor="middle" font-family="{F_MONO}" font-size="11" font-weight="700" fill="{C_TAUPE}">0 OF 30 ARE SIMPLE CHAT WRAPPERS</text>
 
   <!-- Legend / Three Cards -->
   <rect x="34" y="172" width="286" height="90" rx="7" fill="{C_CREAM}" stroke="{C_ESPRESSO}" stroke-width="1.3"/>
-  <text x="48" y="194" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="{C_RUST}">{l4} COMPANIES · STRONGEST</text>
-  <text x="48" y="214" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">Closed-Loop Physical &amp; Lab Data</text>
-  <text x="48" y="233" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">Own real-world pass and fail test logs</text>
-  <text x="48" y="249" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">competitors cannot copy from the web.</text>
+  <text x="48" y="194" font-family="{F_MONO}" font-size="10.5" font-weight="700" fill="{C_RUST}">{l4} COMPANIES · STRONGEST</text>
+  <text x="48" y="214" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">Closed-Loop Physical &amp; Lab Data</text>
+  <text x="48" y="233" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">Own real-world pass and fail test logs</text>
+  <text x="48" y="249" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">competitors cannot copy from the web.</text>
 
   <rect x="337" y="172" width="286" height="90" rx="7" fill="{C_CREAM}" stroke="{C_LATTE}" stroke-width="1.2"/>
-  <text x="351" y="194" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="{C_ESPRESSO}">{l3} COMPANIES · HARD GATES</text>
-  <text x="351" y="214" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">Hardware Safety &amp; Proof Checks</text>
-  <text x="351" y="233" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">Enforce hard electrical, force, or</text>
-  <text x="351" y="249" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">locked software test limits directly.</text>
+  <text x="351" y="194" font-family="{F_MONO}" font-size="10.5" font-weight="700" fill="{C_ESPRESSO}">{l3} COMPANIES · HARD GATES</text>
+  <text x="351" y="214" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">Hardware Safety &amp; Proof Checks</text>
+  <text x="351" y="233" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">Enforce hard electrical, force, or</text>
+  <text x="351" y="249" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">locked software test limits directly.</text>
 
   <rect x="640" y="172" width="286" height="90" rx="7" fill="{C_CREAM}" stroke="{C_LATTE}" stroke-width="1.2"/>
-  <text x="654" y="194" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="{C_MOCHA}">{l2} COMPANIES · CHIP &amp; MEMORY</text>
-  <text x="654" y="214" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">Custom Memory &amp; Chip Tools</text>
-  <text x="654" y="233" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">Cut energy and waiting time by matching</text>
-  <text x="654" y="249" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{C_MOCHA}">software layout to physical chip wires.</text>
+  <text x="654" y="194" font-family="{F_MONO}" font-size="10.5" font-weight="700" fill="{C_MOCHA}">{l2} COMPANIES · CHIP &amp; MEMORY</text>
+  <text x="654" y="214" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">Custom Memory &amp; Chip Tools</text>
+  <text x="654" y="233" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">Cut energy and waiting time by matching</text>
+  <text x="654" y="249" font-family="{F_SANS}" font-size="11.5" fill="{C_MOCHA}">software layout to physical chip wires.</text>
 </svg>"""
 
 
@@ -187,11 +191,11 @@ def svg_plain_03_patent_landscape_grid() -> str:
   <g transform="translate({x + 19},{y + 19}) scale(1.0)">
     <path d="{path_d}" fill="none" stroke="{C_CREAM}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="{x + 58}" y="{y + 28}" font-family="Georgia,serif" font-size="14" font-weight="700" fill="{C_DARK}">{html.escape(title)}</text>
-  <text x="{x + 58}" y="{y + 44}" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="{C_RUST}">{html.escape(pat)}</text>
+  <text x="{x + 58}" y="{y + 28}" font-family="{F_SERIF}" font-size="14" font-weight="700" fill="{C_DARK}">{html.escape(title)}</text>
+  <text x="{x + 58}" y="{y + 44}" font-family="{F_MONO}" font-size="9.5" font-weight="700" fill="{C_RUST}">{html.escape(pat)}</text>
   <line x1="{x + 14}" y1="{y + 60}" x2="{x + 272}" y2="{y + 60}" stroke="{C_LATTE}" stroke-width="0.9"/>
-  <text x="{x + 14}" y="{y + 80}" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="600" fill="{C_DARK}">What the patent protects:</text>
-  <text x="{x + 14}" y="{y + 98}" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">{html.escape(desc)}</text>""")
+  <text x="{x + 14}" y="{y + 80}" font-family="{F_SANS}" font-size="11.5" font-weight="600" fill="{C_DARK}">What the patent protects:</text>
+  <text x="{x + 14}" y="{y + 98}" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">{html.escape(desc)}</text>""")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="100%" height="auto" role="img" aria-label="Patent map across six real-world industries">
   <rect x="0" y="0" width="960" height="390" fill="{C_CREAM}"/>
@@ -200,9 +204,9 @@ def svg_plain_03_patent_landscape_grid() -> str:
   <rect x="16" y="58" width="928" height="12" fill="{C_SAND}"/>
   <line x1="16" y1="70" x2="944" y2="70" stroke="{C_LATTE}" stroke-width="1"/>
   <rect x="34" y="26" width="126" height="22" rx="4" fill="{C_ESPRESSO}"/>
-  <text x="97" y="41" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="{C_CREAM}" letter-spacing="0.08em">PATENT MAP</text>
-  <text x="174" y="41" font-family="Georgia,serif" font-size="19" font-weight="700" fill="{C_DARK}">Real Patents Across Six Fields: What Actually Protects a Business</text>
-  <text x="174" y="57" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" fill="{C_MOCHA}">Every patent family below is verified in USPTO / Google Patents records — zero abstract chat-prompt claims</text>
+  <text x="97" y="41" text-anchor="middle" font-family="{F_MONO}" font-size="10" font-weight="700" fill="{C_CREAM}" letter-spacing="0.08em">PATENT MAP</text>
+  <text x="174" y="41" font-family="{F_SERIF}" font-size="19" font-weight="700" fill="{C_DARK}">Real Patents Across Six Fields: What Actually Protects a Business</text>
+  <text x="174" y="57" font-family="{F_SANS}" font-size="12" fill="{C_MOCHA}">Every patent family below is verified in USPTO / Google Patents records — zero abstract chat-prompt claims</text>
   {"".join(blocks)}
 </svg>"""
 
@@ -220,54 +224,54 @@ def svg_plain_04_wrapper_vs_real_loop() -> str:
 
   <!-- Top Row: Fragile Thin Wrapper -->
   <rect x="34" y="30" width="892" height="114" rx="8" fill="{C_SAND}" stroke="{C_LATTE}" stroke-dasharray="5 3"/>
-  <text x="50" y="52" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="{C_MOCHA}">FRAGILE · SIMPLE CHAT WRAPPER (EASY TO COPY)</text>
+  <text x="50" y="52" font-family="{F_MONO}" font-size="10.5" font-weight="700" fill="{C_MOCHA}">FRAGILE · SIMPLE CHAT WRAPPER (EASY TO COPY)</text>
 
   <rect x="50" y="64" width="175" height="62" rx="6" fill="{C_SHEET}" stroke="{C_LATTE}"/>
-  <text x="137" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_DARK}">1. User Types Request</text>
-  <text x="137" y="108" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Plain text question</text>
+  <text x="137" y="90" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_DARK}">1. User Types Request</text>
+  <text x="137" y="108" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Plain text question</text>
   <line x1="225" y1="95" x2="262" y2="95" stroke="{C_TAUPE}" stroke-width="1.8" marker-end="url(#arT)"/>
 
   <rect x="266" y="64" width="190" height="62" rx="6" fill="{C_SHEET}" stroke="{C_LATTE}"/>
-  <text x="361" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_DARK}">2. Rented Public AI</text>
-  <text x="361" y="108" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Same model rivals rent</text>
+  <text x="361" y="90" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_DARK}">2. Rented Public AI</text>
+  <text x="361" y="108" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Same model rivals rent</text>
   <line x1="456" y1="95" x2="493" y2="95" stroke="{C_TAUPE}" stroke-width="1.8" marker-end="url(#arT)"/>
 
   <rect x="497" y="64" width="190" height="62" rx="6" fill="{C_SHEET}" stroke="{C_LATTE}"/>
-  <text x="592" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_DARK}">3. Unchecked Reply</text>
-  <text x="592" y="108" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">No test or safety wall</text>
+  <text x="592" y="90" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_DARK}">3. Unchecked Reply</text>
+  <text x="592" y="108" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">No test or safety wall</text>
   <line x1="687" y1="95" x2="724" y2="95" stroke="{C_TAUPE}" stroke-width="1.8" marker-end="url(#arT)"/>
 
   <rect x="728" y="64" width="182" height="62" rx="6" fill="{C_CREAM}" stroke="{C_TAUPE}" stroke-dasharray="4 3"/>
-  <text x="819" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_MOCHA}">Result: Price War</text>
-  <text x="819" y="108" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_TAUPE}">Profit falls toward zero</text>
+  <text x="819" y="90" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_MOCHA}">Result: Price War</text>
+  <text x="819" y="108" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_TAUPE}">Profit falls toward zero</text>
 
   <!-- Bottom Row: Durable Real-World System -->
   <rect x="34" y="160" width="892" height="138" rx="8" fill="{C_CREAM}" stroke="{C_ESPRESSO}" stroke-width="1.5"/>
-  <text x="50" y="182" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="{C_RUST}">DURABLE · CHECKED REAL-WORLD SYSTEM (HARD TO COPY)</text>
+  <text x="50" y="182" font-family="{F_MONO}" font-size="10.5" font-weight="700" fill="{C_RUST}">DURABLE · CHECKED REAL-WORLD SYSTEM (HARD TO COPY)</text>
 
   <rect x="50" y="194" width="175" height="64" rx="6" fill="{C_SHEET}" stroke="{C_ESPRESSO}"/>
-  <text x="137" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_DARK}">1. Real Task &amp; Sensor</text>
-  <text x="137" y="238" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Grid, lab, robot, or code</text>
+  <text x="137" y="220" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_DARK}">1. Real Task &amp; Sensor</text>
+  <text x="137" y="238" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Grid, lab, robot, or code</text>
   <line x1="225" y1="226" x2="262" y2="226" stroke="{C_ESPRESSO}" stroke-width="1.8" marker-end="url(#arE)"/>
 
   <rect x="266" y="194" width="190" height="64" rx="6" fill="{C_SHEET}" stroke="{C_ESPRESSO}"/>
-  <text x="361" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_DARK}">2. AI Drafts Action</text>
-  <text x="361" y="238" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_MOCHA}">Fast proposed step</text>
+  <text x="361" y="220" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_DARK}">2. AI Drafts Action</text>
+  <text x="361" y="238" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_MOCHA}">Fast proposed step</text>
   <line x1="456" y1="226" x2="493" y2="226" stroke="{C_ESPRESSO}" stroke-width="1.8" marker-end="url(#arE)"/>
 
   <rect x="497" y="194" width="190" height="64" rx="6" fill="{C_ESPRESSO}" stroke="{C_ESPRESSO}"/>
-  <text x="592" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_CREAM}">3. Hard Check &amp; Limit</text>
-  <text x="592" y="238" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_LATTE}">Locked test or safety cap</text>
+  <text x="592" y="220" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_CREAM}">3. Hard Check &amp; Limit</text>
+  <text x="592" y="238" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_LATTE}">Locked test or safety cap</text>
   <line x1="687" y1="226" x2="724" y2="226" stroke="{C_RUST}" stroke-width="2" marker-end="url(#arR)"/>
 
   <rect x="728" y="194" width="182" height="64" rx="6" fill="{C_SHEET}" stroke="{C_RUST}" stroke-width="1.8"/>
-  <text x="819" y="220" text-anchor="middle" font-family="Georgia,serif" font-size="13.5" font-weight="700" fill="{C_RUST}">Result: Private Proof</text>
-  <text x="819" y="238" text-anchor="middle" font-family="-apple-system,Segoe UI,sans-serif" font-size="11" fill="{C_DARK}">Pass + fail data compounds</text>
+  <text x="819" y="220" text-anchor="middle" font-family="{F_SERIF}" font-size="13.5" font-weight="700" fill="{C_RUST}">Result: Private Proof</text>
+  <text x="819" y="238" text-anchor="middle" font-family="{F_SANS}" font-size="11" fill="{C_DARK}">Pass + fail data compounds</text>
 
   <!-- Feedback Arrow -->
   <path d="M 819,258 L 819,282 L 137,282 L 137,260" fill="none" stroke="{C_ESPRESSO}" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arE)"/>
   <rect x="350" y="272" width="260" height="18" rx="4" fill="{C_SHEET}" stroke="{C_LATTE}"/>
-  <text x="480" y="284" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="{C_ESPRESSO}">EVERY REAL RUN IMPROVES NEXT STEP</text>
+  <text x="480" y="284" text-anchor="middle" font-family="{F_MONO}" font-size="9.5" font-weight="700" fill="{C_ESPRESSO}">EVERY REAL RUN IMPROVES NEXT STEP</text>
 </svg>"""
 
 
@@ -290,10 +294,10 @@ def svg_plain_06_investor_checklist() -> str:
         s1, s2 = sub.split("\n")
         nodes.append(f"""
   <rect x="{x}" y="30" width="204" height="128" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="{2.0 if is_rust else 1.3}"/>
-  <text x="{x + 16}" y="54" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="{tag_c}">{tag}</text>
-  <text x="{x + 16}" y="78" font-family="Georgia,serif" font-size="15" font-weight="700" fill="{fg_t}">{title}</text>
-  <text x="{x + 16}" y="106" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{fg_s}">{s1}</text>
-  <text x="{x + 16}" y="123" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5" fill="{fg_s}">{s2}</text>""")
+  <text x="{x + 16}" y="54" font-family="{F_MONO}" font-size="10" font-weight="700" fill="{tag_c}">{tag}</text>
+  <text x="{x + 16}" y="78" font-family="{F_SERIF}" font-size="15" font-weight="700" fill="{fg_t}">{title}</text>
+  <text x="{x + 16}" y="106" font-family="{F_SANS}" font-size="11.5" fill="{fg_s}">{s1}</text>
+  <text x="{x + 16}" y="123" font-family="{F_SANS}" font-size="11.5" fill="{fg_s}">{s2}</text>""")
         if i < 3:
             ax = x + 204
             nodes.append(f'<line x1="{ax}" y1="94" x2="{ax + 18}" y2="94" stroke="{C_ESPRESSO}" stroke-width="1.8"/><polygon points="{ax + 16},89 {ax + 23},94 {ax + 16},99" fill="{C_ESPRESSO}"/>')
@@ -425,11 +429,12 @@ def rebuild_plain_explorer(docket: dict, labs_data: dict) -> str:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Plain-Language Startup &amp; Patent Guide · Frontier Signal Atlas</title>
+  <title>Startup &amp; Patent Guide · Frontier Signal Atlas</title>
+  <link rel="stylesheet" href="assets/s2s-editorial.css" />
   <style>
     :root {{
-      --cream:#f5efe6; --sheet:#fbf7f0; --sand:#ebe2d3; --latte:#cbbba6;
-      --ink:#1f1814; --espresso:#2e241f; --mocha:#5a4d42; --rust:#9a4a22;
+      --cream:#f4ede1; --sheet:#fbf8f2; --sand:#ece4d5; --latte:#dccfba;
+      --ink:#211a16; --espresso:#3a2e26; --mocha:#54493f; --rust:#9b4019;
     }}
     * {{ box-sizing:border-box; }}
     body {{ margin:0; background:var(--cream); color:var(--ink); font:15.5px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }}

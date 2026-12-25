@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Data Flywheels, Synthetic Data, Continual Learning & Memory
-## A plain-words slide deck on one frontier topic (`data_flywheels_continual_learning_and_memory`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how AI systems keep learning after training, keep long-term memory, and make their own practice data. It is for anyone who decides how a learning AI system is fed and checked, with or without a technical background. You will learn why unchecked self-training harms a model, what checks keep it healthy, and which test would show the checks are not needed.
 
@@ -27,9 +27,9 @@ This deck explains how AI systems keep learning after training, keep long-term m
 
 ---
 
-# Plain-Language Big Picture: Data Flywheels, Synthetic Data, Continual Learning & Memory
+# Data Flywheels, Synthetic Data, Continual Learning & Memory: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Real-world conditions change over time. Yet most AI programs freeze their stored numbers once training ends. This topic asks how systems can learn from new experience and keep useful long-term memory. It also asks how they can make their own practice data without losing quality. If a program trains again and again on its own unfiltered outputs, rare facts vanish and errors pile up. A healthy learning loop needs strict outside checks and fresh real-world data. It also needs a clear record of where every training example came from.
 
@@ -41,7 +41,7 @@ Real-world conditions change over time. Yet most AI programs freeze their stored
 | 2 | Continual Learning, Test-Time Training & Episodic Agent Memory | `emerging` | Feedback or Delay Limit (`feedback_or_delay`) |
 | 3 | Preference-Data Drift, Sycophancy & Enterprise Data Provenance | `bottlenecked` | Incentive or Proxy Gap (`incentive_or_proxy_gap`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (1 terms)
 
 | Word or term | What it means |
@@ -65,7 +65,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 3: Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse
+# Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Synthetic data is practice material that an AI model writes for itself or for another model. A verifier is an outside check, such as a test that runs code or a checker for math answers. This subtopic asks when training on synthetic data helps and when it harms.
@@ -86,7 +86,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 3: Continual Learning, Test-Time Training & Episodic Agent Memory
+# Continual Learning, Test-Time Training & Episodic Agent Memory
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Continual learning means a model keeps learning after its first training ends. One form, test-time training, changes the model's stored numbers while it works. Another form gives an AI agent a long-term store of notes. An AI agent is a program that takes actions to finish a task.
@@ -107,7 +107,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 3: Preference-Data Drift, Sycophancy & Enterprise Data Provenance
+# Preference-Data Drift, Sycophancy & Enterprise Data Provenance
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** Preference data is a record of which answers people liked, such as thumbs-up clicks. Data provenance is a record of where each training example came from and who holds rights to it. This subtopic covers both.

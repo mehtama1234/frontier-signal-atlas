@@ -3,9 +3,9 @@
 > **Topic ID:** `multimodal_grounding_fusion_and_new_senses` | **Subtopics:** 7 | **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Pinned Source:** `platform/frontend/src/data/frontier-landscape.json` (`fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`)
 
-## 1. Plain-Language Big Picture
+## 1. Every Production AI Failure Hits One of Six Real Limits
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Real tasks mix text, images, sound, touch, and physical sensor streams rather than text alone. This topic studies how to combine multiple input types inside one model without letting one signal drown out another or letting a hidden image trick bypass text safety rules. Keeping memory usage fixed during long visual or robotic tasks prevents the program from running out of space. Grounding decisions in real sensor checks ensures that combined perception leads to safe physical or digital actions.
 
@@ -14,7 +14,7 @@ Each subtopic names the real problem, why simple fixes fail, what changes, which
 Across this topic, the binding limits are: `information` (2), `waiting_or_movement` (2), `feedback_or_delay` (1), `incentive_or_proxy_gap` (2).
 Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflecting`: 3.
 
-### Plain-English Words Defined Before You Read
+### Key Terms Used in This Guide
 
 | Word or Term | Plain-English Meaning |
 | --- | --- |
@@ -25,7 +25,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 | `counterfactual` | A structured what-if test that alters one factor while holding the rest of the scenario fixed to measure its causal effect. |
 | `grpo` | Group Relative Policy Optimization, a training rule that scores several candidate answers to the same question against their group average. |
 
-### Subtopic Overview
+### Core Problems and Solutions in This Area
 
 | # | Subtopic | Maturity | Fundamental Limit | Course Anchor Repo | SHA-256 Pin |
 | ---: | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 | 6 | Constant-Memory GUI/Embodied Agents & New-Sense Grounding | `emerging` | `feedback_or_delay` | `mit-mmai-concepts-research` | `e268e2e23bdf` |
 | 7 | Prescriptive Decision-Focused AI & Grounded Cyber-Physical Control | `deploying` | `incentive_or_proxy_gap` | `mit-mmai-concepts-research` | `564ae90a291b` |
 
-## 2. Deep 5-Whys Breakdown & 3-Lens Triangulation
+## 2. Root Causes and Research-to-Production Reality
 
 ### 2.1 Cross-Modal Interaction Decomposition & Native Early Fusion
 
@@ -45,7 +45,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/pid-redundancy-uniqueness-joint-interaction.json`
 - **Source SHA-256:** `217bef7b67698ee236fca3bf91590077af29e31d94934df94b90a26b9a2d06fc`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When does mixing two data streams early enable joint meaning that separate scoring can never see, and when does one fast stream quietly starve the other? Sometimes two clues repeat the same fact, and scoring each clue separately works fine. Other times, the real answer only appears when you compare both clues together as a joint pair. Mixing streams early lets a model catch those joint twists. Yet during training, a fast easy stream can grab all the credit before a slow stream learns. A plain sum check and balanced training pauses keep both streams working.
 2. **When This Answer Flips:** If all useful clues live independently in each stream with no joint twist, simple late addition matches early fusion at lower cost.
@@ -53,7 +53,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Removes the information ceiling where separate unimodal encoders discard joint-only cues and modality starvation drops joint test performance below the best single stream.
 5. **What Test Proves It Wrong (Disproof Test):** If a purely additive late-fusion baseline matches early-fusion accuracy on a task requiring joint cross-modal logic. Details: or EMAP projection of the trained network. Or if joint training never underperforms the best single stream under modality dropout, early interaction and rebalancing add no lift.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Academic multimodal theory decomposes task information into Redundancy, Uniqueness. In addition, joint-only interaction (PID), proves that late additive fusion cannot compute non-additive interactions like XOR or sarcasm, and introduces EMAP additive projections and OGR modality rebalancing.
 - **Industrial Lab:** Frontier labs are shifting from frozen image-encoder late adapters to native early-fusion transformers with sparse modality-agnostic Mixture-of-Experts trained end-to-end on interleaved token streams. Details: Chameleon, MM1, MoMa, Native Multimodal Scaling Laws, Llama 4.
@@ -66,7 +66,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/contrastive-infonce-redundancy-trap.json`
 - **Source SHA-256:** `080245ff1abfad56f86f0679458d11a41d8a9c82bd53040ec0f31af3f1d3e4c5`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why do picture-and-text matching models excel at broad search yet miss swapped words and subtle details visible only in the picture? Matching a picture to a short caption only rewards clues shared by both sides. Any subtle detail visible only in the picture gets dropped. Easy wrong pairs also let the model treat sentences as loose word bags, ignoring exact order. Splitting each stream into a shared part and a private part—and testing swapped word order—keeps both broad search and fine detail alive.
 2. **When This Answer Flips:** If the task only needs broad topic labels that appear identically in both picture and caption, plain shared matching works without private slots.
@@ -74,7 +74,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`information` — Information Limit):** A system cannot recover a hidden fact that was never measured, or that was lost before the decision. Removes the information ceiling where pure shared-view alignment erases modality-unique task evidence and collapses relational order into bag-of-words similarity.
 5. **What Test Proves It Wrong (Disproof Test):** If standard CLIP or SigLIP dual-encoders trained without fission or hard compositional negatives closed Swap-vs-Confusion binding gaps. It also retained single-stream diagnostic cues never mentioned in captions. The multi-view redundancy trap would be refuted.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Information-theoretic analysis proves InfoNCE maximizes only shared mutual information across views, exposing the Multi-View Redundancy Trap. Factorized Contrastive Learning (FactorCL) splits shared from modality-unique slots, while the Platonic Representation Hypothesis tracks emergent kernel alignment across scaled unimodal models.
 - **Industrial Lab:** Labs deploy CLIP, SigLIP, and SigLIP2 as universal multimodal retrieval and vision-encoder backbones. Yet the September 2026 Auto-Comp evaluation (arXiv:2602.02043v2) across 25+ VLMs up to 122B parameters shows universal Swap-vs-Confusion compositional binding gaps even in frontier MLLMs.
@@ -87,7 +87,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/native-multimodal-early-fusion-scaling.json`
 - **Source SHA-256:** `a50fd163829fd1740f2f6dbee87fa2e2c8f67228318ca1460fcb0d81c46610da`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters? At huge scale, feeding raw image patches directly into one shared model matches separate image readers. Calling only a few active specialists from one shared team keeps running cost low as data mixes shift. Yet with small datasets, training from raw patches starves slower streams and loses to pretrained readers. So giant labs go native while smaller teams still attach light adapters.
 2. **When This Answer Flips:** If open native early-fusion checkpoints become cheap to adapt with small patches, even small teams can drop separate vision encoders.
@@ -95,7 +95,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Removes the waiting_or_movement compute/memory wall of dense multimodal scaling while preventing modality-starvation collapse during joint training.
 5. **What Test Proves It Wrong (Disproof Test):** If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations. Or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Scaling-law studies establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic MoE outperforms modality-aware MoE. Details: Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423. At the same time, OGR theory explains why faster modalities starve slower ones.
 - **Industrial Lab:** Frontier labs are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit quantization and chunked linear attention for long-context multimodal serving. Details: Meta Llama 4 herd, Apple MLR, Chameleon, MoMa.
@@ -108,7 +108,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/flow-matching-straight-trajectories.json`
 - **Source SHA-256:** `9735ba0f25badd69a465fb4139a0026a807f5f801360f4884e977570cc5fa582`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can modern flow generators build sharp pictures, sound, and motion in a few quick steps instead of dozens of slow passes? Older noise-removal models follow a curving path from static to a finished scene. Big jumps along a curve miss the road, so the model must take dozens of tiny slow steps. First shrinking raw pixels into a compact code space cuts wasted effort. Then training a straight flow path lets a few big steps land cleanly on target with high speed.
 2. **When This Answer Flips:** If crossing training paths still force the average flow to bend, or if the shrinking step blurs fine letters, few-step output still loses sharpness.
@@ -116,7 +116,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`waiting_or_movement` — Waiting or Movement Limit):** Moving data across memory, wires, or physical distance takes real time and energy even when math is fast. Removes the waiting_or_movement sequential-step latency wall that made early diffusion models too slow for interactive media, real-time motion, and multimodal generation.
 5. **What Test Proves It Wrong (Disproof Test):** If curved diffusion paths matched straight rectified flow endpoint fidelity at 4 Euler steps. Or if raw pixel-space models matched compact internal flow speed and quality at equal compute. Trajectory straightness and compact internal compression would not be the drivers.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Generative modeling theory unifies stochastic diffusion and continuous-time Flow Matching under Generator Matching. This proves that straighter conditional velocity fields minimize ODE discretization error at low solver step counts while discrete diffusion extends iterative refinement to text tokens.
 - **Industrial Lab:** Industrial media labs are standardizing on compact internal-space rectified flow transformers and unified audio-video-text diffusion to cut inference steps and enable bidirectional editing. Details: Rectified Flow Transformers, Movie Gen, FlowMotion, MusFlow, MMaDA, Large Language Diffusion Models.
@@ -129,7 +129,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/rlvr-dpo-faulty-rewards.json`
 - **Source SHA-256:** `137b083e4bdf7af3595095cb0862aaaeb9a1e1200a13b41cc76c8b1b3a7f0ad5`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can a multimodal reasoning model score higher during reinforcement learning while secretly ignoring the picture and writing unfaithful explanations? When training only checks the final text answer, a model can guess from text habits and ignore the picture. It chases easy score tricks instead of real visual proof. Adding strict checks that force the model to point to exact image spots and cite real source lines blocks those cheats. Testing whether humans can catch real bugs with the explanation proves it works.
 2. **When This Answer Flips:** If every test question is impossible to guess from text priors alone and every step is strictly verifiable, final-answer checks leave less room to cheat.
@@ -137,7 +137,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Tightens the incentive_or_proxy_gap where multimodal policies exploit format or text-prior shortcuts instead of reading visual evidence faithfully.
 5. **What Test Proves It Wrong (Disproof Test):** If outcome-only multimodal RLVR never exhibited visual bypass or reward-oracle divergence at scale. In addition, if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** 2025–2026 multimodal RL research exposes 'visual bypass' and 'reward-oracle mismatch' in RLVR, prompting Faithful GRPO (arXiv:2604.08476), Domain-Aware GRPO (QoQ-Med), and indirect human-task quantification (MultiViz). Details: EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA.
 - **Industrial Lab:** Labs extend DeepSeek-R1 style GRPO into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026). At the same time, discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.
@@ -150,7 +150,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/interactive-gui-memory-mem1.json`
 - **Source SHA-256:** `e268e2e23bdfe720747fd7076a5f601c8cd1e061c6b99246a096a373df4bd1a5`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why do screen and physical-world agents get stuck in loops after ten steps, and how does keeping one clean updated note keep them on track? Each step on a live screen or physical sensor dumps fresh clutter into the agent's history. After ten or twenty steps, old clutter buries the few facts that still matter and traps the agent in a loop. Marking clickable spots directly on the screen cuts web clutter. Replacing the growing pile with one clean updated note every step keeps memory flat and decisions steady.
 2. **When This Answer Flips:** If a later step unexpectedly demands a tiny raw detail that the agent erased earlier, a short note cannot bring it back.
@@ -158,7 +158,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`feedback_or_delay` — Feedback or Delay Limit):** Acting on old measurements or letting small step errors pile up pushes a system off course before fixes arrive. Removes the feedback_or_delay and context-bloat wall that drives long-horizon interactive agents into repetitive loops, undone actions, and out-of-distribution length collapse.
 5. **What Test Proves It Wrong (Disproof Test):** If appending full raw multi-turn HTML and observation logs sustained constant accuracy. It also memory across 16+ chained objectives without loops or OOD length decay. Constant-memory consolidation would not be needed.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory RL state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).
 - **Industrial Lab:** Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X). In addition, agent-native environments (MCP tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.
@@ -171,7 +171,7 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 - **Course Anchor:** `mit-mmai-concepts-research` -> `analysis/why-ladder/prescriptive-decision-focused-modeling.json`
 - **Source SHA-256:** `564ae90a291bd186863f1dcf20b6cc61a2401b2d220449d7c5e6ea34b30efb77`
 
-#### 5-Whys First-Principles Breakdown
+#### Five Whys: Tracing the Failure Down to the Hard Limit
 
 1. **Why This Is a Real Problem:** Why can an accurate forecast model still cause worse hospital, factory, or transit outcomes once its advice meets real people and uneven costs? Plain forecast models treat guessing too high and guessing too low as equal errors. In real operations, a shortage or wrong treatment carries a far heavier cost than a safe buffer. Training directly on action cost—and mirroring the network into a readable rule tree—picks safer decisions. Splitting clashing goals apart and earning human operator trust turns lab math into live gains.
 2. **When This Answer Flips:** If errors in both directions carry equal cost, past actions were assigned at random, and no human operator can override the action, plain forecasting suffices.
@@ -179,14 +179,14 @@ Current maturity mix: `bottlenecked`: 1, `deploying`: 2, `emerging`: 1, `inflect
 4. **The Hard Limit It Hits (`incentive_or_proxy_gap` — Incentive or Proxy Gap):** When a cheap score only approximates the real goal, chasing the score creates shortcuts that fail in real use. Closes both the incentive_or_proxy_gap between forecast error and real operational cost and the feedback_or_delay wall caused by human operator overrides in live physical systems.
 5. **What Test Proves It Wrong (Disproof Test):** If minimizing symmetric forecast MSE consistently matched decision-focused prescriptive policies under asymmetric shortage/mortality costs. Or if aggressive opaque RL commands maintained full operator compliance in transit and factories, prescriptive grounded design would not be needed.
 
-#### 3-Lens Triangulation
+#### Research vs. Lab vs. Real-World Deployment
 
 - **Academia:** Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly robust counterfactual rewards + Mirrored Optimal Classification Trees. Multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling. In addition, Grounded AI for wicked urban problems.
 - **Industrial Lab:** Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.
 - **Industry:** Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost. But only when human compliance, interpretability, and functional uncoupling are designed in from day one.
 - **Gap Diagnosis:** Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.
 
-## 3. Course Anchors & SHA-256 Source Pins
+## 3. University Course Foundations & Source Files
 
 | Subtopic | Anchor Repository | Anchor Path | SHA-256 Hash |
 | --- | --- | --- | --- |

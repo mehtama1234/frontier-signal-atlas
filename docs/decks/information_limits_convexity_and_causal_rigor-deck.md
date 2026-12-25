@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # Information Theory, Convex Duality & Causal-Bayesian Rigor
-## A plain-words slide deck on one frontier topic (`information_limits_convexity_and_causal_rigor`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains the math and statistics limits that hold for every AI system, however much computing power it has. It is for anyone who sets targets for a data or AI project, with or without a technical background. You will learn how to check these limits first, so a team does not chase a target that cannot be reached.
 
@@ -26,9 +26,9 @@ This deck explains the math and statistics limits that hold for every AI system,
 
 ---
 
-# Plain-Language Big Picture: Information Theory, Convex Duality & Causal-Bayesian Rigor
+# Information Theory, Convex Duality & Causal-Bayesian Rigor: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Before anyone builds a complex AI system, math and statistics set hard lower limits on what a program can learn from a dataset. This topic covers the fewest bits needed to compress data. It covers exact proofs that an optimization reached the best possible answer. It also covers how hidden causes and noisy sensors bend raw averages. Extra computing power cannot recover information that was never measured. It cannot fix a wrong cause-and-effect assumption either. Checking these limits first saves teams from chasing impossible targets.
 
@@ -41,7 +41,7 @@ Before anyone builds a complex AI system, math and statistics set hard lower lim
 | 3 | Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling | `deploying` | Sample Support Limit (`sample_support`) |
 | 4 | Marginal-Evidence Occam's Razor & Sensor Attenuation Correction | `emerging` | Sample Support Limit (`sample_support`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -54,7 +54,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (5 terms)
 
 | Word or term | What it means |
@@ -69,7 +69,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 4: Shannon Coding Floors, KL Mismatch & Subword Token Compression
+# Shannon Coding Floors, KL Mismatch & Subword Token Compression
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `david-mackay-information-theory-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Information theory measures how many bits a message needs. Entropy is the lowest average number of bits per symbol that any lossless code can reach for a data source. A tokenizer splits text into word-pieces, called tokens, before a language model reads it.
@@ -90,7 +90,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 4: Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
+# Convex Duality Certificates, KKT Slackness & Log-Barrier Paths
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `stanford-ee364a-convex-optimization-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A convex problem is an optimization problem where every local best answer is also the overall best answer. Convex duality pairs it with a second problem that gives a proven lower limit on the best cost. An interior-point solver walks inside the allowed region toward the best answer.
@@ -111,7 +111,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 4: Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling
+# Causal DAGs, Collider Bias Traps & Hierarchical Partial Pooling
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `statistical-rethinking-2026-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A causal DAG is a drawing of arrows that shows which factors cause which. A collider is a factor caused by two separate factors. Partial pooling pulls the estimates of small groups part of the way toward the overall average.
@@ -132,7 +132,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 4: Marginal-Evidence Occam's Razor & Sensor Attenuation Correction
+# Marginal-Evidence Occam's Razor & Sensor Attenuation Correction
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `david-mackay-information-theory-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Marginal evidence scores a model by averaging how well it fits over all its plausible settings. This favours simpler models that predict the data cleanly. Measurement error means a sensor's reading differs from the true value by random noise.

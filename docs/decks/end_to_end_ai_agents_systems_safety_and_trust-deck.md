@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
-## A plain-words slide deck on one frontier topic (`end_to_end_ai_agents_systems_safety_and_trust`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains how teams train, test and contain AI agents that act over many steps. It is for anyone who must decide whether to trust such an agent, with or without a technical background. You will learn what each method does, where it fails, and which test would show that it fails.
 
@@ -32,9 +32,9 @@ This deck explains how teams train, test and contain AI agents that act over man
 
 ---
 
-# Plain-Language Big Picture: End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
+# End-to-End AI Agents: RL Systems, Verticals, Safety & Trust: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 An AI agent does more than reply with text. It clicks buttons, runs commands, edits files and calls outside tools over many steps. This topic studies how to train, test and safely contain such agents. One mistake should not damage real accounts or leak private keys. Errors add up across steps. An agent that usually gets one step right can still often fail a ten-step job. Safe use needs isolated workspaces, strict permission locks and tests of whether the agent passes on repeated runs.
 
@@ -53,7 +53,7 @@ An AI agent does more than reply with text. It clicks buttons, runs commands, ed
 | 9 | 4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability | `maturing` | Incentive or Proxy Gap (`incentive_or_proxy_gap`) |
 | 10 | Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL | `emerging` | Sample Support Limit (`sample_support`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -66,7 +66,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (7 terms)
 
 | Word or term | What it means |
@@ -83,7 +83,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 10: Agentic RL Systems: TITO, Sequence Extension & Async GRPO
+# Agentic RL Systems: TITO, Sequence Extension & Async GRPO
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `cmu-11768-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Reinforcement learning, or RL, trains a model by letting it try tasks and rewarding the good attempts. Agentic RL does this with AI agents that act over many steps. This subtopic is about the computer systems that run such training without wasting machine time.
@@ -104,7 +104,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 10: Harness-vs-Weights Migration & Automated Harness Optimization
+# Harness-vs-Weights Migration & Automated Harness Optimization
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Feedback or Delay Limit (`feedback_or_delay`) | **Course source:** `cmu-11768-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A harness is the code around an AI model: its prompts, tools, rules and retry steps. The model's weights are the numbers it learned in training. This subtopic asks whether to fix a failing agent in the harness now or wait to retrain the weights.
@@ -125,7 +125,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 10: Computer-Use (GUI) & Multi-Hop Deep-Research Vertical Agents
+# Computer-Use (GUI) & Multi-Hop Deep-Research Vertical Agents
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `cmu-11768-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A computer-use agent operates software by looking at the screen and clicking or typing. GUI means graphical user interface: the windows, buttons and menus people click. A deep-research agent searches the web over many rounds and writes a report with sources.
@@ -146,7 +146,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 10: Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation
+# Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `cmu-11768-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** This subtopic is about scoring agents that work over many steps. Macro-MCC is a balanced score. It rewards catching real failures, not only agreeing with the most common answer. Trajectory distillation means learning from the full record of an agent's steps.
@@ -167,7 +167,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 10: Agentic Security: Sandboxing, Credential Isolation & Runtime Monitors
+# Agentic Security: Sandboxing, Credential Isolation & Runtime Monitors
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `cmu-11768-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Agent security keeps an AI agent from doing damage that cannot be undone, such as deleting files or leaking passwords. It uses three outer layers. A sandbox is a sealed workspace. A credential proxy hands out only the minimum access keys. A runtime monitor watches each action and can block it.
@@ -188,7 +188,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 6 of 10: Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces
+# Human-Agent Delegation, Verification Asymmetry & Post-IDE Interfaces
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `cmu-11768-ai-agents-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Delegation means a person hands a task to an AI agent and checks the result. Verification asymmetry means producing work is now cheap, while checking it still takes scarce human time. An IDE is the code editor programmers type in. Post-IDE tools are built around plans, changes and logs instead.
@@ -209,7 +209,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 7 of 10: Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers & In-Model Swarms
+# Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers & In-Model Swarms
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `frontier-signal-atlas` | `claims_allowed: false`
 
 - **What this is:** A multi-agent system uses several AI agents on one job. Single-writer means only one agent may change the shared work. A dual ledger is two running records: one of facts and plans, one of progress and stalls.
@@ -230,7 +230,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 8 of 10: Code-Enforced AI Harnesses, Sandboxes & Three-Tier Evaluation Pyramids
+# Code-Enforced AI Harnesses, Sandboxes & Three-Tier Evaluation Pyramids
 **How far it has come:** `maturing` (well understood, with clear engineering trade-offs) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `agent-os-platform` | `claims_allowed: false`
 
 - **What this is:** A harness is the code around an AI model. A code-enforced harness puts the agent's safety rules into that software, not into the prompt. A three-tier evaluation pyramid checks work in three layers: fast code checks first, then an AI judge, then human review.
@@ -251,7 +251,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 9 of 10: 4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability
+# 4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability
 **How far it has come:** `maturing` (well understood, with clear engineering trade-offs) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `agent-os-platform` | `claims_allowed: false`
 
 - **What this is:** An agent benchmark is a fixed test for AI agents. The 4-tuple names its four parts: the request, the environment, the stopping rule and the scorer. Pass@k asks whether at least one of k tries worked. Pass^k asks whether all k tries worked.
@@ -272,7 +272,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 10 of 10: Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL
+# Reflective Prompt Evolution (GEPA) vs. Scalar-Reward RL
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Sample Support Limit (`sample_support`) | **Course source:** `agent-os-platform` | `claims_allowed: false`
 
 - **What this is:** GEPA is a method that improves an agent's prompt by reading its failure logs. It is reflective prompt evolution: a model reads what went wrong and rewrites the instructions. Scalar-reward RL instead adjusts the model's weights, its learned numbers, from a single pass or fail number.

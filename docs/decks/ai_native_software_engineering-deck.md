@@ -7,7 +7,7 @@ review_status: draft_awaiting_meaning_review
 ---
 
 # AI-Native Coding, Specs, Harnesses & Verification
-## A plain-words slide deck on one frontier topic (`ai_native_software_engineering`)
+## What works today, where it breaks, and the hard limit underneath
 
 This deck explains what changes when AI programs write a large share of a team's code. It is for anyone who must decide how far to trust that code, with or without a technical background. You will learn how teams check AI-written code, where each check fails, and which test would show that it fails.
 
@@ -29,9 +29,9 @@ This deck explains what changes when AI programs write a large share of a team's
 
 ---
 
-# Plain-Language Big Picture: AI-Native Coding, Specs, Harnesses & Verification
+# AI-Native Coding, Specs, Harnesses & Verification: The Core Problem and What Works Today
 
-### Plain-English Topic Primer (Zero Background Needed)
+### What You Need to Know First
 
 Writing real software means more than typing code. It means reading large existing folders, obeying project rules, running tests and preventing security bugs. This topic studies how to wrap AI coding programs in strict file rules, sealed test environments and automatic pass-fail checks. Without those checks, an AI program can write thousands of lines of believable code. It writes them faster than people can check them. So the human job moves from reading raw code to writing clear rules and running strict automatic tests.
 
@@ -45,7 +45,7 @@ Writing real software means more than typing code. It means reading large existi
 | 4 | Coding Evals, Benchmark Contamination & Private Repo Regression Suites | `bottlenecked` | Incentive or Proxy Gap (`incentive_or_proxy_gap`) |
 | 5 | Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding) | `emerging` | Boundary Constraint (`boundary_constraint`) |
 
-### 2.5D Isometric Cutaway Specification
+### System Architecture Diagram
 
 This is the plan for the topic's drawing. It is drawn as a cut-away block in four layers, from the bottom up.
 
@@ -58,7 +58,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Words Defined Before You Read
+# Key Terms Used Here
 ## The technical words this deck uses, in plain English (4 terms)
 
 | Word or term | What it means |
@@ -72,7 +72,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 1 of 5: Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
+# Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills
 **How far it has come:** `inflecting` (moving from lab tests into early real use) | **Fundamental limit:** Waiting or Movement Limit (`waiting_or_movement`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A coding agent is an AI program that reads and edits code, runs commands and calls tools to finish a task. A harness is the code around the model that decides which tools and instructions it sees. This subtopic asks why showing the agent fewer tools at the start helps it pick the right one and finish sooner.
@@ -93,7 +93,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 2 of 5: Context Engineering, Spec-Driven Dev & Authority Maps
+# Context Engineering, Spec-Driven Dev & Authority Maps
 **How far it has come:** `deploying` (in use in real company systems) | **Fundamental limit:** Information Limit (`information`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Context engineering is the work of choosing which files and instructions a coding agent reads. A coding agent is an AI program that reads and edits code. An Authority Map is a short written ranking that says which document wins when two documents disagree.
@@ -114,7 +114,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 3 of 5: Agentic Code Review, Security Noise & The Understanding Bottleneck
+# Agentic Code Review, Security Noise & The Understanding Bottleneck
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Code review is the step where a person reads a proposed change before it joins the main code. A proposed change is sent as a pull request, or PR. This subtopic asks why AI-written code makes review slower and still lets bugs through.
@@ -135,7 +135,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 4 of 5: Coding Evals, Benchmark Contamination & Private Repo Regression Suites
+# Coding Evals, Benchmark Contamination & Private Repo Regression Suites
 **How far it has come:** `bottlenecked` (stopped by a hard physical, data or checking limit) | **Fundamental limit:** Incentive or Proxy Gap (`incentive_or_proxy_gap`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** A coding benchmark is a fixed set of programming tasks used to score AI coding agents. SWE-bench is a well-known public one, built from real bug reports. This subtopic asks why a high public score does not mean an agent's real changes get accepted.
@@ -156,7 +156,7 @@ This is the plan for the topic's drawing. It is drawn as a cut-away block in fou
 
 ---
 
-# Subtopic 5 of 5: Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
+# Formal Verification, Strong Types & Neuro-Symbolic Synthesis (Vericoding)
 **How far it has come:** `emerging` (an active research area with open failures) | **Fundamental limit:** Boundary Constraint (`boundary_constraint`) | **Course source:** `stanford-cs146s-modern-software-dev-concepts-research` | `claims_allowed: false`
 
 - **What this is:** Formal verification checks code with a mathematical proof that it obeys a written rule on every possible input. Vericoding is the source's name for having AI write both the code and its proof. A proof checker then accepts or rejects the proof.

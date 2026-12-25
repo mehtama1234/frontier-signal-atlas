@@ -1,4 +1,4 @@
-# Frontier Signal Atlas: Master End-to-End Course Curriculum
+# Master Course Curriculum: From First Principles to Production AI
 
 > **Review Gate:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`
 > **Atlas Scale:** 44 repositories (37 with Why-Ladder packets) | 582 Why-Ladder MML briefs (582/582 zero cliches) | 378 Zero-GPU labs | 20 frontier topics (97 subtopics) | 21 Whitepapers | 21 Slide Decks | 5 RooflineOS hardware families.
@@ -6,7 +6,7 @@
 > - `platform/frontend/src/data/course-constellation.json`: `fa85d27c33da33fa12be9e10d08ad9302c8944c21828b8ab27ae3e9c97ca4188`
 > - `platform/frontend/src/data/frontier-landscape.json`: `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
-## 1. Plain-Language Curriculum Overview
+## 1. Why Every Modern AI Failure Maps Back to Six Core Course Foundations
 
 **Everyday Words Used Here:** `clue`, `wall`, `wait`, `drift`, `sample`, `check`.
 
@@ -19,7 +19,7 @@ This curriculum turns all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-G
 
 **Answer-Changing Condition:** A module order or lab conclusion changes if a hardware shift removes a memory wall, or if a human Meaning Review rejects a draft brief.
 
-## 2. Verified End-to-End Inventory (Pinned Counts)
+## 2. How Courses, Research Briefs, and Verification Labs Connect
 
 | Curriculum Layer | Exact Pinned Count | Source Anchor |
 | --- | ---: | --- |
@@ -33,7 +33,7 @@ This curriculum turns all 44 repositories, 582 Why-Ladder MML briefs, 378 Zero-G
 | RooflineOS Hardware Families | 5 (`Serving`, `Quantization`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |
 | Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts remain `claims_allowed: false` pending Meaning Review) | Both pinned datasets |
 
-## 3. Five RooflineOS Hardware Families
+## 3. Five Hardware Families and the Memory Limits They Hit
 
 Every curriculum module pairs first-principles theory with one or more of the 5 RooflineOS hardware families:
 
@@ -45,7 +45,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `cluster` | **Cluster** | `ClusterCoPilot` | Moving data across many machines during training, overlapping network wait time with math, and keeping fresh training data accurate. |
 | `visual` | **Visual / Multimodal** | `FastGen` | Matching images, video, and text to real 3D space, turning noise into clear images step by step, and combining multiple sensors. |
 
-## 4. Six-Module Progressive Syllabus
+## 4. Six-Module Course Sequence: From Information Theory to Live Systems
 
 | Module | Fundamental Limit | Course Repos (with Limit) | Course Packets | Frontier Topics | Frontier Subtopics | RooflineOS Hardware Target |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -67,7 +67,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **RooflineOS Hardware Family Target:** Visual / Multimodal (`FastGen`), Quantization (`BitSmith`)
 - **Capstone Disproof Check:** Feed two different real states that produce the exact same input numbers into a Zero-GPU lab. If a model still separates them with no extra sensor or outside rule, the missing-information claim is disproved.
 
-#### Anchored Course Repositories
+#### Core University Courses
 
 | Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
 | --- | --- | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `lmu-physics-course-concepts-research` | LMU Physics Course | 3 | 12 | 9 |
 | *+ 19 additional anchored repos* | *See Section 5 for full 44-repo constellation table* | — | — | — |
 
-#### Linked Frontier Whitepapers & Slide Decks
+#### Companion Whitepapers & Slide Decks
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
@@ -114,7 +114,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **RooflineOS Hardware Family Target:** Serving (`ElasticServe`), Cluster (`ClusterCoPilot`)
 - **Capstone Disproof Check:** Count math steps per byte moved in a RooflineOS budget check. If doubling math speed cuts word-generation time while bytes moved per word stay unchanged, the memory-wait explanation is disproved.
 
-#### Anchored Course Repositories
+#### Core University Courses
 
 | Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
 | --- | --- | ---: | ---: | ---: |
@@ -132,7 +132,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `upenn-cis6280-world-models-concepts-research` | UPENN CIS6280 World Models | 4 | 28 | 10 |
 | *+ 15 additional anchored repos* | *See Section 5 for full 44-repo constellation table* | — | — | — |
 
-#### Linked Frontier Whitepapers & Slide Decks
+#### Companion Whitepapers & Slide Decks
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
@@ -159,7 +159,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Quantization (`BitSmith`)
 - **Capstone Disproof Check:** Stress-test the system at its exact memory ceiling, contact force limit, or policy wall. If an unconstrained optimizer never crosses the wall on worst-case inputs without a hard guard, the boundary claim is disproved.
 
-#### Anchored Course Repositories
+#### Core University Courses
 
 | Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
 | --- | --- | ---: | ---: | ---: |
@@ -177,7 +177,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `mit-65940-efficient-ai-concepts-research` | MIT 65940 Efficient AI | 4 | 26 | 13 |
 | *+ 22 additional anchored repos* | *See Section 5 for full 44-repo constellation table* | — | — | — |
 
-#### Linked Frontier Whitepapers & Slide Decks
+#### Companion Whitepapers & Slide Decks
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
@@ -207,7 +207,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **RooflineOS Hardware Family Target:** Edge / MCU (`TinyForge`), Cluster (`ClusterCoPilot`)
 - **Capstone Disproof Check:** Add controlled measurement delay or extra open-loop steps in a deterministic control lab. If error stays flat as delay grows without closed-loop correction, the feedback-delay diagnosis is disproved.
 
-#### Anchored Course Repositories
+#### Core University Courses
 
 | Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
 | --- | --- | ---: | ---: | ---: |
@@ -225,7 +225,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `lmu-physics-course-concepts-research` | LMU Physics Course | 2 | 12 | 9 |
 | *+ 16 additional anchored repos* | *See Section 5 for full 44-repo constellation table* | — | — | — |
 
-#### Linked Frontier Whitepapers & Slide Decks
+#### Companion Whitepapers & Slide Decks
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
@@ -253,7 +253,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **RooflineOS Hardware Family Target:** Cluster (`ClusterCoPilot`), Visual / Multimodal (`FastGen`)
 - **Capstone Disproof Check:** Test the model on a held-out shifted slice with zero overlap in training data. If error matches common-case error with no added data coverage or built-in rule, the sample-support claim is disproved.
 
-#### Anchored Course Repositories
+#### Core University Courses
 
 | Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
 | --- | --- | ---: | ---: | ---: |
@@ -271,7 +271,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `cmu-mlip-ai-engineering-concepts-research` | CMU Mlip AI Engineering | 2 | 6 | 8 |
 | *+ 11 additional anchored repos* | *See Section 5 for full 44-repo constellation table* | — | — | — |
 
-#### Linked Frontier Whitepapers & Slide Decks
+#### Companion Whitepapers & Slide Decks
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
@@ -295,7 +295,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 - **RooflineOS Hardware Family Target:** Serving (`ElasticServe`)
 - **Capstone Disproof Check:** Optimize an agent against a stand-in score and test it on an independent hidden check. If raising the stand-in score always raises true task success with zero shortcut drift, the proxy-gap explanation is disproved.
 
-#### Anchored Course Repositories
+#### Core University Courses
 
 | Repository | Course Label | Packets in Limit | Total Repo Packets | Zero-GPU Labs |
 | --- | --- | ---: | ---: | ---: |
@@ -313,7 +313,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | `berkeley-ee290-scalable-ai-concepts-research` | Berkeley EE290 Scalable AI | 2 | 12 | 14 |
 | *+ 8 additional anchored repos* | *See Section 5 for full 44-repo constellation table* | — | — | — |
 
-#### Linked Frontier Whitepapers & Slide Decks
+#### Companion Whitepapers & Slide Decks
 
 | Frontier Topic | Subtopics in Limit | Whitepaper Path | Slide Deck Path |
 | --- | ---: | --- | --- |
@@ -329,7 +329,7 @@ Every curriculum module pairs first-principles theory with one or more of the 5 
 | World-Model Evaluation, Physics Verification & Deployment Economics | 1 / 3 | [`docs/whitepapers/world_model_evaluation_and_economics.md`](./whitepapers/world_model_evaluation_and_economics.md) | [`docs/decks/world_model_evaluation_and_economics-deck.md`](./decks/world_model_evaluation_and_economics-deck.md) |
 | World Models in Production: Driving, Scientific & Digital Simulators | 1 / 3 | [`docs/whitepapers/world_models_industrial_verticals.md`](./whitepapers/world_models_industrial_verticals.md) | [`docs/decks/world_models_industrial_verticals-deck.md`](./decks/world_models_industrial_verticals-deck.md) |
 
-## 5. Complete 44-Repository Constellation Index
+## 5. Complete Course Directory
 
 Every repository in `course-constellation.json` is listed below with its exact pinned packet and Zero-GPU lab counts:
 
@@ -380,7 +380,7 @@ Every repository in `course-constellation.json` is listed below with its exact p
 | 43 | `agent-os-platform` | Agent OS Platform | 0 | 0 | *(platform / infrastructure anchor)* |
 | 44 | `first-principles-signal-os` | First Principles Signal OS | 0 | 0 | *(platform / infrastructure anchor)* |
 
-## 6. Conference Whitepapers & Slide Decks Quick Links
+## 6. Whitepapers & Slide Decks
 
 - Big-Picture Executive Whitepaper: [`docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md`](./whitepapers/00-big-picture-frontier-ai-whitepaper.md)
 - Complete Whitepapers Index (21 files): [`docs/whitepapers/INDEX.md`](./whitepapers/INDEX.md)
