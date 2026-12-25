@@ -71,7 +71,7 @@
         {
           "repo": "cmu-11768-ai-agents-concepts-research",
           "path": "analysis/why-ladder/kv_cache_prefix_and_context_compaction.json",
-          "why": "Pins Lecture 3 saved-context prefix stability and 6k-word piece pinned-rule compaction."
+          "why": "Pins Lecture 3 Saved Short-Term Memory prefix stability and 6k-word-piece pinned-rule compaction."
         }
       ],
       "evidence": {

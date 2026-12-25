@@ -84,7 +84,7 @@ In a deterministic laptop simulation tracking coupled imitation agents as coupli
 |---|---|
 | `content/canonical/07-strategic-agents-markets-and-collective-cascades.md` | `228724e6c38b3d2b` |
 | `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` |
-| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `61c33d6ad284bf4a` |
+| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `e8022182a61165dc` |
 
 *Draft under human review.*
 

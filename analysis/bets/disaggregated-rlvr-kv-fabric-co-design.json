@@ -1,7 +1,7 @@
 {
   "id": "bet:disaggregated-rlvr-kv-fabric-co-design",
   "slug": "disaggregated-rlvr-kv-fabric-co-design",
-  "title": "Shared Saved-Context Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
+  "title": "Shared Prefix-State Cache Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
   "colliding_limits": [
     "waiting_or_movement",
     "feedback_or_delay"
@@ -17,7 +17,7 @@
   ],
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
-  "hypothesis": "Reusing a Mooncake-style distributed saved-context store across branched RLVR coding rollouts (sharing common repo/system prefixes across N=16 parallel attempts) cuts rollout GPU-hours by >50% while bounding weight-sync staleness to <= 2 steps.",
+  "hypothesis": "Reusing a Mooncake-style distributed prefix-state cache store across branched RLVR coding rollouts (sharing common repo/system prefixes across N=16 parallel attempts) cuts rollout GPU-hours by >50% while bounding weight-sync staleness to <= 2 steps.",
   "why_unexplored_white_space": "Inference teams optimize disaggregated KV fabrics for user chat while RL teams run bespoke rollout scripts that re-prefill the same repository context 16 times per GRPO group.",
   "course_theorems_bounding_it": [
     {
@@ -31,6 +31,6 @@
       "bound": "Group-relative advantages require N>=8 parallel trajectories per prompt, multiplying shared-prefix waste if uncached."
     }
   ],
-  "two_week_prototype": "Run a 16-sample GRPO coding rollout loop on a 32K-word repo prompt comparing (A) independent vLLM workers vs. (B) prefix-cached disaggregated prefill + async learner queue with staleness cap=2; measure rollouts/GPU-hour and reward curve stability.",
+  "two_week_prototype": "Run a 16-sample GRPO coding rollout loop on a 32K-unit repo prompt comparing (A) independent vLLM workers vs. (B) prefix-cached disaggregated prefill + async learner queue with staleness cap=2; measure rollouts/GPU-hour and reward curve stability.",
   "kill_criteria": "Kill the bet if KV-transfer overhead or weight-broadcast pauses consume >25% of step time or if staleness=2 degrades final pass@1 by >2 points."
 }

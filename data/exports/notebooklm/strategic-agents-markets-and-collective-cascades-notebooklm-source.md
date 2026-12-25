@@ -60,7 +60,7 @@
 - **Academia:** Topology, game theory, and differential equations use fixed-point obstructions like Brouwer's theorem to prove that steady states or Nash equilibria must exist on closed convex domains without relying on any specific distance metric or update formula.
 - **Industrial Lab:** Multi-agent reinforcement learning and implicit-layer deep learning teams analyze whether continuous self-maps on bounded strategy or latent sets guarantee a stationary point, while confronting the gap between existence proofs and iterative convergence.
 - **Industry:** Automated market makers, routing optimizers, and multi-agent control stacks frequently deploy iterative best-response or fixed-point solvers assuming a steady point is both present and reachable, only to see cycles when domain holes or non-contractive updates appear.
-- **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains like a disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
+- **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains such as a flat disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 - **Disproof Test:** If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks.
 
 ### Theme: End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
@@ -68,11 +68,11 @@
 
 #### Agentic RL Systems: TITO, Sequence Extension & Async GRPO (`analysis/trends/agentic-rl-systems-tito-async.json`)
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json` (`sha256:17ab3e88da55`)
-- **Academia:** CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn rollouts up to 9.43x.
+- **Academia:** CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string re-encoding breaks step-level log-probability parity (requiring ID-In ID-Out, or TITO), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix text units over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn rollouts up to 9.43x.
 - **Industrial Lab:** Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so rollout workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.
 - **Industry:** Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.
-- **Gap Diagnosis:** Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.
-- **Disproof Test:** If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.
+- **Gap Diagnosis:** Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn weight-update job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.
+- **Disproof Test:** If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical vocabulary IDs, synchronous string-based RL would match async TITO throughput and stability.
 
 #### Harness-vs-Weights Migration & Automated Harness Optimization (`analysis/trends/harness-vs-weights-migration.json`)
 - **Maturity:** `inflecting` | **Limit:** `feedback_or_delay` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/harness_vs_weights_loop.json` (`sha256:2e14f2e0819d`)
@@ -88,9 +88,9 @@
 - **Industrial Lab:** Labs shipped native Computer Use Agents (Claude Computer Use, Operator/CUA) and Deep Research pipelines trained on OSWorld, WebArena, and multi-hop search trajectories to operate legacy software and synthesize technical reports.
 - **Industry:** Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.
 - **Gap Diagnosis:** Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.
-- **Disproof Test:** If pure pixel-coordinate clicking never broke on dynamic popups and single-query RAG retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.
+- **Disproof Test:** If pure pixel-coordinate clicking never broke on dynamic popups and single-query document lookup retrieved all cross-referenced facts for multi-hop questions, hybrid grounding and iterative search would add pure latency.
 
-#### Multi-Step Agent Evals, Macro-MCC & Trajectory Distillation (`analysis/trends/multi-step-agent-evals-macro-mcc.json`)
+#### Multi-Step Agent Evals, Macro-MCC & Trajectory Compression (`analysis/trends/multi-step-agent-evals-macro-mcc.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/terminal_exclusion_macro_mcc_eval.json` (`sha256:6456b7d7d558`)
 - **Academia:** CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.
 - **Industrial Lab:** Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.
@@ -130,9 +130,9 @@
 
 ### Harness-to-Weights Flywheel: Verified Trace Logging Into Bounded-Staleness Async RL (`analysis/bets/harness-to-weights-async-rl-flywheel.json`)
 - **Colliding Limits:** `waiting_or_movement` × `feedback_or_delay` | **Benchmark Verdict:** `PROCEED`
-- **Hypothesis:** Instrumenting a thin production agent harness to log Token-In Token-Out (TITO) trajectories with terminal-exclusion macro-MCC verifiers and feeding recurring failure clusters into bounded-staleness async GRPO cuts per-task token cost by >40% while eliminating brittle prompt workarounds within one training cycle.
-- **Measured Simulation Summary (`data/bet-results.json`):** One TITO + bounded-staleness async GRPO cycle raised held-out FAIL_TO_PASS solve rate from 47.0% to 57.0% (+10.0 pts) and cut per-task tokens by 34%.
-- **Kill-Criteria Check:** Pass: +10.0 pt solve gain (>=10 pt bar) and 34% token reduction (>=25% bar).
+- **Hypothesis:** Instrumenting a thin production agent harness to log ID-In ID-Out (TITO) trajectories with terminal-exclusion macro-MCC verifiers and feeding recurring failure clusters into bounded-staleness async GRPO cuts per-task text-unit cost by >40% while eliminating brittle prompt workarounds within one training cycle.
+- **Measured Simulation Summary (`data/bet-results.json`):** One TITO + bounded-staleness async GRPO cycle raised held-out FAIL_TO_PASS solve rate from 47.0% to 57.0% (+10.0 pts) and cut per-task text units by 34%.
+- **Kill-Criteria Check:** Pass: +10.0 pt solve gain (>=10 pt bar) and 34% text-unit reduction (>=25% bar).
 
 ---
 

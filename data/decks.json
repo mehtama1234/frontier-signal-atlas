@@ -328,7 +328,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "1356f72d513403d6a3784556a508b5ab1fa4b02f1ae17b5a03dd1013a2dc5c37",
+          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -569,7 +569,7 @@
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "d9c29b079339d86365bacbd56a4bacaeda0dff23dae91205234d8bb041baee2c",
+          "sha256": "43a44bd34544df4d48cfd409d2cf2e1a72c8120c4d1e1bd7c0d2f20f738b1908",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -804,7 +804,7 @@
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "7ed73dc342284e02c0382b5a9320d0fcaa5fa77c1ab761f6187e56cb30f885c5",
+          "sha256": "9f4c931a0fab0557425c8805f0f8196a63a96f0a991cc1090c75c75ae5ae3dcb",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1033,7 +1033,7 @@
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "7b325cb42a51bda1f0458dc447af0c8d9612707293afb674eebb246ca47ab467",
+          "sha256": "d639c2b6db17995a29ef5cdbef9429d427e30453fa8111c5040e916ce03dcc1b",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1273,7 +1273,7 @@
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "7f35b8358acb67b61dab72f579c20fdd00da732678ce87895ebfb2a85bf64a32",
+          "sha256": "27898e2897a1fb23de76d8523a54959620a4ca6462359a70184038e452e9b6b7",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1510,7 +1510,7 @@
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "ef35390f10d0c3218de9ecef800f7295114b7cd78b3d7bf221052e8c3cec8e05",
+          "sha256": "d584cd8ad44f646124b0ea158c7ce46487f79fda10a420f38179c2f790c996fa",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1759,7 +1759,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "1356f72d513403d6a3784556a508b5ab1fa4b02f1ae17b5a03dd1013a2dc5c37",
+          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2089,7 +2089,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "1356f72d513403d6a3784556a508b5ab1fa4b02f1ae17b5a03dd1013a2dc5c37",
+          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
           "inspection_scope": "complete_source_read"
         },
         {

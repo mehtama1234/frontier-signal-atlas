@@ -3,7 +3,7 @@
   "slug": "code-enforced-harnesses-and-three-tier-evals",
   "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
   "title": "Code-Enforced AI Harnesses, Sandboxes & Three-Tier Evaluation Pyramids",
-  "maturity": "maturing",
+  "maturity": "deploying",
   "source_repo": "agent-os-platform",
   "source_path": "knowledge/google-advent-of-agents/research/deep-surveys/06-code-enforced-sandboxes-and-obsidian-governance.md",
   "source_sha256": "4b8edf4a59e6332cd5562982fec0bf382f837fe71a7ebcb401f9d4e162668894",

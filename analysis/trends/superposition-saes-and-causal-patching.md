@@ -20,7 +20,7 @@
 1. **What changed**: Internal-circuit auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.
 2. **Why it helps**: Unmixing sparse near-orthogonal directions surfaces hidden concepts, while swapping internal states between clean and corrupted runs proves which features actually drive the output.
 3. **Why that matters** (`information`): Observational probes routinely score 95%+ on passive bystander features that have zero causal effect on model decisions.
-4. **Simple picture**: Flipping individual circuit breakers to prove which switch actually turns off the prep room light instead of merely checking which breakers feel warm.
+4. **Simple picture**: Flipping individual circuit breakers to prove which switch actually turns off the hallway light instead of merely checking which breakers feel warm.
 5. **Disproof test**: If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.
 
 ## MML 3-Layer Plain-Language Brief

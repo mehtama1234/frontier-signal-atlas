@@ -15,7 +15,7 @@
 #### RLVR Verifiable Checkers vs. Learned Reward Overoptimization (`analysis/trends/rlvr-vs-reward-overoptimization.json`)
 - **Maturity:** `inflecting` | **Limit:** `incentive_or_proxy_gap` | **Pinned Source:** `stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/rlvr-verifiable-rewards.json` (`sha256:c5d39befa29a`)
 - **Academia:** Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.
-- **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.
+- **Industrial Lab:** Frontier reasoning labs shifted post-training compute from pure preference reward training toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.
 - **Industry:** Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.
 - **Gap Diagnosis:** Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.
 - **Disproof Test:** If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.
@@ -38,10 +38,10 @@
 
 #### Defense-in-Depth Capability Locks & Adversarial Elicitation Evals (`analysis/trends/defense-in-depth-and-elicitation-evals.json`)
 - **Maturity:** `bottlenecked` | **Limit:** `boundary_constraint` | **Pinned Source:** `ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/adversarial-jailbreaks-and-defense-in-depth.json` (`sha256:b2f259918b01`)
-- **Academia:** Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal fine-tuning alone, requiring deterministic capability boundaries and elicitation evals.
+- **Academia:** Harvard CS 2881 (Fall 2026) shows that single-stream instruction/data mixing makes prompt injection structurally impossible to solve by refusal post-training alone, requiring deterministic capability boundaries and elicitation evals.
 - **Industrial Lab:** Safety labs pair refusal training with independent input/output classifiers, private held-out risk suites, and fine-tuned/tool-assisted capability elicitation before weight release.
 - **Industry:** Enterprises connecting agents to email, Slack, and billing APIs keep suffering indirect prompt-injection leaks whenever they rely on system prompts instead of least-privilege sandboxes.
-- **Gap Diagnosis:** Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light fine-tuning bypasses soft text guards unless hard execution locks sit outside the model.
+- **Gap Diagnosis:** Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light weight-update training bypasses soft text guards unless hard execution locks sit outside the model.
 - **Disproof Test:** If all safety layers rely on the exact same base model without deterministic tool boundaries, one shared adversarial string bypasses every layer together.
 
 ## 2. Collision Bet Memos & Measured Zero-GPU Benchmark Verdicts
@@ -61,7 +61,7 @@
 ## Layer 1 — Everyday Puzzle & Plain Answer
 **Puzzle:** Why is locking a tool permission safer than trying to read an AI model's hidden thoughts?
 
-Reading hidden patterns inside a model is like watching a smoke alarm: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock acts like a physical key that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
+Reading hidden patterns inside a model works as an early warning signal: useful for spotting weird behavior, yet still prone to false alarms and misses. A hard permission lock enforces a strict rule that blocks unauthorized actions every single time. Combining hard locks with calibrated alarms protects real systems without blocking normal work.
 
 ## 5-Rung Why-Ladder (Fundamental Limit: `boundary_constraint`)
 1. **What changed:** Defense-in-depth agent stacks enforce deterministic least-privilege tool locks at the execution boundary while using causal activation monitors only as secondary alerts.

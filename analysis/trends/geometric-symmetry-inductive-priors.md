@@ -11,9 +11,9 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.
-- **Industrial Lab Signal**: Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized attention-based models, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
+- **Industrial Lab Signal**: Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized modern sequence networks, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.
 - **Industry Deployment Signal**: Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.
-- **Gap Diagnosis**: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number-grid operations often run slower on standard matrix-multiply hardware than plain attention-based models, creating an ongoing trade-off between data scarcity and hardware throughput.
+- **Gap Diagnosis**: Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.
 
 ## 5-Rung Why-Ladder
 

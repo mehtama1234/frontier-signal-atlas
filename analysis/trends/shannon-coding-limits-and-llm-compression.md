@@ -1,4 +1,4 @@
-# Shannon Coding Floors, KL Mismatch & Subword Word piece Compression
+# Shannon Coding Floors, KL Mismatch & Subword Piece Compression
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Maturity**: `deploying` · **Fundamental Limit**: `information`
 
@@ -10,8 +10,8 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-word piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
-- **Industrial Lab Signal**: Pretraining labs evaluate tokenizers by bytes-per-word piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
+- **Academia Signal**: David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.
+- **Industrial Lab Signal**: Pretraining labs evaluate tokenizers by bytes-per-piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.
 - **Industry Deployment Signal**: Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference word pieces and latency purely from poor coding efficiency.
 - **Gap Diagnosis**: Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.
 

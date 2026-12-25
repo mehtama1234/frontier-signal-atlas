@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Draft-and-Check Word Generation, Prefill/Decode Disaggregation &amp; Serving Goodput · Frontier Signal Atlas</title>
+  <title>Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,7 +14,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Incentive / Proxy Gap · deploying</p>
-<h1>Draft-and-Check Word Generation, Prefill/Decode Disaggregation &amp; Serving Goodput</h1>
+<h1>Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</h1>
 <p class="lede">Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json</code> (<code>sha256: ef9bf9292b18…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
@@ -151,10 +151,10 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs ship native Multi-Word piece Prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs ship native multi-piece prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Production engines (SGLang, vLLM, TensorRT-LLM, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch &gt;= 32) where verification waste drops speed below 1x.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Optimizing raw word pieces-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and speculating word pieces only win inside specific traffic and batch regimes.</p>
+  <p><strong>Gap diagnosis:</strong> Optimizing raw word-pieces-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and drafting word pieces only win inside specific traffic and batch regimes.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
@@ -170,10 +170,10 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
   <ol>
-    <li><strong>What changed:</strong> Separating compute-bound prompt prefill and memory-bound word piece decode onto distinct GPU pools (PD disaggregation) and drafting multiple candidate word pieces per memory fetch for parallel target verification (MTP / EAGLE-3 / DFlash).</li>
-    <li><strong>Why it helps:</strong> Isolating prefill stops long prompts from stalling active users mid-sentence, while verifying several drafted word pieces in one forward pass turns idle low-batch decode compute into lossless multi-word piece progress.</li>
-    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Production serving is judged on simultaneous time-to-first-word piece (TTFT) and time-per-output-word piece (TPOT) SLOs (goodput), which naive co-located throughput metrics completely hide.</li>
-    <li><strong>Simple picture:</strong> Bakery that used to bake giant wedding cakes and hand out single coffees at the same counter (stalling every coffee line), splitting into a cake prep room and an express coffee bar where baristas prep two likely next drinks in parallel.</li>
+    <li><strong>What changed:</strong> Separating compute-bound prompt prefill and memory-bound word-piece decode onto distinct GPU pools (PD disaggregation) and drafting multiple candidate word pieces per memory fetch for parallel target verification (MTP / EAGLE-3 / DFlash).</li>
+    <li><strong>Why it helps:</strong> Isolating prefill stops long prompts from stalling active users mid-sentence, while verifying several drafted word pieces in one forward pass turns idle low-batch decode compute into lossless multi-piece progress.</li>
+    <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Production serving is judged on simultaneous time-to-first-piece (TTFT) and time-per-output-piece (TPOT) SLOs (goodput), which naive co-located throughput metrics completely hide.</li>
+    <li><strong>Simple picture:</strong> A bakery that used to bake giant wedding cakes and hand out single coffees at the same counter (stalling every coffee line) splits into a cake room and an express coffee bar where baristas prep two likely next drinks in parallel.</li>
     <li><strong>Disproof / plateau test:</strong> If a heavily batched decode server (concurrency &gt;= 32) or a small single-replica cluster sees lower goodput or slower decode with speculation and PD splitting turned on, then the overhead of rejected drafts or KV network transfers outweighs the gain.</li>
   </ol>
 </section>
@@ -186,17 +186,17 @@
   <p><strong>What flips the answer:</strong> If many users already fill the chip math units at high batch size, guessing extra words wastes work on wrong guesses and actually slows replies down.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Putting bulk freight loading and express parcel pickup at separate warehouse docks so one giant truck never blocks twenty fast vans, while express clerks pre-print likely shipping labels.</p>
-  <p><strong>What the analogy does not preserve:</strong> Warehouse docks do not have to ship gigabytes of live conversation state between docks, whereas PD disaggregation must stream the entire prompt saved-context over fast NVLink or RDMA before decode can begin.</p>
-  <p><strong>Transfer puzzle:</strong> An API team enables EAGLE-3 draft-and-check word generation on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
+  <p><strong>What the analogy does not preserve:</strong> Warehouse docks do not have to ship gigabytes of live conversation state between docks, whereas PD disaggregation must stream the entire prompt saved short-term memory over fast NVLink or RDMA before decode can begin.</p>
+  <p><strong>Transfer puzzle:</strong> An API team enables EAGLE-3 draft-and-verify decoding on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that batch=1 decode is memory-bandwidth bound with spare compute to verify drafted word pieces almost for free, whereas at concurrency 64 the GPU is already compute-bound so verifying rejected draft word pieces wastes arithmetic and lowers speed.</li>
-    <li><strong>Partial:</strong> Notes that draft-and-check word generation produces larger speedups for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</li>
+    <li><strong>Partial:</strong> Notes that draft-and-verify decoding produces larger speedups for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</li>
     <li><strong>Misconception:</strong> Assumes EAGLE-3 acceptance rates dropped at high concurrency or blames a serving bug instead of compute saturation.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Prefill-Decode (PD) Disaggregation</code></td><td>Splitting heavy prompt reading and memory-bound word writing onto separate chip pools</td><td>Eliminates prefill-induced P99 inter-word piece latency spikes across DistServe, SGLang, vLLM, and NVIDIA Dynamo.</td></tr><tr><td><code>Speculative Decoding (MTP / EAGLE-3 / DFlash)</code></td><td>Guessing several next words cheaply and checking them all in one pass</td><td>Uses lossless rejection sampling to turn idle low-batch decode FLOPs into 1.5x-4x single-user speedup.</td></tr><tr><td><code>Goodput (TTFT + TPOT SLO Compliance)</code></td><td>Counting only replies that finish fast enough on both start time and steady speed</td><td>Exposes tail-latency failures hidden by raw aggregate word pieces-per-second proxies.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Prefill-Decode (PD) Disaggregation</code></td><td>Splitting heavy prompt reading and memory-bound word writing onto separate chip pools</td><td>Eliminates prefill-induced P99 inter-piece latency spikes across DistServe, SGLang, vLLM, and NVIDIA Dynamo.</td></tr><tr><td><code>Speculative Decoding (MTP / EAGLE-3 / DFlash)</code></td><td>Guessing several next words cheaply and checking them all in one pass</td><td>Uses lossless rejection sampling to turn idle low-batch decode FLOPs into 1.5x-4x single-user speedup.</td></tr><tr><td><code>Goodput (TTFT + TPOT SLO Compliance)</code></td><td>Counting only replies that finish fast enough on both start time and steady speed</td><td>Exposes tail-latency failures hidden by raw aggregate word-pieces-per-second proxies.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/paged-kv-cache-and-serving-memory.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json</code></a> — Establishes saved-context memory-bound decoding, continuous batching, and prefix sharing from MIT 6.5940 Lectures 12-13.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/paged-kv-cache-and-serving-memory.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/paged-kv-cache-and-serving-memory.json</code></a> — Establishes saved short-term memory-bound decoding, continuous batching, and prefix sharing from MIT 6.5940 Lectures 12-13.</li></ul>
   <p><strong>Scope limits:</strong> Combines MIT 6.5940 Lectures 12-13 with 2024-2026 DistServe, EAGLE-3, DFlash, SGLang, and vLLM production reports; gains reverse at small single-replica scale or high-concurrency saturation.</p>
 </section>
 

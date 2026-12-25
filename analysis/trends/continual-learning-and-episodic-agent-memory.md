@@ -57,4 +57,4 @@
 **Course-Repo Anchors**:
 - `frontier-signal-atlas` — `data/frontier-sources-2026.md`: Pins KAUST Oct 2026 TTT feedback study (arXiv:2610.05076) and Settlement rule.
 
-**Scope limits**: Measured on 125M–4B models over 128K-word streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.
+**Scope limits**: Measured on 125M–4B models over 128K-word-piece streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer.

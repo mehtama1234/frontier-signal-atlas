@@ -62,7 +62,7 @@
     },
     {
       "slug": "multi-step-agent-evals-macro-mcc",
-      "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Teacher-to-student compression",
+      "title": "Multi-Step Agent Evals, Macro-MCC & Trajectory Teacher-to-student copying",
       "signal_count": 1,
       "gap_diagnosis": "Industry buys tracing dashboards thinking logs equal evaluation; A2's macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20's verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling."
     },
@@ -88,7 +88,7 @@
       "slug": "structured-nm-sparsity-and-hardware-pruning",
       "title": "Structured 2:4 N:M Sparsity & Hardware-Aligned Pruning",
       "signal_count": 1,
-      "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit rounding delivers cleaner speed-quality trade-offs."
+      "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs."
     },
     {
       "slug": "verifier-proxy-hacking",
@@ -101,7 +101,7 @@
     {
       "slug": "code-enforced-harnesses-and-three-tier-evals",
       "title": "Code-Enforced AI Harnesses, Sandboxes & Three-Tier Evaluation Pyramids",
-      "maturity": "maturing",
+      "maturity": "deploying",
       "latest_signal_date": "none",
       "days_since_signal": 999,
       "signal_count": 0
@@ -109,7 +109,7 @@
     {
       "slug": "four-tuple-evals-and-pass-power-k-reliability",
       "title": "4-Tuple Agent Benchmarks & Pass@k vs. Pass^k Reliability",
-      "maturity": "maturing",
+      "maturity": "deploying",
       "latest_signal_date": "none",
       "days_since_signal": 999,
       "signal_count": 0

@@ -84,7 +84,7 @@
 
 ---
 
-## Slide 06 · High-Voltage Racks, Optical Switches and Learned Kernels Redefine Hardware Co-Design
+## Slide 06 · High-Voltage Racks, Optical Switches and Learned Chip Programs Redefine Hardware Co-Design
 
 *Rack electrical current, laser routing, and 4-bit math units now decide model cost and speed as much as software code does.*
 
@@ -95,9 +95,9 @@
 - **Why it breaks:** Software ships in weeks, while local power substations and cooling-water permits take years to build.
 - **Disproof test:** Compare copper loss at 250 kilowatts for 48 volts versus 800 volts, then check regional utility wait queues.
 - **Verified proof:** Open Compute Project Mt. Diablo specs, Google Palomar optical switches, and Lab 06 (+64.1% co-design speedup).
-- **Takeaway:** Co-designing software with power, cooling, and silicon unlocks gains neither layer can reach alone.
+- **Takeaway:** Co-designing software with power, cooling, and silicon delivers gains neither layer can reach alone.
 
-<!-- Speaker Notes: Emphasize the takeaway: Co-designing software with power, cooling, and silicon unlocks gains neither layer can reach alone. -->
+<!-- Speaker Notes: Emphasize the takeaway: Co-designing software with power, cooling, and silicon delivers gains neither layer can reach alone. -->
 
 ---
 
@@ -128,7 +128,7 @@
 - **Why it works:** Deterministic code lets anyone change one knob and watch failure modes appear or disappear immediately.
 - **Why it breaks:** Treating local simulations as live hardware proof would mislead buyers, so we tag every number clearly.
 - **Disproof test:** Run `python labs/run_all_labs.py` in any course repo and inspect the exported verification numbers.
-- **Verified proof:** GPU co-design +64.1%, pre-review precision 94.0%, wrong-answer tokens -45.1%, RLVR hacks 0.0%, Socratic mastery +7.8 points, probe catch 14.0x faster.
+- **Verified proof:** GPU co-design +64.1%, pre-review precision 94.0%, wrong-answer word pieces -45.1%, RLVR hacks 0.0%, Socratic mastery +7.8 points, probe catch 14.0x faster.
 - **Takeaway:** Local lab checks, published papers, and 3-to-5-year outlooks stay strictly separated on every page.
 
 <!-- Speaker Notes: Emphasize the takeaway: Local lab checks, published papers, and 3-to-5-year outlooks stay strictly separated on every page. -->
@@ -159,7 +159,7 @@
 **Why-Question:** Where is startup capital heavily concentrated across AI for science and engineering, and where is it scarce?
 
 - **What happens:** Five engineering simulation startups raised $12.78 billion and five biomolecular startups raised $5.64 billion across their latest rounds.
-- **Why it works:** Focusing capital on the underfunded wet-lab, data-provenance, and verification layers unlocks bottlenecks for all 40 startups.
+- **Why it works:** Focusing capital on the underfunded wet-lab, data-provenance, and verification layers clears bottlenecks for all 40 startups.
 - **Why it breaks:** Without physical assay and simulation validation, huge model investments stall before reaching real customers.
 - **Disproof test:** Check how many of the top 10 funded startups still rely on manual wet labs or legacy physics solvers for final sign-off.
 - **Verified proof:** Exact cluster sums parsed from ai-for-rd-40-startups/MASTER_MATRIX.md (40 startups, 8 clusters).
@@ -177,7 +177,7 @@
 
 - **What happens:** Research agents repeat failed ideas without shared dead-end graphs. Virtual cell models miss unseen human tissues and origin rules.
 - **Why it works:** Supplying the missing provenance ledger, anti-leakage audit, or binding-energy gate makes every customer's models ship faster.
-- **Why it breaks:** Ignoring data lineage and negative experimental results causes models to overfit narrow lab benches.
+- **Why it breaks:** Ignoring data lineage and negative experimental results causes models to memorize narrow lab benches.
 - **Disproof test:** Audit whether a virtual cell model maintains accuracy when tested on a brand-new cell type never seen in training.
 - **Verified proof:** Audited across Clusters 1 to 4 (Isomorphic, Chai, Boltz, Enveda, Basecamp, Orakl, Edison, Mirendil).
 - **Takeaway:** Selling the missing verification primitive avoids head-on price wars with billion-dollar model labs.
@@ -193,7 +193,7 @@
 **Why-Question:** Why do industrial buyers reject fast AI physics and chemistry demos even when the pictures look realistic?
 
 - **What happens:** Visual realism scores miss broken gravity, solid collisions, and unsafe chemical precursors.
-- **Why it works:** Pairing fast neural surrogates with exact differential-equation residual checks and formal math kernels guarantees physical safety.
+- **Why it works:** Pairing fast neural surrogates with exact differential-equation residual checks and formal math checkers guarantees physical safety.
 - **Why it breaks:** One unverified thermal warpage error on a chip or one bad aviation part costs millions in recalls.
 - **Disproof test:** Score 100 generated engineering designs on both visual smoothness and exact physical conservation error.
 - **Verified proof:** Audited across Clusters 5 to 8 (Prometheus, PhysicsX, Vinci, Chemify, CuspAI, Axiom Math, JuliaHub, Tomorrow.io).
@@ -222,11 +222,11 @@
 
 ## Slide 14 · Incumbent Patents Crowd Base Silicon While System-Boundary Corridors Stay Open
 
-*Rather than fighting dense GPU and transformer walls on the left, our patent drafts lock into calibrated boundary interfaces on the right.*
+*Rather than fighting dense GPU and sequence-network walls on the left, our patent drafts lock into calibrated boundary interfaces on the right.*
 
 **Why-Question:** How can a challenger build strong patent protection when giant chip and cloud firms hold thousands of patents?
 
-- **What happens:** Incumbent patents cluster tightly around base matrix units, standard transceivers, and generic transformer blocks.
+- **What happens:** Incumbent patents cluster tightly around base matrix units, standard transceivers, and generic sequence-network blocks.
 - **Why it works:** Claiming the exact cross-layer boundary—such as thermal-driven memory migration or pre-execution tool finality—avoids crowded walls.
 - **Why it breaks:** Filing vague software claims gets rejected or easily worked around by competitors.
 - **Disproof test:** Compare prior-art density around standard attention layers against thermal-coupled CXL and agent finality gates.
@@ -295,7 +295,7 @@
 **Why-Question:** If foundation model prices keep dropping toward zero, why won't big labs wipe out verification startups?
 
 - **What happens:** Smarter models propose more subtle code and reasoning shortcuts that fool weak tests.
-- **Why it works:** Independent compilers, formal math kernels, and physical assays stay outside the model weights and grow more valuable as output volume explodes.
+- **Why it works:** Independent compilers, formal math checkers, and physical assays stay outside the model weights and grow more valuable as output volume explodes.
 - **Why it breaks:** Any startup that only wraps prompts without owning an exact domain verifier gets crushed by falling prices.
 - **Disproof test:** Track verifier error-catch rates as you swap in a stronger generator model on the same task suite.
 - **Verified proof:** Proven in AI4SYS Lab 03 (0% cheats accepted under isolated verification vs. 100% cheats passed under shared weak tests).

@@ -227,7 +227,7 @@
     },
     {
       "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-      "sha256": "7ed73dc342284e02c0382b5a9320d0fcaa5fa77c1ab761f6187e56cb30f885c5",
+      "sha256": "9f4c931a0fab0557425c8805f0f8196a63a96f0a991cc1090c75c75ae5ae3dcb",
       "inspection_scope": "complete_source_read"
     }
   ],

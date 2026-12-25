@@ -102,7 +102,7 @@
       "industrial_lab_signal": "Economics and AI research groups build automated bidding agents and auction simulators to test how learning bidders behave under first-price, second-price, and quality-weighted ranking rules with repeated budget constraints.",
       "industry_signal": "Digital ad exchanges and cloud spot-compute markets run automated real-time auctions combining bids with quality scores, reserve thresholds, and budget pacing, forcing advertisers and workload schedulers to deploy automated bid-shading agents.",
       "gap_diagnosis": "Teams routinely cite textbook second-price truthfulness as if calling a platform an auction guarantees honesty, yet real ad and compute markets combine quality scores, multiple slots, shared uncertainty, and budgets where automated bidders must shade bids or risk overpaying.",
-      "disproof_test": "If bidders share a common uncertain value (like an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.",
+      "disproof_test": "If bidders share a common uncertain value (such as an oil lease) or face tight multi-round budgets and quality multipliers, truthful bidding will fail by losing money to the winner's curse or exhausting budgets early, disproving the claim that second-price wording alone enforces honesty.",
       "source_sha256": "60cfb440e55e35f3"
     },
     {
@@ -233,7 +233,7 @@
     },
     {
       "path": "research/deep-surveys/strategic-agents-markets-and-collective-cascades.md",
-      "sha256": "017958e01a797ddeeabcf1ea3add2295c3d5414d7a8963343288be79bc055442",
+      "sha256": "e8022182a61165dc20b14e22272fd79e8eb9ff055e3060736c2b397fc1e71dac",
       "inspection_scope": "complete_source_read"
     }
   ],
@@ -248,7 +248,7 @@
     },
     {
       "heading": "Evidence From Coupled-Agent Cascade Simulation",
-      "body": "- **Who Buys:** Financial exchanges, automated ad and commerce marketplaces, cloud traffic-routing teams, and energy-grid dispatch operators.\n- **Winning Product Categories:** Multi-agent population stress-testing suites, automated circuit-breaker gateways, and market-rule verification tools.\n- **Lasting Advantage vs. Commodity:** Generic single-agent monitors miss group dynamics; proven population simulators and real incident-tested stability controls build lasting trust with operators and regulators.\n- **How Buyers Measure Value:** Measured in zero flash crashes or routing storms, faster recovery from external shocks, and clear proof of market stability for regulators.\n\nIn a deterministic laptop simulation tracking coupled imitation agents as coupling strength approaches the critical threshold:\n- At low coupling, lag-1 autocorrelation (how strongly one step predicts the next) stayed low at 0.186.\n- Near the critical tipping point, lag-1 autocorrelation climbed to 0.905—a rise of 0.719—providing an observable early warning before macroscopic lock-in.\n\n| Source File | Fingerprint |\n|---|---|\n| `content/canonical/07-strategic-agents-markets-and-collective-cascades.md` | `228724e6c38b3d2b` |\n| `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` |\n| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `61c33d6ad284bf4a` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
+      "body": "- **Who Buys:** Financial exchanges, automated ad and commerce marketplaces, cloud traffic-routing teams, and energy-grid dispatch operators.\n- **Winning Product Categories:** Multi-agent population stress-testing suites, automated circuit-breaker gateways, and market-rule verification tools.\n- **Lasting Advantage vs. Commodity:** Generic single-agent monitors miss group dynamics; proven population simulators and real incident-tested stability controls build lasting trust with operators and regulators.\n- **How Buyers Measure Value:** Measured in zero flash crashes or routing storms, faster recovery from external shocks, and clear proof of market stability for regulators.\n\nIn a deterministic laptop simulation tracking coupled imitation agents as coupling strength approaches the critical threshold:\n- At low coupling, lag-1 autocorrelation (how strongly one step predicts the next) stayed low at 0.186.\n- Near the critical tipping point, lag-1 autocorrelation climbed to 0.905—a rise of 0.719—providing an observable early warning before macroscopic lock-in.\n\n| Source File | Fingerprint |\n|---|---|\n| `content/canonical/07-strategic-agents-markets-and-collective-cascades.md` | `228724e6c38b3d2b` |\n| `mml/strategic-agents-markets-and-collective-cascades.json` | `8ca8c5d257e9a6d2` |\n| `research/deep-surveys/strategic-agents-markets-and-collective-cascades.md` | `e8022182a61165dc` |\n\n*Draft under human review.*\n\n\n> Draft awaiting human review (`review_status: draft_awaiting_meaning_review` · `claims_allowed: false`)."
     }
   ]
 }

@@ -59,7 +59,7 @@
         {
           "term": "Bayesian Occam's razor",
           "plain_anchor": "Automatic penalty on overly flexible models because total predictive probability must sum to one",
-          "role": "Prevents memorizing training examples without ad-hoc complexity penalties."
+          "role": "Prevents memorizing noise without ad-hoc complexity penalties."
         }
       ],
       "course_anchors": [

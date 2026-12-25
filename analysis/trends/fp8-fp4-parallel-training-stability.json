@@ -2,7 +2,7 @@
   "id": "trend:fp8-fp4-parallel-training-stability",
   "slug": "fp8-fp4-parallel-training-stability",
   "theme_id": "ai_infrastructure_training_and_serving",
-  "title": "FP8/FP4 Mixed-Precision & 3D/4D expert-routing Parallel Training",
+  "title": "FP8/FP4 Mixed-Precision & 3D/4D routed specialist blocks Parallel Training",
   "maturity": "deploying",
   "source_repo": "frontier-signal-atlas",
   "source_path": "data/frontier-sources-2026.md",
@@ -11,18 +11,18 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "three_lenses": {
-    "academia_signal": "Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node expert-routing all-to-all communication that otherwise sit directly on the training critical path.",
-    "industrial_lab_signal": "DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B expert-routing on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.",
-    "industry_signal": "Enterprises adopting FP8/FP4 training find that naive per-number-grid scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.",
-    "gap_diagnosis": "Hardware FP8/FP4 number-grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node expert-routing all-to-all communication (DualPipe/DeepEP) and preventing low-bit rounding outliers from destabilizing late-stage convergence."
+    "academia_signal": "Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node routed specialist blocks all-to-all communication that otherwise sit directly on the training critical path.",
+    "industrial_lab_signal": "DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B routed specialist blocks on 14.8T word pieces in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.",
+    "industry_signal": "Enterprises adopting FP8/FP4 training find that naive per-array scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.",
+    "gap_diagnosis": "Hardware FP8/FP4 number grid cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node routed specialist blocks all-to-all communication (DualPipe/DeepEP) and preventing low-bit number packing outliers from destabilizing late-stage convergence."
   },
   "why_ladder": {
-    "what_changed": "Large-scale expert-routing pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).",
-    "why_it_helps": "Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping expert-routing all-to-all transfers with forward/backward compute hides network wait time.",
+    "what_changed": "Large-scale routed specialist blocks pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).",
+    "why_it_helps": "Fine-grained block scaling isolates activation outliers so low-precision matrix multiplies stay accurate without loss spikes, while overlapping routed specialist blocks all-to-all transfers with forward/backward compute hides network wait time.",
     "why_that_matters": "It attacks the waiting_or_movement limit of multi-thousand-GPU training—shrinking both memory-bandwidth traffic and cross-node communication bubbles simultaneously.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "A factory speeds up assembly by packing parts into smaller, lighter trays (FP8) and shipping the next tray down the belt while workers bolt the current one (DualPipe), instead of halting the line for every delivery.",
-    "disproof_test": "If naive per-number-grid FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node expert-routing all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary."
+    "disproof_test": "If naive per-array FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node routed specialist blocks all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary."
   },
   "mml": {
     "layer_1": {
@@ -41,11 +41,11 @@
       "familiar_situation": "Weighing a truckload of feathers and one anvil on separate small scales gives accurate readings for both, whereas putting them on one giant scale hides the weight of every feather.",
       "what_analogy_does_not_preserve": "Physical scales do not feed back into each other across thousands of steps, whereas numerical rounding errors in FP8 training can compound over trillions of word pieces unless high-precision master weights and accumulation buffers are preserved.",
       "transfer": {
-        "prompt": "A team switches a 400B expert-routing training run from BF16 to per-number-grid FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?",
+        "prompt": "A team switches a 400B routed specialist blocks training run from BF16 to per-array FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?",
         "rubric": {
-          "strong": "Switches from per-number-grid to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps expert-routing all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.",
+          "strong": "Switches from per-array to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps routed specialist blocks all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.",
           "partial": "Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.",
-          "misconception": "Assumes lowering the learning rate alone fixes per-number-grid FP8 low-bit rounding spikes and network stalls."
+          "misconception": "Assumes lowering the learning rate alone fixes per-array FP8 low-bit number packing spikes and network stalls."
         }
       }
     },
@@ -59,7 +59,7 @@
         {
           "term": "DualPipe & DeepEP Overlap",
           "plain_anchor": "Sending chip-to-chip data while other math runs",
-          "role": "Hides pipeline bubbles and cross-node expert-routing all-to-all latency."
+          "role": "Hides pipeline bubbles and cross-node routed specialist blocks all-to-all latency."
         }
       ],
       "course_anchors": [

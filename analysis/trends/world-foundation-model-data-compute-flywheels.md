@@ -20,7 +20,7 @@
 1. **What changed**: Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs, World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B) and pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.
 2. **Why it helps**: Centralizing video curation and broad physical pretraining amortizes the steep compute cost across downstream domains, while smaller specialized transfer models cut inference memory traffic and wall-clock latency during synthetic data generation and policy testing.
 3. **Why that matters** (`waiting_or_movement`): Video world models face twin bottlenecks of data-curation cost and inference memory movement: uncurated web video wastes training math work on cuts and camera shake, while oversized unpruned models stall real-time simulation loops.
-4. **Simple picture**: Picture building a commercial prep room: instead of every cook smelting their own steel and forging pans from ore, one foundry stamps durable base cookware and each cook seasons it for their own menu so meals leave the stove on time.
+4. **Simple picture**: In commercial baking, instead of every bakery smelting its own steel and forging pans from ore, one foundry stamps durable base pans and each bakery seasons them for its own loaves so orders leave the oven on time.
 5. **Disproof test**: If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.
 
 ## MML 3-Layer Plain-Language Brief
@@ -57,6 +57,6 @@
 
 **Course-Repo Anchors**:
 - `upenn-cis6280-world-models-concepts-research` — `analysis/why-ladder/l12-video-diffusion-dit-guidance.json`: Analyzes full O(T'^2 S^2) vs. factorized space-time video attention scaling and latent compression.
-- `stanford-course-concepts-research` — `analysis/lectures/cme295-01.md`: Connects long-context saved-context memory movement to hardware latency walls.
+- `stanford-course-concepts-research` — `analysis/lectures/cme295-01.md`: Connects long-context saved short-term memory movement to hardware latency walls.
 
 **Scope limits**: Pinned NVIDIA Cosmos abstracts (arXiv:2501.03575 and arXiv:2511.00062) verify the 200M curated clips, 2B/14B scales, RL post-training, and 3.5x Transfer2.5 size reduction, while independent downstream robot-control ROI benchmarks remain domain-dependent.

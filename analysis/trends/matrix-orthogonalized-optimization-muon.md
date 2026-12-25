@@ -11,8 +11,8 @@
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
 - **Academia Signal**: D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.
-- **Industrial Lab Signal**: Moonlight (3B/16B expert-routing trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.
-- **Industry Deployment Signal**: Production pretraining stacks adopting Muon still keep AdamW for 1D norms/coordinate vectors and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.
+- **Industrial Lab Signal**: Moonlight (3B/16B routed specialist blocks trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.
+- **Industry Deployment Signal**: Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.
 - **Gap Diagnosis**: Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.
 
 ## 5-Rung Why-Ladder
@@ -58,4 +58,4 @@
 - `d2l-dive-into-deep-learning-concepts-research` — `mml/modern-optimization-from-sgd-to-muon.json`: Pins D2L Muon MML packet and Moonlight 3B/16B ~2x FLOP savings.
 - `berkeley-ee290-scalable-ai-concepts-research` — `raw-material/frontier-sources/04-mars-muon-optimizers.md`: Cross-links EE290 MARS/Muon variance-reduced optimizer scaling.
 
-**Scope limits**: Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D coordinate vectors/norms and require low-overhead distributed sharding.
+**Scope limits**: Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D compact number summaries/norms and require low-overhead distributed sharding.

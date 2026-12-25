@@ -1,6 +1,6 @@
 # Least-Privilege Deterministic Tool Locks vs. Internal Activation Probes
 
-- **Slug:** `deterministic-locks-vs-interp-probes` | **Year:** `2026` | **Lens:** `industrial_lab` | **Venue / Source:** AI Safety, Internal-Circuit Interpretability & Agent Sandboxing Literature
+- **Slug:** `deterministic-locks-vs-interp-probes` | **Year:** `2026` | **Lens:** `industrial_lab` | **Venue / Source:** AI Safety, Circuit Interpretability & Agent Sandboxing Literature
 - **Fundamental Limit:** `information` | **North-Star OS:** `agent-os`, `atlas-os`
 - **Pinned Provenance:** `ai-safety-mechanistic-interp-concepts-research/analysis/why-ladder/causal-activation-patching.json` (`sha256:0bebfa68c7ba`, `complete_source_read`)
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)

@@ -149,7 +149,7 @@
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Hype around 1M-word piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
+  <p><strong>Gap diagnosis:</strong> Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
 </section>
 
 <section class="panel lab-box" id="lab-cache-economics" data-lab="lab-cache-economics">
@@ -186,7 +186,7 @@
   <ul>
     <li><strong>Strong:</strong> Uses deterministic AST/call-graph discovery to enumerate every call site, sends localized slices to the LLM for idiomatic rewrites, and gates every changelist with automated build/test checks.</li>
     <li><strong>Partial:</strong> Splits the work service by service, but still relies on the LLM to search for callers instead of deterministic static discovery.</li>
-    <li><strong>Misconception:</strong> Assumes a 1M-word piece context window lets the LLM scan and migrate all 1,200 services reliably in one pass.</li>
+    <li><strong>Misconception:</strong> Assumes a 1M-word-piece context window lets the LLM scan and migrate all 1,200 services reliably in one pass.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Hybrid AST + LLM Migration</code></td><td>Strict code map to find spots, helper to rewrite each local piece</td><td>Architecture proven in Google&#x27;s ACM FSE 2025 study (74.45% of changes LLM-generated, ~50% time reduction).</td></tr><tr><td><code>Change-Location Discovery</code></td><td>Finding every single affected reference with zero misses</td><td>Deterministic static analysis pass that prevents silent partial migrations.</td></tr></tbody></table></div>

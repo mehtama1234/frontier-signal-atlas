@@ -185,7 +185,7 @@
   <p><strong>What flips the answer:</strong> If the chip has megabytes of spare working memory or processes tiny low-resolution inputs, standard layer-by-layer execution fits without patch slicing.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Editing a huge panoramic photo on an old phone by filtering one cropped strip at a time instead of loading the entire uncompressed canvas into RAM.</p>
-  <p><strong>What the analogy does not preserve:</strong> Convolutional chip math steps overlap across patch borders, so patch-based inference must either recompute border pixels or redistribute receptive fields during architecture search.</p>
+  <p><strong>What the analogy does not preserve:</strong> Convolutional chip programs overlap across patch borders, so patch-based inference must either recompute border pixels or redistribute receptive fields during architecture search.</p>
   <p><strong>Transfer puzzle:</strong> An IoT camera chip has 1 MB Flash and 256 KB SRAM. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?</p>
   <ul>
     <li><strong>Strong:</strong> Separates Flash (weights) from SRAM (peak live activations), identifies early-layer activation overflow, and recommends patch-based inference (MCUNetV2) plus ahead-of-time codegen with in-place buffers (TinyEngine) / memory-aware TinyNAS.</li>
@@ -196,7 +196,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Peak Activation SRAM Wall</code></td><td>The largest live temporary sketch that must fit on the chip working desk at once</td><td>Hard feasibility ceiling on microcontrollers without external DRAM.</td></tr><tr><td><code>MCUNetV2 Patch-Based Inference</code></td><td>Running early layers on one small spatial patch at a time to shrink the peak sketch</td><td>Cuts early-layer peak SRAM footprint by 4x to 8x while preserving input resolution.</td></tr><tr><td><code>TinyEngine Ahead-of-Time Codegen</code></td><td>Compiling custom model-specific code that removes the generic runtime rulebook</td><td>Eliminates runtime graph interpreter overhead and enables in-place depthwise buffer reuse.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json</code></a> — Pins MIT 6.5940 Lectures 8, 10, and 11 on OFA, TinyNAS, MCUNetV2, and TinyEngine.</li></ul>
-  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 8, 10, and 11; exact SRAM savings depend on chip math step receptive field and MCU instruction set.</p>
+  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 8, 10, and 11; exact SRAM savings depend on chip program receptive field and MCU instruction set.</p>
 </section>
 
 <section class="panel">

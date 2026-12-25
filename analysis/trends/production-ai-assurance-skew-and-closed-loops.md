@@ -37,7 +37,7 @@
 
 ### Layer 2 — Familiar Analogy & Transfer
 
-**Familiar situation**: A restaurant that stops ordering fish after one rainy Monday and later concludes zero customers ever want fish, while its prep room switches from metric to US cups without telling the cook.
+**Familiar situation**: A grocery chain stops stocking fresh fish after one rainy Monday and later concludes zero shoppers ever want fish, while its warehouse switches from kilograms to pounds without telling store managers.
 
 **What the analogy does not preserve**: In regulated domains like healthcare or lending, randomized exploration holdouts carry real human impact and must be tightly bounded and audited.
 

@@ -2,7 +2,7 @@
   "id": "trend:shannon-coding-limits-and-llm-compression",
   "slug": "shannon-coding-limits-and-llm-compression",
   "theme_id": "information_limits_convexity_and_causal_rigor",
-  "title": "Shannon Coding Floors, KL Mismatch & Subword Word piece Compression",
+  "title": "Shannon Coding Floors, KL Mismatch & Subword Piece Compression",
   "maturity": "deploying",
   "source_repo": "david-mackay-information-theory-concepts-research",
   "source_path": "analysis/why-ladder/shannon-source-coding-limit.json",
@@ -11,8 +11,8 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "three_lenses": {
-    "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-word piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.",
-    "industrial_lab_signal": "Pretraining labs evaluate tokenizers by bytes-per-word piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.",
+    "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.",
+    "industrial_lab_signal": "Pretraining labs evaluate tokenizers by bytes-per-piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.",
     "industry_signal": "Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference word pieces and latency purely from poor coding efficiency.",
     "gap_diagnosis": "Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost."
   },

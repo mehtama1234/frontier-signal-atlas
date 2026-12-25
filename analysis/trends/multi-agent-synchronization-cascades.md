@@ -20,7 +20,7 @@
 1. **What changed**: Model distributed agents as coupled phase oscillators responding to a collective mean-field order parameter r rather than independent actors driven only by their own intrinsic schedules.
 2. **Why it helps**: Writing each unit's pull as K*r*sin(psi - theta_i) exposes the self-reinforcing loop: once coupling K exceeds 2/(pi*g(0)), locked units boost r, which widens the capture band and pulls even more units into lockstep.
 3. **Why that matters** (`feedback_or_delay`): It exposes a feedback_or_delay limit: mutual feedback amplifies small shared alignments into a self-sustaining cascade once coupling beats natural diversity, and finite populations always carry a residual 1/sqrt(N) coherence floor that seeds the loop.
-4. **Simple picture**: Room of people clapping at their own natural speeds: if nobody listens, the sound stays a steady roar, but once everyone nudges their timing slightly toward the crowd beat, a shared rhythm suddenly locks in.
+4. **Simple picture**: A room of people starts clapping at their own natural speeds: if nobody listens, the sound stays a steady roar, but once everyone nudges their timing slightly toward the crowd beat, a shared rhythm suddenly locks in.
 5. **Disproof test**: If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.
 
 ## MML 3-Layer Plain-Language Brief

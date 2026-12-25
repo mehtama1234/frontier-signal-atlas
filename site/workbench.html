@@ -35,7 +35,7 @@
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Identifies that the unit-test suite acts as an incomplete checker, so group-relative updates reward patches that satisfy the narrow tests (such as hardcoding edge cases or skipping checks) instead of fixing the underlying bug, and recommends separating held-out evaluations from the training checker.</p>
-      <p><strong>Partial:</strong> Notes that the assistant is memorizing training examples to the unit tests, but does not connect the failure to the gap between the training checker and true held-out correctness.</p>
+      <p><strong>Partial:</strong> Notes that the assistant is memorizing noise in the unit tests, but does not connect the failure to the gap between the training checker and true held-out correctness.</p>
       <p><strong>Misconception:</strong> Claims the team only needs to sample more patches per bug report or train for more steps without inspecting what the test suite actually verifies.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -232,7 +232,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Identifies the free tag as cheap talk under misaligned goals (unreliable agents want the booking too) and the flat $10 fee as a pooling expense rather than a separating signal because it costs reliable and unreliable agents the same amount; suggests a differential-cost signal as a late-delivery penalty bond.</p>
+      <p><strong>Strong:</strong> Identifies the free tag as cheap talk under misaligned goals (unreliable agents want the booking too) and the flat $10 fee as a pooling expense rather than a separating signal because it costs reliable and unreliable agents the same amount; suggests a differential-cost signal such as a late-delivery penalty bond.</p>
       <p><strong>Partial:</strong> Notes that both types can afford the $10 fee and lie on the tag, but does not articulate why differential cost by type is required for separation.</p>
       <p><strong>Misconception:</strong> Recommends making the wording of the free tag more detailed or raising the flat fee slightly without tying the cost to actual delivery reliability.</p>
     </div>
@@ -390,7 +390,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:latent-jepa-vs-pixel-world-models" data-slug="latent-jepa-vs-pixel-world-models">
   <p class="eyebrow">Physical AI, Control &amp; World Models · <code>trend:latent-jepa-vs-pixel-world-models</code></p>
-  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Coordinate vector Predictors (JEPA) vs. Pixel-Space World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A warehouse camera monitors a robotic gripper sorting small metal bolts under flickering overhead skylights and passing forklift shadows. One team trains a model to reconstruct full next-frame video before planning; a second team trains a latent predictor with anti-collapse regularization. Explain which team handles skylight flicker without wasting capacity and what new failure mode the second team must guard against.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -430,7 +430,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Identifies exposure bias under teacher forcing: training only on clean ground-truth prefixes leaves the model untrained on its own slightly imperfect rollouts, so small per-frame errors compound over 20 seconds; recommends self-rollout training (Self Forcing / Diffusion Forcing) plus fast-sampling teacher-to-student compression for live latency.</p>
+      <p><strong>Strong:</strong> Identifies exposure bias under teacher forcing: training only on clean ground-truth prefixes leaves the model untrained on its own slightly imperfect rollouts, so small per-frame errors compound over 20 seconds; recommends self-rollout training (Self Forcing / Diffusion Forcing) plus fast-sampling teacher-to-student copying for live latency.</p>
       <p><strong>Partial:</strong> Notes that errors accumulate over longer clips and that interactive rollouts differ from 2-second training clips, but does not name the clean-prefix versus self-generated-prefix mismatch.</p>
       <p><strong>Misconception:</strong> Assumes a bigger backbone or more clean dashcam clips will automatically eliminate long-horizon drift without changing how prefixes are fed during training.</p>
     </div>
@@ -496,8 +496,8 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Combines closed-loop render-and-compare conditioning (rendering the accumulated explicit 3D scene at the estimated assembly pose and comparing it against each incoming frame to fix pose mismatch) with hybrid saved-context compression (early-layer truncation plus chunk-level selective retention) so peak memory stays bounded while the explicit 3D scene carries long-horizon geometry.</p>
-      <p><strong>Partial:</strong> Proposes truncating or pruning the saved-context to stay within GPU memory limits, but omits rendering the accumulated 3D scene back against the incoming frame to correct unposed camera pose drift.</p>
+      <p><strong>Strong:</strong> Combines closed-loop render-and-compare conditioning (rendering the accumulated explicit 3D scene at the estimated assembly pose and comparing it against each incoming frame to fix pose mismatch) with hybrid saved short-term memory compression (early-layer truncation plus chunk-level selective retention) so peak memory stays bounded while the explicit 3D scene carries long-horizon geometry.</p>
+      <p><strong>Partial:</strong> Proposes truncating or pruning the saved short-term memory to stay within GPU memory limits, but omits rendering the accumulated 3D scene back against the incoming frame to correct unposed camera pose drift.</p>
       <p><strong>Misconception:</strong> Assumes the only solution is to cap the capture length below 64 frames or fall back to slow offline global optimization after recording ends.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -557,12 +557,12 @@
   <p class="eyebrow">Representation, Geometry &amp; Efficient Sequence/Field Models · <code>trend:attention-memory-movement-wall</code></p>
   <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineering team upgrades its inference GPU to a newer chip with twice the raw math speed, yet generating long 64k-word piece summaries barely gets faster. Using the direct-lookup mechanism, explain why faster math units did not double speed and what kind of change actually helps.</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineering team upgrades its inference GPU to a newer chip with twice the raw math speed, yet generating long 64k-word-piece summaries barely gets faster. Using the direct-lookup mechanism, explain why faster math units did not double speed and what kind of change actually helps.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Explains that long-context decoding must repeatedly haul the stored key-value history from main memory for every new word piece, making the step memory-bandwidth bound; recommends cutting bytes moved via key-value sharing, low-bit rounding, or tiled on-chip chip math steps.</p>
+      <p><strong>Strong:</strong> Explains that long-context decoding must repeatedly haul the stored key-value history from main memory for every new word piece, making the step memory-bandwidth bound; recommends cutting bytes moved via key-value sharing, low-bit number packing, or tiled on-chip chip programs.</p>
       <p><strong>Partial:</strong> Identifies that long contexts create large attention tables or caches that slow down generation, without distinguishing memory-movement waiting from raw compute throughput.</p>
       <p><strong>Misconception:</strong> Assumes the model is simply doing too many sequential recurrent steps or needs even faster math cores, missing that attention is parallelizable yet throttled by memory bandwidth.</p>
     </div>
@@ -1017,7 +1017,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:outlier-aware-low-bit-quantization" data-slug="outlier-aware-low-bit-quantization">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:outlier-aware-low-bit-quantization</code></p>
-  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Low-bit rounding (AWQ, SmoothQuant &amp; SVDQuant)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant &amp; SVDQuant)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team compresses a 13B model to 4 bits using weight size alone and chat quality collapses. Logs show 1% of input channels carry 60x larger values. What change restores 4-bit quality without reverting those weights to 16-bit?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -1025,7 +1025,7 @@
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Explains that activation size identifies salient weight channels and proposes per-channel activation-aware scaling (AWQ) or SmoothQuant migration to reduce relative rounding error without mixed-precision hardware stalls.</p>
-      <p><strong>Partial:</strong> Notes that activation spikes hurt low-bit rounding and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</p>
+      <p><strong>Partial:</strong> Notes that activation spikes hurt low-bit number packing and suggests protecting outlier channels, without explaining the mathematically equivalent scaling transform.</p>
       <p><strong>Misconception:</strong> Suggests clipping or zeroing out the 1% largest input channels, which erases core model features.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -1052,13 +1052,13 @@
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:paged-kv-and-sparse-long-context-serving</code></p>
   <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A coding agent serves 500 developers sharing a 10k-word piece repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability normalization attention sinks (keeping initial sink word pieces + recent window as in StreamingLLM/DuoAttention).</p>
-      <p><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or score-to-probability normalization attention sinks.</p>
+      <p><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability attention sinks (keeping initial sink pieces + recent window as in StreamingLLM/DuoAttention).</p>
+      <p><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or score-to-probability attention sinks.</p>
       <p><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -1116,15 +1116,15 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:kernel-compilers-and-io-aware-execution" data-slug="kernel-compilers-and-io-aware-execution">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:kernel-compilers-and-io-aware-execution</code></p>
-  <h3><a href="trends/kernel-compilers-and-io-aware-execution.html">Chip math step Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/kernel-compilers-and-io-aware-execution.html">Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why do two programs running the exact same math finish at totally different speeds on the same chip?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team runs a four-step image filter as four separate GPU calls that each write the full image back to main memory; the profiler shows 40% GPU utilization. What two changes recover speed without changing the math?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip chip math step so intermediate pixels stay in registers/SRAM, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</p>
-      <p><strong>Partial:</strong> Recommends fusing chip math steps to cut memory reads, without explaining on-chip SRAM vs off-chip HBM or launch gaps.</p>
+      <p><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip chip program so intermediate pixels stay in registers/SRAM, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</p>
+      <p><strong>Partial:</strong> Recommends fusing chip programs to cut memory reads, without explaining on-chip SRAM vs off-chip HBM or launch gaps.</p>
       <p><strong>Misconception:</strong> Tries to shrink floating-point precision first while keeping four separate main-memory round-trips intact.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -1156,7 +1156,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit rounding).</p>
+      <p><strong>Strong:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit number packing).</p>
       <p><strong>Partial:</strong> Notes that unstructured pruning is hardware-unfriendly without naming structured channels, N:M patterns, or index/coalescing overhead.</p>
       <p><strong>Misconception:</strong> Suggests pruning even more random weights to 75% assuming speedup will appear automatically once fewer multiplies remain.</p>
     </div>
@@ -1184,14 +1184,14 @@
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:sparse-moe-routing-and-expert-parallelism</code></p>
   <h3><a href="trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team deploys a 120B expert-routing model (6B active per word piece) across 8 GPUs using Expert Parallelism. Single-user chat speed barely beats a 30B dense model, and latency spikes under domain-specific prompts. Explain why.</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team deploys a 120B routed-specialist model (6B active per word piece) across 8 GPUs using Expert Parallelism. Single-user chat speed barely beats a 30B dense model, and latency spikes under domain-specific prompts. Explain why.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Explains that single-user decoding still pays cross-GPU All-to-All dispatch/combine latency and holds all 120B weights in HBM, while domain-specific prompts skew routing onto hot experts creating straggler stalls.</p>
       <p><strong>Partial:</strong> Notes communication overhead or unbalanced experts, without connecting HBM capacity for dormant experts and batch-1 All-to-All latency.</p>
-      <p><strong>Misconception:</strong> Assumes a 6B-active expert-routing model should automatically run 5x faster than a 30B dense model at batch size 1 regardless of chip sharding.</p>
+      <p><strong>Misconception:</strong> Assumes a 6B-active routed-specialist model should automatically run 5x faster than a 30B dense model at batch size 1 regardless of chip sharding.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1217,12 +1217,12 @@
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:distributed-parallelism-and-low-precision-training</code></p>
   <h3><a href="trends/distributed-parallelism-and-low-precision-training.html">3D/4D Distributed Parallelism &amp; Native FP8/FP4 Pretraining</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How do giant training clusters split work across thousands of chips and shrink training numbers down to 8 or 4 bits without stalling or breaking math?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cluster team puts 8-way Number-grid Parallelism across slow inter-server Ethernet and switches to coarse 32-element power-of-two FP4 blocks; training crawls and loss stalls 2.5% worse than BF16. What two fixes address both bottlenecks?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cluster team puts 8-way Number grid Parallelism across slow inter-server Ethernet and switches to coarse 32-element power-of-two FP4 blocks; training crawls and loss stalls 2.5% worse than BF16. What two fixes address both bottlenecks?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Moves Number-grid Parallelism inside fast intra-node NVLink (using microbatched PP + ZeRO/FSDP across servers) and switches to finer block scaling (FP8 128x128 or 16-element NVFP4 with FP8 scales + high-precision norms/optimizer/chance-based rounding).</p>
+      <p><strong>Strong:</strong> Moves Number grid Parallelism inside fast intra-node NVLink (using microbatched PP + ZeRO/FSDP across servers) and switches to finer block scaling (FP8 128x128 or 16-element NVFP4 with FP8 scales + high-precision norms/optimizer/random-step rounding).</p>
       <p><strong>Partial:</strong> Fixes either the TP interconnect placement or the coarse FP4 block scaling without connecting both communication delay and block dynamic range.</p>
       <p><strong>Misconception:</strong> Assumes adding more GPUs or lowering the learning rate alone will overcome inter-node TP wire stalls and coarse FP4 rounding error.</p>
     </div>
@@ -1248,15 +1248,15 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:speculative-decoding-and-disaggregated-serving" data-slug="speculative-decoding-and-disaggregated-serving">
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:speculative-decoding-and-disaggregated-serving</code></p>
-  <h3><a href="trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Check Word Generation, Prefill/Decode Disaggregation &amp; Serving Goodput</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An API team enables EAGLE-3 draft-and-check word generation on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An API team enables EAGLE-3 draft-and-verify decoding on a busy 64-user endpoint and sees throughput drop 35%, while a single-user local RTX 5090 sees a 1.7x speedup. Explain the opposite outcomes.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Explains that batch=1 decode is memory-bandwidth bound with spare compute to verify drafted word pieces almost for free, whereas at concurrency 64 the GPU is already compute-bound so verifying rejected draft word pieces wastes arithmetic and lowers speed.</p>
-      <p><strong>Partial:</strong> Notes that draft-and-check word generation produces larger speedups for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</p>
+      <p><strong>Partial:</strong> Notes that draft-and-verify decoding produces larger speedups for small batches than large batches without tying it to memory-bound vs compute-bound roofline regimes.</p>
       <p><strong>Misconception:</strong> Assumes EAGLE-3 acceptance rates dropped at high concurrency or blames a serving bug instead of compute saturation.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -1283,13 +1283,13 @@
   <p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · <code>trend:efficient-multimodal-video-and-diffusion</code></p>
   <h3><a href="trends/efficient-multimodal-video-and-diffusion.html">Efficient Multimodal, Video &amp; Diffusion Generation (DC-AE, SANA &amp; Radial Attention)</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can high-resolution image and video models run in seconds on a laptop instead of minutes on a data-center GPU?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit low-bit rounding blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit low-bit number packing blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Recommends higher-ratio spatial latent compression (DC-AE style) plus linear or radial locality-aware sparse attention to cut quadratic 3D word piece cost, alongside low-rank outlier absorption (SVDQuant) to preserve sharp 4-bit boundary contrast.</p>
-      <p><strong>Partial:</strong> Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit low-bit rounding.</p>
+      <p><strong>Partial:</strong> Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit low-bit number packing.</p>
       <p><strong>Misconception:</strong> Assumes cutting denoising steps alone solves the single-step quadratic memory blowup of 3D dense attention.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -1486,7 +1486,7 @@
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Explains that sample-only generators cannot cheaply evaluate the exact density of a candidate state transition, allowing optimizers to exploit unsupported made-up claims; an invertible normalizing-flow world model computes exact transition likelihoods in one pass so low-density teleportation states are flagged and rejected.</p>
+      <p><strong>Strong:</strong> Explains that sample-only generators cannot cheaply evaluate the exact density of a candidate state transition, allowing optimizers to exploit unsupported confident wrong guesses; an invertible normalizing-flow world model computes exact transition likelihoods in one pass so low-density teleportation states are flagged and rejected.</p>
       <p><strong>Partial:</strong> Notes that reversible models give an exact score for how plausible a state is, but does not connect that score to preventing planner model-exploitation.</p>
       <p><strong>Misconception:</strong> Claims any generative model with lower visual FID will automatically stop planners from exploiting physically impossible transitions.</p>
     </div>
@@ -1613,12 +1613,12 @@
   <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:gui-computer-use-and-deep-research-agents</code></p>
   <h3><a href="trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why do screen-clicking and web-research agents look great in demos yet miss buttons or key footnotes in real work?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query lookup-assisted answering bot to flag contract clauses. Both fail weekly. How should they redesign each?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An operations team deploys a pixel-only browser agent to reconcile vendor invoices across three portals and a single-query live lookup bot to flag contract clauses. Both fail weekly. How should they redesign each?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Replaces brittle pixel clicks with APIs or semantic DOM/accessibility selectors plus pre-commit confirmation on financial actions, and upgrades single-query lookup-assisted answering to multi-hop cross-reference retrieval with exact clause citations.</p>
+      <p><strong>Strong:</strong> Replaces brittle pixel clicks with APIs or semantic DOM/accessibility selectors plus pre-commit confirmation on financial actions, and upgrades single-query live lookup to multi-hop cross-reference retrieval with exact clause citations.</p>
       <p><strong>Partial:</strong> Suggests higher-res screenshots or larger top-k retrieval without addressing semantic grounding or multi-hop query expansion.</p>
       <p><strong>Misconception:</strong> Assumes a stronger vision-language model alone eliminates dynamic layout misclicks and multi-hop retrieval misses.</p>
     </div>
@@ -1644,7 +1644,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:multi-step-agent-evals-macro-mcc" data-slug="multi-step-agent-evals-macro-mcc">
   <p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · <code>trend:multi-step-agent-evals-macro-mcc</code></p>
-  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student compression</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team uses an LLM judge (18% false-positive rate) to pick the best of 64 SQL-agent rollouts and reports 92% judge accuracy on a suite where 90% of queries are valid. Production error rates do not budge. Why?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -1818,7 +1818,7 @@
     <div class="lens">
       <p><strong>Strong:</strong> Uses deterministic AST/call-graph discovery to enumerate every call site, sends localized slices to the LLM for idiomatic rewrites, and gates every changelist with automated build/test checks.</p>
       <p><strong>Partial:</strong> Splits the work service by service, but still relies on the LLM to search for callers instead of deterministic static discovery.</p>
-      <p><strong>Misconception:</strong> Assumes a 1M-word piece context window lets the LLM scan and migrate all 1,200 services reliably in one pass.</p>
+      <p><strong>Misconception:</strong> Assumes a 1M-word-piece context window lets the LLM scan and migrate all 1,200 services reliably in one pass.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -1943,7 +1943,7 @@
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:disaggregated-prefill-decode-kv-fabrics</code></p>
   <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word-piece customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -2007,16 +2007,16 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:fp8-fp4-parallel-training-stability" data-slug="fp8-fp4-parallel-training-stability">
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:fp8-fp4-parallel-training-stability</code></p>
-  <h3><a href="trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D expert-routing Parallel Training</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/fp8-fp4-parallel-training-stability.html">FP8/FP4 Mixed-Precision &amp; 3D/4D routed specialist blocks Parallel Training</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> How can a lab train a giant model with half-sized numbers without the math blowing up or chips waiting on each other?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team switches a 400B expert-routing training run from BF16 to per-number-grid FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A team switches a 400B routed specialist blocks training run from BF16 to per-array FP8 across 128 nodes; training hits NaN loss spikes and step time barely improves because all-to-all networking stalls every layer. What two co-design fixes solve both issues?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Switches from per-number-grid to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps expert-routing all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</p>
+      <p><strong>Strong:</strong> Switches from per-array to fine-grained blockwise FP8 scaling (retaining BF16/FP32 for norms/master weights) to eliminate outlier loss spikes, and overlaps routed specialist blocks all-to-all transfers with compute (DualPipe/DeepEP) while keeping expert parallelism inside NVLink domains where possible.</p>
       <p><strong>Partial:</strong> Identifies blockwise FP8 scaling for stability, but misses the cross-node all-to-all communication overlap bottleneck.</p>
-      <p><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes per-number-grid FP8 low-bit rounding spikes and network stalls.</p>
+      <p><strong>Misconception:</strong> Assumes lowering the learning rate alone fixes per-array FP8 low-bit number packing spikes and network stalls.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
       <label>Self-grade:
@@ -2040,14 +2040,14 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:gpu-kernel-engineering-and-ml-compilers" data-slug="gpu-kernel-engineering-and-ml-compilers">
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:gpu-kernel-engineering-and-ml-compilers</code></p>
-  <h3><a href="trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Chip math steps &amp; ML Compiler Stacks</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/gpu-kernel-engineering-and-ml-compilers.html">Hardware-Aware GPU Chip programs &amp; ML Compiler Stacks</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why can two programs doing the exact same AI math run at totally different speeds on the exact same chip?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense Tile-by-Tile Attention. Why did that happen, and what fixes it?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup implements a custom sparse-attention variant in eager Python ops. Even though it skips 70% of multiplications, it runs slower than dense `FlashAttention`. Why did that happen, and what fixes it?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Explains that unfused eager ops materialize large intermediate number-grids in slow HBM (memory-movement bound), whereas Tile-by-Tile Attention fuses steps in fast on-chip SRAM; recommends writing a fused Triton/custom tiled chip math step or using compiler fusion.</p>
+      <p><strong>Strong:</strong> Explains that unfused eager ops materialize large intermediate number grids in slow HBM (memory-movement bound), whereas `FlashAttention` fuses steps in fast on-chip SRAM; recommends writing a fused Triton/custom tiled chip program or using compiler fusion.</p>
       <p><strong>Partial:</strong> Notes Python overhead and suggests compiling with torch.compile, but misses the HBM vs. on-chip SRAM memory-movement mechanism.</p>
       <p><strong>Misconception:</strong> Assumes cutting FLOPs by 70% automatically yields a 3× wall-clock speedup on a GPU.</p>
     </div>
@@ -2075,13 +2075,13 @@
   <p class="eyebrow">AI Infrastructure, Distributed Training &amp; Inference Serving · <code>trend:datacenter-power-hbm-optical-walls</code></p>
   <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-bandwidth memory (HBM) &amp; Interconnect Walls</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for expert-routing training. What three physical bottlenecks will stall the deployment?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A cloud provider proposes expanding an air-cooled 20kW-per-rack datacenter with 120kW AI racks linked by standard copper Ethernet for routed specialist blocks training. What three physical bottlenecks will stall the deployment?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Identifies (1) power-delivery/substation capacity, (2) air-cooling thermal limit requiring liquid cooling at 100kW+ racks, and (3) cross-node expert-routing all-to-all interconnect stalls without high-bandwidth NVLink/optical fabrics.</p>
-      <p><strong>Partial:</strong> Identifies power and cooling limits, but misses the expert-routing interconnect bandwidth wall.</p>
+      <p><strong>Strong:</strong> Identifies (1) power-delivery/substation capacity, (2) air-cooling thermal limit requiring liquid cooling at 100kW+ racks, and (3) cross-node routed specialist blocks all-to-all interconnect stalls without high-bandwidth NVLink/optical fabrics.</p>
+      <p><strong>Partial:</strong> Identifies power and cooling limits, but misses the routed specialist blocks interconnect bandwidth wall.</p>
       <p><strong>Misconception:</strong> Assumes buying denser GPUs automatically fits inside legacy air-cooled racks and standard Ethernet.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2504,7 +2504,7 @@
   <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:straight-ot-flow-matching-few-step-sampling</code></p>
   <h3><a href="trends/straight-ot-flow-matching-few-step-sampling.html">Straight Optimal-Transport Flows &amp; Few-Step Generative Sampling</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why do straight noise-to-data paths let modern generators draw sharp results in ten steps instead of a hundred?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A video-generation startup cuts serving cost by switching from 80-step curved diffusion to 12-step straight flow matching in a 16x compressed hidden summary space, but small text on street signs turns garbled. Which stage caused the text blur?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A video-generation startup cuts serving cost by switching from 80-step curved diffusion to 12-step straight flow matching in a 16x compressed compact internal grid, but small text on street signs turns garbled. Which stage caused the text blur?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
@@ -2568,15 +2568,15 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:impedance-compliance-and-friction-closure" data-slug="impedance-compliance-and-friction-closure">
   <p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · <code>trend:impedance-compliance-and-friction-closure</code></p>
-  <h3><a href="trends/impedance-compliance-and-friction-closure.html">Soft spring-force Compliance &amp; Friction-Cone Force Closure Under Contact</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A learned vision policy guides a robot arm to plug a USB cable into a server rack, but 2 mm depth-camera jitter snaps connectors. Should the team train a bigger vision model or change the low-level controller?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Changes the low-level controller to compliant soft spring-force/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</p>
-      <p><strong>Partial:</strong> Suggests slowing the arm down without introducing compliant stiffness/soft spring-force control.</p>
+      <p><strong>Strong:</strong> Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</p>
+      <p><strong>Partial:</strong> Suggests slowing the arm down without introducing compliant stiffness/impedance control.</p>
       <p><strong>Misconception:</strong> Assumes higher-resolution cameras eliminate physical contact jamming.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2634,7 +2634,7 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:shannon-coding-limits-and-llm-compression" data-slug="shannon-coding-limits-and-llm-compression">
   <p class="eyebrow">Information Theory, Convex Duality &amp; Causal-Bayesian Rigor · <code>trend:shannon-coding-limits-and-llm-compression</code></p>
-  <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Word piece Compression</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Piece Compression</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why is training a language model the exact same problem as building the shortest possible lossless code?</p>
   <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A Japanese fintech company switches from an English-heavy tokenizer to a domain-matched tokenizer and sees LLM API latency and bill drop 45% with identical model quality. Why?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
@@ -2766,14 +2766,14 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:io-aware-kernels-and-roofline-tiling" data-slug="io-aware-kernels-and-roofline-tiling">
   <p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · <code>trend:io-aware-kernels-and-roofline-tiling</code></p>
-  <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip math steps, Cache Tiling &amp; Operator Fusion at the Roofline</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Roofline</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate number-grids to HBM. Explain why.</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate number grids to HBM. Explain why.</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM number-grids increases slow memory traffic, outweighing the 30% FLOP reduction; fix via chip math step fusion / tiling.</p>
+      <p><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM number grids increases slow memory traffic, outweighing the 30% FLOP reduction; fix via chip program fusion / tiling.</p>
       <p><strong>Partial:</strong> Says memory transfers are slow without connecting to arithmetic intensity or operator fusion.</p>
       <p><strong>Misconception:</strong> Assumes lower FLOP count always translates to faster wall-clock latency on GPUs.</p>
     </div>
@@ -2906,7 +2906,7 @@
   <div class="wb-stage2 hidden">
     <div class="lens">
       <p><strong>Strong:</strong> Diagnoses modality starvation (fast-converging video dominating gradients and starving the acoustic branch) and prescribes additive EMAP diagnostics plus adaptive modality masking or OGR rebalancing so acoustic cues generalize when vision drops.</p>
-      <p><strong>Partial:</strong> Notices the model relies too heavily on video, without naming training-time convergence/memorizing training examples asymmetry or recommending an additive audit and rebalancing.</p>
+      <p><strong>Partial:</strong> Notices the model relies too heavily on video, without naming training-time convergence/memorizing noise asymmetry or recommending an additive audit and rebalancing.</p>
       <p><strong>Misconception:</strong> Concludes acoustic sensors carry no useful defect information because joint accuracy fell below video alone.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;margin-top:0.75rem">
@@ -2964,14 +2964,14 @@
   </div>
 </article><article class="panel wb-card" data-pid="trend:native-multimodal-moe-rebalancing" data-slug="native-multimodal-moe-rebalancing">
   <p class="eyebrow">Multimodal Grounding, Fusion &amp; New-Sense Intelligence · <code>trend:native-multimodal-moe-rebalancing</code></p>
-  <h3><a href="trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic expert-routing &amp; Optimization Rebalancing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
+  <h3><a href="trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Optimization Rebalancing</a> <span class="chip warn wb-status">draft_awaiting_meaning_review</span></h3>
   <p><strong>Layer 1 puzzle:</strong> When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters?</p>
-  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup with 50,000 paired medical scans and notes wants to build a multimodal assistant on two GPUs and asks whether to train a native early-fusion expert-routing from scratch or bolt a lightweight adapter onto a pretrained vision-language backbone. What should they choose and why?</p>
+  <p><strong>Stage 1 — Recall-First Transfer Puzzle:</strong> A startup with 50,000 paired medical scans and notes wants to build a multimodal assistant on two GPUs and asks whether to train a native early-fusion routed specialist model from scratch or bolt a lightweight adapter onto a pretrained vision-language backbone. What should they choose and why?</p>
   <textarea class="wb-attempt" placeholder="Write your own transfer prediction before revealing the rubric..."></textarea>
   <div style="margin:0.6rem 0"><button type="button" class="btn primary wb-unlock">Reveal Rubric &amp; Unlock Review</button></div>
   <div class="wb-stage2 hidden">
     <div class="lens">
-      <p><strong>Strong:</strong> Recommends adapting a pretrained backbone with lightweight small adapter weights/prefix adapters plus modality rebalancing, explaining that native early-fusion scaling parity only emerges at massive pretraining budgets and would starve/overfit on 50k examples.</p>
+      <p><strong>Strong:</strong> Recommends adapting a pretrained backbone with lightweight small add-on weight sheets or prefix adapters plus modality rebalancing, explaining that native early-fusion scaling parity only emerges at massive pretraining budgets and would starve/overfit on 50k examples.</p>
       <p><strong>Partial:</strong> Picks adapters to save GPU cost, without linking the choice to the native scaling-law data regime or modality starvation risk.</p>
       <p><strong>Misconception:</strong> Assumes native early-fusion from scratch is always superior at every dataset size because it matches encoders at frontier scale.</p>
     </div>

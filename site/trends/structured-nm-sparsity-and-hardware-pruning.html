@@ -161,10 +161,10 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA Sparse Number-grid Cores.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit rounding (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA sparse matrix cores.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit low-bit number packing (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery follow-up training to match quantized quality.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit rounding delivers cleaner speed-quality trade-offs.</p>
+  <p><strong>Gap diagnosis:</strong> Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
@@ -181,7 +181,7 @@
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> Replacing arbitrary fine-grained zeroing with hardware-aligned 2:4 N:M block sparsity or coarse channel/layer pruning paired with sparse MMA instructions.</li>
-    <li><strong>Why it helps:</strong> A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into Sparse Number-grid Cores without pointer chasing.</li>
+    <li><strong>Why it helps:</strong> A fixed 2-in-4 pattern packs non-zeros with tiny 2-bit index masks and streams contiguous rows into sparse matrix cores without pointer chasing.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> Irregularly scattered zeros break coalesced memory reads and SIMD lockstep execution, so 50% unstructured pruning often runs slower than a dense multiply.</li>
     <li><strong>Simple picture:</strong> Picture leaving half the seats empty at random on ten buses versus canceling five full buses: random empty seats still force drivers to haul all ten heavy buses down the highway.</li>
     <li><strong>Disproof / plateau test:</strong> If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the bottleneck.</li>
@@ -199,15 +199,15 @@
   <p><strong>What the analogy does not preserve:</strong> Human readers ignore blank words easily, whereas GPU SIMD lanes execute in lockstep and stall an entire lane group if even one thread still has a non-zero weight.</p>
   <p><strong>Transfer puzzle:</strong> A speech team prunes 60% of individual weights in an edge model with no accuracy drop, yet phone latency gets 8% slower. What pruning change fixes wall-clock speed?</p>
   <ul>
-    <li><strong>Strong:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit rounding).</li>
+    <li><strong>Strong:</strong> Explains that irregular 60% sparsity adds index lookup overhead and breaks SIMD coalescing; recommends structured channel/filter pruning or hardware-supported 2:4 N:M sparsity (or combining with 4-bit low-bit number packing).</li>
     <li><strong>Partial:</strong> Notes that unstructured pruning is hardware-unfriendly without naming structured channels, N:M patterns, or index/coalescing overhead.</li>
     <li><strong>Misconception:</strong> Suggests pruning even more random weights to 75% assuming speedup will appear automatically once fewer multiplies remain.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>2:4 N:M Structured Sparsity</code></td><td>A repeating pattern keeping at most two live numbers in every group of four</td><td>Matches NVIDIA Sparse Number-grid Core MMA instructions with only 2-bit index metadata.</td></tr><tr><td><code>Structured Channel / Width Pruning</code></td><td>Removing whole rows or columns so the remaining table stays dense</td><td>Delivers immediate latency gains on commodity CPUs and GPUs without sparse chip math steps.</td></tr><tr><td><code>CSC/CSR Index Overhead</code></td><td>The bulky pointer map needed to find scattered live weights</td><td>Adds storage and indirect memory fetches that erase 50% unstructured pruning speedups.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>2:4 N:M Structured Sparsity</code></td><td>A repeating pattern keeping at most two live numbers in every group of four</td><td>Matches NVIDIA sparse matrix core MMA instructions with only 2-bit index metadata.</td></tr><tr><td><code>Structured Channel / Width Pruning</code></td><td>Removing whole rows or columns so the remaining table stays dense</td><td>Delivers immediate latency gains on commodity CPUs and GPUs without sparse chip programs.</td></tr><tr><td><code>CSC/CSR Index Overhead</code></td><td>The bulky pointer map needed to find scattered live weights</td><td>Adds storage and indirect memory fetches that erase 50% unstructured pruning speedups.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json" target="_blank" rel="noopener"><code>mit-65940-efficient-ai-concepts-research/analysis/why-ladder/structured-nm-pruning-sparse-hardware.json</code></a> — Pins MIT 6.5940 Lectures 3 and 4 on pruning granularities, AMC/NetAdapt, EIE, and 2:4 sparse MMA.</li></ul>
-  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 3-4 and local sparsity model; production adoption trails low-bit rounding due to recovery follow-up training cost.</p>
+  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 3-4 and local sparsity model; production adoption trails low-bit number packing due to recovery follow-up training cost.</p>
 </section>
 
 <section class="panel">

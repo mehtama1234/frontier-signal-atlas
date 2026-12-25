@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>IO-Aware Chip math steps, Cache Tiling &amp; Operator Fusion at the Roofline · Frontier Signal Atlas</title>
+  <title>IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Roofline · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,7 +14,7 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Distributed Consensus, Parallel Silicon &amp; Production AI Assurance · Waiting / Movement · deploying</p>
-<h1>IO-Aware Chip math steps, Cache Tiling &amp; Operator Fusion at the Roofline</h1>
+<h1>IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Roofline</h1>
 <p class="lede">Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json</code> (<code>sha256: d1dae4cc4f0a…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
@@ -162,11 +162,11 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip math step speed, motivating SRAM-tiled Tile-by-Tile Attention, cache-blocked GEMM, and elementwise operator fusion.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and chip math step teams (Triton, Tile-by-Tile Attention-3/4, torch.compile, Cutlass) co-design fused tiled chip math steps and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip math steps—without changing a single weight.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating SRAM-tiled `FlashAttention`, cache-blocked GEMM, and elementwise operator fusion.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and chip program teams (Triton, `FlashAttention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip programs—without changing a single weight.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused chip math step with more math operations that stays in SRAM.</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused chip program with more math operations that stays in SRAM.</p>
 </section>
 
 <section class="panel lab-box" id="lab-roofline-raft" data-lab="lab-roofline-raft">
@@ -184,9 +184,9 @@
   <ol>
     <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to high-bandwidth memory (HBM).</li>
     <li><strong>Why it helps:</strong> Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.</li>
-    <li><strong>Why that matters (waiting_or_movement):</strong> GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused chip math steps starved waiting on data movement.</li>
-    <li><strong>Simple picture:</strong> Bringing a full tray of ingredients to the cutting board and finishing all prep in one stop instead of walking back to the storage room after slicing every single carrot.</li>
-    <li><strong>Disproof / plateau test:</strong> If a fused chip math step overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused chip programs starved waiting on data movement.</li>
+    <li><strong>Simple picture:</strong> Bringing a full tray of parts to the workbench and finishing all assembly in one stop instead of walking back to the storage room after tightening every single bolt.</li>
+    <li><strong>Disproof / plateau test:</strong> If a fused chip program overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.</li>
   </ol>
 </section>
 
@@ -199,16 +199,16 @@
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Washing, peeling, and slicing potatoes in one stop at the sink instead of returning each potato to the fridge between steps.</p>
   <p><strong>What the analogy does not preserve:</strong> GPUs also hide remaining memory latency by keeping dozens of parallel warps resident in registers and switching in one clock cycle.</p>
-  <p><strong>Transfer puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate number-grids to HBM. Explain why.</p>
+  <p><strong>Transfer puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate number grids to HBM. Explain why.</p>
   <ul>
-    <li><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM number-grids increases slow memory traffic, outweighing the 30% FLOP reduction; fix via chip math step fusion / tiling.</li>
+    <li><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM number grids increases slow memory traffic, outweighing the 30% FLOP reduction; fix via chip program fusion / tiling.</li>
     <li><strong>Partial:</strong> Says memory transfers are slow without connecting to arithmetic intensity or operator fusion.</li>
     <li><strong>Misconception:</strong> Assumes lower FLOP count always translates to faster wall-clock latency on GPUs.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>FlashAttention &amp; cache tiling</code></td><td>Processing small desk-sized blocks in fast SRAM so giant quadratic tables never hit main memory</td><td>Cuts attention HBM writes from O(N^2) to O(Nd) with exact output.</td></tr><tr><td><code>Operator fusion</code></td><td>Combining consecutive small steps into one pass while numbers stay in registers</td><td>Eliminates intermediate HBM round-trips and chip math step launch overhead.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Tiled On-Chip Attention &amp; cache tiling</code></td><td>Processing small desk-sized blocks in fast SRAM so giant quadratic tables never hit main memory</td><td>Cuts attention HBM writes from O(N^2) to O(Nd) with exact output.</td></tr><tr><td><code>Operator fusion</code></td><td>Combining consecutive small steps into one pass while numbers stay in registers</td><td>Eliminates intermediate HBM round-trips and chip program launch overhead.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json</code></a> — Pins CS336 Tile-by-Tile Attention 32x HBM write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener"><code>cmu-10714-deep-learning-systems-concepts-research/analysis/why-ladder/cache-tiled-matrix-multiplication.json</code></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener"><code>stanford-cs336-lm-from-scratch-concepts-research/analysis/why-ladder/flash-attention-tiling.json</code></a> — Pins CS336 `FlashAttention` 32x HBM write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener"><code>cmu-10714-deep-learning-systems-concepts-research/analysis/why-ladder/cache-tiled-matrix-multiplication.json</code></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in CS336 Lecture 6, CMU 10-714, and CS149; exact speedup depends on hardware SRAM capacity and batch/sequence shape.</p>
 </section>
 

@@ -18,7 +18,7 @@
   },
   "why_ladder": {
     "what_changed": "Replace raw unbounded HTML/observation transcript appending with visual Set-of-Marks / agent-native interfaces, end-to-end constant-memory state consolidation (MEM1), and temporal-difference / human-audited physical sensing.",
-    "why_it_helps": "Visual marks bypass >100k-word piece minified DOM clutter, overwriting old turns with one updated internal state bounds context noise to O(1) over long horizons, and relative temporal differencing cancels slow physical sensor drift.",
+    "why_it_helps": "Visual marks bypass >100k-word-piece minified DOM clutter, overwriting old turns with one updated internal state bounds context noise to O(1) over long horizons, and relative temporal differencing cancels slow physical sensor drift.",
     "why_that_matters": "Removes the feedback_or_delay and context-bloat wall that drives long-horizon interactive agents into repetitive loops, undone actions, and out-of-distribution length collapse.",
     "fundamental_limit": "feedback_or_delay",
     "simple_picture": "Updating one clean checklist after every step—and tossing old scratch paper—keeps you focused on step twenty instead of getting lost in a growing stack of messy screenshots.",
@@ -59,7 +59,7 @@
         {
           "term": "Set-of-Marks (SoM) & Agent-Native MCP",
           "plain_anchor": "Marking clickable spots or reshaping tools to cut clutter",
-          "role": "Replaces brittle >100k-word piece HTML/DOM scraping with compact visual grounding marks or structured agent-built tool interfaces."
+          "role": "Replaces brittle >100k-word-piece HTML/DOM scraping with compact visual grounding marks or structured agent-built tool interfaces."
         },
         {
           "term": "New-Sense Grounding (SmellNet / OpenTouch)",

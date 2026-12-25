@@ -18,7 +18,7 @@
   },
   "why_ladder": {
     "what_changed": "Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.",
-    "why_it_helps": "Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-word piece overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.",
+    "why_it_helps": "Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt word-piece overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.",
     "why_that_matters": "It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a word piece latency and confusion tax on every single turn.",
     "fundamental_limit": "waiting_or_movement",
     "simple_picture": "A paramedic carries a small pocket index card of emergencies and opens the heavy trauma binder to one exact page only after seeing the specific injury.",

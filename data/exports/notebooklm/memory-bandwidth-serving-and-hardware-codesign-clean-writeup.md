@@ -8,15 +8,15 @@
 Doing math inside a chip is fast, while hauling stored numbers off a distant shelf is slow. When a chip writes one word at a time, it spends almost every beat waiting on the shelf trip instead of doing math. Splitting reading from writing and grouping work into a batch cuts wasted waiting.
 
 ## 2. 5-Rung Why-Ladder
-1. **What changed:** Modern serving stacks fuse memory-bound kernels, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
+1. **What changed:** Modern serving stacks combine memory-bound compute routines, compress weights to low bit-widths, separate prompt reading from word-by-word writing, and reuse shared prefix caches.
 2. **Why it helps:** Fusing operations keeps intermediate values in fast on-chip memory, and sharing prefix caches eliminates repeated reads of the same long prompt across parallel workers.
 3. **Why that matters:** It relieves the waiting_or_movement wall where off-chip memory traffic dictates wall-clock latency long before compute units saturate.
-4. **Simple picture:** A chef who walks to a basement freezer for one pea at a time wastes the whole shift walking, even if chopping takes a fraction of a second.
-5. **What would disprove it:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user token latency by nearly half, memory movement is not the bottleneck.
+4. **Simple picture:** Hauling billions of stored numbers across wires from main chip memory takes far longer than multiplying them inside the processor, leaving fast math circuits idle on single-word replies.
+5. **What would disprove it:** If doubling arithmetic speed while holding memory bandwidth fixed cuts single-user word-step latency by nearly half, memory movement is not the bottleneck.
 
 ## 3. Analogy & Where It Breaks
-- **Familiar example:** Bringing a full tray of ingredients to the counter once instead of walking back to the pantry for every single spoonful.
-- **Where it breaks:** Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a kitchen counter rarely punishes as sharply.
+- **Familiar example:** Carrying a full crate of parts to a workbench once instead of walking back to the storage room for every single screw.
+- **Where it breaks:** Chip memory has strict byte capacities, so overflowing on-chip scratchpad forces extra trips that a physical workbench rarely punishes as sharply.
 
 ## 4. Active-Recall Transfer Check
 - **Scenario:** A warehouse robot can pick 100 items per minute once at a bin, but takes 40 seconds to drive between aisles. Management buys a robot arm that picks 200 items per minute.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why Hard Permission Boundaries Beat Guessing a Model&#x27;s Intent for Tool Safety · Frontier Signal Atlas</title>
+  <title>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -14,8 +14,8 @@
     <nav class="nav"><a href="../index.html" class="">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Zero-GPU Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">27-Repo Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Fleet Launcher</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">OS Studio (39 Courses)</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Whitepaper · Boundary Constraint</p>
-<h1>Why Hard Permission Boundaries Beat Guessing a Model&#x27;s Intent for Tool Safety</h1>
-<p class="lede">Polite wording can always be talked around; lasting safety comes from hard permission limits, spending caps, and signed action records on every live tool.</p>
+<h1>Hard Tool Permission Checks Beat Internal Model Monitors for Live Safety</h1>
+<p class="lede">Polite chat rules can always be bypassed by hidden text; real safety comes from outside permission checks, spending caps, and signed records on every live tool.</p>
 <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem;font-family:var(--font-ui,Inter,system-ui,sans-serif);">
   <a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="../pdf/whitepapers/wp-05-alignment-interpretability-and-tool-safety.pdf" target="_blank" rel="noopener">Download PDF</a>
   <button class="pill" style="background:#fbf8f2;color:#211a16;border:1px solid #dccfba;cursor:pointer;" onclick="window.print()">Print Page</button>
@@ -147,7 +147,7 @@
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Internal Probes Catch Intent Too Late When Hidden Instructions Control Tools</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why relying on model politeness fails the moment an agent reads untrusted emails, pages, or tickets.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Assistants that sound calm and helpful in normal chat can still leak secrets, delete files, or run unauthorized transfers when an attacker hides commands inside outside documents.</p></div>
+  <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>An assistant that writes polite replies in chat can still leak private records, obey hidden text commands, or send unauthorized payments once connected to live tools. Polite wording never proves safe action under attack.</p></div>
   <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Training on human approval scores teaches a program what looks helpful, not what stays safe when an attacker hides commands inside outside text. Worse, a single text program mixes outside data and trusted commands in the exact same stream of words.</p></div>
   <div class="card"><div class="eyebrow">What Works Today</div><p>Keeping outside text separate from tool permissions, checking internal decision paths for hidden shortcuts, and requiring human sign-off on high-impact actions builds layered safety. Even if the text layer is tricked, the permission lock still holds.</p></div>
 </div>
@@ -182,7 +182,7 @@
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
     <p><strong>Physical Reality:</strong> Hard permission locks stop unauthorized tool calls at the boundary every time, while internal alerts warn humans early when inputs look unusual.</p>
-    <p><strong>Boundary:</strong> Hard locks stop forbidden tools, but a helper can still cause harm inside an allowed tool (such as sending a bad email to a permitted address), so live anomaly checks and human review for high-stakes actions remain needed.</p>
+    <p><strong>Boundary:</strong> Minimal permission locks stop forbidden actions cleanly, yet they cannot decide which of two conflicting human preferences an allowed reply should favor.</p>
   </div>
   <div class="card">
     <div class="eyebrow">What Would Prove This Wrong</div>
@@ -212,7 +212,7 @@
   <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
   <tbody><tr>
   <td><strong><a href="../trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</a></strong></td>
-  <td>CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks word piece-level logprob parity (requiring Word-Piece-In Word-Piece-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix word pieces over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.</td>
+  <td>CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks word-piece-level logprob parity (requiring Word-Piece-In Word-Piece-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix word pieces over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.</td>
   <td>Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.</td>
   <td>Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.</td>
   <td>Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.</td>
@@ -229,7 +229,7 @@
   <td>Enterprise deployments hit brittle pixel clicks on dynamic layouts, CAPTCHA/auth walls, high multi-hop web latency, and SEO-poisoned retrieval sources—making API/CLI tools far more reliable wherever they exist.</td>
   <td>Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</td>
 </tr><tr>
-  <td><strong><a href="../trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student compression</a></strong></td>
+  <td><strong><a href="../trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a></strong></td>
   <td>CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.</td>
   <td>Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.</td>
   <td>Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.</td>
@@ -255,7 +255,7 @@
 </tr><tr>
   <td><strong><a href="../trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></strong></td>
   <td>Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.</td>
-  <td>Frontier reasoning labs shifted post-training compute from pure preference human-preference training toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</td>
+  <td>Frontier reasoning labs shifted post-training compute from pure human-rating training toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.</td>
   <td>Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.</td>
   <td>Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</td>
 </tr><tr>
@@ -298,7 +298,7 @@
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/alignment-interpretability-and-tool-safety.json</code></td><td><code>886e7d324d40206c...</code></td></tr><tr><td><code>research/deep-surveys/alignment-interpretability-and-tool-safety.md</code></td><td><code>e5f14b2ac5c9ae74...</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/alignment-interpretability-and-tool-safety.json</code></td><td><code>886e7d324d40206c...</code></td></tr><tr><td><code>research/deep-surveys/alignment-interpretability-and-tool-safety.md</code></td><td><code>7ac08198b3546058...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

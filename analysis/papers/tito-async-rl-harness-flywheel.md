@@ -1,4 +1,4 @@
-# Word-Piece-In-Word-Piece-Out Verified Trace Logging Into Bounded-Staleness Async RL
+# Exact Input-Output ID (TITO) Verified Trace Logging Into Bounded-Staleness Async RL
 
 - **Slug:** `tito-async-rl-harness-flywheel` | **Year:** `2026` | **Lens:** `industrial_lab` | **Venue / Source:** CMU 11-768 AI Agents & Agentic RL Infrastructure Literature
 - **Fundamental Limit:** `waiting_or_movement` | **North-Star OS:** `agent-os`, `fabric-os`
@@ -6,9 +6,9 @@
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ## 5-Part Core Finding
-1. **Core Claim:** Logging exact word-piece tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights.
-2. **Mechanism Delta:** Preserves exact word-piece trajectories and importance weights across asynchronous rollout workers with staleness caps.
-3. **What It Establishes:** Establishes solve-rate gains and per-task word-piece reductions over static prompt-patched harnesses.
+1. **Core Claim:** Logging exact step-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL fold harness skills directly into weights.
+2. **Mechanism Delta:** Preserves exact symbol-ID trajectories and importance weights across asynchronous rollout workers with staleness caps.
+3. **What It Establishes:** Establishes solve-rate gains and per-task generation-step reductions over static prompt-patched harnesses.
 4. **What It Does Not Establish:** Does not establish stability when policy staleness exceeds bounded importance-sampling caps.
 5. **Product Implication:** Connects AgentOS verified run logs to FabricOS post-training compute plans.
 

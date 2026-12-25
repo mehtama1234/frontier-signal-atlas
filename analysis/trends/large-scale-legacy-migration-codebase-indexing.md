@@ -13,7 +13,7 @@
 - **Academia Signal**: Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.
 - **Industrial Lab Signal**: Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.
 - **Industry Deployment Signal**: Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.
-- **Gap Diagnosis**: Hype around 1M-word piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.
+- **Gap Diagnosis**: Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.
 
 ## 5-Rung Why-Ladder
 
@@ -45,7 +45,7 @@
 
 - **Strong**: Uses deterministic AST/call-graph discovery to enumerate every call site, sends localized slices to the LLM for idiomatic rewrites, and gates every changelist with automated build/test checks.
 - **Partial**: Splits the work service by service, but still relies on the LLM to search for callers instead of deterministic static discovery.
-- **Misconception**: Assumes a 1M-word piece context window lets the LLM scan and migrate all 1,200 services reliably in one pass.
+- **Misconception**: Assumes a 1M-word-piece context window lets the LLM scan and migrate all 1,200 services reliably in one pass.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
 

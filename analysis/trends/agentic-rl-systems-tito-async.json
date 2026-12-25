@@ -11,7 +11,7 @@
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
   "three_lenses": {
-    "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks word piece-level logprob parity (requiring Word-Piece-In Word-Piece-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix word pieces over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
+    "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks word-piece-level logprob parity (requiring Word-Piece-In Word-Piece-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix word pieces over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
     "industrial_lab_signal": "Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.",
     "industry_signal": "Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.",
     "gap_diagnosis": "Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored."
@@ -21,7 +21,7 @@
     "why_it_helps": "Transporting exact word piece IDs prevents retokenization logprob drift, stitching avoids recomputing shared prefixes per turn, and overlapping step-by-step trials with weight updates eliminates GPU barrier idle time caused by slow straggler episodes.",
     "why_that_matters": "It directly relieves the waiting_or_movement limit of distributed RL GPUs: our CMU 11-768 lab shows sync barriers drop utilization to 29.0% under stragglers vs. 92.4% with async overlap, while preserving sequence extension cuts 12-turn word piece processing by 5.63x.",
     "fundamental_limit": "waiting_or_movement",
-    "simple_picture": "A busy prep room sends finished dishes out as they cook instead of holding seven salads under a lamp for one slow steak, while handing the cook exact recipe cards instead of re-translating orders by ear.",
+    "simple_picture": "A busy print shop ships each finished book box as soon as it is bound instead of holding seven completed orders on the dock for one slow press run, while handing the press operator exact numbered job sheets instead of re-typing orders from phone notes.",
     "disproof_test": "If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical word piece IDs, synchronous string-based RL would match async TITO throughput and stability."
   },
   "mml": {
@@ -52,7 +52,7 @@
     "layer_3": {
       "precise_terms": [
         {
-          "term": "Token-In, Token-Out (TITO)",
+          "term": "Word-Piece-In, Word-Piece-Out (TITO)",
           "plain_anchor": "Passing exact word piece pieces instead of plain text between sampler and trainer",
           "role": "Prevents many-to-one detokenization mismatches from corrupting off-policy importance ratios."
         },

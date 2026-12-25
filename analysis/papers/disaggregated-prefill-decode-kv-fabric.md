@@ -1,4 +1,4 @@
-# Disaggregated Prefill/Decode Pools & Shared Prefix Saved-Context Fabrics
+# Disaggregated Prefill/Decode Pools & Shared Prefix-Cache Fabrics
 
 - **Slug:** `disaggregated-prefill-decode-kv-fabric` | **Year:** `2026` | **Lens:** `industrial_lab` | **Venue / Source:** AI Infrastructure Serving & Async RLVR Systems Literature
 - **Fundamental Limit:** `waiting_or_movement` | **North-Star OS:** `fabric-os`
@@ -6,8 +6,8 @@
 - **Review Gate:** `draft_awaiting_meaning_review` (`claims_allowed: false`)
 
 ## 5-Part Core Finding
-1. **Core Claim:** Separating compute-heavy prompt prefill from memory-bound word decode stops long repo prompts from stalling interactive streams.
-2. **Mechanism Delta:** Routes prefills and decodes to specialized worker pools connected by a shared prefix KV cache and regime-aware router.
+1. **Core Claim:** Separating compute-heavy prompt prefill from memory-bound step decode stops long repo prompts from stalling interactive streams.
+2. **Mechanism Delta:** Routes prefills and decodes to specialized worker pools connected by a shared prefix-state cache and regime-aware router.
 3. **What It Establishes:** Establishes that shared prefix caches eliminate repeated 32K prompt prefills across parallel coding-agent rollouts.
 4. **What It Does Not Establish:** Does not establish universal gains when interconnect bandwidth makes KV transfer latency exceed >15 ms.
 5. **Product Implication:** Guides FabricOS serving topology recommendations and RooflineOS Mission Control handoffs.

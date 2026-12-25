@@ -181,10 +181,10 @@
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
     <li><strong>What changed:</strong> LLM serving engines split prompt reading (prefill) and word piece generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).</li>
-    <li><strong>Why it helps:</strong> Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the word piece-generation pace of every active user on the same chip.</li>
+    <li><strong>Why it helps:</strong> Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the word-piece generation pace of every active user on the same chip.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.</li>
     <li><strong>Simple picture:</strong> A busy coffee shop stops making the same barista both roast big bean batches and pour single espressos, putting roasting in the back room and passing warm beans to the front counter.</li>
-    <li><strong>Disproof / plateau test:</strong> If colocated prefill and decode matched disaggregated pools in P99 time-between-word pieces under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.</li>
+    <li><strong>Disproof / plateau test:</strong> If colocated prefill and decode matched disaggregated pools in P99 time-between-word-pieces under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.</li>
   </ol>
 </section>
 
@@ -196,15 +196,15 @@
   <p><strong>What flips the answer:</strong> If prompts are short or the network pipe between chips is slow, copying saved memory across the pipe costs more time than keeping both steps on one chip.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> A supermarket opens express lanes for basket shoppers so one customer with three overflowing carts does not freeze the entire checkout line.</p>
-  <p><strong>What the analogy does not preserve:</strong> Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of saved-context state from prefill GPUs to decode GPUs over RDMA/NVLink.</p>
-  <p><strong>Transfer puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
+  <p><strong>What the analogy does not preserve:</strong> Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of Saved Short-Term Memory state from prefill GPUs to decode GPUs over RDMA/NVLink.</p>
+  <p><strong>Transfer puzzle:</strong> A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word-piece customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?</p>
   <ul>
     <li><strong>Strong:</strong> Recommends staying colocated on 2 GPUs with slow Ethernet and short prompts because KV-transfer latency would exceed any interference savings, and explains the flip happens at high concurrency, long prompts, and high-bandwidth RDMA/NVLink interconnects.</li>
     <li><strong>Partial:</strong> Advises staying colocated due to small scale, but omits the networking/KV-transfer bandwidth threshold.</li>
     <li><strong>Misconception:</strong> Assumes disaggregated prefill/decode is always faster regardless of prompt length or interconnect bandwidth.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Prefill-Decode Disaggregation (DistServe / Dynamo)</code></td><td>Splitting heavy prompt reading and quick word typing onto separate chips</td><td>Eliminates TTFT/TPOT interference (up to 7.4× higher goodput in DistServe).</td></tr><tr><td><code>KVCache Transfer Fabric (Mooncake / LMCache)</code></td><td>Fast pipe carrying saved prompt memory between chips</td><td>Streams attention KV number-grids across pools and enables cross-request prefix reuse.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Prefill-Decode Disaggregation (DistServe / Dynamo)</code></td><td>Splitting heavy prompt reading and quick word typing onto separate chips</td><td>Eliminates TTFT/TPOT interference (up to 7.4× higher goodput in DistServe).</td></tr><tr><td><code>KVCache Transfer Fabric (Mooncake / LMCache)</code></td><td>Fast pipe carrying saved prompt memory between chips</td><td>Streams attention KV number grids across pools and enables cross-request prefix reuse.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/frontier-signal-atlas/blob/HEAD/data/frontier-sources-2026.md" target="_blank" rel="noopener"><code>frontier-signal-atlas/data/frontier-sources-2026.md</code></a> — Pins DistServe (7.4× requests / 12.6× tighter SLO) and Mooncake (FAST 2025 Best Paper).</li><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme295-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme295-01.md</code></a> — Grounds prefill compute-bound vs. decode memory-bandwidth-bound physics.</li></ul>
   <p><strong>Scope limits:</strong> DistServe 7.4× goodput numbers come from mixed long-prompt SLO benchmarks; benefits vanish on small clusters with slow interconnects.</p>

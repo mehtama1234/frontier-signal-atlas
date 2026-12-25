@@ -12,7 +12,7 @@
 
 - **Academia Signal**: Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.
 - **Industrial Lab Signal**: Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.
-- **Industry Deployment Signal**: While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and chip math step teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.
+- **Industry Deployment Signal**: While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and chip program teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.
 - **Gap Diagnosis**: Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.
 
 ## 5-Rung Why-Ladder
@@ -20,7 +20,7 @@
 1. **What changed**: Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops.
 2. **Why it helps**: A formal verifier mathematically rejects every invalid proof with zero false positives, turning cheap LLM retries into certified guarantees over all inputs instead of sampled unit tests or noisy LLM critiques.
 3. **Why that matters** (`boundary_constraint`): It enforces a hard boundary_constraint that scales cleanly with high-volume agent coding: the checker never fatigues or rubber-stamps, though humans must still validate that the formal spec matches real intent.
-4. **Simple picture**: Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the design plan through a physics checker that refuses sign-off until every load equation balances.
+4. **Simple picture**: Instead of hiring ten inspectors to eyeball whether a bridge truss looks sturdy, you run the structural drawing through a physics checker that refuses sign-off until every load equation balances.
 5. **Disproof test**: If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.
 
 ## MML 3-Layer Plain-Language Brief

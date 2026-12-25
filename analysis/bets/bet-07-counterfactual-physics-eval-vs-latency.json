@@ -15,7 +15,7 @@
     "spatial-4d-and-world-action-models",
     "autoregressive-video-rollout-forcing"
   ],
-  "hypothesis": "Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch hallucinated contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.",
+  "hypothesis": "Pairing a direct-action World-Action Model (running under 200 ms) with an asynchronous lightweight physics-conservation and exact-likelihood verifier (checking object permanence, mass consistency, and out-of-distribution drift on sampled keyframes) will catch invented contact plans before execution without re-introducing 800 ms synchronous video-imagination lag.",
   "why_unexplored_white_space": "Robotics labs optimize fast direct-action WAM decoding (Fast-WAM, LingBot-VA) while evaluation researchers build offline post-hoc physics suites (Physics-IQ Verified, WorldModelBench, WorldMark); almost nobody wires lightweight control-systems and conservation probes directly into the live WAM safety loop asynchronously.",
   "course_theorems_bounding_it": [
     {
@@ -29,7 +29,7 @@
       "bound": "An asynchronous verifier only guarantees safety if the fast inner controller remains inside a control-invariant buffer long enough for the slower probe to trigger a safe fallback."
     }
   ],
-  "two_week_prototype": "Run a PushT / simulated tabletop gripper with a fast 190 ms action policy plus an asynchronous 2 Hz latent/3D conservation probe (checking object area/mass constancy and exact flow likelihood); inject synthetic visual distractors and contact-made-up drift perturbations and measure unsafe-grasp interception rate vs. end-to-end latency.",
+  "two_week_prototype": "Run a PushT / simulated tabletop gripper with a fast 190 ms action policy plus an asynchronous 2 Hz latent/3D conservation probe (checking object area/mass constancy and exact flow likelihood); inject synthetic visual distractors and fabricated-contact perturbations and measure unsafe-grasp interception rate vs. end-to-end latency.",
   "kill_criteria": "Kill if the asynchronous probe catches fewer than 70% of injected contact/permanence violations before collision, or if false-positive fallback triggers degrade nominal task throughput by more than 15%.",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false

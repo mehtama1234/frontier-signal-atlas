@@ -135,7 +135,7 @@
         },
         {
           "slug": "memory-bounded-test-time-search",
-          "title": "Saved-Context-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+          "title": "Prefix-Cache-Aware Tree Search Under Inference Memory Walls",
           "verdict": "PROCEED",
           "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%."
         },
@@ -149,7 +149,7 @@
           "slug": "muon-overtrained-async-t2-inference",
           "title": "Muon-Overtrained Compact Models on Async Shard-Map Pods for T2 Test-Time Inference",
           "verdict": "UNBENCHED",
-          "summary": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, unlocking >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling."
+          "summary": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, enabling >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling."
         },
         {
           "slug": "verifiable-multi-agent-markets",
@@ -237,10 +237,10 @@
       "papers": [
         {
           "slug": "disaggregated-prefill-decode-kv-fabric",
-          "title": "Disaggregated Prefill/Decode Pools & Shared Prefix Saved-Context Fabrics",
+          "title": "Disaggregated Prefill/Decode Pools & Shared Prefix-Cache Fabrics",
           "lens": "industrial_lab",
           "fundamental_limit": "waiting_or_movement",
-          "core_claim": "Separating compute-heavy prompt prefill from memory-bound word decode stops long repo prompts from stalling interactive streams."
+          "core_claim": "Separating compute-heavy prompt prefill from memory-bound step decode stops long repo prompts from stalling interactive streams."
         },
         {
           "slug": "io-aware-flash-attention-roofline",
@@ -265,10 +265,10 @@
         },
         {
           "slug": "tito-async-rl-harness-flywheel",
-          "title": "Word-Piece-In-Word-Piece-Out Verified Trace Logging Into Bounded-Staleness Async RL",
+          "title": "Exact Input-Output ID (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
           "lens": "industrial_lab",
           "fundamental_limit": "waiting_or_movement",
-          "core_claim": "Logging exact word-piece tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
+          "core_claim": "Logging exact step-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL fold harness skills directly into weights."
         },
         {
           "slug": "truthful-agentic-markets-and-csd",
@@ -287,7 +287,7 @@
         },
         {
           "slug": "disaggregated-rlvr-kv-fabric-co-design",
-          "title": "Shared Saved-Context Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
+          "title": "Shared Prefix-State Cache Fabric Bridging Disaggregated Prefill/Decode Serving & Async RLVR Rollouts",
           "verdict": "PROCEED",
           "summary": "Shared prefix KV-fabric + async learner queue (staleness<=2) cut 16-sample 32K GRPO step time from 14.8s to 7.6s (1.95x rollouts/GPU-hr) with 14.5% KV-transfer overhead."
         },
@@ -301,11 +301,11 @@
           "slug": "muon-overtrained-async-t2-inference",
           "title": "Muon-Overtrained Compact Models on Async Shard-Map Pods for T2 Test-Time Inference",
           "verdict": "UNBENCHED",
-          "summary": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, unlocking >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling."
+          "summary": "Training an overtrained compact model (D >> 20N) with Muon Newton-Schulz orthogonalization inside an explicit shard_map async-dispatch loop cuts pretraining FLOPs by ~2x without distributed all-gather stalls, enabling >2x more test-time pass@k samples per total lifecycle FLOP under T2 scaling."
         },
         {
           "slug": "roofline-fused-serving-with-idempotent-quorum-state",
-          "title": "Roofline-Fused Chip Math Step Serving Paired With Idempotent Quorum State for Fleet Agents",
+          "title": "Roofline-Fused Serving Paired With Idempotent Quorum State for Fleet Agents",
           "verdict": "PROCEED",
           "summary": "Fused attention + idempotent Raft ledger cut step latency from 140 ms to 83 ms (40.7% faster) and eliminated all 17 duplicate external tool mutations under 15% packet drop."
         }
@@ -430,10 +430,10 @@
         },
         {
           "slug": "tito-async-rl-harness-flywheel",
-          "title": "Word-Piece-In-Word-Piece-Out Verified Trace Logging Into Bounded-Staleness Async RL",
+          "title": "Exact Input-Output ID (TITO) Verified Trace Logging Into Bounded-Staleness Async RL",
           "lens": "industrial_lab",
           "fundamental_limit": "waiting_or_movement",
-          "core_claim": "Logging exact word-piece tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL distill harness skills directly into weights."
+          "core_claim": "Logging exact step-level tool traces from executable FAIL_TO_PASS tasks lets bounded-staleness async RL fold harness skills directly into weights."
         },
         {
           "slug": "truthful-agentic-markets-and-csd",
@@ -700,7 +700,7 @@
         },
         {
           "slug": "memory-bounded-test-time-search",
-          "title": "Saved-Context-Aware Prefix-Sharing Tree Search Under Inference Memory Walls",
+          "title": "Prefix-Cache-Aware Tree Search Under Inference Memory Walls",
           "verdict": "PROCEED",
           "summary": "Inside a fixed 64k-token KV budget (4k shared prompt), prefix-sharing tree search fits 60 branches vs. 12 independent rollouts (5x), lifting pass@budget from 52.4% to 97.6%."
         },

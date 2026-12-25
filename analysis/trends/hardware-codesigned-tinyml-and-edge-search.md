@@ -39,7 +39,7 @@
 
 **Familiar situation**: Editing a huge panoramic photo on an old phone by filtering one cropped strip at a time instead of loading the entire uncompressed canvas into RAM.
 
-**What the analogy does not preserve**: Convolutional chip math steps overlap across patch borders, so patch-based inference must either recompute border pixels or redistribute receptive fields during architecture search.
+**What the analogy does not preserve**: Convolutional chip programs overlap across patch borders, so patch-based inference must either recompute border pixels or redistribute receptive fields during architecture search.
 
 **Transfer puzzle**: An IoT camera chip has 1 MB Flash and 256 KB SRAM. A quantized model takes 280 KB in Flash yet crashes on layer 2. Why did shrinking weights further not fix it, and what two co-design changes make it run?
 
@@ -58,4 +58,4 @@
 **Course-Repo Anchors**:
 - `mit-65940-efficient-ai-concepts-research` — `analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json`: Pins MIT 6.5940 Lectures 8, 10, and 11 on OFA, TinyNAS, MCUNetV2, and TinyEngine.
 
-**Scope limits**: Anchored to MIT 6.5940 Fall 2026 Lectures 8, 10, and 11; exact SRAM savings depend on chip math step receptive field and MCU instruction set.
+**Scope limits**: Anchored to MIT 6.5940 Fall 2026 Lectures 8, 10, and 11; exact SRAM savings depend on chip program receptive field and MCU instruction set.

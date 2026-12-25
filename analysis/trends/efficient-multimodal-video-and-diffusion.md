@@ -17,7 +17,7 @@
 
 ## 5-Rung Why-Ladder
 
-1. **What changed**: Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 low-bit rounding with a 16-bit low-rank branch (SVDQuant).
+1. **What changed**: Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 low-bit number packing with a 16-bit low-rank branch (SVDQuant).
 2. **Why it helps**: Shrinking spatial word piece grids by 64x and focusing attention on local spatial-temporal neighborhoods removes quadratic word piece scaling, while the low-rank branch absorbs extreme outliers so 4-bit math preserves fine edges.
 3. **Why that matters** (`information`): Visual generation multiplies tens of thousands of spatial-temporal word pieces by dozens of denoising steps, overwhelming compute and memory unless redundant pixel information is compressed first.
 4. **Simple picture**: Picture sketching an animated storyboard by shrinking each frame to compact visual shorthand, checking only nearby frames for motion, and keeping one sharp ink pen for tiny crisp lettering.
@@ -41,10 +41,10 @@
 
 **What the analogy does not preserve**: Video codecs compress an already-filmed recording, whereas DC-AE, SANA, and Radial Attention must keep enough latent structure for a denoiser to invent brand-new coherent scenes from pure noise.
 
-**Transfer puzzle**: A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit low-bit rounding blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?
+**Transfer puzzle**: A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit low-bit number packing blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?
 
 - **Strong**: Recommends higher-ratio spatial latent compression (DC-AE style) plus linear or radial locality-aware sparse attention to cut quadratic 3D word piece cost, alongside low-rank outlier absorption (SVDQuant) to preserve sharp 4-bit boundary contrast.
-- **Partial**: Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit low-bit rounding.
+- **Partial**: Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit low-bit number packing.
 - **Misconception**: Assumes cutting denoising steps alone solves the single-step quadratic memory blowup of 3D dense attention.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits

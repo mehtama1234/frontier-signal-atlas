@@ -13,7 +13,7 @@
   "core_claim": "Single-user decode and long-context attention are capped by off-chip HBM byte movement rather than arithmetic FLOPs.",
   "mechanism_delta": "Tiles attention blocks inside fast on-chip SRAM so intermediate matrices never round-trip to slow HBM.",
   "verified_vs_unverified": {
-    "establishes": "Establishes that fusing memory-bound chip math steps and paging saved-context blocks cuts wall-clock latency proportionally to bytes avoided.",
+    "establishes": "Establishes that fusing memory-bound GPU operations and paging KV blocks cuts wall-clock latency proportionally to bytes avoided.",
     "does_not_establish": "Does not remove compute saturation when batch sizes or dense prefills push arithmetic intensity past the chip ridge point."
   },
   "product_implication": "Defines the core roofline planner equations inside FabricOS (`/fabric`).",

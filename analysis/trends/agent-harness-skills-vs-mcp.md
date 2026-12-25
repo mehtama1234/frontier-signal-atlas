@@ -18,7 +18,7 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.
-2. **Why it helps**: Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt-word piece overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.
+2. **Why it helps**: Keeping unused tool schemas and multi-page checklists out of default context eliminates recurring prompt word-piece overhead, lowers tool-selection crowding, and injects exact commands plus decision judgment only when a matching task arrives.
 3. **Why that matters** (`waiting_or_movement`): It directly relieves the waiting_or_movement limit of finite context windows and attention budgets: every always-loaded schema pays a word piece latency and confusion tax on every single turn.
 4. **Simple picture**: A paramedic carries a small pocket index card of emergencies and opens the heavy trauma binder to one exact page only after seeing the specific injury.
 5. **Disproof test**: If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in word piece latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.

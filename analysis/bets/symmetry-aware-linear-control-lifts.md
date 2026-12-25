@@ -2,7 +2,7 @@
 
 > **Review Gate**: `review_status: draft_awaiting_meaning_review` · `claims_allowed: false` · **Colliding Limits**: `sample_support` × `boundary_constraint`
 
-**Hypothesis**: Constraining learned Koopman observable dictionaries to respect the physical system's known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant manifolds.
+**Hypothesis**: Constraining learned Koopman observable dictionaries to respect the physical system's known rotation/translation symmetries shrinks the data needed for accurate linear-operator prediction and keeps rollouts inside invariant state surfaces.
 
 **Why this is white space**: Geometric deep learning focuses on static graphs/molecules while Koopman control focuses on unstructured polynomial/MLP observables; combining symmetry constraints with finite-dimensional linear closures is still rare in practice.
 

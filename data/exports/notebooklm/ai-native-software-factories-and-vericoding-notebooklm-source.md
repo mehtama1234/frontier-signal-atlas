@@ -16,9 +16,9 @@
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/agent-skills-vs-mcp-progressive-disclosure.json` (`sha256:0f343391a961`)
 - **Academia:** Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.
 - **Industrial Lab:** Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.
-- **Industry:** Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.
-- **Gap Diagnosis:** Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.
-- **Disproof Test:** If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.
+- **Industry:** Production teams wrapping internal APIs via MCP hit severe context-size bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.
+- **Gap Diagnosis:** Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 text units/turn vs. 3,780 text units with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.
+- **Disproof Test:** If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in per-step latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.
 
 #### Context Engineering, Spec-Driven Dev & Authority Maps (`analysis/trends/context-engineering-authority-maps.json`)
 - **Maturity:** `deploying` | **Limit:** `information` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/authority-maps-and-stale-doc-conflicts.json` (`sha256:59a95f9eb00f`)
@@ -48,7 +48,7 @@
 - **Maturity:** `emerging` | **Limit:** `boundary_constraint` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/formal-verification-types-neuro-symbolic-code.json` (`sha256:7fd1eb790c99`)
 - **Academia:** Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.
 - **Industrial Lab:** Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.
-- **Industry:** While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.
+- **Industry:** While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and OS-core teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.
 - **Gap Diagnosis:** Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.
 - **Disproof Test:** If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.
 
@@ -68,7 +68,7 @@
 - **Academia:** Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.
 - **Industrial Lab:** Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.
 - **Industry:** Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.
-- **Gap Diagnosis:** Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.
+- **Gap Diagnosis:** Hype around million-unit context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.
 - **Disproof Test:** If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.
 
 #### Post-Deployment AI SRE, Observability & Bounded Incident Remediation (`analysis/trends/post-deployment-ai-sre-self-healing-ops.json`)
@@ -81,10 +81,10 @@
 
 #### Coding-Agent Economics: Prompt Caching, Prefix Stability & Tiered Routing (`analysis/trends/coding-agent-inference-cache-speculative-economics.json`)
 - **Maturity:** `deploying` | **Limit:** `waiting_or_movement` | **Pinned Source:** `stanford-cs146s-modern-software-dev-concepts-research/analysis/why-ladder/coding-agent-inference-cache-speculative-economics.json` (`sha256:575267d74e1e`)
-- **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making KV-cache reuse and speculative/parallel editing decisive for latency and cost.
+- **Academia:** Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making stored prefix-history reuse and parallel draft editing decisive for latency and cost.
 - **Industrial Lab:** Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).
 - **Industry:** Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.
-- **Gap Diagnosis:** Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
+- **Gap Diagnosis:** Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input text units), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).
 - **Disproof Test:** If mutating line 1 of the system prompt on every turn of an 80-turn coding session produced the same API cost and latency as keeping an immutable cached prefix, prefix stability would not govern agent economics.
 
 #### Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing (`analysis/trends/agentic-supply-chain-sandboxing-governance.json`)
@@ -106,7 +106,7 @@
 ### Prefix-Stable, MicroVM-Sandboxed Background Agent & AI-SRE Pipelines (`analysis/bets/cache-aware-microvm-sre-factories.json`)
 - **Colliding Limits:** `waiting_or_movement` × `feedback_or_delay` | **Benchmark Verdict:** `PROCEED`
 - **Hypothesis:** Combining byte-identical KV prompt-cache prefixes + tiered fast-model routing with ephemeral microVM sandboxes (pinned MCP schemas, zero host secrets) cuts multi-turn factory & AI-SRE run costs by >80% while eliminating credential-exfiltration blast radius.
-- **Measured Simulation Summary (`data/bet-results.json`):** Over 30-turn SRE loops, prefix-stable prompt caching (85% hit) + 60% tiered fast-model routing cut token cost from 408 to 62 units (84.7% reduction).
+- **Measured Simulation Summary (`data/bet-results.json`):** Over 30-turn SRE loops, prefix-stable prompt caching (85% hit) + 60% tiered fast-model routing cut text-unit cost from 408 to 62 units (84.7% reduction).
 - **Kill-Criteria Check:** Pass: 84.7% cost savings leaves ample margin for MicroVM sandbox startup overhead.
 
 ### Zero-False-Positive Vericoding Oracles (Verus/Dafny/Property Checks) for High-Risk Agent Diffs (`analysis/bets/formal-property-oracles-for-coding-agents.json`)
@@ -130,7 +130,7 @@ Writing a fast draft is cheap, while proving that the draft does not break hidde
 1. **What changed:** Modern coding-agent pipelines add machine-checked authority maps, isolated replay cages, and formal property checks before a human ever inspects a patch.
 2. **Why it helps:** Automatic boundary checks reject illegal state transitions and unauthorized edits in seconds, shrinking the diff surface a human must understand.
 3. **Why that matters:** It enforces the boundary_constraint limit directly in code instead of relying on tired human reviewers to spot subtle violations by eye.
-4. **Simple picture:** A bridge builder does not let inspectors eyeball ten times more blueprints; they run load equations and reject any span that fails the weight rule before review.
+4. **Simple picture:** Running automated rule checks and isolated test rooms on every code draft filters out broken edits before a human reviewer ever opens the change.
 5. **What would disprove it:** If adding authority maps and property checks fails to cut escaped defects by at least 20% or takes more time to maintain than it saves in review, the gate design fails.
 
 ## Layer 2 — Familiar Example, Break Point & Transfer Check

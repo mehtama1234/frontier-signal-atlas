@@ -12,8 +12,8 @@
   "claims_allowed": false,
   "three_lenses": {
     "academia_signal": "D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.",
-    "industrial_lab_signal": "Moonlight (3B/16B expert-routing trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.",
-    "industry_signal": "Production pretraining stacks adopting Muon still keep AdamW for 1D norms/coordinate vectors and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.",
+    "industrial_lab_signal": "Moonlight (3B/16B routed specialist blocks trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.",
+    "industry_signal": "Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.",
     "gap_diagnosis": "Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps."
   },
   "why_ladder": {
@@ -75,7 +75,7 @@
         }
       ],
       "evidence": {
-        "scope_limits": "Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D coordinate vectors/norms and require low-overhead distributed sharding."
+        "scope_limits": "Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D compact number summaries/norms and require low-overhead distributed sharding."
       }
     }
   }

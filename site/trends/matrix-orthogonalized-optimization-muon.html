@@ -150,8 +150,8 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>D2L modern optimization synthesis and spectral steepest-descent theory show diagonal preconditioners (AdamW) miss off-diagonal curvature in 2D weight tables, whereas orthogonalizing the momentum matrix equalizes singular-value progress.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Moonlight (3B/16B expert-routing trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/coordinate vectors and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Moonlight (3B/16B routed specialist blocks trained to 5.7T word pieces, arXiv:2502.16982) and Berkeley EE290 Frontier Source 04 (MARS/Muon) report ~2x training math operation savings over AdamW using fast Newton-Schulz iterations with decoupled weight decay.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production pretraining stacks adopting Muon still keep AdamW for 1D norms/compact number summaries and must carefully shard momentum states so Newton-Schulz all-gathers do not stall multi-node clusters.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.</p>
 </section>
@@ -196,7 +196,7 @@
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Newton-Schulz Orthogonalization</code></td><td>a few fast matrix multiplies that push all nonzero singular values of an update table toward one</td><td>Equalizes step magnitude across coupled singular directions without expensive SVD.</td></tr><tr><td><code>Spectral / Operator-Norm Steepest Descent</code></td><td>picking the best step when the largest combined push of the whole table is capped</td><td>Gives Muon its theoretical curvature-balancing foundation.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/HEAD/mml/modern-optimization-from-sgd-to-muon.json" target="_blank" rel="noopener"><code>d2l-dive-into-deep-learning-concepts-research/mml/modern-optimization-from-sgd-to-muon.json</code></a> — Pins D2L Muon MML packet and Moonlight 3B/16B ~2x FLOP savings.</li><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/04-mars-muon-optimizers.md" target="_blank" rel="noopener"><code>berkeley-ee290-scalable-ai-concepts-research/raw-material/frontier-sources/04-mars-muon-optimizers.md</code></a> — Cross-links EE290 MARS/Muon variance-reduced optimizer scaling.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D coordinate vectors/norms and require low-overhead distributed sharding.</p>
+  <p><strong>Scope limits:</strong> Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D compact number summaries/norms and require low-overhead distributed sharding.</p>
 </section>
 
 <section class="panel">

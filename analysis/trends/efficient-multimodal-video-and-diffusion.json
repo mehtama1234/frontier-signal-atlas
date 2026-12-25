@@ -17,7 +17,7 @@
     "gap_diagnosis": "Compressing spatial word pieces 64x and skipping distant attention pairs enable real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency."
   },
   "why_ladder": {
-    "what_changed": "Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 low-bit rounding with a 16-bit low-rank branch (SVDQuant).",
+    "what_changed": "Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 low-bit number packing with a 16-bit low-rank branch (SVDQuant).",
     "why_it_helps": "Shrinking spatial word piece grids by 64x and focusing attention on local spatial-temporal neighborhoods removes quadratic word piece scaling, while the low-rank branch absorbs extreme outliers so 4-bit math preserves fine edges.",
     "why_that_matters": "Visual generation multiplies tens of thousands of spatial-temporal word pieces by dozens of denoising steps, overwhelming compute and memory unless redundant pixel information is compressed first.",
     "fundamental_limit": "information",
@@ -42,10 +42,10 @@
       "familiar_situation": "Streaming 4K video by encoding key shapes and nearby frame motion vectors rather than sending every raw pixel independently thirty times per second.",
       "what_analogy_does_not_preserve": "Video codecs compress an already-filmed recording, whereas DC-AE, SANA, and Radial Attention must keep enough latent structure for a denoiser to invent brand-new coherent scenes from pure noise.",
       "transfer": {
-        "prompt": "A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit low-bit rounding blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?",
+        "prompt": "A 3D medical imaging team runs dense self-attention on 512x512x64 scans and hits out-of-memory errors, while naive 4-bit low-bit number packing blurs tumor boundaries. What two visual-efficiency mechanisms transfer directly?",
         "rubric": {
           "strong": "Recommends higher-ratio spatial latent compression (DC-AE style) plus linear or radial locality-aware sparse attention to cut quadratic 3D word piece cost, alongside low-rank outlier absorption (SVDQuant) to preserve sharp 4-bit boundary contrast.",
-          "partial": "Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit low-bit rounding.",
+          "partial": "Suggests downsampling the scan or windowed attention without addressing how to protect outlier edge contrast under 4-bit low-bit number packing.",
           "misconception": "Assumes cutting denoising steps alone solves the single-step quadratic memory blowup of 3D dense attention."
         }
       }

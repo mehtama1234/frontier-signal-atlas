@@ -10,7 +10,7 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-word pieces-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 word pieces per parameter.
+- **Academia Signal**: Berkeley EE290 (L1, L8, L18) and Sardana et al. (arXiv:2401.00448) show Chinchilla's 20-word-pieces-per-parameter rule tunes training loss alone, whereas 47 validation runs confirm quality keeps climbing up to 10,000 word pieces per parameter.
 - **Industrial Lab Signal**: T2 Scaling Laws (arXiv:2604.01411v1, Apr 2026) jointly tune model size N, word pieces D, and repeated test-time samples k across >100 models, finding smaller overtrained models beat Chinchilla-optimal models across all 8 tested tasks.
 - **Industry Deployment Signal**: Serving teams running ~1B+ inference requests or multi-sample coding/reasoning loops pay serving math operations thousands of times per weight, making smaller overtrained models far cheaper over the full deployment lifecycle.
 - **Gap Diagnosis**: Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.
@@ -18,7 +18,7 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Scaling-law optimization moved from minimizing pretraining loss at fixed training math operations (D = 20N) to jointly minimizing total lifecycle error across model size N, pretraining word pieces D, and repeated test-time samples k.
-2. **Why it helps**: Packing more training experience into a smaller model shrinks the per-word piece cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.
+2. **Why it helps**: Packing more training experience into a smaller model shrinks the per-word-piece cost of every future inference pass and allows more test-time tries within the same fixed serving compute budget.
 3. **Why that matters** (`boundary_constraint`): Every real deployment faces a hard combined compute budget across training and serving, so over-sizing weights starves repeated test-time search.
 4. **Simple picture**: Hiring a compact, deeply practiced sprinter who can run ten fast heats on race day instead of a giant heavy runner who burns the entire travel budget getting to the stadium.
 5. **Disproof test**: If total inference demand is tiny (fewer than a few million word pieces served) or repeated sampling k=1 is fixed with zero search, Chinchilla's 20N training-optimal sizing remains cheaper than heavy overtraining.
@@ -39,7 +39,7 @@
 
 **Familiar situation**: Printing a pocket field guide versus a ten-volume encyclopedia: spending extra months editing the pocket guide costs more upfront, but carrying and consulting it on a thousand hikes saves weight and time every single trip.
 
-**What the analogy does not preserve**: A printed pocket guide hits a fixed page cap, whereas neural models also face diminishing returns when naive low-word piece scaling laws are extrapolated past 10,000 word pieces per parameter.
+**What the analogy does not preserve**: A printed pocket guide hits a fixed page cap, whereas neural models also face diminishing returns when naive low-word-piece scaling laws are extrapolated past 10,000 word pieces per parameter.
 
 **Transfer puzzle**: A team has a fixed combined budget for training and serving 2 billion agent reasoning traces. Should they train a 70B model at 20 word pieces per parameter or an 8B model trained on 15 trillion word pieces with k=16 test-time tries?
 

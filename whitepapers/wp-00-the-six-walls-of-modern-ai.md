@@ -81,7 +81,7 @@ If simply making a model larger eliminates score gaming, memory-wire slowdowns, 
 |---|---|
 | `content/canonical/00-master-six-walls.md` | `7a2e7a38f09a2c0f` |
 | `data/taxonomy.json` | `6798bd707f2c2da6` |
-| `data/vision-map.json` | `9622a0e0e092addc` |
+| `data/vision-map.json` | `20b373558550c37e` |
 | `data/bet-results.json` | `6b68c82efaac68ef` |
 | `data/exports/lab-verification-results.json` | `16660b867960caec` |
 

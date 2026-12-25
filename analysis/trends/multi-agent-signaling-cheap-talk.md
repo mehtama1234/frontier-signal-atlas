@@ -43,7 +43,7 @@
 
 **Transfer puzzle**: A marketplace lets autonomous logistics agents bid on urgent deliveries and attach a free text tag saying 'guaranteed on-time' plus a flat $10 listing fee required for priority placement. Reliable and unreliable agents both gladly pay $10 and attach the tag. Explain why neither the tag nor the fee helps buyers spot reliable agents.
 
-- **Strong**: Identifies the free tag as cheap talk under misaligned goals (unreliable agents want the booking too) and the flat $10 fee as a pooling expense rather than a separating signal because it costs reliable and unreliable agents the same amount; suggests a differential-cost signal as a late-delivery penalty bond.
+- **Strong**: Identifies the free tag as cheap talk under misaligned goals (unreliable agents want the booking too) and the flat $10 fee as a pooling expense rather than a separating signal because it costs reliable and unreliable agents the same amount; suggests a differential-cost signal such as a late-delivery penalty bond.
 - **Partial**: Notes that both types can afford the $10 fee and lie on the tag, but does not articulate why differential cost by type is required for separation.
 - **Misconception**: Recommends making the wording of the free tag more detailed or raising the flat fee slightly without tying the cost to actual delivery reliability.
 

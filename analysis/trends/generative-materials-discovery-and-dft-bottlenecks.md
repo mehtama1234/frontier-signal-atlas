@@ -39,7 +39,7 @@
 
 **Familiar situation**: A cookbook AI invents 5,000 new pastry recipes in one minute, yet a bakery still has to test whether the dough actually rises in a real oven and tastes good.
 
-**What the analogy does not preserve**: Pastry testing takes an hour in any prep room, whereas inorganic solid-state synthesis can fail silently into unintended competing phases that require X-ray diffraction to detect.
+**What the analogy does not preserve**: Sample baking takes an hour in any test oven, whereas inorganic solid-state synthesis can fail silently into unintended competing phases that require X-ray diffraction to detect.
 
 **Transfer puzzle**: A battery team uses a generative crystal model to output 50,000 candidate solid electrolytes, all passing a fast ML stability predictor, and hands the list to two bench chemists. Progress stalls. What middle verification layer is missing?
 

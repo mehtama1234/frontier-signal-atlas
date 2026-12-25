@@ -70,7 +70,7 @@
         }
       ],
       "evidence": {
-        "scope_limits": "Measured on 125M–4B models over 128K-word streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer."
+        "scope_limits": "Measured on 125M–4B models over 128K-word-piece streams; production episodic memory systems face the same structural write-gate requirement at the text-store layer."
       }
     }
   }

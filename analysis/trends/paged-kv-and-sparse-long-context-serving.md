@@ -10,17 +10,17 @@
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 
-- **Academia Signal**: Long-context systems studies in MIT 6.5940 show that score-to-probability normalization attention dumps unused probability mass onto opening sink word pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).
-- **Industrial Lab Signal**: Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ word piece windows.
+- **Academia Signal**: Long-context systems studies in MIT 6.5940 show that score-to-probability attention dumps unused probability mass onto opening sink pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).
+- **Industrial Lab Signal**: Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.
 - **Industry Deployment Signal**: Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.
-- **Gap Diagnosis**: Paging eliminates wasted empty slots, but truly million-word piece agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
+- **Gap Diagnosis**: Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.
 
 ## 5-Rung Why-Ladder
 
 1. **What changed**: Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).
-2. **Why it helps**: Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink word pieces plus a recent window cuts KV bytes fetched per generated word piece.
+2. **Why it helps**: Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink pieces plus a recent window cuts KV bytes fetched per generated word piece.
 3. **Why that matters** (`waiting_or_movement`): One-step-at-a-time decoding must haul the entire live saved prompt memory from high-bandwidth memory (HBM) for every single generated word piece, so memory capacity and bandwidth strictly cap concurrent users and speed.
-4. **Simple picture**: Research team reading a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.
+4. **Simple picture**: A research team reads a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.
 5. **Disproof test**: If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.
 
 ## MML 3-Layer Plain-Language Brief
@@ -39,12 +39,12 @@
 
 **Familiar situation**: Storing files on a disk in scattered 4 KB pages tracked by a table while keeping only the table of contents and current chapter open on your desk.
 
-**What the analogy does not preserve**: Disk pages are read sequentially by an OS, whereas GPU attention chip math steps gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.
+**What the analogy does not preserve**: Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.
 
-**Transfer puzzle**: A coding agent serves 500 developers sharing a 10k-word piece repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.
+**Transfer puzzle**: A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.
 
-- **Strong**: Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability normalization attention sinks (keeping initial sink word pieces + recent window as in StreamingLLM/DuoAttention).
-- **Partial**: Mentions prompt caching and keeping the system prompt, without explaining block paging or score-to-probability normalization attention sinks.
+- **Strong**: Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability attention sinks (keeping initial sink pieces + recent window as in StreamingLLM/DuoAttention).
+- **Partial**: Mentions prompt caching and keeping the system prompt, without explaining block paging or score-to-probability attention sinks.
 - **Misconception**: Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.
 
 ### Layer 3 — Precise Terms, Course Anchors & Scope Limits
@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `PagedAttention & Prefix Sharing` | Storing growing notes in small scattered blocks and sharing identical opening blocks | Eliminates contiguous max-length fragmentation and duplicates across parallel prompts. |
-| `Attention Sinks (StreamingLLM)` | Keeping opening cover words permanently so attention has a stable anchor | Absorbs excess score-to-probability normalization mass so infinite streaming stays numerically stable. |
+| `Attention Sinks (StreamingLLM)` | Keeping opening cover words permanently so attention has a stable anchor | Absorbs excess score-to-probability mass so infinite streaming stays numerically stable. |
 | `DuoAttention & LServe` | Letting local heads skip old pages while search heads keep full indexed blocks | Combines retrieval/streaming head separation with hierarchical paging for unified long-context serving. |
 
 **Course-Repo Anchors**:

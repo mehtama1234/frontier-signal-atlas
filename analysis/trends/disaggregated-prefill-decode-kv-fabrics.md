@@ -18,10 +18,10 @@
 ## 5-Rung Why-Ladder
 
 1. **What changed**: LLM serving engines split prompt reading (prefill) and word piece generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).
-2. **Why it helps**: Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the word piece-generation pace of every active user on the same chip.
+2. **Why it helps**: Prefill saturates matrix-multiply compute while decode waits on high-bandwidth memory (HBM) bandwidth; putting them on separate GPUs stops one heavy prompt from freezing the word-piece generation pace of every active user on the same chip.
 3. **Why that matters** (`waiting_or_movement`): It resolves the waiting_or_movement interference wall between two mismatched workloads, lifting tail-latency goodput dramatically once traffic and prompt lengths are large enough to amortize KV transfer.
 4. **Simple picture**: A busy coffee shop stops making the same barista both roast big bean batches and pour single espressos, putting roasting in the back room and passing warm beans to the front counter.
-5. **Disproof test**: If colocated prefill and decode matched disaggregated pools in P99 time-between-word pieces under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.
+5. **Disproof test**: If colocated prefill and decode matched disaggregated pools in P99 time-between-word-pieces under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.
 
 ## MML 3-Layer Plain-Language Brief
 
@@ -39,9 +39,9 @@
 
 **Familiar situation**: A supermarket opens express lanes for basket shoppers so one customer with three overflowing carts does not freeze the entire checkout line.
 
-**What the analogy does not preserve**: Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of saved-context state from prefill GPUs to decode GPUs over RDMA/NVLink.
+**What the analogy does not preserve**: Express checkout customers never hand off half-scanned carts between lanes, whereas disaggregated serving must stream gigabytes of Saved Short-Term Memory state from prefill GPUs to decode GPUs over RDMA/NVLink.
 
-**Transfer puzzle**: A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?
+**Transfer puzzle**: A SaaS startup runs 2 GPUs over standard 10Gbps Ethernet serving short 400-word-piece customer chats and plans to deploy disaggregated prefill/decode. Should they split or stay colocated, and when does the answer flip?
 
 - **Strong**: Recommends staying colocated on 2 GPUs with slow Ethernet and short prompts because KV-transfer latency would exceed any interference savings, and explains the flip happens at high concurrency, long prompts, and high-bandwidth RDMA/NVLink interconnects.
 - **Partial**: Advises staying colocated due to small scale, but omits the networking/KV-transfer bandwidth threshold.
@@ -52,7 +52,7 @@
 | Term | Plain Anchor | Technical Role |
 | --- | --- | --- |
 | `Prefill-Decode Disaggregation (DistServe / Dynamo)` | Splitting heavy prompt reading and quick word typing onto separate chips | Eliminates TTFT/TPOT interference (up to 7.4× higher goodput in DistServe). |
-| `KVCache Transfer Fabric (Mooncake / LMCache)` | Fast pipe carrying saved prompt memory between chips | Streams attention KV number-grids across pools and enables cross-request prefix reuse. |
+| `KVCache Transfer Fabric (Mooncake / LMCache)` | Fast pipe carrying saved prompt memory between chips | Streams attention KV number grids across pools and enables cross-request prefix reuse. |
 
 **Course-Repo Anchors**:
 - `frontier-signal-atlas` — `data/frontier-sources-2026.md`: Pins DistServe (7.4× requests / 12.6× tighter SLO) and Mooncake (FAST 2025 Best Paper).
