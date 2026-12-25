@@ -1,15 +1,14 @@
 # Where Modern AI Works — and Where It Breaks: Topic Slide Decks
 
-Every presentation below starts from a real-world failure, traces it down to the physical or logical limit underneath, and names the exact test that would prove the explanation wrong.
+Every briefing below explains why a frontier technology hits a real-world ceiling, what physical or logical law causes it, and which test proves whether a new approach actually helps.
 
 > **Review status:** `claims_allowed: false` | `review_status: draft_awaiting_meaning_review`. No claim here is approved until a person finishes the Meaning Review.
-> **Source file (`frontier-landscape.json`) fingerprint:** `fc28aebe61e1019b8262d5c7411a3bad8bd84677d87404e3a625f6736eb3c413`
 
-## Start Here: Keynote
+## Opening Keynote
 
-- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): Opening keynote tracing why fast chips wait, loose scores cheat, and physical robots jam (`claims_allowed: false`).
+- [00-big-picture-keynote-deck.md](./00-big-picture-keynote-deck.md): Why impressive AI demos stall in real work — and the six physical and logical walls behind every failure (`claims_allowed: false`).
 
-## Topic Deep-Dive Decks
+## Deep-Dive Topic Briefings
 
 | # | Topic | Subtopics | Slides | Fundamental limits | Deck file |
 | ---: | --- | ---: | ---: | --- | --- |

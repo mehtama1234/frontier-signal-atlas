@@ -755,15 +755,23 @@ def main() -> int:
     idx_lines = [
         "# Frontier Signal Atlas — First-Principles Whitepapers",
         "",
-        "All 9 whitepapers are evidence-pinned, written in plain everyday words with explicit 5-Whys chains and three-lens research matrices, and remain at `review_status: draft_awaiting_meaning_review` (`claims_allowed: false`) until human Meaning Review.",
+        "Every whitepaper below explains one major bottleneck in modern AI using plain everyday words, five-step root-cause analysis, and reproducible laptop tests. All drafts remain under human review (`claims_allowed: false`) until verified.",
         "",
-        "| Code | Title | Binding Limit | Trends | Platform North Star |",
-        "|---|---|---|---:|---|",
+        "| Whitepaper | Root Wall | Architecture Focus |",
+        "|---|---|---|",
     ]
+    wall_names = {
+        "information": "Missing Facts & Checks",
+        "waiting_or_movement": "Waiting on Data Wires",
+        "feedback_or_delay": "Slow or Broken Feedback",
+        "sample_support": "Missing Rare Cases",
+        "boundary_constraint": "Hard Safety & Physical Rules",
+        "incentive_or_proxy_gap": "Wrong Scorecard",
+    }
     for wp in all_wps:
-        tcnt = len(wp.get("trends", [])) if wp["code"] != "WP-00" else len(trends_list)
+        lim_human = wall_names.get(wp["fundamental_limit"], wp["fundamental_limit"])
         idx_lines.append(
-            f"| **{wp['code']}** | [{wp['title']}]({wp['slug']}.md) | `{wp['fundamental_limit']}` | {tcnt} | {wp['north_star_name']} |"
+            f"| [{wp['title']}]({wp['slug']}.md) | {lim_human} | {wp['north_star_name']} |"
         )
     idx_lines.append("")
     (WP_DIR / "INDEX.md").write_text("\n".join(idx_lines), encoding="utf-8")

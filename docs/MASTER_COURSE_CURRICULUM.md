@@ -18,19 +18,16 @@ This guide connects university foundations in information theory, hardware, cont
 
 **Answer-Changing Condition:** A module ordering or hardware conclusion changes if new chip memory layouts eliminate a wire bottleneck, or if a human Meaning Review rejects or revises a draft brief.
 
-## Every Pinned Repository, Brief, Lab, and Whitepaper Connects to One Verified Inventory
+## How Every Curriculum Layer Connects Theory to Real Systems
 
-| Curriculum Layer | Exact Pinned Count | Source Anchor |
-| --- | ---: | --- |
-| Course & Research Repositories | 44 (37 with Why-Ladder packets) | `course-constellation.json` |
-| Why-Ladder MML Briefs | 582 (582/582 zero cliches, 582/582 zero circular whys) | `course-constellation.json` |
-| Deterministic Zero-GPU Labs | 378 | `course-constellation.json` |
-| Deep Surveys | 188 | `course-constellation.json` |
-| Frontier AI Topics / Subtopics | 20 topics / 97 subtopics | `frontier-landscape.json` |
-| Frontier Whitepapers | 21 (1 big-picture + 20 topic deep dives) | `docs/whitepapers/INDEX.md` |
-| Conference Slide Decks | 21 (1 keynote + 20 topic decks) | `docs/decks/INDEX.md` |
-| RooflineOS Hardware Families | 5 (`Serving`, `Low-Bit Number Packing`, `Edge / MCU`, `Cluster`, `Visual / Multimodal`) | RooflineOS hardware target matrix |
-| Human-Approved Claims (`claims_allowed: true`) | 0 (all drafts remain `claims_allowed: false` pending Meaning Review) | Both pinned datasets |
+| Curriculum Layer | What You Learn Here | Where to Open |
+| --- | --- | --- |
+| First-Principles Course Guides | Why classic laws in math, physics, control, and systems still govern modern AI | `content/canonical/COURSES-INDEX.md` |
+| Reproducible Laptop Experiments | Watch each failure mode — and its direct fix — happen live without a GPU | `site/labs.html` |
+| Frontier Whitepapers | Deep plain-language analysis of where current systems stall and what fixes them | `whitepapers/INDEX.md` |
+| Conference Slide Decks | Visual, assertion-driven presentations ready for engineering or executive talks | `decks/INDEX.md` |
+| Hardware & Serving Budgets | How chip wire speed, memory packing, and batching set real latency limits | `site/prototypes.html` |
+| Human Review Gate | All drafts remain under human review (`claims_allowed: false`) until verified | `site/workbench.html` |
 
 ## Five RooflineOS Hardware Families Pin Every Theory Module to Real Silicon Budgets
 
@@ -438,11 +435,11 @@ Every repository in `course-constellation.json` is listed below with its exact p
 - Big-Picture Executive Whitepaper: [`docs/whitepapers/00-big-picture-frontier-ai-whitepaper.md`](./whitepapers/00-big-picture-frontier-ai-whitepaper.md)
 - Complete Whitepapers Index (21 files): [`docs/whitepapers/INDEX.md`](./whitepapers/INDEX.md)
 - Big-Picture Keynote Slide Deck: [`docs/decks/00-big-picture-keynote-deck.md`](./decks/00-big-picture-keynote-deck.md)
-- Complete Slide Decks Index (21 files): [`docs/decks/INDEX.md`](./decks/INDEX.md)
+- Complete Slide Decks Index: [`docs/decks/INDEX.md`](./decks/INDEX.md)
 
 ## What This Curriculum Does Not Claim — Draft Status, Physics Bounds, and Primary Reading
 
 - **Not Human-Approved Truth (`claims_allowed: false`):** Every underlying course brief and frontier trend remains in `draft_awaiting_meaning_review` status until a human reviewer completes Meaning Review (`Accept / Revise / Reject`).
-- **No Measured GPU Hardware Benchmarks Here:** Zero-GPU labs and RooflineOS roofline budgets provide deterministic analytical checks and physics bounds; they are not live H100/B200 silicon telemetry or production uptime promise guarantees.
-- **No Invented Metrics or Scores:** All repository counts (44), brief counts (582), zero-cliche audits (582/582), Zero-GPU lab counts (378), topic/subtopic counts (20/97), whitepaper/deck counts (21/21), and SHA-256 hashes are read directly from the pinned JSON artifacts and repository files.
-- **No Substitution for Primary Reading:** Links to `docs/whitepapers/<topic_id>.md`, `docs/decks/<topic_id>-deck.md`, and individual course repositories are navigation guides; learners must still run the deterministic labs and inspect primary sources before making engineering claims.
+- **No Measured GPU Hardware Benchmarks Here:** Laptop experiments and hardware budgets provide deterministic analytical checks and physics bounds; they are not live silicon telemetry or production uptime guarantees.
+- **No Invented Metrics or Scores:** Every source link and analytical figure is anchored directly to verified local files and primary research sources.
+- **No Substitution for Primary Reading:** Links to `docs/whitepapers/<topic_id>.md`, `docs/decks/<topic_id>-deck.md`, and individual course guides are navigation aids; learners must still run the experiments and inspect primary sources before making engineering claims.
