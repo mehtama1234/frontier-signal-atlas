@@ -297,8 +297,44 @@ ICON_TITLES = {
     "arm": "Icon: a robot arm",
     "furnace": "Icon: a furnace with a chimney",
     "studio": "Icon: three trays on a desk",
+    "radar": "Icon: a 2x2 whitespace map with one focused block",
 }
 ICON_NAMES = tuple(ICON_TITLES)
+
+
+def energy_sensing_scene(n: int = 1, focus: bool = True) -> str:
+    """DECK-07. Grid power & silicon rack -> live physical/bio sensor array (focus) -> closed-loop verification."""
+    S = Scene(14, gp=False)
+    S.slab(-1, -1, 27, 13, .5, grid=2)
+    f = "focus" if focus else ""
+    # Station A: Grid Power & Silicon Rack
+    S.sub("power and silicon")
+    for k in range(3):
+        S.box(1.0, 2.0 + k * 3.0, .5, 3.6, 2.2, 4.0, key=10 + k)
+    # Station 1 (Focus): Physical, Energy & Bio Sensor Array
+    S.sub("live sensor array")
+    S.box(10.0, 2.5, .5, 4.6, 7.0, 1.4, cls=f, key=20)
+    for row in (3.4, 6.2):
+        S.box(11.0, row, 1.9, 2.6, 2.0, 2.6, cls=f, key=22)
+    if focus:
+        S.halo((12.3, 6.0, .5), 5.2, key=9)
+    # Station B: Closed-Loop Lab / Field Verification Deck
+    S.sub("closed-loop check")
+    S.box(19.0, 2.4, .5, 5.2, 7.2, 2.2, key=30)
+    S.box(20.2, 3.8, 2.7, 2.8, 4.4, 1.8, key=31)
+    # Signal flow lines
+    S.line((4.8, 6.0, 2.4), (9.8, 6.0, 2.4), "ln", key=5)
+    S.line((14.8, 6.0, 2.4), (18.8, 6.0, 2.4), "ln", key=5)
+    S.line((21.6, 10.2, .7), (2.8, 11.4, .7), "dash", key=4)
+    S.callout((2.8, 6.0, 4.6), -36, -66, "A", "Power & silicon limits", side="above")
+    S.callout((12.3, 6.0, 4.6), 16, -68, "1", "Live physical & bio sensors", state="focus" if focus else "", side="above")
+    S.callout((21.6, 6.0, 4.6), 64, -30, "B", "Verified field & lab loop", side="right")
+    return S.figure(
+        "Power and silicon racks feed a focused physical and bio sensor array into a closed-loop verification station",
+        "Illustrative", n=n,
+        caption="Energy, sensing, and closed-loop verification converge into durable deep-tech moats",
+        labels_ok=LABELS_OK,
+    )
 
 
 # ---------------------------------------------------------------- what each deck uses
@@ -312,6 +348,7 @@ DECK_ART = {
     "DECK-04": ("robot_arm", "arm"),
     "DECK-05": ("furnace", "furnace"),
     "DECK-06": ("studio", "studio"),
+    "DECK-07": ("energy_sensing", "atlas"),
 }
 
 # where each illustration came from: reused (already house style), adapted (redrawn from older art), new
@@ -323,6 +360,7 @@ ART_SOURCES = {
     "code_gate": ("adapted", "scripts/iso25d_illustrations.py: ai-native-software-factories-and-vericoding plate"),
     "robot_arm": ("adapted", "scripts/iso25d_illustrations.py: world-models-and-embodied-physical-control plate"),
     "furnace": ("adapted", "scripts/iso25d_illustrations.py: geometry-invariants-and-scientific-discovery plate"),
+    "energy_sensing": ("new", "scripts/deck_art.py: energy_sensing_scene (DECK-07 convergence)"),
 }
 
 
@@ -334,8 +372,14 @@ def illustration(name: str, n: int = 1, focus: bool = True) -> str:
     if name == "studio":
         from house_pages import studio_figure
         return studio_figure(n)
-    return {"reasoning": reasoning_scene, "memory": memory_scene, "code_gate": code_gate_scene,
-            "robot_arm": robot_arm_scene, "furnace": furnace_scene}[name](n, focus)
+    return {
+        "reasoning": reasoning_scene,
+        "memory": memory_scene,
+        "code_gate": code_gate_scene,
+        "robot_arm": robot_arm_scene,
+        "furnace": furnace_scene,
+        "energy_sensing": energy_sensing_scene,
+    }[name](n, focus)
 
 
 def deck_illustration(code: str, n: int = 1) -> str:

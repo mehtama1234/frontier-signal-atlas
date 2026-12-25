@@ -224,6 +224,153 @@ def first_figure(deck: dict[str, Any], limit_counts: dict[str, int], labs: list[
 # ---------------------------------------------------------------- the presenter page
 
 
+def wipo_patent_figure(n: int) -> str:
+    """Measured WIPO July 2026 GenAI patent family growth drawn to exact scale."""
+    rows = [
+        ("2023 total GenAI patent families", 14000.0, "~14,000"),
+        ("2025 total GenAI patent families", 37000.0, ">37,000"),
+        ("2023 text-mode patent families", 3400.0, "3,400"),
+        ("2025 text-mode patent families", 11800.0, "11,800"),
+        ("2024–2025 combined new families", 56000.0, ">56,000"),
+    ]
+    inner = bars(
+        rows, 1,
+        "published patent families (WIPO global count)",
+        "WIPO SPARK: Patent Trends Update in GenAI (July 2026); ~18-month filing-to-publication lag.",
+        "Published generative AI patent families from 2023 to 2025",
+    )
+    return figure(inner, n, "Global GenAI patent families nearly tripled from 2023 to 2025", "Measured")
+
+
+def capital_rotation_figure(n: int) -> str:
+    """Measured Crunchbase Dec 2026 venture funding rotation."""
+    rows = [
+        ("2025 foundational AI funding (ex top 2 labs)", 29.0, "$29B"),
+        ("2026 foundational AI funding (ex top 2 labs)", 97.0, "$97B"),
+    ]
+    inner = bars(
+        rows, 1,
+        "billions USD invested (Crunchbase global venture data)",
+        "Crunchbase News (Dec 9, 2026); Physical AI and AI infrastructure both grew >100% YoY.",
+        "Foundational AI venture funding outside the top two labs, 2025 vs 2026",
+    )
+    return figure(inner, n, "Capital rotated heavily into infrastructure, energy, and physical AI in 2026", "Measured")
+
+
+def whitespace_quadrant_figure(n: int) -> str:
+    """Handcrafted 2x2 Whitespace Map in house Coffee & Cream ink + rust style."""
+    svg = """<svg viewBox="0 0 640 340" role="img" aria-label="2x2 Startup Whitespace Quadrant Map" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <rect x="330" y="28" width="286" height="132" rx="6" fill="#b85d3b" fill-opacity="0.11" stroke="#b85d3b" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="473" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#a64b2a" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">UNCLAIMED WHITESPACE (HIGH MOAT · LOW CROWDING)</text>
+  <line x1="64" y1="168" x2="616" y2="168" stroke="#8b7d72" stroke-width="1.2"/>
+  <line x1="330" y1="24" x2="330" y2="304" stroke="#8b7d72" stroke-width="1.2"/>
+  <text x="330" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Thin Model Wrapper  ←   Hard Physical / Logical Wall Solved   →  Deep Technical Moat</text>
+  <text x="20" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#2c221e" transform="rotate(-90 20 168)" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Crowded  →  Unclaimed</text>
+  <text x="195" y="192" text-anchor="middle" font-size="10.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">CROWDED COMMODITIES</text>
+  <circle cx="128" cy="224" r="6" fill="#8b7d72"/><text x="140" y="228" font-size="11.5" fill="#4f433b" font-family="-apple-system,sans-serif">Generic Chat Wrappers</text>
+  <circle cx="152" cy="252" r="6" fill="#8b7d72"/><text x="164" y="256" font-size="11.5" fill="#4f433b" font-family="-apple-system,sans-serif">Basic Prompt Filters</text>
+  <circle cx="136" cy="280" r="6" fill="#8b7d72"/><text x="148" y="284" font-size="11.5" fill="#4f433b" font-family="-apple-system,sans-serif">Raw GPU Rental &amp; Autocomplete</text>
+  <circle cx="382" cy="74" r="7" fill="#b85d3b"/><text x="394" y="78" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Domain Pass-Fail Checkers</text>
+  <circle cx="496" cy="96" r="7" fill="#b85d3b"/><text x="508" y="100" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Memory Routers</text>
+  <circle cx="372" cy="116" r="7" fill="#b85d3b"/><text x="384" y="120" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Change-Authority Maps</text>
+  <circle cx="486" cy="138" r="7" fill="#b85d3b"/><text x="498" y="142" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Tool Locks &amp; Audits</text>
+  <circle cx="376" cy="148" r="7" fill="#b85d3b"/><text x="388" y="152" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Contact-Safe Robots</text>
+  <circle cx="458" cy="64" r="7" fill="#246a62"/><text x="470" y="68" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">Failed-Run Lab Loops</text>
+</svg>"""
+    return figure(svg, n, "Startup Whitespace Map: crowded commodities vs. unclaimed hard-wall moats", "Illustrative")
+
+
+def horizon_timeline_figure(n: int) -> str:
+    """Handcrafted 2026-2031 Multi-Horizon Research & Bottleneck Shift Roadmap SVG."""
+    svg = """<svg viewBox="0 0 640 310" role="img" aria-label="2026 to 2031 Frontier AI Horizon Roadmap" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <rect x="20" y="18" width="190" height="32" rx="6" fill="#efe7dc" stroke="#d5c7b4"/>
+  <text x="115" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#2c221e" font-family="Georgia,serif">2026–2027 · Now</text>
+  <rect x="225" y="18" width="190" height="32" rx="6" fill="#b85d3b" fill-opacity="0.14" stroke="#b85d3b"/>
+  <text x="320" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#a64b2a" font-family="Georgia,serif">2028–2029 · Next Wall</text>
+  <rect x="430" y="18" width="190" height="32" rx="6" fill="#efe7dc" stroke="#d5c7b4"/>
+  <text x="525" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#2c221e" font-family="Georgia,serif">2030–2031 · Mature Stack</text>
+
+  <rect x="20" y="66" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
+  <text x="32" y="86" font-size="10.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">COMPUTE &amp; ENERGY</text>
+  <text x="32" y="104" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">4-bit serving &amp; split</text>
+  <text x="32" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">prompt/word routing</text>
+
+  <rect x="225" y="66" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
+  <text x="237" y="86" font-size="10.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">COMPUTE &amp; ENERGY</text>
+  <text x="237" y="104" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Grid power, cooling &amp;</text>
+  <text x="237" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">inter-chip wire limits</text>
+
+  <rect x="430" y="66" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
+  <text x="442" y="86" font-size="10.5" font-weight="700" fill="#a64b2a" font-family="-apple-system,sans-serif">COMPUTE &amp; ENERGY</text>
+  <text x="442" y="104" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Smart power-grid AI</text>
+  <text x="442" y="120" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">routing per watt &amp; task</text>
+
+  <rect x="20" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
+  <text x="32" y="168" font-size="10.5" font-weight="700" fill="#246a62" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
+  <text x="32" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Exact pass-fail checks</text>
+  <text x="32" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">&amp; locked tool badges</text>
+
+  <rect x="225" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
+  <text x="237" y="168" font-size="10.5" font-weight="700" fill="#246a62" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
+  <text x="237" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Multi-agent handoffs &amp;</text>
+  <text x="237" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">tamper-proof test specs</text>
+
+  <rect x="430" y="148" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
+  <text x="442" y="168" font-size="10.5" font-weight="700" fill="#246a62" font-family="-apple-system,sans-serif">VERIFICATION &amp; AGENTS</text>
+  <text x="442" y="186" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Checked software OS &amp;</text>
+  <text x="442" y="202" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">signed financial-grade logs</text>
+
+  <rect x="20" y="230" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
+  <text x="32" y="250" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">PHYSICAL, SENSING &amp; BIO</text>
+  <text x="32" y="268" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Soft-spring robots &amp;</text>
+  <text x="32" y="284" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">symmetry bio predictors</text>
+
+  <rect x="225" y="230" width="190" height="68" rx="6" fill="#fffdf9" stroke="#b85d3b"/>
+  <text x="237" y="250" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">PHYSICAL, SENSING &amp; BIO</text>
+  <text x="237" y="268" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Rare physical contact &amp;</text>
+  <text x="237" y="284" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">wet-lab bench throughput</text>
+
+  <rect x="430" y="230" width="190" height="68" rx="6" fill="#fffdf9" stroke="#d5c7b4"/>
+  <text x="442" y="250" font-size="10.5" font-weight="700" fill="#4f433b" font-family="-apple-system,sans-serif">PHYSICAL, SENSING &amp; BIO</text>
+  <text x="442" y="268" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">Closed-loop labs &amp; field</text>
+  <text x="442" y="284" font-size="11.5" fill="#2c221e" font-family="-apple-system,sans-serif">robots trained on failures</text>
+</svg>"""
+    return figure(svg, n, "Where Frontier AI Is Headed (2026–2031): bottleneck shifts across three layers", "Illustrative")
+
+
+def moat_matrix_figure(n: int) -> str:
+    """Handcrafted 6-Category Moat & Patent/IP Defensibility Matrix SVG."""
+    rows = [
+        ("Verification & Reasoning", 3, 1, 3, 2),
+        ("Memory, Silicon & Energy", 2, 3, 1, 3),
+        ("Checked Software Factories", 3, 1, 2, 2),
+        ("Agent Safety & Tool Locks", 3, 1, 2, 2),
+        ("Physical AI & Sensing", 2, 3, 3, 3),
+        ("Autonomous Science & Bio", 2, 2, 3, 3),
+    ]
+    y_rows = []
+    for idx, (name, v1, v2, v3, v4) in enumerate(rows):
+        y = 74 + idx * 38
+        bg = "#fffdf9" if idx % 2 == 0 else "#f6efe5"
+        dots = []
+        for col_i, score in enumerate((v1, v2, v3, v4)):
+            cx = 265 + col_i * 95
+            fill = "#b85d3b" if score == 3 else ("#246a62" if score == 2 else "#d5c7b4")
+            lbl = "Primary" if score == 3 else ("Support" if score == 2 else "Low")
+            dots.append(f'<rect x="{cx - 34}" y="{y - 12}" width="68" height="22" rx="11" fill="{fill}" fill-opacity="0.18" stroke="{fill}"/><text x="{cx}" y="{y + 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{lbl}</text>')
+        y_rows.append(f'<rect x="16" y="{y - 20}" width="608" height="36" rx="4" fill="{bg}"/><text x="28" y="{y + 4}" font-size="11.5" font-weight="700" fill="#2c221e" font-family="-apple-system,sans-serif">{name}</text>{"".join(dots)}')
+    svg = f"""<svg viewBox="0 0 640 315" role="img" aria-label="6-Category Moat and Patent Defensibility Matrix" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:8px;background:#faf6f0;border:1px solid #d5c7b4;">
+  <text x="28" y="34" font-size="11" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">STARTUP CATEGORY</text>
+  <text x="265" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">EXACT CHECKER</text>
+  <text x="360" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">HARDWARE/ENERGY</text>
+  <text x="455" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">FAILURE DATA</text>
+  <text x="550" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#66584f" font-family="-apple-system,sans-serif">PATENT / IP</text>
+  <line x1="16" y1="46" x2="624" y2="46" stroke="#d5c7b4" stroke-width="1"/>
+  {"".join(y_rows)}
+</svg>"""
+    return figure(svg, n, "Defensibility Matrix: which moats protect each startup category from commoditization", "Illustrative")
+
+
 def _slide_visual(slide: dict[str, Any], deck: dict[str, Any], limit_counts: dict[str, int],
                   labs: list[dict[str, Any]], n: int) -> str:
     kind = (slide.get("visual") or {}).get("kind", "")
@@ -232,6 +379,19 @@ def _slide_visual(slide: dict[str, Any], deck: dict[str, Any], limit_counts: dic
     if kind == "lab_chart":
         lab = next((l for l in labs if l.get("lab_id") == deck.get("lab_id")), None)
         return lab_figure(lab, n, focus=False) if lab else all_labs_figure(labs, n)
+    if kind == "wipo_patents":
+        return wipo_patent_figure(n)
+    if kind == "capital_rotation":
+        return capital_rotation_figure(n)
+    if kind == "whitespace_quadrant":
+        return whitespace_quadrant_figure(n)
+    if kind == "horizon_timeline":
+        return horizon_timeline_figure(n)
+    if kind == "moat_matrix":
+        return moat_matrix_figure(n)
+    if kind == "energy_sensing_scene":
+        import deck_art
+        return deck_art.energy_sensing_scene(n, focus=True)
     return ""
 
 

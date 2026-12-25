@@ -106,8 +106,8 @@ def validate_decks() -> list[str]:
         return ["data/decks.json missing"]
     data = json.loads(deck_path.read_text(encoding="utf-8"))
     decks = data.get("decks", [])
-    if len(decks) != 7:
-        errors.append(f"expected 7 decks (1 keynote + 5 tracks + 1 investor strategy), found {len(decks)}")
+    if len(decks) != 8:
+        errors.append(f"expected 8 decks (1 keynote + 5 tracks + 1 investor strategy + 1 startup landscape), found {len(decks)}")
 
     for d in decks:
         code = d.get("code", "UNKNOWN")
@@ -145,7 +145,7 @@ def main() -> int:
     wp_data = json.loads((ROOT / "data" / "whitepapers.json").read_text(encoding="utf-8"))
     dk_data = json.loads((ROOT / "data" / "decks.json").read_text(encoding="utf-8"))
     total_slides = sum(d["slide_count"] for d in dk_data["decks"])
-    print(f"whitepaper_gate: all {len(wp_data['whitepapers'])}/9 whitepapers & {len(dk_data['decks'])}/7 conference/investor decks ({total_slides} slides) passed (0 cliches, 0 circular whys, 100% SHA-256 pinned)")
+    print(f"whitepaper_gate: all {len(wp_data['whitepapers'])}/9 whitepapers & {len(dk_data['decks'])}/8 conference/investor decks ({total_slides} slides) passed (0 cliches, 0 circular whys, 100% SHA-256 pinned)")
     return 0
 
 

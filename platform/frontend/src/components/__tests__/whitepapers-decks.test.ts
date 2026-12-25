@@ -46,11 +46,11 @@ describe("First-Principles Whitepapers & Conference Slide Decks Contract", () =>
     expect(coveredTrends).toBe(94);
   });
 
-  it("ships 7 conference & investor slide decks (83 slides total) with speaker notes", () => {
+  it("ships 8 conference, investor & startup landscape slide decks (99 slides total) with speaker notes", () => {
     const raw = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "decks.json"), "utf-8"));
-    expect(raw.decks).toHaveLength(7);
+    expect(raw.decks).toHaveLength(8);
     const totalSlides = raw.decks.reduce((acc: number, d: { slide_count: number }) => acc + d.slide_count, 0);
-    expect(totalSlides).toBe(83);
+    expect(totalSlides).toBe(99);
 
     for (const d of raw.decks) {
       expect(d.review_status).toBe("draft_awaiting_meaning_review");

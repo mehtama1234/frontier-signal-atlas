@@ -1,0 +1,334 @@
+{
+  "id": "deck:deck-07-research-frontier-startup-landscape-and-whitespace",
+  "code": "DECK-07",
+  "slug": "deck-07-research-frontier-startup-landscape-and-whitespace",
+  "north_star_id": "atlas-os",
+  "title": "Where Frontier AI Is Headed (2026–2031): Research Frontier, Patents, Startup Landscape & Whitespace",
+  "subtitle": "16-Slide Conference & Investor Landscape Keynote · SOTA Trajectory, WIPO Patents, Value Propositions & Unclaimed Gaps",
+  "audience": "Conferences, Venture Investors, Enterprise Strategy Leaders & Deep-Tech Founders",
+  "duration_min": 35,
+  "slide_count": 16,
+  "fundamental_limit": "information",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "slides": [
+    {
+      "number": 1,
+      "layout": "title",
+      "kicker": "Conference & Investor Landscape Keynote · DECK-07",
+      "title": "Where Frontier AI Is Headed (2026–2031): Research, Patents, Startups & Whitespace",
+      "subtitle": "A Plain-Language Field Map of Real Problems, Value Propositions, IP Moats & Unclaimed Gaps",
+      "bullets": [
+        "Grounded in 94 pinned trends, WIPO July 2026 patent data, and Crunchbase Dec 2026 sector flows",
+        "Covers 6 startup arenas: Verification, Memory/Energy, Checked Code, Agent Safety, Physical AI & Bio",
+        "Written in everyday words with zero hype, zero jargon, and handcrafted visual charts",
+        "Draft deck: review_status = draft_awaiting_meaning_review (claims_allowed = false)"
+      ],
+      "visual": {
+        "kind": "energy_sensing_scene",
+        "key": "convergence"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Set the stage for investors, founders, and enterprise leaders: this deck maps where research is headed over the next 3–5 years, what startups are building, and which high-value gaps remain unclaimed."
+    },
+    {
+      "number": 2,
+      "layout": "iso25d",
+      "kicker": "Research Frontier (2026–2031)",
+      "title": "How the Binding Bottlenecks Shift Over the Next Five Years",
+      "subtitle": "Raw text generation is getting cheap; verification, electrical power, physical contact, and lab throughput take over.",
+      "bullets": [
+        "2026–2027: 4-bit serving, exact pass-fail checkers, locked tool badges, and soft-spring robot control",
+        "2028–2029: Grid power, chip cooling, multi-agent handoffs, rare physical contact, and wet-lab speed",
+        "2030–2031: Smart watt-aware serving grids, checked software factories, and closed-loop failure-trained labs"
+      ],
+      "visual": {
+        "kind": "horizon_timeline",
+        "key": "2026-2031"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Walk across the three columns of the 2026–2031 horizon diagram: each time one wall is relieved, the next physical or logical wall becomes the main commercial prize."
+    },
+    {
+      "number": 3,
+      "layout": "chart",
+      "kicker": "Global Patent Signal · WIPO SPARK (July 2026)",
+      "title": "Published GenAI Patent Families Nearly Tripled From 2023 to 2025",
+      "subtitle": "Over 56,000 new families published in 2024–2025 alone — exceeding the entire previous decade.",
+      "bullets": [
+        "Total families rose from ~14,000 (2023) to >37,000 (2025), reaching 8.7% of all AI patents",
+        "Software/code and 3D modeling emerged among the fastest-growing patent categories globally",
+        "Utilities and industrial leaders (Nvidia, State Grid, Bosch) joined software firms among top filers",
+        "US patent families grew at 92% annual rate (2023–2025); note ~18-month filing-to-publication lag"
+      ],
+      "visual": {
+        "kind": "wipo_patents",
+        "key": "wipo-2026"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Cite WIPO's July 2026 SPARK report directly. Point out that energy utilities and industrial sensor makers filing GenAI patents proves the IP race has moved far beyond chatbots."
+    },
+    {
+      "number": 4,
+      "layout": "chart",
+      "kicker": "Venture Capital Rotation · Crunchbase (Dec 2026)",
+      "title": "Capital Rotated Strongly Into Infrastructure, Physical AI & Energy in 2026",
+      "subtitle": "Foundational AI outside the top two labs jumped from $29B (2025) to $97B (2026).",
+      "bullets": [
+        "16 additional frontier labs raised $1B+ across multimodal, scientific, and embodied intelligence",
+        "Physical AI (robotics, drones, aerospace) and AI infrastructure buildout both grew >100% YoY",
+        "Investors entering 2027 prioritize inference efficiency, robotics, energy solutions, and security"
+      ],
+      "visual": {
+        "kind": "capital_rotation",
+        "key": "crunchbase-2026"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Cite Crunchbase Dec 9 & Dec 14, 2026 data. Emphasize that investors are no longer funding generic chat wrappers — capital is moving to hard physical, energy, and verification walls."
+    },
+    {
+      "number": 5,
+      "layout": "three_lens",
+      "kicker": "Startup Arena 1 · Score vs. Real Goal",
+      "title": "Verification & Reasoning Startups: Exact Checkers Beat Noisy Judges",
+      "subtitle": "Problem: Trying more answers exploits blind spots in loose graders unless an exact checker filters every step.",
+      "bullets": [
+        "Unique value prop: Turn messy drafts into machine-checked proofs, runnable code, or audited math",
+        "What commoditizes: Generic chat models and simple prompt-chain wrappers",
+        "Unclaimed whitespace: Tamper-proof domain test harnesses for finance, chip design, and legal workflows"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "verifiable-reasoning-and-data-flywheels"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Explain why buyers pay for higher first-try verified pass rates rather than cheaper unverified words."
+    },
+    {
+      "number": 6,
+      "layout": "three_lens",
+      "kicker": "Startup Arena 2 · Waiting on Wires & Energy",
+      "title": "Memory, Serving, Silicon & Energy Startups: Cutting Bytes & Watts Per Answer",
+      "subtitle": "Problem: Chips sit idle waiting on memory wires while data centers hit rack cooling and grid power limits.",
+      "bullets": [
+        "Unique value prop: Split prompt reading from word writing, pack 4-bit numbers, and co-schedule power",
+        "What commoditizes: Raw unoptimized GPU rental clouds",
+        "Unclaimed whitespace: Shared prompt-memory fabrics, auto-tuned chip compilers, and grid-aware workload routers"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "memory-bandwidth-serving-and-hardware-codesign"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Connect our software-to-silicon and energy research directly to enterprise cloud bills: cutting memory traffic and watts per finished task produces immediate Quarter-1 ROI."
+    },
+    {
+      "number": 7,
+      "layout": "three_lens",
+      "kicker": "Startup Arena 3 · Hard Rule Ceiling",
+      "title": "Checked Software Factory Startups: Solving the Human Code-Review Bottleneck",
+      "subtitle": "Problem: Generating code ten times faster swamps senior engineers when bugs slip through unchecked.",
+      "bullets": [
+        "Unique value prop: Run every AI code draft through change-authority maps, property checks, and replay rooms",
+        "What commoditizes: Line-by-line IDE autocomplete",
+        "Unclaimed whitespace: Automated change-rule mapping and legacy-system migration factories with bug-escape guarantees"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "ai-native-software-factories-and-vericoding"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Highlight that enterprise engineering leaders will not pay for more unchecked diffs — they pay to cut review hours and production incidents."
+    },
+    {
+      "number": 8,
+      "layout": "three_lens",
+      "kicker": "Startup Arena 4 · Safety & Governance",
+      "title": "Agent Safety, Tool Locks & Governance Startups: Hard Permissions Over Polite Prompts",
+      "subtitle": "Problem: Polite text instructions can be bypassed; enterprises need mechanical locks before granting live tool access.",
+      "bullets": [
+        "Unique value prop: Enforce least-privilege tool badges, spending caps, and signed financial-grade action logs",
+        "What commoditizes: Basic text-moderation wrappers",
+        "Unclaimed whitespace: Cross-agent permission planes and real-time misuse detectors inside allowed read/write scopes"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "alignment-interpretability-and-tool-safety"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "CISOs and regulated enterprises treat agent permissions like bank controls — deterministic tool locks and signed logs become sticky core infrastructure."
+    },
+    {
+      "number": 9,
+      "layout": "three_lens",
+      "kicker": "Startup Arena 5 · Physical AI, Robotics & Sensing",
+      "title": "Physical AI & Sensing Startups: Contact-Safe Control Beats Pretty Video Demos",
+      "subtitle": "Problem: Stiff robots jam on millimeter bumps and long unchecked video forecasts drift into crashes.",
+      "bullets": [
+        "Unique value prop: Pair 4-step straight action paths with soft force limits and live 3D camera checks",
+        "What commoditizes: Unverified video-only world demos",
+        "Unclaimed whitespace: Tactile/neural sensor fusion, rare-event physics stress testers, and low-delay field control kits"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "world-models-and-embodied-physical-control"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Tie in physical robotics, tactile sensing, and neural/BCI sensing loops: uptime and zero damaged parts win factory and field contracts."
+    },
+    {
+      "number": 10,
+      "layout": "three_lens",
+      "kicker": "Startup Arena 6 · Science, Bio, Materials & Nature",
+      "title": "Autonomous Science & Bio Startups: Symmetry Rules & Failed-Run Data Moats",
+      "subtitle": "Problem: Real lab experiments are expensive, and models trained only on published successes fail in the furnace.",
+      "bullets": [
+        "Unique value prop: Build 3D physical laws into models and log every failed wet-lab or synthesis trial",
+        "What commoditizes: Models trained solely on public academic papers",
+        "Unclaimed whitespace: Closed-loop wet-lab/furnace data platforms capturing negative experimental runs"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "geometry-invariants-and-scientific-discovery"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Connect directly to our AI-for-Bio and Geometric Discovery repos: logging failed bench runs doubles realized physical hits per 100 furnace runs."
+    },
+    {
+      "number": 11,
+      "layout": "iso25d",
+      "kicker": "Cross-Domain Convergence",
+      "title": "Where Energy, Physical Sensing & Nature Loops Converge Next",
+      "subtitle": "The highest-barrier startups of 2027–2031 sit where silicon power, live sensors, and physical verification meet.",
+      "bullets": [
+        "Energy & Grid: Matching AI serving load directly to local power, cooling, and battery limits",
+        "Sensing & Bio: Closing the loop between physical/neural sensors and real-time safe actuators",
+        "Why incumbents move slowly: Requires rare cross-disciplinary teams spanning hardware, physics, and software"
+      ],
+      "visual": {
+        "kind": "energy_sensing_scene",
+        "key": "convergence"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Walk through the handcrafted isometric diagram: power & silicon feed live physical/bio sensors into a closed-loop verification station."
+    },
+    {
+      "number": 12,
+      "layout": "iso25d",
+      "kicker": "The Whitespace Map",
+      "title": "2x2 Whitespace Quadrant: Crowded Commodities vs. Unclaimed Hard-Wall Moats",
+      "subtitle": "Avoid crowded wrapper layers; build where a physical or logical wall protects durable pricing power.",
+      "bullets": [
+        "Crowded bottom-left: generic chat wrappers, prompt filters, raw GPU rental, line-by-line autocomplete",
+        "Unclaimed top-right: domain pass-fail checkers, memory routers, change-authority maps, tool locks",
+        "Deepest physical moats: contact-safe robot stacks and failed-run closed-loop wet labs"
+      ],
+      "visual": {
+        "kind": "whitespace_quadrant",
+        "key": "whitespace-2x2"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Use this 2x2 map as the centerpiece slide for VC partner meetings and corporate strategy reviews."
+    },
+    {
+      "number": 13,
+      "layout": "chart",
+      "kicker": "Defensibility & IP Scorecard",
+      "title": "Moat vs. Commodity: Which Barriers Protect Each Startup Category",
+      "subtitle": "Lasting companies combine at least two hard barriers: exact checkers, hardware/energy, failure data, or IP.",
+      "bullets": [
+        "Software & Agents: Exact pass-fail checkers and signed audit logs anchor enterprise lock-in",
+        "Silicon & Energy: Custom hardware-software co-design and grid/cooling IP defend margins",
+        "Physical & Bio: Proprietary failed-run datasets and patented sensor/actuator loops compound over time"
+      ],
+      "visual": {
+        "kind": "moat_matrix",
+        "key": "moat-matrix"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Walk row-by-row through the handcrafted defensibility matrix to show how IP, failure data, and exact verification reinforce each other."
+    },
+    {
+      "number": 14,
+      "layout": "five_whys",
+      "kicker": "Investor Diligence & Enterprise Playbook",
+      "title": "Five Plain-Language Questions to Separate Real Moats From Hype",
+      "subtitle": "Ask every startup or vendor these five direct questions before writing a check or signing a contract.",
+      "bullets": [
+        "1. Which of the six physical or logical walls does your product actually remove?",
+        "2. What exact pass-fail test proves your system works without relying on a noisy judge?",
+        "3. What happens to your unit economics when base model prices drop by 10x?",
+        "4. What proprietary failure data, hardware lock, or patent keeps big clouds from copying you?"
+      ],
+      "visual": {
+        "kind": "limit_bars",
+        "key": "master"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Question 5 for live discussion: What exact disproof test would convince you to shut down this product wedge?"
+    },
+    {
+      "number": 15,
+      "layout": "does_not_show",
+      "kicker": "Honest Boundaries & Governance",
+      "title": "What This Landscape Deck Does NOT Claim",
+      "subtitle": "Intellectual honesty builds trust with serious investors, founders, and enterprise buyers.",
+      "bullets": [
+        "No invented private startup valuations, ARR guesses, or unverified market-size totals",
+        "WIPO patent counts carry an ~18-month publication lag and measure families, not legal claim breadth",
+        "Every claim remains draft_awaiting_meaning_review (claims_allowed = false) until human sign-off"
+      ],
+      "visual": {
+        "kind": "does_not_show",
+        "key": "master"
+      },
+      "timing_min": 2.0,
+      "speaker_notes": "Point directly to the pinned source file `research/startup-patent-landscape-2026.md` so any auditor can verify every WIPO and Crunchbase figure."
+    },
+    {
+      "number": 16,
+      "layout": "qa",
+      "kicker": "Press Kit, Whitepapers & Live Studio",
+      "title": "Download the Full Kit & Explore Every Pillar Live",
+      "subtitle": "All 9 Whitepapers, 8 Decks (16:9 Vector PDF + Editable PowerPoint) & Laptop Labs are open to verify.",
+      "bullets": [
+        "Open the Conference & Investor Press Kit (`site/press-kit.html`) for all PDF & `.pptx` downloads",
+        "Read companion whitepapers `WP-00` through `WP-08` with 3–5 year outlooks and market maps",
+        "Challenge any claim or run laptop verification labs directly in Frontier Signal Studio"
+      ],
+      "visual": {
+        "kind": "iso25d_pillar",
+        "key": "information-convexity-causality-and-quorum-ops"
+      },
+      "timing_min": 2.5,
+      "speaker_notes": "Open for Q&A: invite investors or executives to pick any startup category and walk through its binding wall and whitespace live."
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/taxonomy.json",
+      "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/vision-map.json",
+      "sha256": "9622a0e0e092addc0e59cbf8d66cd6178012bfe673dfcb97ec93547188699967",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/bet-results.json",
+      "sha256": "6b68c82efaac68efba547d59c0be43b752c60f30e800256b8db256ea2f55ffa7",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "data/exports/lab-verification-results.json",
+      "sha256": "16660b867960caec8b173c2398a849c76cf95ca919e716b06a26f9f7e82c2017",
+      "inspection_scope": "complete_source_read"
+    },
+    {
+      "path": "research/startup-patent-landscape-2026.md",
+      "sha256": "d36eb077542cc38a68996f7dc85f32fb78ac5403f453cad2cbbb86da7277d017",
+      "inspection_scope": "complete_source_read"
+    }
+  ]
+}
