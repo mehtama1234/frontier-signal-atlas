@@ -241,7 +241,7 @@ Flat 2D video predictors will not pass factory safety sign-off. Winning robot pl
 
 ### Memory-First Serving Systems Capture Budgets From Simple Token Resellers
 
-Simple token resellers face brutal price cuts. Memory-first software companies capture infrastructure budgets by turning idle memory wires into real throughput.
+Simple word piece resellers face brutal price cuts. Memory-first software companies capture infrastructure budgets by turning idle memory wires into real throughput.
 
 ### Disproof Test
 

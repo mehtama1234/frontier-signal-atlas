@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:paged-kv-and-sparse-long-context-serving`
 - **Theme**: `efficient_ai_systems_and_hardware_codesign`
-- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json` (`sha256: c05ddee7d5215fc0...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/long-context-sparse-attention-lserve.json` (`sha256: a29c8a25a8b44e8b...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

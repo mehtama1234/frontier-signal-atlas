@@ -415,7 +415,9 @@ def main() -> int:
     for lim in LIMITS:
         limit_pills.append(f'<button class="pill limit-pill" type="button" data-limit="{lim}" aria-pressed="false">{lim}</button>')
 
-    records_json_safe = json.dumps(all_records).replace("</", "<\\/")
+    from plain_text_rewriter import rewrite_json_strings
+
+    records_json_safe = json.dumps(rewrite_json_strings(all_records)).replace("</", "<\\/")
 
     page_html = f"""<!doctype html>
 <html lang="en">
@@ -627,9 +629,11 @@ def main() -> int:
 </body>
 </html>
 """
+    from plain_text_rewriter import rewrite_html_visible
+
     out_html = ROOT / "site" / "search.html"
     out_html.parent.mkdir(parents=True, exist_ok=True)
-    out_html.write_text(page_html, encoding="utf-8")
+    out_html.write_text(rewrite_html_visible(page_html), encoding="utf-8")
     print(f"Built site/search.html ({len(all_records)} records across {len(courses)} courses, {len(unique_arxiv)} unique arXiv papers)")
     return 0
 

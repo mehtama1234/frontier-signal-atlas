@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:impedance-compliance-and-friction-closure`
 - **Theme**: `generative_flows_sdes_and_embodied_manipulation`
-- **Primary Anchor Source**: `mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/impedance-control-vs-stiff-position.json` (`sha256: 4fa9bb3d84857f68...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-64210-robotic-manipulation-concepts-research/analysis/why-ladder/impedance-control-vs-stiff-position.json` (`sha256: 9b2e4e39db7250c0...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

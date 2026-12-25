@@ -16,7 +16,7 @@
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Flow Matching, SDEs &amp; Contact-Rich Embodied Robotics · Boundary Constraint · deploying</p>
 <h1>Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</h1>
 <p class="lede">Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.4210 Robotic Manipulation · <code>analysis/why-ladder/impedance-control-vs-stiff-position.json</code> (<code>sha256: 4fa9bb3d8485…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.4210 Robotic Manipulation · <code>analysis/why-ladder/impedance-control-vs-stiff-position.json</code> (<code>sha256: 9b2e4e39db72…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -149,17 +149,17 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable force-yielding spring-damper control and antipodal friction-cone grasps keep forces bounded.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/force-yielding spring-damper controllers and tactile force sensors so learned millimeter jitter never breaks parts.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
+  <p><strong>Gap diagnosis:</strong> Full-loop vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
 </section>
 
 <section class="panel lab-box" id="lab-flow-impedance" data-lab="lab-flow-impedance">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Straight OT Flow Sampling Steps & Compliant Impedance Contact Force</h3>
-  <p>Dial Euler sampling steps S and arm stiffness Kp under 2 mm camera jitter. Watch straight optimal-transport paths achieve low error in 4–8 steps while compliant impedance caps peak contact force 100x below rigid tracking.</p>
+  <p>Dial Euler sampling steps S and arm stiffness Kp under 2 mm camera jitter. Watch straight optimal-transport paths achieve low error in 4–8 steps while compliant force-yielding spring-damper caps peak contact force 100x below rigid tracking.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -169,7 +169,7 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
   <ol>
-    <li><strong>What changed:</strong> Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.</li>
+    <li><strong>What changed:</strong> Low-level robot controllers command virtual spring-damper force-yielding spring-damper and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.</li>
     <li><strong>Why it helps:</strong> Programmable compliance caps peak contact force to stiffness times position error (100x lower on 2 mm camera noise), while friction-cone closure prevents squeeze-induced ejection.</li>
     <li><strong>Why that matters (boundary_constraint):</strong> Perception will always carry millimeter uncertainty; rigid controllers amplify tiny errors into broken parts or jammed pegs.</li>
     <li><strong>Simple picture:</strong> Wiping a glass window with a relaxed springy wrist instead of ramming a rigid steel rod against the pane.</li>
@@ -188,8 +188,8 @@
   <p><strong>What the analogy does not preserve:</strong> Human muscles have passive tendon softness built in, whereas electric robots synthesize compliance through high-speed torque feedback that can vibrate if delayed.</p>
   <p><strong>Transfer puzzle:</strong> A learned vision policy guides a robot arm to plug a USB cable into a server rack, but 2 mm depth-camera jitter snaps connectors. Should the team train a bigger vision model or change the low-level controller?</p>
   <ul>
-    <li><strong>Strong:</strong> Changes the low-level controller to compliant impedance/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</li>
-    <li><strong>Partial:</strong> Suggests slowing the arm down without introducing compliant stiffness/impedance control.</li>
+    <li><strong>Strong:</strong> Changes the low-level controller to compliant force-yielding spring-damper/force control (bounding contact force under 2 mm jitter) while keeping vision for coarse alignment.</li>
+    <li><strong>Partial:</strong> Suggests slowing the arm down without introducing compliant stiffness/force-yielding spring-damper control.</li>
     <li><strong>Misconception:</strong> Assumes higher-resolution cameras eliminate physical contact jamming.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
@@ -202,7 +202,7 @@
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable force-yielding spring-damper control and antipodal friction-cone grasps keep forces bounded.</li></ul>
   <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

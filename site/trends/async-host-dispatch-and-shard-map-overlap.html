@@ -155,9 +155,9 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single FAST ON-CHIP MEMORY passes.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded chip program DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Teams debugging low CHIP-MATH UTILIZATION on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Engineers profile individual chip program math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.</p>
 </section>
@@ -165,7 +165,7 @@
 <section class="panel lab-box" id="lab-disagg-serving" data-lab="lab-disagg-serving">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Colocated vs. Disaggregated Prefill/Decode Goodput</h3>
-  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears KV-transfer cost.</p>
+  <p>Dial prompt length L and interconnect bandwidth B. Watch colocated P99 decode latency stall under long prompts while disaggregated pools (DistServe/Mooncake) stay smooth once B clears SAVED PROMPT MEMORY-transfer cost.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>

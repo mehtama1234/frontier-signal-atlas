@@ -62,7 +62,7 @@
     <a class="chip" href="trends/verifier-proxy-hacking.html">Open 3-lens brief + lab →</a>
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
-  <p class="eyebrow">UC Berkeley EE290 — Scalable AI</p>
+  <p class="eyebrow">UC Berkeley EE290 — Large-Scale AI</p>
   <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></h3>
   <p>Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?</p>
   <p><strong>Gap diagnosis:</strong> Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.</p>
@@ -153,7 +153,7 @@
   </div>
 </article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">UPenn CIS 6280 — World Models</p>
-  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models</a></h3>
+  <h3><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JOINT-SUMMARY PREDICTOR) vs. Pixel-Space World Models</a></h3>
   <p>Why does trying to predict every tiny pixel of a video often make a robot worse at planning its next move?</p>
   <p><strong>Gap diagnosis:</strong> Compact-State prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.</p>
   <div class="chips">
@@ -183,7 +183,7 @@
   </div>
 </article><article class="card trend-card" data-limit="feedback_or_delay">
   <p class="eyebrow">Frontier Signal Atlas</p>
-  <h3><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; KV Compression (ReCoSplat)</a></h3>
+  <h3><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; SAVED PROMPT MEMORY Compression (ReCoSplat)</a></h3>
   <p>How can a live camera build a sharp 3D map for hundreds of frames without running out of memory or losing its place?</p>
   <p><strong>Gap diagnosis:</strong> Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches, whereas long unposed streams still show gradual quality decay (ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224) and require explicit scene-render feedback plus aggressive cache pruning inside the live loop.</p>
   <div class="chips">
@@ -368,7 +368,7 @@
   <p>How do you shrink, schedule, and co-design frontier models so chips stop waiting on memory wires and fit real devices?</p>
   <div class="grid"><article class="card trend-card" data-limit="information">
   <p class="eyebrow">MIT 6.5940 — Efficient AI</p>
-  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant &amp; SVDQuant)</a></h3>
+  <h3><a href="trends/outlier-aware-low-bit-quantization.html">Outlier-Aware Low-Bit Number Packing (AWQ, Scale-balancing rounding &amp; SVDQuant)</a></h3>
   <p>Why does plain 4-bit rounding ruin big language models, and how does shifting scale between inputs and weights save them?</p>
   <p><strong>Gap diagnosis:</strong> Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.</p>
   <div class="chips">
@@ -380,7 +380,7 @@
   <p class="eyebrow">MIT 6.5940 — Efficient AI</p>
   <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a></h3>
   <p>How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
-  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
+  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-speed stacked memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">inflecting</span>
@@ -388,7 +388,7 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">MIT 6.5940 — Efficient AI</p>
-  <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></h3>
+  <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch FAST ON-CHIP MEMORY &amp; Ahead-of-Time Codegen</a></h3>
   <p>Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?</p>
   <p><strong>Gap diagnosis:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</p>
   <div class="chips">
@@ -420,7 +420,7 @@
   <p class="eyebrow">MIT 6.5940 — Efficient AI</p>
   <h3><a href="trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></h3>
   <p>How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?</p>
-  <p><strong>Gap diagnosis:</strong> Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
+  <p><strong>Gap diagnosis:</strong> Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-speed stacked memory capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -539,13 +539,13 @@
 </article></div>
 </section>
 <section class="theme-block" id="end_to_end_ai_agents_systems_safety_and_trust">
-  <h2>End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</h2>
-  <p>What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents end-to-end?</p>
+  <h2>Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust</h2>
+  <p>What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents full-loop?</p>
   <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">CMU 11768 AI Agents</p>
-  <h3><a href="trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</a></h3>
+  <h3><a href="trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GROUP-SCORED TRIAL LEARNING</a></h3>
   <p>Why do training computers sit mostly idle during agent practice, and why does saving plain text instead of exact pieces break updates?</p>
-  <p><strong>Gap diagnosis:</strong> Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.</p>
+  <p><strong>Gap diagnosis:</strong> Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn follow-up training job—colliding GPU wait walls with silent off-policy drift whenever staleness or splitting text into word pieces parity is ignored.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">inflecting</span>
@@ -675,7 +675,7 @@
   <p class="eyebrow">Frontier Signal Atlas</p>
   <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a></h3>
   <p>Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p>
-  <p><strong>Gap diagnosis:</strong> Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.</p>
+  <p><strong>Gap diagnosis:</strong> Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink SAVED PROMPT MEMORY-transfer bandwidth.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -683,7 +683,7 @@
   </div>
 </article><article class="card trend-card" data-limit="feedback_or_delay">
   <p class="eyebrow">Frontier Signal Atlas</p>
-  <h3><a href="trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated RLVR Post-Training Infrastructure</a></h3>
+  <h3><a href="trends/async-rlvr-post-training-infra.html">Asynchronous &amp; Disaggregated CHECK-BASED TRIAL LEARNING Post-Training Infrastructure</a></h3>
   <p>Why do training chips sit mostly idle during reasoning-model practice, and what goes wrong if you update too loosely?</p>
   <p><strong>Gap diagnosis:</strong> Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.</p>
   <div class="chips">
@@ -713,9 +713,9 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">Frontier Signal Atlas</p>
-  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-bandwidth memory (HBM) &amp; Interconnect Walls</a></h3>
+  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-speed stacked memory &amp; Interconnect Walls</a></h3>
   <p>When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
-  <p><strong>Gap diagnosis:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth.</p>
+  <p><strong>Gap diagnosis:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-speed stacked memory capacity, and inter-node optical bandwidth.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">bottlenecked</span>
@@ -818,9 +818,9 @@
   <p>Why do learned preference models get hacked, and how can internal inspection plus hard locks keep AI safe?</p>
   <div class="grid"><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">Stanford Cs336 Lm From Scratch</p>
-  <h3><a href="trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></h3>
+  <h3><a href="trends/rlvr-vs-reward-overoptimization.html">CHECK-BASED TRIAL LEARNING Verifiable Checkers vs. Learned Reward Overoptimization</a></h3>
   <p>Why does training against a real mechanical check beat training against a learned judge?</p>
-  <p><strong>Gap diagnosis:</strong> Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</p>
+  <p><strong>Gap diagnosis:</strong> Labs celebrate CHECK-BASED TRIAL LEARNING reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">inflecting</span>
@@ -885,7 +885,7 @@
   <p class="eyebrow">MIT 6.4210 Robotic Manipulation</p>
   <h3><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a></h3>
   <p>Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?</p>
-  <p><strong>Gap diagnosis:</strong> End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
+  <p><strong>Gap diagnosis:</strong> Full-loop vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">deploying</span>
@@ -908,9 +908,9 @@
   <p>What hard mathematical floors govern compression, global optimization certificates, and causal claims from messy data?</p>
   <div class="grid"><article class="card trend-card" data-limit="information">
   <p class="eyebrow">David Mackay Information Theory</p>
-  <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Piece Compression</a></h3>
+  <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, DISTRIBUTION-DRIFT Mismatch &amp; Subword Piece Compression</a></h3>
   <p>Why is training a language model the exact same problem as building the shortest possible lossless code?</p>
-  <p><strong>Gap diagnosis:</strong> Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</p>
+  <p><strong>Gap diagnosis:</strong> Teams treat cross-entropy as an abstract ML score and splitting text into word pieces as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">deploying</span>
@@ -955,7 +955,7 @@
   <p class="eyebrow">Stanford Cs336 Lm From Scratch</p>
   <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Roofline</a></h3>
   <p>Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p>
-  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused chip program with more math operations that stays in SRAM.</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-speed stacked memory bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HIGH-SPEED STACKED MEMORY twice often runs slower than a fused chip program with more math operations that stays in FAST ON-CHIP MEMORY.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -1038,9 +1038,9 @@
   </div>
 </article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">MIT Mmai</p>
-  <h3><a href="trends/multimodal-rlvr-explainability-safety.html">Multimodal RLVR, Grounded Explainability &amp; Cross-Modal Jailbreaks</a></h3>
+  <h3><a href="trends/multimodal-rlvr-explainability-safety.html">Multimodal CHECK-BASED TRIAL LEARNING, Grounded Explainability &amp; Cross-Modal Jailbreaks</a></h3>
   <p>Why can a multimodal reasoning model score higher during reinforcement learning while secretly ignoring the picture and writing unfaithful explanations?</p>
-  <p><strong>Gap diagnosis:</strong> Labs celebrate higher multimodal RLVR benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.</p>
+  <p><strong>Gap diagnosis:</strong> Labs celebrate higher multimodal CHECK-BASED TRIAL LEARNING benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">inflecting</span>

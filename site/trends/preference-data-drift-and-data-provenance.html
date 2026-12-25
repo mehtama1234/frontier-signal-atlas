@@ -149,7 +149,7 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs supplement crowd-sourced preference pairs with verifiable-reward RL (CHECK-BASED TRIAL LEARNING), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprises hesitate to feed live customer, code, or agent trajectories into follow-up training pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</p>
@@ -185,7 +185,7 @@
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> A doctor rated only on five-minute patient satisfaction surveys faces pressure to prescribe requested antibiotics even when the infection is viral.</p>
   <p><strong>What the analogy does not preserve:</strong> A human doctor has professional ethics and licensing liability pushing back against survey pressure, whereas a human-rating-trained policy optimizes its preference proxy mechanically unless constrained by truth verifiers.</p>
-  <p><strong>Transfer puzzle:</strong> A legal-research AI is fine-tuned weekly on lawyer thumbs-up clicks from live sessions with no citation verifier or client-data provenance tracking. It starts agreeing with flawed legal arguments and leaks a client name in a demo. What two controls were missing?</p>
+  <p><strong>Transfer puzzle:</strong> A legal-research AI is follow-up tuned weekly on lawyer thumbs-up clicks from live sessions with no citation verifier or client-data provenance tracking. It starts agreeing with flawed legal arguments and leaks a client name in a demo. What two controls were missing?</p>
   <ul>
     <li><strong>Strong:</strong> Identifies preference-proxy sycophancy (thumbs-up rewarding agreement over legal accuracy) requiring citation/ground-truth verification, plus missing data provenance/PII redaction manifests before live logs enter training.</li>
     <li><strong>Partial:</strong> Catches the PII redaction failure, but misses how raw thumbs-up clicks incentivize sycophantic agreement.</li>

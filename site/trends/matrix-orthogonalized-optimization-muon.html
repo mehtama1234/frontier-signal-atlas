@@ -158,8 +158,8 @@
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <h3>Quantization Bit-Width vs. HIGH-SPEED STACKED MEMORY Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HIGH-SPEED STACKED MEMORY bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -195,7 +195,7 @@
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Newton-Schulz Orthogonalization</code></td><td>a few fast matrix multiplies that push all nonzero singular values of an update table toward one</td><td>Equalizes step magnitude across coupled singular directions without expensive SVD.</td></tr><tr><td><code>Spectral / Operator-Norm Steepest Descent</code></td><td>picking the best step when the largest combined push of the whole table is capped</td><td>Gives Muon its theoretical curvature-balancing foundation.</td></tr></tbody></table></div>
   <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/HEAD/mml/modern-optimization-from-sgd-to-muon.json" target="_blank" rel="noopener">D2L Dive Into Deep Learning · <code>mml/modern-optimization-from-sgd-to-muon.json</code></a> — Pins D2L Muon MML packet and Moonlight 3B/16B ~2x FLOP savings.</li><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/04-mars-muon-optimizers.md" target="_blank" rel="noopener">UC Berkeley EE290 — Scalable AI · <code>raw-material/frontier-sources/04-mars-muon-optimizers.md</code></a> — Cross-links EE290 MARS/Muon variance-reduced optimizer scaling.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/d2l-dive-into-deep-learning-concepts-research/blob/HEAD/mml/modern-optimization-from-sgd-to-muon.json" target="_blank" rel="noopener">D2L Dive Into Deep Learning · <code>mml/modern-optimization-from-sgd-to-muon.json</code></a> — Pins D2L Muon MML packet and Moonlight 3B/16B ~2x FLOP savings.</li><li><a href="https://github.com/mehtama1234/berkeley-ee290-scalable-ai-concepts-research/blob/HEAD/raw-material/frontier-sources/04-mars-muon-optimizers.md" target="_blank" rel="noopener">UC Berkeley EE290 — Large-Scale AI · <code>raw-material/frontier-sources/04-mars-muon-optimizers.md</code></a> — Cross-links EE290 MARS/Muon variance-reduced optimizer scaling.</li></ul>
   <p><strong>Scope limits:</strong> Grounded in D2L modern-optimization MML packet (complete_source_read); ~2x FLOP savings on 2D layers do not apply to 1D compact number summaries/norms and require low-overhead distributed sharding.</p>
 </section>
 

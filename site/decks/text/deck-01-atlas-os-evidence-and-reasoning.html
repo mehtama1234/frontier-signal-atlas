@@ -30,7 +30,7 @@
 <blockquote><p>Exact pass-or-fail checks keep an AI program&#x27;s score tied to the real goal.</p>
 <p><strong>Review Gate:</strong> <code>review_status: draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code></p>
 <p>This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background.</p></blockquote></div><div class="dv-md"><section class="dv-mdslide" id="slide-1" aria-label="Slide 1 of 12"><p class="dv-mdslide__n">Slide 1 of 12</p><h3>1. Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality</h3>
-<p><em>AtlasOS Deep Dive</em></p>
+<p><em>AtlasOS Architecture Brief</em></p>
 <p><strong>Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?</strong></p>
 <p>When an AI program is graded by a flexible judge, tuning harder teaches the program how to please the judge&#x27;s quirks instead of solving the actual problem.</p>
 <ul><li>Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.</li><li>This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.</li><li>A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.</li><li>Every claim stays at <code>review_status: draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until a human completes Meaning Review.</li></ul>

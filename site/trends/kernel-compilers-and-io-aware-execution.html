@@ -16,7 +16,7 @@
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · deploying</p>
 <h1>Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</h1>
 <p class="lede">Why do two programs running the exact same math finish at totally different speeds on the same chip?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code> (<code>sha256: 28a9d5872971…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code> (<code>sha256: c056346de603…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -147,7 +147,7 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + SAVED PROMPT MEMORY</text>
   <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
   <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
@@ -160,17 +160,17 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Roofline analysis and IO-aware algorithms (`FlashAttention`, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (HBM) transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs build warp-specialized SRAM-tiled chip programs (`FlashAttention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production inference servers capture static decode steps into CUDA Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-bandwidth memory (HBM) round-trips.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Roofline analysis and IO-aware algorithms (`Tiled fast-memory attention`, MIT 6.5940 Lab 1) prove that off-chip high-speed stacked memory transfers and host chip program launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs build warp-specialized FAST ON-CHIP MEMORY-tiled chip programs (`Tiled fast-memory attention-3`, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip FAST ON-CHIP MEMORY.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production inference servers capture static decode steps into CUDA Graphs and ship fused low-bit number packing-plus-attention chip programs so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-speed stacked memory round-trips.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw parameter counts.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <h3>Quantization Bit-Width vs. HIGH-SPEED STACKED MEMORY Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HIGH-SPEED STACKED MEMORY bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -180,11 +180,11 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Replacing unfused eager chip program launches and HBM-materialized intermediate tables with SRAM-tiled fused chip programs (`FlashAttention`/Triton) and replayable CUDA Graphs.</li>
-    <li><strong>Why it helps:</strong> Keeping intermediate blocks in on-chip SRAM eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.</li>
-    <li><strong>Why that matters (waiting_or_movement):</strong> Off-chip high-bandwidth memory (HBM) speed grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate number grids spill to main memory.</li>
+    <li><strong>What changed:</strong> Replacing unfused eager chip program launches and HIGH-SPEED STACKED MEMORY-materialized intermediate tables with FAST ON-CHIP MEMORY-tiled fused chip programs (`Tiled fast-memory attention`/Triton) and replayable CUDA Graphs.</li>
+    <li><strong>Why it helps:</strong> Keeping intermediate blocks in on-chip FAST ON-CHIP MEMORY eliminates redundant off-chip memory round-trips, while CUDA Graph capture removes repeated CPU-to-GPU launch pauses between tiny ops.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> Off-chip high-speed stacked memory speed grows far slower than chip arithmetic throughput, leaving compute cores idle whenever intermediate number grids spill to main memory.</li>
     <li><strong>Simple picture:</strong> A carpenter who stops after every single nail waiting for instructions and walks half-built chairs back to a distant shed between screws loses hours, whereas keeping all parts on one workbench and following one printed work sheet finishes the job in one pass.</li>
-    <li><strong>Disproof / plateau test:</strong> If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce high-bandwidth memory (HBM) bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.</li>
+    <li><strong>Disproof / plateau test:</strong> If fusing elementwise ops into FAST ON-CHIP MEMORY tiles and capturing static CUDA Graphs fails to reduce high-speed stacked memory bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.</li>
   </ol>
 </section>
 
@@ -196,24 +196,24 @@
   <p><strong>What flips the answer:</strong> If every single math step is already huge enough to hide launch pauses and fits on the local desk, extra bundling and tiling add little speed.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Carrying groceries from checkout to the car one item per trip versus loading a full basket at the counter and walking out once.</p>
-  <p><strong>What the analogy does not preserve:</strong> A grocery basket flexes easily, whereas GPU on-chip SRAM has a strict fixed kilobyte budget that forces exact tile sizing and online rescaling of running sums.</p>
+  <p><strong>What the analogy does not preserve:</strong> A grocery basket flexes easily, whereas GPU on-chip FAST ON-CHIP MEMORY has a strict fixed kilobyte budget that forces exact tile sizing and online rescaling of running sums.</p>
   <p><strong>Transfer puzzle:</strong> A team runs a four-step image filter as four separate GPU calls that each write the full image back to main memory; the profiler shows 40% GPU utilization. What two changes recover speed without changing the math?</p>
   <ul>
-    <li><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip chip program so intermediate pixels stay in registers/SRAM, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</li>
-    <li><strong>Partial:</strong> Recommends fusing chip programs to cut memory reads, without explaining on-chip SRAM vs off-chip HBM or launch gaps.</li>
+    <li><strong>Strong:</strong> Proposes fusing the four steps into one tiled on-chip chip program so intermediate pixels stay in registers/FAST ON-CHIP MEMORY, plus capturing static launch sequences into a CUDA Graph to eliminate CPU dispatch gaps.</li>
+    <li><strong>Partial:</strong> Recommends fusing chip programs to cut memory reads, without explaining on-chip FAST ON-CHIP MEMORY vs off-chip HIGH-SPEED STACKED MEMORY or launch gaps.</li>
     <li><strong>Misconception:</strong> Tries to shrink floating-point precision first while keeping four separate main-memory round-trips intact.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>IO-Aware SRAM Tiling (Tiled On-Chip Attention)</code></td><td>Keeping small blocks on the fast local desk to avoid shed trips</td><td>Computes exact attention in fused on-chip passes without writing N x N tables to HBM.</td></tr><tr><td><code>CUDA Graph Capture</code></td><td>Recording a fixed sequence of tiny steps as one replayable bundle to remove pauses</td><td>Eliminates repeated host-side chip program dispatch overhead during low-latency decoding.</td></tr><tr><td><code>Roofline Ridge Point</code></td><td>The reuse threshold where memory waiting ends and raw math speed takes over</td><td>Ratio of peak FLOP/s to memory bandwidth (bytes/s) determining memory-bound vs compute-bound regimes.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>IO-Aware FAST ON-CHIP MEMORY Tiling (Tiled On-Chip Attention)</code></td><td>Keeping small blocks on the fast local desk to avoid shed trips</td><td>Computes exact attention in fused on-chip passes without writing N x N tables to HIGH-SPEED STACKED MEMORY.</td></tr><tr><td><code>CUDA Graph Capture</code></td><td>Recording a fixed sequence of tiny steps as one replayable bundle to remove pauses</td><td>Eliminates repeated host-side chip program dispatch overhead during low-latency decoding.</td></tr><tr><td><code>Roofline Ridge Point</code></td><td>The reuse threshold where memory waiting ends and raw math speed takes over</td><td>Ratio of peak FLOP/s to memory bandwidth (bytes/s) determining memory-bound vs compute-bound regimes.</td></tr></tbody></table></div>
   <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener">MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Roofline profiling, CUDA Graphs, and `FlashAttention`.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json" target="_blank" rel="noopener">MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/gpu-profiling-cuda-graphs-flashattention.json</code></a> — Pins MIT 6.5940 Lecture 2 and Lab 1 on Roofline profiling, CUDA Graphs, and `Tiled fast-memory attention`.</li></ul>
   <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lecture 2, Lab 1, and local Roofline verification; compiler portability across non-NVIDIA accelerators remains actively evolving.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 &amp; Lab 1 (Roofline, CUDA Graphs, FlashAttention IO-awareness).</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>baseline</strong> (course_anchor) — Baseline anchor from MIT 6.5940 Fall 2026 Lecture 2 &amp; Lab 1 (Roofline, CUDA Graphs, Tiled fast-memory attention IO-awareness).</li></ul>
   <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

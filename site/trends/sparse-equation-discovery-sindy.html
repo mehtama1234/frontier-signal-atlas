@@ -148,7 +148,7 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (SINDy), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Data-driven dynamical systems research pairs fixed candidate function libraries with sparsity-promoting regression (Sparse equation search), control extensions (SINDYc), and weak-form integral formulations to recover compact governing equations from measured trajectories without black-box neural weights.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Scientific ML and control labs benchmark sparse symbolic discovery alongside physics-informed neural networks (PINNs), testing whether integral weak forms and ensembled thresholding can survive sensor noise, slow sampling, and unobserved actuation.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Engineering teams in fluid dynamics, chemical reactors, structural vibration, and model-based control deploy compact discovered equations where human-readable dynamics are required for safety inspection, parameter studies, and trajectory optimization.</p></div>
   </div>
@@ -157,7 +157,7 @@
 
 <section class="panel lab-box" id="lab-sindy-noise" data-lab="lab-sindy-noise">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Sparse Equation Discovery (SINDy) Under Measurement Noise</h3>
+  <h3>Sparse Equation Discovery (Sparse equation search) Under Measurement Noise</h3>
   <p>Dial measurement noise σ and sparsity threshold λ on true law dx/dt = -0.5x + 0.3x³. See exact recovery in the sweet spot, spurious terms when λ is too low, and dropped true terms when noise overwhelms differentiation.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
@@ -192,9 +192,9 @@
     <li><strong>Misconception:</strong> Assumes a sparse equation that fits past measurements tightly must be the true physical law, or suggests just raising the sparsity penalty without checking sampling rate and library coverage.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>SINDy (Sparse Identification of Nonlinear Dynamics)</code></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><code>Weak-form SINDy</code></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><code>SINDYc (with control)</code></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Sparse equation search (Sparse Identification of Nonlinear Dynamics)</code></td><td>menu of blocks with a charge per block</td><td>Matches estimated state derivatives dX/dt to a candidate function library Theta(X) via sparsity-promoting regression (e.g., sequential thresholded least squares or L1 penalty).</td></tr><tr><td><code>Weak-form Sparse equation search</code></td><td>averaging over windows instead of raw noisy slopes</td><td>Replaces pointwise numerical derivatives with integral weak-form calculations so high-frequency measurement noise does not corrupt sparse PDE/ODE recovery.</td></tr><tr><td><code>SINDYc (with control)</code></td><td>adding outside nudges to the menu</td><td>Extends the candidate library with external actuation and feedback inputs to test whether omitted forcing explains an apparent autonomous equation.</td></tr></tbody></table></div>
   <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener">Eigensteve · <code>analysis/deep/sindy.json</code></a> — Documents the controlled Lorenz trajectory recovery, explicit library/noise/derivative failure modes, weak-form SINDy and SINDYc citations, and the contrast with PINNs.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/eigensteve-concepts-research/blob/HEAD/analysis/deep/sindy.json" target="_blank" rel="noopener">Eigensteve · <code>analysis/deep/sindy.json</code></a> — Documents the controlled Lorenz trajectory recovery, explicit library/noise/derivative failure modes, weak-form Sparse equation search and SINDYc citations, and the contrast with PINNs.</li></ul>
   <p><strong>Scope limits:</strong> Anchor demonstrates exact Lorenz recovery on a clean simulated trajectory; real-world discovery remains bounded by library completeness, derivative noise, steady-system assumptions, and mandatory held-out trajectory validation.</p>
 </section>
 

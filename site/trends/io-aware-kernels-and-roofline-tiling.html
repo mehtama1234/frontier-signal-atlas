@@ -149,7 +149,7 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + SAVED PROMPT MEMORY</text>
   <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
   <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
@@ -162,11 +162,11 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating SRAM-tiled `FlashAttention`, cache-blocked GEMM, and elementwise operator fusion.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and chip program teams (Triton, `FlashAttention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating FAST ON-CHIP MEMORY-tiled `Tiled fast-memory attention`, cache-blocked GEMM, and elementwise operator fusion.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>AI compiler and chip program teams (Triton, `Tiled fast-memory attention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate high-speed stacked memory round-trips.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip programs—without changing a single weight.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused chip program with more math operations that stays in SRAM.</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-speed stacked memory bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HIGH-SPEED STACKED MEMORY twice often runs slower than a fused chip program with more math operations that stays in FAST ON-CHIP MEMORY.</p>
 </section>
 
 <section class="panel lab-box" id="lab-roofline-raft" data-lab="lab-roofline-raft">
@@ -182,11 +182,11 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to high-bandwidth memory (HBM).</li>
+    <li><strong>What changed:</strong> Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip FAST ON-CHIP MEMORY/registers instead of writing large intermediates back to high-speed stacked memory.</li>
     <li><strong>Why it helps:</strong> Reusing every loaded block B times and keeping attention scores on-chip cuts slow memory traffic by 16x–32x while computing the exact same mathematical output.</li>
     <li><strong>Why that matters (waiting_or_movement):</strong> GPU compute throughput has outpaced memory bandwidth by orders of magnitude, leaving unfused chip programs starved waiting on data movement.</li>
     <li><strong>Simple picture:</strong> Bringing a full tray of parts to the workbench and finishing all assembly in one stop instead of walking back to the storage room after tightening every single bolt.</li>
-    <li><strong>Disproof / plateau test:</strong> If a fused chip program overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.</li>
+    <li><strong>Disproof / plateau test:</strong> If a fused chip program overflows per-thread registers or FAST ON-CHIP MEMORY tile size, values spill back to slow memory and erase the speedup.</li>
   </ol>
 </section>
 
@@ -199,23 +199,23 @@
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Washing, peeling, and slicing potatoes in one stop at the sink instead of returning each potato to the fridge between steps.</p>
   <p><strong>What the analogy does not preserve:</strong> GPUs also hide remaining memory latency by keeping dozens of parallel warps resident in registers and switching in one clock cycle.</p>
-  <p><strong>Transfer puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate number grids to HBM. Explain why.</p>
+  <p><strong>Transfer puzzle:</strong> An engineer replaces standard attention with a new custom layer that uses 30% fewer FLOPs, yet runtime on an H100 gets 1.8x slower because it writes three extra intermediate number grids to HIGH-SPEED STACKED MEMORY. Explain why.</p>
   <ul>
-    <li><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HBM number grids increases slow memory traffic, outweighing the 30% FLOP reduction; fix via chip program fusion / tiling.</li>
+    <li><strong>Strong:</strong> Cites arithmetic intensity / memory-bound roofline: writing three extra HIGH-SPEED STACKED MEMORY number grids increases slow memory traffic, outweighing the 30% FLOP reduction; fix via chip program fusion / tiling.</li>
     <li><strong>Partial:</strong> Says memory transfers are slow without connecting to arithmetic intensity or operator fusion.</li>
     <li><strong>Misconception:</strong> Assumes lower FLOP count always translates to faster wall-clock latency on GPUs.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Tiled On-Chip Attention &amp; cache tiling</code></td><td>Processing small desk-sized blocks in fast SRAM so giant quadratic tables never hit main memory</td><td>Cuts attention HBM writes from O(N^2) to O(Nd) with exact output.</td></tr><tr><td><code>Operator fusion</code></td><td>Combining consecutive small steps into one pass while numbers stay in registers</td><td>Eliminates intermediate HBM round-trips and chip program launch overhead.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Tiled On-Chip Attention &amp; cache tiling</code></td><td>Processing small desk-sized blocks in fast FAST ON-CHIP MEMORY so giant quadratic tables never hit main memory</td><td>Cuts attention HIGH-SPEED STACKED MEMORY writes from O(N^2) to O(Nd) with exact output.</td></tr><tr><td><code>Operator fusion</code></td><td>Combining consecutive small steps into one pass while numbers stay in registers</td><td>Eliminates intermediate HIGH-SPEED STACKED MEMORY round-trips and chip program launch overhead.</td></tr></tbody></table></div>
   <h4>Course Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener">Stanford Cs336 Lm From Scratch · <code>analysis/why-ladder/flash-attention-tiling.json</code></a> — Pins CS336 `FlashAttention` 32x HBM write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener">CMU 10714 Deep Learning Systems · <code>analysis/why-ladder/cache-tiled-matrix-multiplication.json</code></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in CS336 Lecture 6, CMU 10-714, and CS149; exact speedup depends on hardware SRAM capacity and batch/sequence shape.</p>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-cs336-lm-from-scratch-concepts-research/blob/HEAD/analysis/why-ladder/flash-attention-tiling.json" target="_blank" rel="noopener">Stanford Cs336 Lm From Scratch · <code>analysis/why-ladder/flash-attention-tiling.json</code></a> — Pins CS336 `Tiled fast-memory attention` 32x HIGH-SPEED STACKED MEMORY write reduction lab.</li><li><a href="https://github.com/mehtama1234/cmu-10714-deep-learning-systems-concepts-research/blob/HEAD/analysis/why-ladder/cache-tiled-matrix-multiplication.json" target="_blank" rel="noopener">CMU 10714 Deep Learning Systems · <code>analysis/why-ladder/cache-tiled-matrix-multiplication.json</code></a> — Pins CMU 10-714 B=32 tiled GEMM memory-traffic lab.</li></ul>
+  <p><strong>Scope limits:</strong> Grounded in CS336 Lecture 6, CMU 10-714, and CS149; exact speedup depends on hardware FAST ON-CHIP MEMORY capacity and batch/sequence shape.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.</li></ul>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak FLOPs—governs modern AI chip program speed, motivating FAST ON-CHIP MEMORY-tiled Tiled fast-memory attention, cache-blocked GEMM, and elementwise operator fusion.</li></ul>
   <p><a href="../watchlist.html">Open full Watchlist &amp; Source Checks →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

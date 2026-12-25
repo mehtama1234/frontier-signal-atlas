@@ -16,7 +16,7 @@
   <section class="hero"><div class="hero-inner"><p class="eyebrow">Efficient AI Systems, Compression &amp; Hardware Co-Design · Waiting / Movement · inflecting</p>
 <h1>Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</h1>
 <p class="lede">How can serving systems handle book-length chats for many users without running out of GPU memory room?</p></div></section>
-  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/long-context-sparse-attention-lserve.json</code> (<code>sha256: c05ddee7d521…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
+  <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/long-context-sparse-attention-lserve.json</code> (<code>sha256: a29c8a25a8b4…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
@@ -147,7 +147,7 @@
   <polygon points="271.2,266.0 287.4,275.4 287.4,253.3 271.2,243.9" fill="#69574a" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="303.6,266.0 287.4,275.4 287.4,253.3 303.6,243.9" fill="#261b15" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
   <polygon points="287.4,234.5 303.6,243.9 287.4,253.3 271.2,243.9" fill="#8c725e" stroke="rgba(44,34,30,0.45)" stroke-width="0.9" />
-  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + KV</text>
+  <text x="138" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4537" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Off-Chip Memory Tower</text><text x="138" y="115" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Gigabytes of weights + SAVED PROMPT MEMORY</text>
   <text x="284" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#8a5a00" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Narrow Byte Bridge</text><text x="284" y="163" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Bandwidth wall = bottleneck</text>
   <text x="430" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#4d3a2d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Waiting Math Cores</text><text x="430" y="139" text-anchor="middle" font-size="9.5" fill="#66584f" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">Idle until bytes arrive</text>
   <line x1="16" y1="300" x2="544" y2="300" stroke="#d5c7b4" stroke-width="0.9" />
@@ -161,16 +161,16 @@
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>Long-context systems studies in MIT 6.5940 show that score-to-probability attention dumps unused probability mass onto opening sink pieces (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse SAVED PROMPT MEMORY paging (LServe) to cut both prefill and decode memory traffic across 100k+ word-piece windows.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Production LLM engines rely on paged SAVED PROMPT MEMORY blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level SAVED PROMPT MEMORY eviction is beginning to enter long-context agent serving.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
+  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-speed stacked memory unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
 </section>
 
 <section class="panel lab-box" id="lab-quant-compression" data-lab="lab-quant-compression">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Quantization Bit-Width vs. HBM Speedup & Outlier Error</h3>
-  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HBM bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
+  <h3>Quantization Bit-Width vs. HIGH-SPEED STACKED MEMORY Speedup & Outlier Error</h3>
+  <p>Dial weight/activation precision bits b and outlier-channel ratio o. Watch HIGH-SPEED STACKED MEMORY bandwidth speedup jump at 4-bit while unmitigated outlier channels spike perplexity unless isolated in block scaling.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -180,11 +180,11 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Waiting / Movement)</h2>
   <ol>
-    <li><strong>What changed:</strong> Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).</li>
-    <li><strong>Why it helps:</strong> Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink pieces plus a recent window cuts KV bytes fetched per generated word piece.</li>
-    <li><strong>Why that matters (waiting_or_movement):</strong> One-step-at-a-time decoding must haul the entire live saved prompt memory from high-bandwidth memory (HBM) for every single generated word piece, so memory capacity and bandwidth strictly cap concurrent users and speed.</li>
+    <li><strong>What changed:</strong> Replacing contiguous max-length SAVED PROMPT MEMORY buffers and dense all-head attention with non-contiguous paged SAVED PROMPT MEMORY blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).</li>
+    <li><strong>Why it helps:</strong> Block paging removes internal fragmentation from unknown output lengths, while restricting non-retrieval heads to opening sink pieces plus a recent window cuts SAVED PROMPT MEMORY bytes fetched per generated word piece.</li>
+    <li><strong>Why that matters (waiting_or_movement):</strong> One-step-at-a-time decoding must haul the entire live saved prompt memory from high-speed stacked memory for every single generated word piece, so memory capacity and bandwidth strictly cap concurrent users and speed.</li>
     <li><strong>Simple picture:</strong> A research team reads a 1,000-page binder: two archivists keep the full binder indexed in neat loose-leaf folders, while everyone else only holds the cover page and the last two pages.</li>
-    <li><strong>Disproof / plateau test:</strong> If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.</li>
+    <li><strong>Disproof / plateau test:</strong> If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full SAVED PROMPT MEMORY history, then attention roles are not separable across heads.</li>
   </ol>
 </section>
 
@@ -196,18 +196,18 @@
   <p><strong>What flips the answer:</strong> If every chat is short, fixed-length, and demands all heads to cross-reference every word piece, static buffers work without paging or skipping.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Storing files on a disk in scattered 4 KB pages tracked by a table while keeping only the table of contents and current chapter open on your desk.</p>
-  <p><strong>What the analogy does not preserve:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered KV blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
-  <p><strong>Transfer puzzle:</strong> A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and HBM fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
+  <p><strong>What the analogy does not preserve:</strong> Disk pages are read sequentially by an OS, whereas GPU attention chip programs gather scattered SAVED PROMPT MEMORY blocks in parallel and learn per-head retrieval vs streaming gates on calibration data.</p>
+  <p><strong>Transfer puzzle:</strong> A coding agent serves 500 developers sharing a 10k-word-piece repo header with variable replies, and HIGH-SPEED STACKED MEMORY fills up at batch size 10. Later, a naive sliding window drops the opening word pieces and output turns to gibberish. Explain both failures and fixes.</p>
   <ul>
     <li><strong>Strong:</strong> Applies PagedAttention + prefix block sharing to stop max-length fragmentation and duplicate header storage, and explains score-to-probability attention sinks (keeping initial sink pieces + recent window as in StreamingLLM/DuoAttention).</li>
     <li><strong>Partial:</strong> Mentions prompt caching and keeping the system prompt, without explaining block paging or score-to-probability attention sinks.</li>
-    <li><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HBM capacity wall or blames sliding-window gibberish purely on positional encoding.</li>
+    <li><strong>Misconception:</strong> Assumes adding faster compute cores fixes the HIGH-SPEED STACKED MEMORY capacity wall or blames sliding-window gibberish purely on positional encoding.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>PagedAttention &amp; Prefix Sharing</code></td><td>Storing growing notes in small scattered blocks and sharing identical opening blocks</td><td>Eliminates contiguous max-length fragmentation and duplicates across parallel prompts.</td></tr><tr><td><code>Attention Sinks (StreamingLLM)</code></td><td>Keeping opening cover words permanently so attention has a stable anchor</td><td>Absorbs excess score-to-probability mass so infinite streaming stays numerically stable.</td></tr><tr><td><code>DuoAttention &amp; LServe</code></td><td>Letting local heads skip old pages while search heads keep full indexed blocks</td><td>Combines retrieval/streaming head separation with hierarchical paging for unified long-context serving.</td></tr></tbody></table></div>
   <h4>Course Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/HEAD/analysis/why-ladder/long-context-sparse-attention-lserve.json" target="_blank" rel="noopener">MIT 6.5940 — Efficient AI · <code>analysis/why-ladder/long-context-sparse-attention-lserve.json</code></a> — Pins MIT 6.5940 Lectures 13 and 15 on PagedAttention, StreamingLLM, DuoAttention, and LServe.</li></ul>
-  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local KV paging simulation; exact retrieval-head fraction depends on model architecture and task.</p>
+  <p><strong>Scope limits:</strong> Anchored to MIT 6.5940 Fall 2026 Lectures 13 and 15 plus local SAVED PROMPT MEMORY paging simulation; exact retrieval-head fraction depends on model architecture and task.</p>
 </section>
 
 <section class="panel">

@@ -67,7 +67,7 @@
 - Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.
 - Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.
 - Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.
-- Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal.
+- Compact-State Joint-Summary Predictors vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal.
 
 > **Speaker Notes:** A world model is a program that predicts what happens next. Gap for receding-horizon control (`sha256:2dfd4cf2`). Exact safety maps stall past roughly five or six state measures, such as position and speed. Learned world models break the exact assumptions that guarantee a next safe plan exists. So fast planning with many measures and hard safety proofs do not yet meet. Gap for generative diffusion (`sha256:7cf681d0`). Repeated clean-up steps keep several valid choices apart, where a one-pass guess blends them. But each extra step adds delay in real time. Skipping steps and sending actions in chunks cut the delay. They also slow the reaction when the scene changes during a chunk.
 

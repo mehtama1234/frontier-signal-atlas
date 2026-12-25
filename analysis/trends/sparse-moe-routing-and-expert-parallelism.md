@@ -6,7 +6,7 @@
 
 - **Trend ID**: `trend:sparse-moe-routing-and-expert-parallelism`
 - **Theme**: `efficient_ai_systems_and_hardware_codesign`
-- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json` (`sha256: 551788f7f4ea6958...`, `complete_source_read`)
+- **Primary Anchor Source**: `mit-65940-efficient-ai-concepts-research/analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json` (`sha256: aa866d75dea9df5d...`, `complete_source_read`)
 
 ## Three-Lens Triangulation (Academia · Industrial Lab · Industry)
 

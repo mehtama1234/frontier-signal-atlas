@@ -13,7 +13,7 @@
     <a class="brand" href="../index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">2027-2031 Radar</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust · Feedback / Delay · inflecting</p>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Full-loop AI Agents: RL Systems, Verticals, Safety &amp; Trust · Feedback / Delay · inflecting</p>
 <h1>Harness-vs-Weights Migration &amp; Automated Harness Optimization</h1>
 <p class="lede">When an agent keeps failing, should you patch the outer loop today or wait to retrain the model weights?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: CMU 11768 AI Agents · <code>analysis/why-ladder/harness_vs_weights_loop.json</code> (<code>sha256: 2e14f2e0819d…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
@@ -155,7 +155,7 @@
 <section class="panel lab-box" id="lab-agent-trust" data-lab="lab-agent-trust">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Multi-Step Agent Horizon Reliability & Safety-Gate Recall</h3>
-  <p>Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch end-to-end reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
+  <p>Dial task steps K, per-step success p, and deterministic safety-gate recall r. Watch full-loop reliability decay as p^K while high-recall boundary gates bound catastrophic failure rates.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -165,7 +165,7 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Feedback / Delay)</h2>
   <ol>
-    <li><strong>What changed:</strong> Engineering teams shifted from hand-maintaining static prompt scaffolds to treating the harness as a thin, measurable outer loop—with stable KV prefixes, pinned-rule compaction, and automated proposer-agent harness optimization—designed to hand off recurring fixes into model training.</li>
+    <li><strong>What changed:</strong> Engineering teams shifted from hand-maintaining static prompt scaffolds to treating the harness as a thin, measurable outer loop—with stable SAVED PROMPT MEMORY prefixes, pinned-rule compaction, and automated proposer-agent harness optimization—designed to hand off recurring fixes into model training.</li>
     <li><strong>Why it helps:</strong> Thin harnesses deliver immediate error recovery in minutes instead of weeks of GPU retraining, while logging structured failure traces that either guide automated harness edits or become training data for the next weight update.</li>
     <li><strong>Why that matters (feedback_or_delay):</strong> It resolves the feedback_or_delay limit between fast product iteration and slow model post-training without locking teams into brittle scaffolds that degrade when base models improve.</li>
     <li><strong>Simple picture:</strong> Putting training wheels and a checklist on a delivery bike today so packages stop spilling, while logging every wobble so the next bike frame fixes the balance permanently.</li>

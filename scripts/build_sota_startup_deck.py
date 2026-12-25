@@ -616,16 +616,18 @@ def main() -> int:
     areas = landscape["areas"]
     deck = build_deck_07(landscape)
 
+    from plain_text_rewriter import rewrite_html_visible, rewrite_plain_text
+
     DECKS_DIR.mkdir(parents=True, exist_ok=True)
     (DECKS_DIR / f"{deck['slug']}.json").write_text(json.dumps(deck, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (DECKS_DIR / f"{deck['slug']}.md").write_text(render_deck_md(deck), encoding="utf-8")
+    (DECKS_DIR / f"{deck['slug']}.md").write_text(rewrite_plain_text(render_deck_md(deck)), encoding="utf-8")
 
     deck_html_path = SITE_DIR / "decks" / f"{deck['slug']}.html"
     deck_html_path.parent.mkdir(parents=True, exist_ok=True)
-    deck_html_path.write_text(render_deck_html(deck, areas), encoding="utf-8")
+    deck_html_path.write_text(rewrite_html_visible(render_deck_html(deck, areas)), encoding="utf-8")
 
     explorer_path = SITE_DIR / "startup-landscape.html"
-    explorer_path.write_text(render_landscape_explorer_html(landscape), encoding="utf-8")
+    explorer_path.write_text(rewrite_html_visible(render_landscape_explorer_html(landscape)), encoding="utf-8")
 
     pdf_path = PDF_DIR / f"{deck['slug']}.pdf"
     export_deck_07_pdf(deck_html_path, pdf_path)

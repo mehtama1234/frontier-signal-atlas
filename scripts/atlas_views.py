@@ -83,7 +83,9 @@ def _esc(text: str) -> str:
 
 
 def _safe_json(obj: object) -> str:
-    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+    from plain_text_rewriter import rewrite_json_strings
+
+    return json.dumps(rewrite_json_strings(obj), ensure_ascii=False).replace("</", "<\\/")
 
 
 def build_search_page(

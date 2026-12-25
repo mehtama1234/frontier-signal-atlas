@@ -69,8 +69,8 @@
 - **Gap Diagnosis:** Academia's topological obstruction guarantees existence on hole-free closed domains such as a solid disk, but offers no constructive locator or convergence proof, leaving industrial labs and production solvers to supply separate numerical stability conditions.
 - **Disproof Test:** If a continuous self-map on a closed, hole-free disk moves every single point away from its start without tearing—or if cutting a hole in the disk still prevents a rotation from moving every point—then the topological boundary obstruction explanation breaks.
 
-### Theme: End-to-End AI Agents: RL Systems, Verticals, Safety & Trust
-*What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents end-to-end?*
+### Theme: Full-Loop AI Agents: RL Systems, Verticals, Safety & Trust
+*What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents from start to finish?*
 
 #### Agentic RL Systems: Exact Word-Piece Replay, Sequence Extension & Async Group Scoring (`analysis/trends/agentic-rl-systems-tito-async.json`)
 - **Maturity:** `inflecting` | **Limit:** `waiting_or_movement` | **Pinned Source:** `cmu-11768-ai-agents-concepts-research/analysis/why-ladder/async_grpo_stragglers_and_prefix_trees.json` (`sha256:17ab3e88da55`)

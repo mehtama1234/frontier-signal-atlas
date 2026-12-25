@@ -312,7 +312,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
+      "sha256": "e792f1314612572c4efde3acc3116c729fa45de995fb1e9bd7d0ec86ccdd622d",
       "inspection_scope": "complete_source_read"
     },
     {
@@ -327,7 +327,7 @@
     },
     {
       "path": "research/startup-patent-landscape-2026.md",
-      "sha256": "ff40acf092b425a8e120efc456ae40558625f4ed1760a40bc0ab78166913cc08",
+      "sha256": "ce3c21f3f89175ee4617615488268d2dd0074316dff8d8f5be4d5c005bc09f3e",
       "inspection_scope": "complete_source_read"
     }
   ],

@@ -8,7 +8,7 @@
 
 ---
 ## 1. Hard Permission Limits and Automatic Checks Keep Coding Agents Safe
-*AgentOS Deep Dive*
+*AgentOS Architecture Brief*
 
 **Why does generating code ten times faster still fail to speed up safe software releases?**
 

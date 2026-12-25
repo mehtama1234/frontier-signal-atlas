@@ -101,7 +101,7 @@
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
       "fundamental_limit": "waiting_or_movement",
       "trend_count": 16,
-      "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "north_star_name": "FabricOS — Roofline-Native Serving, Shared Memory Lanes & Quorum State",
       "lab_takeaway": "Single-user decode is strictly memory-bound: INT4 compression cuts latency ~4x and batching 32 users multiplies throughput ~32x before hitting compute saturation."
     },
     {
@@ -177,7 +177,7 @@
     },
     {
       "id": "fabric-os",
-      "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+      "name": "FabricOS — Roofline-Native Serving, Shared Memory Lanes & Quorum State",
       "binding_limits": [
         "waiting_or_movement",
         "information"
@@ -250,7 +250,7 @@
     },
     {
       "path": "data/vision-map.json",
-      "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
+      "sha256": "e792f1314612572c4efde3acc3116c729fa45de995fb1e9bd7d0ec86ccdd622d",
       "inspection_scope": "complete_source_read"
     },
     {

@@ -118,8 +118,10 @@ def main() -> int:
 </body>
 </html>
 """
+    from plain_text_rewriter import rewrite_html_visible
+
     out = SITE_DIR / "press-kit.html"
-    out.write_text(page, encoding="utf-8")
+    out.write_text(rewrite_html_visible(page), encoding="utf-8")
     print(f"build_press_kit: wrote {out}")
     return 0
 

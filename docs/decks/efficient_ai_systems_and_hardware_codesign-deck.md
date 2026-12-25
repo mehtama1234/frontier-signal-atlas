@@ -33,10 +33,10 @@ review_status: draft_awaiting_meaning_review
 # 1. Rescaling Spiky Inputs Before Four-Digit Rounding Cuts Wire Traffic 4x Without Erasing Small Numbers
 
 - **Problem:** Shrinking 16 binary digits (65,536 values) to 4 digits (16 values) cuts wire data 4x. Yet 1 spike of 50.0 makes steps 3.1 wide and rounds 99 small numbers (0.01 to 0.50) to 0.
-- **What Changes:** Divide spiky inputs by 10 and multiply stored weights by 10 (`SmoothQuant`), protect active weights (`AWQ`), or put spikes in a tiny 16-digit side table (`SVDQuant`).
+- **What Changes:** Divide spiky inputs by 10 and multiply stored weights by 10 (`Scale-balancing rounding`), protect active weights (`AWQ`), or put spikes in a tiny 16-digit side table (`SVDQuant`).
 - **Why It Works:** Basic arithmetic keeps the product exact: `(x / 10) * (w * 10) = x * w`. Shrinking 50.0 to 5.0 keeps all 16 allowed values tight so the 99 small numbers survive.
 - **Hard Limit (`information`):** Four binary digits hold only 16 values (0 through 15); unsmoothed spikes erase the quiet 99% of numbers permanently.
-- **Disproof Test:** Run plain uniform 4-digit rounding on a 7B+ language model; if answer quality matches `AWQ` or `SmoothQuant`, spikes were not the cause.
+- **Disproof Test:** Run plain uniform 4-digit rounding on a 7B+ language model; if answer quality matches `AWQ` or `Scale-balancing rounding`, spikes were not the cause.
 - **Source Pin:** `mit-65940-efficient-ai-concepts-research` · `analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json` · SHA-256 `54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813`
 
 *Visual Cue: 2.5D Isometric Cutaway — 50.0 Spike Divided by 10 Before 16-Value Rounding Gate.*
@@ -78,7 +78,7 @@ review_status: draft_awaiting_meaning_review
 # 4. Keeping Temporary Math Inside Fast Local Chip Memory Cuts Wire Waits Fourfold
 
 - **Problem:** If 4 math steps take 1 nanosecond each but each writes back to main memory for 50 nanoseconds, wires burn 200 nanoseconds for 4 nanoseconds of math.
-- **What Changes:** Fuse consecutive steps into small blocks inside fast local chip memory (`FlashAttention`, `Triton`) and replay 100 captured chip steps together (`CUDA Graphs`).
+- **What Changes:** Fuse consecutive steps into small blocks inside fast local chip memory (`Tiled fast-memory attention`, `Triton`) and replay 100 captured chip steps together (`CUDA Graphs`).
 - **Why It Works:** Keeping temporary blocks in fast local memory cuts 4 main-wire trips down to 1 (4x less wait), and static replay removes 100 repeated CPU start pauses.
 - **Hard Limit (`waiting_or_movement`):** Main memory wire speed grows far slower than chip math speed, leaving fast math units idle during off-chip round-trips.
 - **Disproof Test:** Fuse steps into local chip blocks and capture static replay graphs; if main-memory bytes moved and idle gaps stay unchanged, wire traffic was not the wall.

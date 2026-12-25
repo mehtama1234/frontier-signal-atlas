@@ -13,8 +13,8 @@
     <a class="brand" href="index.html">Frontier Signal Atlas</a>
     <nav class="nav"><a href="index.html" class="">Themes</a><a href="world-models.html" class="active">World Models Radar</a><a href="matrix.html" class="">3-Lens Matrix</a><a href="labs.html" class="">Interactive Labs</a><a href="workbench.html" class="">Review Workbench</a><a href="watchlist.html" class="">Watchlist</a><a href="opportunities.html" class="">Collision Bets</a><a href="papers.html" class="">Papers</a><a href="whitepapers.html" class="">Whitepapers</a><a href="decks.html" class="">Conference Decks</a><a href="prototypes.html" class="">Prototypes</a><a href="vision.html" class="">Vision</a><a href="digest.html" class="">Digest</a><a href="course-bridge.html" class="">Course Portal</a><a href="graph.html" class="">Concept Graph</a><a href="search.html" class="">Master Search</a><a href="fleet.html" class="">Course Hub</a><a href="opportunities-radar.html" class="">2027-2031 Radar</a><a href="studio.html" class="">Studio</a><a href="os/index.html" class="">Interactive Studio</a></nav>
   </header>
-  <section class="hero"><div class="hero-inner"><p class="eyebrow">End-to-End World Models Radar · Academia · Industrial Labs · Industry</p>
-<h1>World Models End-to-End: Mechanisms, Production Verticals &amp; Evaluation</h1>
+  <section class="hero"><div class="hero-inner"><p class="eyebrow">Full-loop World Models Radar · Academia · Industrial Labs · Industry</p>
+<h1>World Models Full-loop: Mechanisms, Production Verticals &amp; Evaluation</h1>
 <p class="lede">Unifies core world-model mechanisms (UPenn CIS 6280, AA203, RL), industrial-lab &amp; production verticals (Waymo World Model / Genie 3, NVIDIA Cosmos, Wayve GAIA, DeepMind GenCast, AIDO Cell, CWM/WorldCoder), and physics/control evaluation (WorldMark, Physics-IQ Verified, WorldModelBench, WorldScore) into one living 3-lens radar.</p>
 <div class="stats">
   <div class="stat"><strong>3 Lenses</strong><span>Academia · Labs · Industry</span></div>
@@ -63,12 +63,12 @@
   <td><strong>Recording flawless demonstrations only thickens coverage where the policy already succeeds; bridging the gap requires deliberate coverage of off-track recovery states, which remains costly and dangerous to gather at scale in physical environments.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models</a></strong><br/>
+    <strong><a href="trends/latent-jepa-vs-pixel-world-models.html">Compact-State Joint-Summary Predictors (JOINT-SUMMARY PREDICTOR) vs. Pixel-Space World Models</a></strong><br/>
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">inflecting</span>
   </td>
-  <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive architectures (JEPA) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
-  <td>Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JEPA 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</td>
+  <td>Representation-learning theory shows that pixel-space squared error weights high-variance background clutter far more heavily than small contact changes (up to roughly 90x in manipulation tasks), motivating joint-summary predictive architectures (JOINT-SUMMARY PREDICTOR) paired with explicit anti-collapse regularizers such as EMA teachers, VICReg, and SIGReg 1D Gaussian projections.</td>
+  <td>Frontier labs split between pixel-generative video simulators and compact internal-space predictors such as V-JOINT-SUMMARY PREDICTOR 2, DINO-WM, and LeWorldModel, demonstrating that action-conditioned planning in frozen or jointly regularized feature spaces avoids wasting capacity on leaves, shadows, and texture flicker.</td>
   <td>Embodied-AI and robotics teams favor compact internal predictors for fast receding-horizon planning on edge hardware, yet still need pixel-level or 3D renderers when human operators must inspect imagined step-by-step trials or verify subtle object contacts visually.</td>
   <td><strong>Compact-State prediction eliminates the pixel-reconstruction proxy mismatch, but introduces its own collapse and planner-exploitation risk whenever an uncalibrated feature space hides a physically fatal contact event behind a smooth compact internal vector.</strong></td>
 </tr><tr>
@@ -78,7 +78,7 @@
     <span class="chip maturity">inflecting</span>
   </td>
   <td>Formal analysis of one-step-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching teacher-to-student copying (DMD/Drifting).</td>
-  <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
+  <td>Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal SAVED PROMPT MEMORY-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.</td>
   <td>Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.</td>
   <td><strong>Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</strong></td>
 </tr><tr>
@@ -93,7 +93,7 @@
   <td><strong>Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</strong></td>
 </tr><tr>
   <td>
-    <strong><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; KV Compression (ReCoSplat)</a></strong><br/>
+    <strong><a href="trends/online-render-and-compare-3d-kv-compression.html">Online Feed-Forward 3D Reconstruction via Render-and-Compare &amp; SAVED PROMPT MEMORY Compression (ReCoSplat)</a></strong><br/>
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">emerging</span>
   </td>

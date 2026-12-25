@@ -19,11 +19,11 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** An AI program stores billions of numbers. Normally, each number uses 16 binary digits (0s and 1s), which can hold 65,536 different values. Shrinking each number to 4 binary digits leaves only 16 allowed values (0 through 15), cutting wire data by 4x. Suppose 100 numbers include 99 small values between 0.01 and 0.50 plus 1 spike of 50.0. Stretching 16 values from 0 to 50 makes each step 3.1 wide, rounding all 99 small numbers straight to 0.
 
-**What Physically Changes & Why It Works:** Inside the program, each input number `x` is multiplied by a stored number `w`: `x * w`. Dividing `x` by 10 and multiplying `w` by 10 gives the exact same answer: `(x / 10) * (w * 10) = x * w`. That rule (`SmoothQuant`) shrinks the 50.0 input down to 5.0 before rounding, keeping the 16 allowed values tight so the 99 small numbers survive. `AWQ` protects the 1% most active stored numbers. Also, `SVDQuant` places extreme spikes in a tiny 16-digit side table.
+**What Physically Changes & Why It Works:** Inside the program, each input number `x` is multiplied by a stored number `w`: `x * w`. Dividing `x` by 10 and multiplying `w` by 10 gives the exact same answer: `(x / 10) * (w * 10) = x * w`. That rule (`Scale-balancing rounding`) shrinks the 50.0 input down to 5.0 before rounding, keeping the 16 allowed values tight so the 99 small numbers survive. `AWQ` protects the 1% most active stored numbers. Also, `SVDQuant` places extreme spikes in a tiny 16-digit side table.
 
 **Hard Limit (`information`):** Four binary digits hold only 16 distinct values. Once uniform rounding turns 99 small numbers into 0, later layers cannot recover them. If a layer has no large spikes, plain uniform rounding works without scale shifts.
 
-**What Proves It Wrong:** Test plain uniform 4-digit rounding against `SmoothQuant` and `AWQ` on a 7B+ language model with strong input spikes. If uniform 4-digit rounding matches their answer quality, spike-driven step widening was not the cause of error.
+**What Proves It Wrong:** Test plain uniform 4-digit rounding against `Scale-balancing rounding` and `AWQ` on a 7B+ language model with strong input spikes. If uniform 4-digit rounding matches their answer quality, spike-driven step widening was not the cause of error.
 
 - **Anchor Repo:** `mit-65940-efficient-ai-concepts-research` (`analysis/why-ladder/llm-outlier-quantization-awq-smoothquant.json`)
 - **Pinned SHA-256:** `54ab899867daa4673a4a55d603876b3a1aaf0f71c9b4fc7123e04f42f8c02813`
@@ -58,7 +58,7 @@ Hardware co-design attacks these physical limits directly. Engineers shrink numb
 
 **Why It Is a Problem:** Two programs doing the exact same arithmetic can finish at very different speeds on the same chip. Suppose 4 math steps take 1 nanosecond each. Meanwhile, writing temporary tables to main memory and reading them back takes 50 nanoseconds per step. Unfused code burns `4 * 50 = 200` nanoseconds on wires for 4 nanoseconds of math, plus repeated CPU launch pauses.
 
-**What Physically Changes & Why It Works:** Fused programs such as `FlashAttention` and `Triton` keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static `CUDA Graphs` record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
+**What Physically Changes & Why It Works:** Fused programs such as `Tiled fast-memory attention` and `Triton` keep working blocks inside fast local chip memory. That cuts 4 main-wire trips down to 1 (200 ns down to 50 ns). Static `CUDA Graphs` record 100 small chip steps once and replay them directly without 100 separate CPU start pauses.
 
 **Hard Limit (`waiting_or_movement`):** Main memory wire speed grows far slower than chip arithmetic speed, leaving math units idle whenever temporary tables spill off-chip. When single math steps are already huge and fit locally, extra fusing adds little speed.
 

@@ -26,6 +26,7 @@ from iso25d_illustrations import (
 )
 from signal_cli import compute_trend_status
 from course_counts import harvest_note_html
+from plain_text_rewriter import rewrite_html_visible, rewrite_plain_text
 
 ROOT = Path(__file__).resolve().parents[1]
 # The chart's own row names ("Information Wall", ...), as the earlier chart printed them.
@@ -77,7 +78,7 @@ LIMIT_INSIGHT_HEADINGS = {
 
 REPO_DISPLAY_NAMES = {
     "mit-65940-efficient-ai-concepts-research": "MIT 6.5940 — Efficient AI",
-    "berkeley-ee290-scalable-ai-concepts-research": "UC Berkeley EE290 — Scalable AI",
+    "berkeley-ee290-scalable-ai-concepts-research": "UC Berkeley EE290 — Large-Scale AI",
     "rl-first-principles": "Reinforcement Learning from First Principles",
     "upenn-cis6280-world-models-concepts-research": "UPenn CIS 6280 — World Models",
     "ai-for-systems-unified-concepts-research": "AI for Systems — Unified Foundations",
@@ -240,12 +241,12 @@ def clean_public_text(val: str) -> str:
         ("ledger", "source checks"),
         ("rl-first-principles", "Reinforcement Learning from First Principles"),
         ("stanford-cs329a-self-improving-ai-agents-concepts-research", "Stanford CS329A — Self-Improving AI Agents"),
-        ("berkeley-ee290-scalable-ai-concepts-research", "UC Berkeley EE290 — Scalable AI"),
+        ("berkeley-ee290-scalable-ai-concepts-research", "UC Berkeley EE290 — Large-Scale AI"),
         ("upenn-cis6280-world-models-concepts-research", "UPenn CIS 6280 — World Models"),
         ("mit-65940-efficient-ai-concepts-research", "MIT 6.5940 — Efficient AI"),
     ):
         s = s.replace(old, new)
-    return s
+    return rewrite_plain_text(s)
 
 
 def esc_prose(val: str) -> str:
@@ -284,7 +285,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
     head_line = f"\n  {extra_head}" if extra_head else ""
     # A page may replace the dark-free hero with a house-style opening (kicker, headline, signature drawing).
     opening = open_html or f'<section class="hero"><div class="hero-inner">{hero_html}</div></section>'
-    return f"""<!doctype html>
+    return rewrite_html_visible(f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -304,7 +305,7 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>{js_line}
 </body>
 </html>
-"""
+""")
 
 
 def build_index(taxonomy: dict, trends: dict[str, dict], graph: dict, bets: list[dict], signals: list[dict]) -> str:

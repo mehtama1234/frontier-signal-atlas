@@ -46,7 +46,7 @@ NORTH_STAR_SPECS = [
     },
     {
         "id": "fabric-os",
-        "name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
+        "name": "FabricOS — Roofline-Native Serving, Shared Memory Lanes & Quorum State",
         "category": "Core Platform OS",
         "charter_docs": ["vision/00-PLATFORM-VISION.md", "vision/02-NORTH-STAR-FABRIC-OS.md", "vision/04-SYSTEM-ARCHITECTURE-BACKEND-FRONTEND.md"],
         "studio_routes": ["/fabric", "/labs", "/operations"],

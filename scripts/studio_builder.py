@@ -49,7 +49,12 @@ def build_studio_page(taxonomy: dict, trends: dict[str, dict], graph: dict, shel
         for e in graph["entries"]
     ]
 
-    payload = json.dumps({"trends": trend_items, "courses": course_items}, ensure_ascii=False).replace("</", "<\\/")
+    from plain_text_rewriter import rewrite_json_strings
+
+    payload = json.dumps(
+        rewrite_json_strings({"trends": trend_items, "courses": course_items}),
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
 
     hero = f"""<p class="eyebrow">Active Learning · Local-First Study Studio</p>
 <h1>Practice Transfer Puzzles &amp; Explore Course Foundations</h1>

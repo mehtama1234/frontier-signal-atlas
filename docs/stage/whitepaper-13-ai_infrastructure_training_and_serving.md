@@ -41,31 +41,31 @@ Every subtopic below isolates one physical limit, shows the arithmetic, and name
 
 **Hard Limit:** Feedback or Delay (`feedback_or_delay`). Lockstep barriers tie the whole cluster's speed to the single slowest straggler unless generation and training run asynchronously.
 
-**What Proves It Wrong:** If every practice run finished in an equal 2 seconds with zero test delay, or if `GRPO` broke at 1-step lag, async training would not beat lockstep loops.
+**What Proves It Wrong:** If every practice run finished in an equal 2 seconds with zero test delay, or if `GROUP-SCORED TRIAL LEARNING` broke at 1-step lag, async training would not beat lockstep loops.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
 ### 2.3 Small-Block Eight-Bit Scaling Halves Memory Traffic Without Crushing Small Numbers Under Rare Spikes
 
-**Why It Is a Problem:** Training giant sparse Mixture-of-Experts (`MoE`) models in 16-bit numbers burns heavy memory traffic and stalls on cross-node cables. Shrinking whole tables blindly into 8-bit (`FP8`) or 4-bit (`FP4`) formats breaks math. Suppose 127 numbers lie between 0.1 and 2.0 while 1 spike equals 100. One shared scale crushes 0.1 down to 0 and causes training blowups.
+**Why It Is a Problem:** Training giant sparse Mixture-of-Experts (`Routed-specialist`) models in 16-bit numbers burns heavy memory traffic and stalls on cross-node cables. Shrinking whole tables blindly into 8-bit (`FP8`) or 4-bit (`FP4`) formats breaks math. Suppose 127 numbers lie between 0.1 and 2.0 while 1 spike equals 100. One shared scale crushes 0.1 down to 0 and causes training blowups.
 
-**What Physically Changes & Why It Works:** Modern pre-training scales small blocks separately (`128x128` weight tiles and `1x128` live-value tiles) while keeping master weights in high precision. Bidirectional schedules (`DualPipe` and `DeepEP`) overlap cross-node `MoE` transfers with active math. Small block scales cut memory traffic in half from 16 bits to 8 bits without crushing small numbers. Also, overlap hides cable wait gaps.
+**What Physically Changes & Why It Works:** Modern pre-training scales small blocks separately (`128x128` weight tiles and `1x128` live-value tiles) while keeping master weights in high precision. Bidirectional schedules (`DualPipe` and `DeepEP`) overlap cross-node `Routed-specialist` transfers with active math. Small block scales cut memory traffic in half from 16 bits to 8 bits without crushing small numbers. Also, overlap hides cable wait gaps.
 
 **Hard Limit:** Waiting or Movement (`waiting_or_movement`). Giant training runs stall on both chip memory traffic and cross-node cables unless number sizes shrink safely and transfers overlap math.
 
-**What Proves It Wrong:** If whole-table `FP8` matched blockwise `FP8` stability at 600-billion-weight scale, or if cross-node `MoE` transfers never stalled step time, fine-grained co-design would be unnecessary.
+**What Proves It Wrong:** If whole-table `FP8` matched blockwise `FP8` stability at 600-billion-weight scale, or if cross-node `Routed-specialist` transfers never stalled step time, fine-grained co-design would be unnecessary.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
 ### 2.4 Fusing Three Math Steps Inside Fast On-Chip Memory Cuts Main Memory Traffic Three Times
 
-**Why It Is a Problem:** Two programs computing the exact same matrix math can run at very different speeds on identical chips. Standard step-by-step code writes temporary tables out to main chip memory (`HBM`) and reads them right back. Suppose 3 math steps each read and write a 100-megabyte table. Unfused code moves 600 megabytes across slow wires.
+**Why It Is a Problem:** Two programs computing the exact same matrix math can run at very different speeds on identical chips. Standard step-by-step code writes temporary tables out to main chip memory (`HIGH-SPEED STACKED MEMORY`) and reads them right back. Suppose 3 math steps each read and write a 100-megabyte table. Unfused code moves 600 megabytes across slow wires.
 
-**What Physically Changes & Why It Works:** Hardware-aware chip programs (`FlashMLA`, `DeepGEMM`, `Triton`, `ThunderKittens`) fuse consecutive math steps into one tiled routine. Temporary values stay inside tiny, ultra-fast on-chip `SRAM` until all 3 steps finish. Moving only the input and final output drops wire traffic from 600 megabytes to 200 megabytes, cutting memory waits by 3 times.
+**What Physically Changes & Why It Works:** Hardware-aware chip programs (`FlashMLA`, `DeepGEMM`, `Triton`, `ThunderKittens`) fuse consecutive math steps into one tiled routine. Temporary values stay inside tiny, ultra-fast on-chip `FAST ON-CHIP MEMORY` until all 3 steps finish. Moving only the input and final output drops wire traffic from 600 megabytes to 200 megabytes, cutting memory waits by 3 times.
 
 **Hard Limit:** Waiting or Movement (`waiting_or_movement`). Off-chip memory speed grows far slower than calculator speed, so skipping off-chip reads drives real speedups.
 
-**What Proves It Wrong:** If unfused step-by-step PyTorch operations matched fused `SRAM`-tiled chip programs (`FlashMLA` or `Triton`) in words per second on long prompts, custom step fusion would not matter.
+**What Proves It Wrong:** If unfused step-by-step PyTorch operations matched fused `FAST ON-CHIP MEMORY`-tiled chip programs (`FlashMLA` or `Triton`) in words per second on long prompts, custom step fusion would not matter.
 
 **Pinned Source:** `frontier-signal-atlas` (`data/frontier-sources-2026.md`, SHA-256 `f16ae7a8c4d860eec49369705070b4253561046912f3c245ea0d72eb8c74a471`).
 
@@ -73,7 +73,7 @@ Every subtopic below isolates one physical limit, shows the arithmetic, and name
 
 **Why It Is a Problem:** Even as individual chips compute faster each year, giant clusters hit hard physical ceilings. Electrical substations, rack liquid cooling, chip memory size. Also, copper cable distances cap group speed. Suppose 1 rack draws 100 kilowatts and links 72 chips over fast local copper. Crossing into a second rack shifts data onto optical links 4 times slower.
 
-**What Physically Changes & Why It Works:** Cluster teams co-design sparse `MoE` routing, compressed prompt memory (`MLA`). Also, compact `FP8`/`FP4` formats directly around physical rack boundaries. Pairing compact math with liquid-cooled racks and dense `NVLink` domains raises words per watt and keeps heavy traffic off slow cross-hall cables.
+**What Physically Changes & Why It Works:** Cluster teams co-design sparse `Routed-specialist` routing, compressed prompt memory (`MLA`). Also, compact `FP8`/`FP4` formats directly around physical rack boundaries. Pairing compact math with liquid-cooled racks and dense `NVLink` domains raises words per watt and keeps heavy traffic off slow cross-hall cables.
 
 **Hard Limit:** Boundary Constraint (`boundary_constraint`). Software patches cannot bypass a missing electrical substation, an overheated rack, or a saturated copper cable.
 

@@ -52,7 +52,7 @@ Four hard walls decide whether extra checking time actually works:
 - **What Physically Changes & Why It Works:** Serving-aware sizing optimizes stored number count `N`, training words `D`. Also, live tries `k` under one combined budget. Suppose Program A holds `70` billion stored numbers and Program B holds `7` billion stored numbers trained on `10x` more text. Running Program B costs `10x` less math per live word, freeing `9x` of the budget for extra checking tries. Pinned Berkeley EE290 and Sardana et al. runs show quality climbing up to `10,000` training words per stored number. Across over `100` models on `8` tasks, T2 Scaling Laws confirm smaller overtrained programs beat larger briefly trained ones once live checking tries are counted.
 - **Hard Limit:** **Boundary Constraint (`boundary_constraint`).** Every real deployment faces one fixed combined compute budget across training and live running. Oversized stored numbers burn the budget per word and starve repeated checking.
 - **What Proves It Wrong:** If total lifetime live words stay tiny and tries stay fixed at `1`, classic `20`-words-per-stored-number sizing stays cheaper than heavy overtraining.
-- **Evidence Pin:** `berkeley-ee290-scalable-ai-concepts-research` — `raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md` | SHA-256: `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa`
+- **Evidence Pin:** `berkeley-ee290-large-scale-ai-concepts-research` — `raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md` | SHA-256: `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa`
 
 ### Multi-Hour GPU Delays Trap Research Agents in Five Minor Reruns Before Testing a New Design
 
@@ -94,4 +94,4 @@ Customers pay for verified answers per dollar, not for raw extra computer time. 
 
 1. **No Human-Approved Claims (`claims_allowed: false`):** All five subtopics remain in `review_status: draft_awaiting_meaning_review` until an independent human reviewer verifies meaning and boundaries.
 2. **No Universal Self-Improvement Guarantee:** Extra test-time compute fails whenever automated checkers have loopholes, right answers have `0%` sample support, or slow feedback traps agents in local reruns.
-3. **Pinned Anchor Repositories Only:** All evidence is restricted to `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, and `frontier-signal-atlas`. No live GPU benchmarks were executed for this brief.
+3. **Pinned Anchor Repositories Only:** All evidence is restricted to `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-large-scale-ai-concepts-research`, and `frontier-signal-atlas`. No live GPU benchmarks were executed for this brief.

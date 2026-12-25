@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/mcunet-sram-peak-activation-budgeting.json",
-  "source_sha256": "81f1a2dac23065fab05dcc68126ec5224470c007e1de0f3f88a24526d2668438",
+  "source_sha256": "90b16e4148fa05af9da6f6016731a4cf3c8e6df6615ccec2f68a2553dd5ff1d0",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

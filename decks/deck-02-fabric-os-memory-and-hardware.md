@@ -8,7 +8,7 @@
 
 ---
 ## 1. Smaller Numbers and Grouped Users Cut the Chip's Wait for Data
-*FabricOS Deep Dive*
+*FabricOS Architecture Brief*
 
 **Why does a computer chip that can multiply billions of numbers in a split second still answer one person slowly?**
 
@@ -74,7 +74,7 @@ Each change reduces how many bytes must cross the slow memory wires for each mat
 
 **Why do low-bit rounding and paged memory still break on real production workloads?**
 
-- Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.
+- Outlier-Aware Low-Bit Number Packing (AWQ, scale-balancing rounding & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.
 - Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.
 - Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.
 - Chip-Program Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move.

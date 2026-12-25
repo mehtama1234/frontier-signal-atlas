@@ -576,10 +576,18 @@ def scan_fleet(workspace: pathlib.Path, atlas_root: pathlib.Path) -> dict[str, A
 
 
 def render_html(fleet: dict[str, Any]) -> str:
+    import sys
+
+    scripts_dir = str(pathlib.Path(__file__).resolve().parents[1] / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from plain_text_rewriter import rewrite_json_strings
+
+    clean_fleet = rewrite_json_strings(fleet)
     # Escape </script> safely inside embedded JSON
-    payload_json = json.dumps(fleet, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    s = fleet["summary"]
-    generated_at = html.escape(fleet["generated_at"])
+    payload_json = json.dumps(clean_fleet, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    s = clean_fleet["summary"]
+    generated_at = html.escape(clean_fleet["generated_at"])
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2366,7 +2374,14 @@ def main() -> int:
 
     out_path = args.out or (args.atlas_root / "site" / "fleet-studio.html")
     fleet = scan_fleet(args.workspace.resolve(), args.atlas_root.resolve())
-    html_text = render_html(fleet)
+    import sys
+
+    scripts_dir = str(args.atlas_root.resolve() / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from plain_text_rewriter import rewrite_html_visible
+
+    html_text = rewrite_html_visible(render_html(fleet))
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_text, encoding="utf-8")
 

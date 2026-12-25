@@ -83,7 +83,7 @@ review_status: draft_awaiting_meaning_review
 - **Why It Works:** A `7`-billion-number program trained `10x` longer costs `10x` less math per live word than a `70`-billion-number program, leaving budget for `9` extra checking tries.
 - **Hard Limit:** `boundary_constraint` — Every deployment has one fixed total compute budget, so oversized stored numbers starve checking tries.
 - **Disproof Test:** When total live words stay tiny and tries stay at `1`, classic `20`-words-per-stored-number sizing stays cheaper.
-- **Evidence Pin:** `berkeley-ee290-scalable-ai-concepts-research :: raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md` · SHA-256 `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa` · Maturity: `inflecting`
+- **Evidence Pin:** `berkeley-ee290-large-scale-ai-concepts-research :: raw-material/frontier-sources/03-beyond-chinchilla-t2-scaling.md` · SHA-256 `146c76d0fdd8d5ba59b78404a4b694dbefce643dcd7b00e227ad09036bf334fa` · Maturity: `inflecting`
 
 *Visual Cue: 2.5D Isometric Cutaway — Fixed Lifecycle Compute Slab Split Between Compact Overtrained Weights and Multi-Sample Serving Lanes.*
 
@@ -135,6 +135,6 @@ review_status: draft_awaiting_meaning_review
 - **No Human-Approved Production Claims (`claims_allowed: false`):** All five subtopics stay in `draft_awaiting_meaning_review` until human sign-off.
 - **No Universal Self-Improvement Guarantee:** Gains shown here break whenever automated checkers lack strict rules or feedback arrives too slowly.
 - **No Unverified Benchmark Extrapolations:** All figures stay bound to inspected files in `frontier-landscape.json`.
-- **Pinned Anchor Repositories:** `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-scalable-ai-concepts-research`, and `frontier-signal-atlas`.
+- **Pinned Anchor Repositories:** `rl-first-principles`, `stanford-cs329a-self-improving-ai-agents-concepts-research`, `berkeley-ee290-large-scale-ai-concepts-research`, and `frontier-signal-atlas`.
 
 <!-- Speaker Notes: We end by marking the boundary clearly. These slides explain the causal limits of test-time compute and self-improvement, while every claim remains gated at claims_allowed: false pending independent human review. Thank you. -->

@@ -6,7 +6,7 @@
   "maturity": "inflecting",
   "source_repo": "mit-65940-efficient-ai-concepts-research",
   "source_path": "analysis/why-ladder/distributed-parallelism-dp-tp-pp-zero.json",
-  "source_sha256": "551788f7f4ea695893415ace1acdaeeb48d0bcc601661f5f84787a9b40f7b72b",
+  "source_sha256": "aa866d75dea9df5ddc8e549b2dac6f53e28b9ef02cc99681f2292094dcfd3341",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

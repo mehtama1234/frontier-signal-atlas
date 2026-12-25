@@ -6,7 +6,7 @@
   "maturity": "deploying",
   "source_repo": "mit-64210-robotic-manipulation-concepts-research",
   "source_path": "analysis/why-ladder/impedance-control-vs-stiff-position.json",
-  "source_sha256": "4fa9bb3d84857f682f90c0d29b0158e38cacc0413f60a8ca7d2196d82b4b1c59",
+  "source_sha256": "9b2e4e39db7250c01b5fa4613628aef25a8b90c51707c9b69df427456c2e36f9",
   "inspection_scope": "complete_source_read",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,

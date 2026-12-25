@@ -328,7 +328,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
+          "sha256": "e792f1314612572c4efde3acc3116c729fa45de995fb1e9bd7d0ec86ccdd622d",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -367,7 +367,7 @@
           "layout": "title",
           "kicker": "Deep Dive",
           "title": "Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality",
-          "subtitle": "*AtlasOS Deep Dive*",
+          "subtitle": "*AtlasOS Architecture Brief*",
           "bullets": [
             "Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.",
             "This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.",
@@ -598,7 +598,7 @@
           "layout": "title",
           "kicker": "Deep Dive",
           "title": "Smaller Numbers and Grouped Users Cut the Chip's Wait for Data",
-          "subtitle": "*FabricOS Deep Dive*",
+          "subtitle": "*FabricOS Architecture Brief*",
           "bullets": [
             "Binding limit: waiting for data to move across wires from memory to the math circuits.",
             "This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.",
@@ -669,7 +669,7 @@
           "title": "Where Universities, Research Labs, and Companies Diverge on Serving",
           "subtitle": "*Three-Angle Reality Across field findings*",
           "bullets": [
-            "Outlier-Aware Low-Bit Number Packing (AWQ, SmoothQuant & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
+            "Outlier-Aware Low-Bit Number Packing (AWQ, scale-balancing rounding & SVDQuant): storing numbers with few bits while protecting rare large values. Status: in use at companies. Limit: information lost in rounding.",
             "Paged Saved Prompt Memory, Attention Sinks & Unified Long-Context Serving: storing conversation notes in small fixed blocks. Status: growing fast. Limit: waiting for data to move.",
             "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen: designing software and chip hardware together for small devices. Status: in use at companies. Limit: fixed hardware boundaries.",
             "Chip-Program Compilers, chip-level math code Graphs & IO-Aware Hardware Execution: tools that arrange chip steps to cut data movement. Status: in use at companies. Limit: waiting for data to move.",
@@ -804,7 +804,7 @@
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "9f4c931a0fab0557425c8805f0f8196a63a96f0a991cc1090c75c75ae5ae3dcb",
+          "sha256": "ed91ebc20cd010d92bd174232a6d02b7a86bd5082b212adc8d835042084da9fe",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -833,7 +833,7 @@
           "layout": "title",
           "kicker": "Deep Dive",
           "title": "Hard Permission Limits and Automatic Checks Keep Coding Agents Safe",
-          "subtitle": "*AgentOS Deep Dive*",
+          "subtitle": "*AgentOS Architecture Brief*",
           "bullets": [
             "Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.",
             "This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.",
@@ -1033,7 +1033,7 @@
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "d639c2b6db17995a29ef5cdbef9429d427e30453fa8111c5040e916ce03dcc1b",
+          "sha256": "d34c902c351116d44ce644178b84fdc5591261e06e02ffab0be7732e30eff1fa",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1143,7 +1143,7 @@
             "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
             "Generative Diffusion for Multimodal Robot & Media Control: making actions through many small clean-up steps that start from noise. Status: growing fast. Limit: what the data can tell.",
             "Compounding Error & Distribution Shift in Imitation Learning: a robot that copies people drifts into states it never saw. Status: held up by an unsolved problem. Limit: too few examples.",
-            "Compact-State Joint-Summary Predictors (JEPA) vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
+            "Compact-State Joint-Summary Predictors vs. Pixel-Space World Models: predicting a short summary of the scene, not every pixel. Status: growing fast. Limit: score versus real goal."
           ],
           "visual": {
             "kind": "three_lens",
@@ -1273,7 +1273,7 @@
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "27898e2897a1fb23de76d8523a54959620a4ca6462359a70184038e452e9b6b7",
+          "sha256": "6582ca3f81856276c394bff9b6a492468753a5747d2428f8ce85462ae478980a",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1510,7 +1510,7 @@
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "d584cd8ad44f646124b0ea158c7ce46487f79fda10a420f38179c2f790c996fa",
+          "sha256": "acd861e347fe5551c4a6b1d905da11cc32c9f595b760ae82f7c5c62cb71d7de4",
           "inspection_scope": "complete_source_read"
         }
       ],
@@ -1759,7 +1759,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
+          "sha256": "e792f1314612572c4efde3acc3116c729fa45de995fb1e9bd7d0ec86ccdd622d",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2089,7 +2089,7 @@
         },
         {
           "path": "data/vision-map.json",
-          "sha256": "28eedc0b660a2053bb2cb574c28ece182040da3051df25c2a584e3fd199e5141",
+          "sha256": "e792f1314612572c4efde3acc3116c729fa45de995fb1e9bd7d0ec86ccdd622d",
           "inspection_scope": "complete_source_read"
         },
         {
@@ -2104,7 +2104,7 @@
         },
         {
           "path": "research/startup-patent-landscape-2026.md",
-          "sha256": "ff40acf092b425a8e120efc456ae40558625f4ed1760a40bc0ab78166913cc08",
+          "sha256": "ce3c21f3f89175ee4617615488268d2dd0074316dff8d8f5be4d5c005bc09f3e",
           "inspection_scope": "complete_source_read"
         }
       ],

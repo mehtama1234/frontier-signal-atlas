@@ -89,7 +89,7 @@
 **Pairing 3D geometric point scaffolds with force-compliant real-time controllers for zero-shot factory transfer.**
 
 - Problem: 50-step diffusion policies are too slow for contact control, rigid arms jam, and 2D video models drift over 30 seconds
-- current best Tech: 4-step optimal-transport flow, force-yielding impedance (Kp=500), 3D point scaffolds (0.42 m vs. 1.92 m drift), and adaptive look-ahead control
+- current best Tech: 4-step optimal-transport flow, force-yielding spring-damper control (Kp=500), 3D point scaffolds (0.42 m vs. 1.92 m drift), and adaptive look-ahead control
 - Patent & IP: hybrid neural-physics contact guards, 2 Hz conservation probes (catching 84% of made-up drifts), and SE(2) Koopman lifts
 - Value & Gap: 12.5x faster policy with 0/200 jams (down from 174/200); gap is tactile live readings across diverse tooling
 
@@ -128,7 +128,7 @@
 **Across all six verticals, durable IP clusters into four repeatable technical patterns rather than prompt templates.**
 
 - Pattern 1 — Hardware-Matched Memory & Codegen: fast on-chip memory patch-slicing, chip speed ceiling-fused chip programs, and saved short-term memory prefix trees cutting cost 3x–6x
-- Pattern 2 — Hard Boundary & Conservation Guards: force-yielding impedance, Lyapunov regions, 2 Hz probes, and tool-permission locks
+- Pattern 2 — Hard Boundary & Conservation Guards: force-yielding spring-damper control, Lyapunov regions, 2 Hz probes, and tool-permission locks
 - Pattern 3 — Pass + Stop-on-error-Loop Datasets: un-possible to make in a real lab crystal recipes, contact jam logs, and hidden fuzz-test edge cases
 - Pattern 4 — safe to retry without repeating Majority vote & Replay Receipts: linearizable state signed record books, authority maps, and SHA-256 verification receipts
 

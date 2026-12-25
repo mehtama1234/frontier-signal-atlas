@@ -147,7 +147,7 @@
   <div class="lens-grid">
     <div class="lens"><h3>Academia Signal</h3><p>Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Google&#x27;s year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than full-loop autonomous rewrites.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
 </section>
@@ -155,7 +155,7 @@
 <section class="panel lab-box" id="lab-cache-economics" data-lab="lab-cache-economics">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>Multi-Turn Agent Loop Cost: Prompt-Cache Prefix Stability & Tiered Routing</h3>
-  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached token bills explode over long loops versus prefix-stable caching and tiered routing.</p>
+  <p>Dial agent turns T, prompt-cache hit rate h, and fast/diffusion model routing share r. Watch quadratic uncached word piece bills explode over long loops versus prefix-stable caching and tiered routing.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>

@@ -21,7 +21,7 @@
       "layout": "title",
       "kicker": "Deep Dive",
       "title": "Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality",
-      "subtitle": "*AtlasOS Deep Dive*",
+      "subtitle": "*AtlasOS Architecture Brief*",
       "bullets": [
         "Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.",
         "This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.",
