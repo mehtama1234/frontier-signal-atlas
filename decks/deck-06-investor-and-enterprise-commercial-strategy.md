@@ -62,7 +62,7 @@
 
 - Nine plain-language whitepapers covering every major slowest step, with 3-to-5-year outlooks and buyer maps.
 - Eight presentation briefings exported as 16:9 PDF and editable PowerPoint decks.
-- Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast API backend.
+- Interactive zero-GPU laptop simulations and a live community review workflow connected to a fast software connection backend.
 
 > **Speaker Notes:** Walk investors through the working product: read a guide, present a briefing, run a check on a laptop, and record a human review.
 
@@ -101,7 +101,7 @@
 - Winning products: check-driven coding systems, memory-aware serving routers, permission-locked gateways, and physics-checked controllers.
 - What becomes cheap: plain text generation and thin chat apps that wrap another company's model.
 
-> **Speaker Notes:** Show clearly why thin prompt wrappers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins.
+> **Speaker Notes:** Show clearly why thin prompt thin outer layers lose pricing power while exact pass-fail checkers, private failure logs, and hardware-matched serving keep durable margins.
 
 ---
 ## 9. Open Community Education Drives Inbound Trust Into Company Safety oversight
@@ -124,7 +124,7 @@
 - Plain-language whitepapers and widescreen presentation decks exported cleanly to PDF and PowerPoint.
 - Source-pinned research briefs anchored directly to university course proofs and real production failure modes.
 - Repeatable laptop simulations and stress tests that reproduce core scaling laws with zero GPU.
-- Full interactive web studio and API backend with automated start to finish verification checks.
+- Full interactive web studio and software connection backend with automated start to finish verification checks.
 
 > **Speaker Notes:** Emphasize that every number on this slide is directly reproducible by running the repository generators and test suites locally.
 

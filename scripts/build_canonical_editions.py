@@ -35,6 +35,22 @@ DECK_OUT = SITE_DIR / "decks"
 # Canonical mapping: every single .md file gets a Whitepaper + a 16:9 Slide Deck
 CANON_MAP: list[dict[str, Any]] = [
     {
+        "file": "11-state-of-the-field-trends-and-2031-keynote.md",
+        "code": "WP-11",
+        "topic_tag": "CONFERENCE KEYNOTE · STATE OF THE FIELD",
+        "wp_slug": "wp-11-state-of-the-field-trends-and-2031-keynote",
+        "deck_slug": "deck-11-state-of-the-field-trends-and-2031-keynote",
+        "extra_deck_slugs": [],
+    },
+    {
+        "file": "10-platform-system-design-and-reusable-blocks.md",
+        "code": "WP-10",
+        "topic_tag": "PLATFORM SYSTEM DESIGN · MODULAR BLOCKS",
+        "wp_slug": "wp-10-platform-system-design-and-reusable-blocks",
+        "deck_slug": "deck-10-platform-system-design-and-reusable-blocks",
+        "extra_deck_slugs": [],
+    },
+    {
         "file": "00-master-six-walls.md",
         "code": "WP-00",
         "topic_tag": "THE BIG PICTURE",
