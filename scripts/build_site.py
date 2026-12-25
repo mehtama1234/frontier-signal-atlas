@@ -202,7 +202,9 @@ def shell(title: str, active: str, hero_html: str, main_html: str, depth: int = 
         ("digest", f"{prefix}digest.html", "Digest"),
         ("bridge", f"{prefix}course-bridge.html", "27-Repo Portal"),
         ("graph", f"{prefix}graph.html", "Concept Graph"),
-        ("search", f"{prefix}search.html", "Search"),
+        ("search", f"{prefix}search.html", "Master Search"),
+        ("fleet", f"{prefix}fleet.html", "Fleet Launcher"),
+        ("radar", f"{prefix}opportunities-radar.html", "2027-2031 Radar"),
         ("studio", f"{prefix}studio.html", "Studio"),
         ("os_studio", f"{prefix}os/index.html", "OS Studio (39 Courses)"),
     ]
@@ -1039,7 +1041,10 @@ def main() -> int:
     (SITE / "digest.html").write_text(build_digest(taxonomy, trends, signal_data, review_ledger, bets, bet_results), encoding="utf-8")
     (SITE / "course-bridge.html").write_text(build_course_bridge(graph), encoding="utf-8")
     (SITE / "graph.html").write_text(build_graph_page(taxonomy, trends, graph, bets, bet_results, shell), encoding="utf-8")
-    (SITE / "search.html").write_text(build_search_page(taxonomy, trends, graph, bets, bet_results, signal_data, shell), encoding="utf-8")
+    atlas_search_html = build_search_page(taxonomy, trends, graph, bets, bet_results, signal_data, shell)
+    (SITE / "atlas-search.html").write_text(atlas_search_html, encoding="utf-8")
+    if not (SITE / "search.html").exists() or "Cross-Course Master Search" not in (SITE / "search.html").read_text(encoding="utf-8", errors="ignore"):
+        (SITE / "search.html").write_text(atlas_search_html, encoding="utf-8")
     (SITE / "studio.html").write_text(build_studio_page(taxonomy, trends, graph, shell), encoding="utf-8")
 
     wp_path = ROOT / "data" / "whitepapers.json"

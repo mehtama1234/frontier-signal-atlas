@@ -49,6 +49,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     label: "RESEARCH",
     items: [
       ["/landscape", "Frontier landscape", Layers3],
+      ["/radar", "Opportunity Radar & Search", Search],
       ["/atlas", "AtlasOS", Layers3],
       ["/sota", "Frontier Landscape", Sparkles],
       ["/studio", "Signal Desk Studio", BookOpen],

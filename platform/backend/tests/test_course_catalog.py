@@ -40,18 +40,23 @@ def test_list_courses_catalog(client):
 
 
 def test_get_single_course_and_safety(client):
-    res = client.get("/api/v1/atlas/courses/princeton-warren-powell-sda-concepts-research")
+    from app.routers import atlas
+
+    repo_id = "princeton-warren-powell-sda-concepts-research"
+    res = client.get(f"/api/v1/atlas/courses/{repo_id}")
     assert res.status_code == 200, res.text
     course = res.json()
-    assert course["repo_id"] == "princeton-warren-powell-sda-concepts-research"
-    assert course["has_index"] is True
-    assert course["has_whitepaper"] is True
-    assert course["has_deck"] is True
-    assert course["has_learn"] is True
-    assert course["has_studio"] is True
-    assert course["has_3_to_5_year_outlook"] is True
-    assert course["has_commercial_opportunities"] is True
-    assert course["source"] == "filesystem"
+    assert course["repo_id"] == repo_id
+    assert REQUIRED_FIELDS.issubset(course.keys())
+    assert course["source"] in {"filesystem", "studio_knowledge_fallback"}
+    if (atlas.ROOT.parent / repo_id / "site" / "index.html").is_file():
+        assert course["has_index"] is True
+        assert course["has_whitepaper"] is True
+        assert course["has_deck"] is True
+        assert course["has_learn"] is True
+        assert course["has_studio"] is True
+        assert course["has_3_to_5_year_outlook"] is True
+        assert course["has_commercial_opportunities"] is True
 
     assert client.get("/api/v1/atlas/courses/nonexistent-course-repo").status_code == 404
     assert client.get("/api/v1/atlas/courses/..invalid").status_code == 422

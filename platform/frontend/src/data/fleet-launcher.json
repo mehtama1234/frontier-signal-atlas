@@ -1,0 +1,165 @@
+{
+  "generated_utc": "2026-12-24 23:05 UTC",
+  "repo_count": 8,
+  "total_linkedin_posts": 464,
+  "total_labs": 70,
+  "total_packets": 68,
+  "repos": [
+    {
+      "slug": "mit-65940-efficient-ai-concepts-research",
+      "title": "MIT 65940 Efficient Ai",
+      "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research",
+      "packet_count": 12,
+      "lab_count": 12,
+      "linkedin_posts": 76,
+      "frontier_briefs": 3,
+      "notebooklm_files": 38,
+      "plate_count": 0,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html",
+        "deck": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html",
+        "handout": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html"
+      },
+      "has_sota_atlas": true
+    },
+    {
+      "slug": "ai-for-systems-unified-concepts-research",
+      "title": "AI For Systems Unified",
+      "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 127,
+      "frontier_briefs": 15,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
+        "partha": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
+        "companion": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
+        "whitepaper": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html",
+        "handout": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html"
+      },
+      "has_sota_atlas": true
+    },
+    {
+      "slug": "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
+      "title": "AI For Biology Virtual Cells And Drug Discovery",
+      "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 94,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
+        "whitepaper": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/deck.html",
+        "handout": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "agentic-engineering-and-harness-verification-concepts-research",
+      "title": "Agentic Engineering And Harness Verification",
+      "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 90,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
+        "whitepaper": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/deck.html",
+        "handout": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "llm-architecture-and-reasoning-concepts-research",
+      "title": "LLM Architecture And Reasoning",
+      "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 58,
+      "frontier_briefs": 8,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
+        "whitepaper": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/deck.html",
+        "handout": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "rl-first-principles",
+      "title": "Reinforcement Learning First Principles (Silver, CS 285, GRPO, RLVR)",
+      "github_url": "https://github.com/mehtama1234/rl-first-principles",
+      "packet_count": 8,
+      "lab_count": 10,
+      "linkedin_posts": 0,
+      "frontier_briefs": 1,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/rl-first-principles/index.html",
+        "whitepaper": "https://mehtama1234.github.io/rl-first-principles/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/rl-first-principles/deck.html",
+        "atlas": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
+        "handout": "https://mehtama1234.github.io/rl-first-principles/handout.html",
+        "workbench": "https://mehtama1234.github.io/rl-first-principles/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "upenn-cis6280-world-models-concepts-research",
+      "title": "UPENN Cis6280 World Models",
+      "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 19,
+      "frontier_briefs": 1,
+      "notebooklm_files": 26,
+      "plate_count": 6,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html",
+        "whitepaper": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html",
+        "atlas": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
+        "handout": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html"
+      },
+      "has_sota_atlas": false
+    },
+    {
+      "slug": "oxford-aics-ai-cognition-society-concepts-research",
+      "title": "Oxford AI, Cognition and Society (AICS)",
+      "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research",
+      "packet_count": 8,
+      "lab_count": 8,
+      "linkedin_posts": 0,
+      "frontier_briefs": 9,
+      "notebooklm_files": 25,
+      "plate_count": 3,
+      "surfaces": {
+        "portal": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
+        "whitepaper": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html",
+        "deck": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/deck.html",
+        "atlas": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
+        "handout": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/handout.html",
+        "workbench": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html"
+      },
+      "has_sota_atlas": true
+    }
+  ]
+}

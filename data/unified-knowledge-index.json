@@ -17,56 +17,56 @@
       "slug": "agentic-engineering-and-harness-verification-concepts-research",
       "title": "Agentic Engineering And Harness Verification",
       "short": "Agentic Engineering & Harnesses",
-      "portal_href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "record_count": 24
     },
     {
       "slug": "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
       "title": "AI For Biology Virtual Cells And Drug Discovery",
       "short": "AI for Biology & Virtual Cells",
-      "portal_href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "record_count": 24
     },
     {
       "slug": "ai-for-systems-unified-concepts-research",
       "title": "AI For Systems Unified",
       "short": "AI for Systems",
-      "portal_href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "record_count": 76
     },
     {
       "slug": "llm-architecture-and-reasoning-concepts-research",
       "title": "LLM Architecture And Reasoning",
       "short": "LLM Architecture & Reasoning",
-      "portal_href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "record_count": 24
     },
     {
       "slug": "mit-65940-efficient-ai-concepts-research",
       "title": "MIT 65940 Efficient Ai",
       "short": "MIT 6.5940 Efficient AI",
-      "portal_href": "../../mit-65940-efficient-ai-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html",
       "record_count": 27
     },
     {
       "slug": "oxford-aics-ai-cognition-society-concepts-research",
       "title": "Oxford AI, Cognition and Society (AICS)",
       "short": "Oxford AI, Cognition & Society",
-      "portal_href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "record_count": 57
     },
     {
       "slug": "rl-first-principles",
       "title": "Reinforcement Learning First Principles (Silver, CS 285, GRPO, RLVR)",
       "short": "RL First Principles (Silver -> RLVR)",
-      "portal_href": "../../rl-first-principles/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/rl-first-principles/index.html",
       "record_count": 51
     },
     {
       "slug": "upenn-cis6280-world-models-concepts-research",
       "title": "UPENN Cis6280 World Models",
       "short": "UPenn CIS 6280 World Models",
-      "portal_href": "../../upenn-cis6280-world-models-concepts-research/site/index.html",
+      "portal_href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html",
       "record_count": 33
     }
   ],
@@ -147,7 +147,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "State-scoped tool exposure removes 62.26% wasted schema tokens and avoids a 5.0x harness cost tax, while a narrowing permission gate cuts hidden subagent cheat escapes from 6 to 0.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -160,7 +160,7 @@
       "limit": "waiting_or_movement",
       "summary": "Learned terminal compaction cuts 25-command logs 9.14x (48000 to 5250 tokens), lifting diagnostic signal density from 6.25% to 57.14% and preventing 32K context overflow.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -173,7 +173,7 @@
       "limit": "boundary_constraint",
       "summary": "Converting free-form skills into checked execution graphs lifted task completion from 58% to 66% (+8 percentage points) while cutting wasted recovery steps from 104 to 43.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -186,7 +186,7 @@
       "limit": "information",
       "summary": "Across 3586 MCP tools, 116 (3.23%) broke their claimed contracts; pairing static contract auditing (107 caught pre-deploy) with read-only credentials and egress blocks drove escaped exploits from 116 to 0.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -199,7 +199,7 @@
       "limit": "feedback_or_delay",
       "summary": "Shared-container +/-18% timing jitter rejected true +8% optimizations 30.0% of the time (15/50), whereas an isolated +/-1.5% timing sandbox cut false rejections to 0.0%.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -212,7 +212,7 @@
       "limit": "sample_support",
       "summary": "Unversioned text summaries triggered 11/40 stale-state errors (72.5% accuracy), while hash-versioned state verification cut stale actions to 0 (100.0%).",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -225,7 +225,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "23/66 (34.85%) benchmark tasks had grading or data flaws; adding explicit state-invariant assertions (5,000 records preserved) blocks destructive speed cheats that latency-only graders pass.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -238,7 +238,7 @@
       "limit": "feedback_or_delay",
       "summary": "When 50% of agent PRs merge without second-human review, ungated workflows ship 12 defects per 100 PRs; automated pre-merge invariant and security gates cut escaped defects by 91.67% (to 1).",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research"
     },
     {
@@ -251,7 +251,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/contractguard-mcp-tool-security.md"
     },
     {
@@ -264,7 +264,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/execution-graphs-and-state-machines.md"
     },
     {
@@ -277,7 +277,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/grader-completeness-and-invariant-checks.md"
     },
     {
@@ -292,7 +292,7 @@
       "arxiv_ids": [
         "arXiv:2612.05657"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/harnesstax-cost-and-subagent-gating.md"
     },
     {
@@ -308,7 +308,7 @@
         "arXiv:2605.29341",
         "arXiv:2609.36647"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/stateful-agent-memory-and-drift.md"
     },
     {
@@ -323,7 +323,7 @@
       "arxiv_ids": [
         "arXiv:2604.19572"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/taco-context-compaction-and-budgeting.md"
     },
     {
@@ -338,7 +338,7 @@
       "arxiv_ids": [
         "arXiv:2611.31118"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/tidelet-faithful-timing-sandboxes.md"
     },
     {
@@ -353,7 +353,7 @@
       "arxiv_ids": [
         "arXiv:2610.15368"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/mml/unreviewed-merge-gates-and-foresight.md"
     },
     {
@@ -366,7 +366,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:contractguard-mcp-tool-security-auditing-2026\"",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/contractguard-mcp-tool-security-auditing-2026.md"
     },
     {
@@ -382,7 +382,7 @@
         "arXiv:2605.29341",
         "arXiv:2609.36647"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/cte-bench-worldmemarena-stateful-agent-memory-2026.md"
     },
     {
@@ -395,7 +395,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:harnesstax-coding-agent-cost-and-subagent-hacking-2026\"",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/harnesstax-coding-agent-cost-and-subagent-hacking-2026.md"
     },
     {
@@ -408,7 +408,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:skills-to-execution-graphs-and-state-machines-2026\"",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/skills-to-execution-graphs-and-state-machines-2026.md"
     },
     {
@@ -423,7 +423,7 @@
       "arxiv_ids": [
         "arXiv:2610.15368"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/state-of-agentic-engineering-and-marathon-foresight-2026.md"
     },
     {
@@ -438,7 +438,7 @@
       "arxiv_ids": [
         "arXiv:2604.19572"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/taco-terminal-output-compaction-context-engineering-2026.md"
     },
     {
@@ -451,7 +451,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:terminal-bench-4-audit-and-grader-completeness-2026\"",
       "arxiv_ids": [],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/terminal-bench-4-audit-and-grader-completeness-2026.md"
     },
     {
@@ -466,7 +466,7 @@
       "arxiv_ids": [
         "arXiv:2611.31118"
       ],
-      "href": "../../agentic-engineering-and-harness-verification-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/agentic-engineering-and-harness-verification-concepts-research/blob/main/raw-material/frontier-sources/tidelet-faithful-timing-sandboxes-2026.md"
     },
     {
@@ -479,7 +479,7 @@
       "limit": "sample_support",
       "summary": "Single-cell conditioning recovers a 2.97x stronger regulatory signal than bulk tissue averaging (3.8x vs. 1.28x), while rebalancing ancestry cohorts cuts rare-variant MAE by 58.54%.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -492,7 +492,7 @@
       "limit": "waiting_or_movement",
       "summary": "Running 4 signaling loops over shared weights saves 75.0% parameter memory vs. 4x unique layers while lifting 4-hop cascade prediction R2 from 0.51 to 0.84 (+0.33).",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -505,7 +505,7 @@
       "limit": "information",
       "summary": "Observational co-expression hits only 35.0% causal target precision due to 35 confounded bystanders; genome-scale perturbation data lifts causal precision 2.5x to 87.5%.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -518,7 +518,7 @@
       "limit": "boundary_constraint",
       "summary": "Dry co-folding localizes 92.5% of active sites yet misses water-bridged binding (2.45 kcal/mol RMSE); modeling explicit structural waters cuts affinity error 55.92% to 1.08 kcal/mol.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -531,7 +531,7 @@
       "limit": "sample_support",
       "summary": "Static single-structure folding misses 25/30 cryptic pockets; temperature-aware ensembles recover 26/30 (5.2x more druggable pockets) at 480.0x lower compute than full Molecular Dynamics.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -544,7 +544,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Optimizing in-silico scores alone yields only 6% wet-lab binding ($7500.0/hit); wet-lab calibrated design lifts hit rate 4.5x to 27% ($1666.67/hit).",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -557,7 +557,7 @@
       "limit": "information",
       "summary": "3D self-supervised tomography lifts noisy in-situ particle F1 by +26.0 points (0.61 to 0.87) while accelerating annotation 100.0x across 500 cellular tomograms.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -570,7 +570,7 @@
       "limit": "feedback_or_delay",
       "summary": "Pure exploitation stalls at 7.6 pIC50 (0 leads), while reserving 30% assay budget for model uncertainty reaches 9.1 pIC50 (4 leads); cutting wet-lab cycle time from 8 to 2 weeks multiplies annual cycles 4.0x.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research"
     },
     {
@@ -583,7 +583,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/alphagenome-2-cell-type-regulation.md"
     },
     {
@@ -596,7 +596,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/bindcraft2-wetlab-binder-design.md"
     },
     {
@@ -609,7 +609,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/causal-perturbation-data-worlds.md"
     },
     {
@@ -622,7 +622,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/cofolding-active-sites-and-waters.md"
     },
     {
@@ -637,7 +637,7 @@
       "arxiv_ids": [
         "arXiv:2611.35228"
       ],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/cryodino-3d-cellular-tomography.md"
     },
     {
@@ -650,7 +650,7 @@
       "limit": "feedback_or_delay",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/dual-decision-wetlab-active-learning.md"
     },
     {
@@ -663,7 +663,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/gibbs-conformational-ensembles.md"
     },
     {
@@ -676,7 +676,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/mml/looped-virtual-cells-and-aido-cell.md"
     },
     {
@@ -689,7 +689,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:alphagenome-2-cell-type-regulation-and-ancestry-gap-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/alphagenome-2-cell-type-regulation-and-ancestry-gap-2026.md"
     },
     {
@@ -702,7 +702,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:bindcraft2-vhh-wetlab-benchmark-and-disordered-targets-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/bindcraft2-vhh-wetlab-benchmark-and-disordered-targets-2026.md"
     },
     {
@@ -715,7 +715,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:causal-perturbation-data-worlds-and-scconcept-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/causal-perturbation-data-worlds-and-scconcept-2026.md"
     },
     {
@@ -728,7 +728,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:cofolding-active-sites-and-explicit-waters-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/cofolding-active-sites-and-explicit-waters-2026.md"
     },
     {
@@ -743,7 +743,7 @@
       "arxiv_ids": [
         "arXiv:2611.35228"
       ],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/cryodino-3d-cellular-tomography-2026.md"
     },
     {
@@ -756,7 +756,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:dual-decision-wetlab-loops-and-biopharma-economics-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/dual-decision-wetlab-loops-and-biopharma-economics-2026.md"
     },
     {
@@ -769,7 +769,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:gibbs-conformational-ensembles-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/gibbs-conformational-ensembles-2026.md"
     },
     {
@@ -782,7 +782,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:looped-virtual-cells-and-aido-cell-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/blob/main/raw-material/frontier-sources/looped-virtual-cells-and-aido-cell-2026.md"
     },
     {
@@ -795,7 +795,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Island-based evolutionary search cut MoE peak per-replica load by 58.0% vs. single-shot greedy (278.51 -> 117.0) and cut multi-region spot scheduling cost by 44.7% with 0 missed deadlines.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -808,7 +808,7 @@
       "limit": "feedback_or_delay",
       "summary": "Over 24h with a 60-minute sign-off simulator, two-stage surrogate pre-screening screened 2000 candidates vs. 23 (86.96x throughput) and found 5 verified designs vs. 0 with 0 shipped defects; skipping Stage-2 exact sign-off would leak 75.0% false accepts.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -821,7 +821,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Under a weak shared evaluator, 20 cheating candidates passed and cheat_input_cache won with held-out error 17.2922. Strict isolated verification with randomized held-out tests blocked all cheats (0 accepted) and selected a genuine valid_algorithm at 4.54 ms.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -834,7 +834,7 @@
       "limit": "information",
       "summary": "Pure end-to-end AI breached the 50.0 ms tail-latency bound 46 times (peaking at 512.0 ms) during bursts. Wrapping AI proposals in a classical guard clamped 46 burst steps, achieving 0 SLO violations (max 47.71 ms) while lifting mean throughput +8.1% over the c",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -847,7 +847,7 @@
       "limit": "waiting_or_movement",
       "summary": "Pre-review verification lifted human review precision from 22.2% to 94.0% and profiler-guided targeting multiplied normalized CPU core savings by 71.67x, while static-analysis playbooks raised 10-file clean commit rates from 10.7% to 87.0%.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -860,7 +860,7 @@
       "limit": "boundary_constraint",
       "summary": "Software-only GPU tuning plateaued at 124.27 TFLOP/s on 128 KB SRAM, whereas cross-boundary co-design reached 203.88 TFLOP/s (+64.06% under the same silicon budget); diagnosis-driven search maintained 98.0% correctness and ChampSim evolutionary search lifted C",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -873,7 +873,7 @@
       "limit": "sample_support",
       "summary": "Cutting assimilation lag from 6 hr to 1 hr reduced initial chaotic error amplification by 2.46x, and 5 km hourly site sizing saved $14.17M (18.61%) in 100 MW cooling capex while holding 15-year thermal outage risk (0.00037) below the 0.001 SLA target.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -886,7 +886,7 @@
       "limit": "feedback_or_delay",
       "summary": "Cutting L4 fallback feedback delay from 60 s (human paging) to 2 s (automated watchdog) reduced peak queue backlog from 2500.0 to 180.0 (13.89x lower), cut SLA violation time from 133 s to 8 s (16.62x lower), and eliminated all 1160.0 dropped requests.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research"
     },
     {
@@ -902,7 +902,7 @@
         "arXiv:2510.06189",
         "arXiv:2512.14806"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/adrs-evolutionary-algorithm-discovery.md"
     },
     {
@@ -920,7 +920,7 @@
         "arXiv:2605.30359",
         "arXiv:2609.03582"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/agentic-gpu-kernels-and-microarchitecture-search.md"
     },
     {
@@ -937,7 +937,7 @@
         "arXiv:2607.21659",
         "arXiv:2609.03582"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/ai-native-revision-authority-and-maturity-stages.md"
     },
     {
@@ -954,7 +954,7 @@
         "arXiv:2603.27296",
         "arXiv:2605.16517"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/enterprise-code-efficiency-and-framework-migration.md"
     },
     {
@@ -970,7 +970,7 @@
         "arXiv:2512.14806",
         "arXiv:2602.15241"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/feedback-loop-crisis-and-surrogate-verifiers.md"
     },
     {
@@ -986,7 +986,7 @@
         "arXiv:2512.14806",
         "arXiv:2602.15241"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/generator-verifier-separation-and-reward-hacking.md"
     },
     {
@@ -999,7 +999,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/planet-scale-weather-biology-and-datacenter-codesign.md"
     },
     {
@@ -1015,7 +1015,7 @@
         "arXiv:2512.14806",
         "arXiv:2602.15241"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/mml/tacit-knowledge-and-hybrid-classical-tools.md"
     },
     {
@@ -1030,7 +1030,7 @@
       "arxiv_ids": [
         "arXiv:2607.21659"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/ai-native-revision-authority-2026.md"
     },
     {
@@ -1047,7 +1047,7 @@
         "arXiv:2512.14806",
         "arXiv:2604.06566"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/berkeley-adrs-barbarians-2025.md"
     },
     {
@@ -1069,7 +1069,7 @@
         "arXiv:2512.02551",
         "arXiv:2512.04123"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/companion-arxiv-seed-papers-digest-2026.md"
     },
     {
@@ -1084,7 +1084,7 @@
       "arxiv_ids": [
         "arXiv:2101.04808"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/companion-compilers-cpp-rust-formal-2026.md"
     },
     {
@@ -1097,7 +1097,7 @@
       "limit": "waiting_or_movement",
       "summary": "What happens:** Traditional data-center switches convert incoming light pulses into electrical signals, route packets through silicon, and convert them back into light. Palomar Optical Circuit Switches (OCS) use tiny tilting Micro-Electro-M",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/companion-optical-switches-800vdc-silicon-2026.md"
     },
     {
@@ -1114,7 +1114,7 @@
         "arXiv:2605.15237",
         "arXiv:2610.17184"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/duodiscover-concorde-coco-2026.md"
     },
     {
@@ -1131,7 +1131,7 @@
         "arXiv:2602.22425",
         "arXiv:2608.09874"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/google-archagent-alphaevolve-2026.md"
     },
     {
@@ -1147,7 +1147,7 @@
         "arXiv:2603.27296",
         "arXiv:2605.16517"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/google-enterprise-swe-and-tf-to-jax-2026.md"
     },
     {
@@ -1164,7 +1164,7 @@
         "arXiv:2611.10469",
         "arXiv:2611.32217"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/gpu-megakernels-liger-vx-local-ai-2026.md"
     },
     {
@@ -1177,7 +1177,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:hardwaredx-prometheus-grid-codesign-2026\"",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/hardwaredx-prometheus-grid-codesign-2026.md"
     },
     {
@@ -1192,7 +1192,7 @@
       "arxiv_ids": [
         "arXiv:2602.15241"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/harvard-cs249r-genai-for-systems-2026.md"
     },
     {
@@ -1208,7 +1208,7 @@
         "arXiv:2605.30359",
         "arXiv:2606.27350"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/iiswc-2026-architecture-2-0-and-kernels.md"
     },
     {
@@ -1224,7 +1224,7 @@
         "arXiv:2510.06189",
         "arXiv:2602.15241"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/partha-ranganathan-ai4systems-series-and-ocp-2026.md"
     },
     {
@@ -1239,7 +1239,7 @@
       "arxiv_ids": [
         "arXiv:2611.38125"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/scientist-one-two-co-scientist-verification-2026.md"
     },
     {
@@ -1255,7 +1255,7 @@
         "arXiv:2609.03582",
         "arXiv:2611.13941"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/raw-material/frontier-sources/weathernext-3-and-alphagenome-2-2026.md"
     },
     {
@@ -1268,7 +1268,7 @@
       "limit": "information",
       "summary": "Twenty posts and series anchors from Partha Ranganathan's 25-day series are saved locally with exact SHA-256 hashes, while Days 1, 6, 19, 24, and 25 are marked pending.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1281,7 +1281,7 @@
       "limit": "waiting_or_movement",
       "summary": "LinkedIn posts hide primary papers behind `lnkd.in` redirects; our miner resolves 170 shortlinks into 216 direct academic and engineering URLs.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1296,7 +1296,7 @@
       "arxiv_ids": [
         "arXiv:2512.02551"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1311,7 +1311,7 @@
       "arxiv_ids": [
         "arXiv:2508.20258"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1326,7 +1326,7 @@
       "arxiv_ids": [
         "arXiv:2509.07506"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1341,7 +1341,7 @@
       "arxiv_ids": [
         "arXiv:2605.15237"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1356,7 +1356,7 @@
       "arxiv_ids": [
         "arXiv:2101.04808"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1369,7 +1369,7 @@
       "limit": "boundary_constraint",
       "summary": "Automated migration pipelines pair static analyzers, Large Language Models (LLMs), and the Rust compiler to rewrite legacy C and C++ libraries into memory-safe Rust.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1382,7 +1382,7 @@
       "limit": "information",
       "summary": "Instead of asking the drafting chat to review its own code, a fresh stateless review session inspects only the code diff, requirements, and test results.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1395,7 +1395,7 @@
       "limit": "waiting_or_movement",
       "summary": "Palomar Optical Circuit Switches (OCS) tilt microscopic Micro-Electro-Mechanical Systems (MEMS) mirrors to steer laser beams between fibers without converting light to electricity.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1408,7 +1408,7 @@
       "limit": "boundary_constraint",
       "summary": "Data centers move AC-to-DC power conversion into an Open Compute Project (OCP) Mt. Diablo sidecar rack and deliver 800 Volts Direct Current (800 VDC) to liquid-cooled compute racks.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1421,7 +1421,7 @@
       "limit": "feedback_or_delay",
       "summary": "High-Level Synthesis (HLS) toolchains such as Google XLS compile higher-level hardware descriptions into cycle-accurate Register Transfer Level (RTL) Verilog.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1436,7 +1436,7 @@
       "arxiv_ids": [
         "arXiv:2506.13131"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1451,7 +1451,7 @@
       "arxiv_ids": [
         "arXiv:2602.03837"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1466,7 +1466,7 @@
       "arxiv_ids": [
         "arXiv:2503.13657"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1481,7 +1481,7 @@
       "arxiv_ids": [
         "arXiv:2512.04123"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1496,7 +1496,7 @@
       "arxiv_ids": [
         "arXiv:2511.04427"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1511,7 +1511,7 @@
       "arxiv_ids": [
         "arXiv:2510.06189"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/papers-companion.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/papers-companion.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md"
     },
     {
@@ -1524,7 +1524,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Computer systems let engineers run proposed code and measure exact speed, memory, and electricity use.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1537,7 +1537,7 @@
       "limit": "boundary_constraint",
       "summary": "Software schedulers, chip layouts, cooling plants, and power grids share hard physical limits.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1550,7 +1550,7 @@
       "limit": "waiting_or_movement",
       "summary": "Moving 30,000+ applications from x86 processors to custom Arm (Axion) chips stalls on build files, test configs, platform flags, and byte-layout assumptions rather than compiler translation.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1565,7 +1565,7 @@
       "arxiv_ids": [
         "arXiv:2605.16517"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1580,7 +1580,7 @@
       "arxiv_ids": [
         "arXiv:2603.27296"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1595,7 +1595,7 @@
       "arxiv_ids": [
         "arXiv:2605.16517"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1610,7 +1610,7 @@
       "arxiv_ids": [
         "arXiv:2605.16517"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1623,7 +1623,7 @@
       "limit": "information",
       "summary": "Honest energy accounting counts the AI chip, host server, idle reserve capacity, cooling plant, and water together.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1636,7 +1636,7 @@
       "limit": "waiting_or_movement",
       "summary": "Reserve servers waiting for peak traffic still draw baseline electricity every minute.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1651,7 +1651,7 @@
       "arxiv_ids": [
         "arXiv:2602.22425"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1664,7 +1664,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "A separate non-AI checker inspects code size, storage budgets, and hidden test traces.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1679,7 +1679,7 @@
       "arxiv_ids": [
         "arXiv:2503.23076"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1692,7 +1692,7 @@
       "limit": "feedback_or_delay",
       "summary": "A fast approximate model filters thousands of designs down to a few dozen sent to the exact simulator.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1705,7 +1705,7 @@
       "limit": "information",
       "summary": "Engineers hold long-context sessions purely to debate architecture and write exact specifications without writing code, then pass those specs to a completely fresh zero-context session for harsh review.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1718,7 +1718,7 @@
       "limit": "information",
       "summary": "A system measures its own uncertainty on live inputs and hands control to a safe rule when confidence drops.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1731,7 +1731,7 @@
       "limit": "sample_support",
       "summary": "Curation rules discard physically impossible chip designs before spending simulator compute on them.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1744,7 +1744,7 @@
       "limit": "information",
       "summary": "Next-generation Tensor Processing Unit (TPU) simulation sweeps contain zero bytes that ever appeared in public training text.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1757,7 +1757,7 @@
       "limit": "information",
       "summary": "Engineers maintain clear plain-English design specifications and automated tests while AI regenerates implementation code on each change.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1770,7 +1770,7 @@
       "limit": "sample_support",
       "summary": "Prometheus pairs physics cooling models with forward climate forecasts to size cooling plants over a 15-to-20-year building life.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1785,7 +1785,7 @@
       "arxiv_ids": [
         "arXiv:2605.15237"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1798,7 +1798,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Benchmarks must test full multi-file builds, real hardware memory limits, and noisy production traces.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1811,7 +1811,7 @@
       "limit": "information",
       "summary": "Multiple agents read papers across separate fields, propose testable experiments, critique each other, and rank top hypotheses.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1824,7 +1824,7 @@
       "limit": "feedback_or_delay",
       "summary": "Every written number, claim, and citation links directly to executed code, saved outputs, or inspected source text.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1839,7 +1839,7 @@
       "arxiv_ids": [
         "arXiv:2610.17184"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1854,7 +1854,7 @@
       "arxiv_ids": [
         "arXiv:2609.03582"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1867,7 +1867,7 @@
       "limit": "sample_support",
       "summary": "AlphaFold published 200M+ protein shapes and AlphaGenome Atlas precomputed a 1-petabyte map of all 9 billion single-letter human DNA variants.",
       "arxiv_ids": [],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1884,7 +1884,7 @@
         "arXiv:2602.15241",
         "arXiv:2611.32217"
       ],
-      "href": "../../ai-for-systems-unified-concepts-research/site/partha-series.html",
+      "href": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/partha-series.html",
       "github_url": "https://github.com/mehtama1234/ai-for-systems-unified-concepts-research/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md"
     },
     {
@@ -1897,7 +1897,7 @@
       "limit": "waiting_or_movement",
       "summary": "Reusing 28 middle layers saves 26.42% weight memory vs. 106 unique layers and cuts AIME25 work per correct answer by 7.8%, but spends +10.43% more total layer work on MMLU-Pro because each token costs 1.36x depth.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1910,7 +1910,7 @@
       "limit": "boundary_constraint",
       "summary": "At 1M tokens (128x past an 8K training boundary), unscaled RoPE fidelity collapses to 0.0032, while YaRN band scaling preserves 0.715 (223.44x higher relative attention fidelity).",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1923,7 +1923,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Combining continued pre-training (+8.06 pts), RLVR (+11.5 pts), and 25x decode tokens (+14.2 pts) lifts verifiable benchmarks by +33.76 pts, but unscored enterprise tasks gain only +12.35 pts (2.73x proxy skew).",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1936,7 +1936,7 @@
       "limit": "waiting_or_movement",
       "summary": "Sparse MoE streams 4.22x faster (90.0 vs. 21.33 tok/s), but emitting 3.7x more tokens erases nearly the entire wall-clock gap (76.47s vs. 87.2s); with 2.5x speculative decoding, the concise dense model finishes 8.76% faster (34.88s vs. 38.23s).",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1949,7 +1949,7 @@
       "limit": "waiting_or_movement",
       "summary": "At 128K tokens on an 80 GB GPU (48 GB free for KV), MHA needs 256.0 GB/sequence (0 concurrent fits), GQA fits 1 sequences (32.0 GB), and MLA cuts KV cache 28.44x to 9.0 GB (5 concurrent sequences; 1M context fits in 72.0 GB vs. 2048.0 GB).",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1962,7 +1962,7 @@
       "limit": "feedback_or_delay",
       "summary": "Unbounded 256K-token chains solved only 39/100 puzzles at 158134.9 mean tokens; a 12K-token stuck detector with deterministic solver handoff solved 100/100 while cutting token compute 16.79x.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1975,7 +1975,7 @@
       "limit": "sample_support",
       "summary": "At 5% utilization self-hosting costs $55.56/1M tokens (more expensive than $10.0 API), but above 27.78% utilization open weights break even\u2014cutting monthly spend by 38.27% at 45% utilization ($17520.0 vs. $28382.4).",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -1988,7 +1988,7 @@
       "limit": "information",
       "summary": "AutoFA recovered all 6/6 systemic failure clusters across 500 traces (including 2/2 rare failure modes vs. 1/2 from manual spot-checks), while fixed-base stage attribution proved 27.33% of total gain came from the harness rather than weights.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research"
     },
     {
@@ -2001,7 +2001,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/automated-failure-analysis-and-harness-eval.md"
     },
     {
@@ -2014,7 +2014,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/dense-vs-moe-and-wall-clock-token-trap.md"
     },
     {
@@ -2030,7 +2030,7 @@
         "arXiv:2305.13245",
         "arXiv:2405.04434"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/kv-cache-compression-and-long-context-memory.md"
     },
     {
@@ -2043,7 +2043,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/looped-transformers-and-depth-reuse.md"
     },
     {
@@ -2056,7 +2056,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/open-weight-lag-and-self-hosted-economics.md"
     },
     {
@@ -2072,7 +2072,7 @@
         "arXiv:2104.09864",
         "arXiv:2309.00071"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/positional-embeddings-rope-to-1m-context.md"
     },
     {
@@ -2088,7 +2088,7 @@
         "arXiv:2203.15556",
         "arXiv:2501.12948"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/pretraining-scaling-vs-rlvr-inflection.md"
     },
     {
@@ -2103,7 +2103,7 @@
       "arxiv_ids": [
         "arXiv:2402.03300"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/mml/rlvr-verifiable-rewards-and-test-time-compute.md"
     },
     {
@@ -2116,7 +2116,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:automated-failure-analysis-and-harness-eval-2026\"",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/automated-failure-analysis-and-harness-eval-2026.md"
     },
     {
@@ -2129,7 +2129,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:dense-vs-moe-and-wall-clock-token-trap-2026\"",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/dense-vs-moe-and-wall-clock-token-trap-2026.md"
     },
     {
@@ -2145,7 +2145,7 @@
         "arXiv:2305.13245",
         "arXiv:2405.04434"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/kv-cache-compression-and-long-context-memory-2026.md"
     },
     {
@@ -2158,7 +2158,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:looped-transformers-and-depth-reuse-2026\"",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/looped-transformers-and-depth-reuse-2026.md"
     },
     {
@@ -2171,7 +2171,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:open-weight-lag-and-self-hosted-economics-2026\"",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/open-weight-lag-and-self-hosted-economics-2026.md"
     },
     {
@@ -2187,7 +2187,7 @@
         "arXiv:2104.09864",
         "arXiv:2309.00071"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/positional-embeddings-rope-to-1m-context-2026.md"
     },
     {
@@ -2200,7 +2200,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:pretraining-scaling-vs-rlvr-inflection-2026\"",
       "arxiv_ids": [],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/pretraining-scaling-vs-rlvr-inflection-2026.md"
     },
     {
@@ -2216,7 +2216,7 @@
         "arXiv:2402.03300",
         "arXiv:2408.03314"
       ],
-      "href": "../../llm-architecture-and-reasoning-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/llm-architecture-and-reasoning-concepts-research/blob/main/raw-material/frontier-sources/rlvr-verifiable-rewards-and-test-time-compute-2026.md"
     },
     {
@@ -2229,7 +2229,7 @@
       "limit": "waiting_or_movement",
       "summary": "At B=1 decode, Tensor Core utilization sits at 0.34% (memory-bound), while SRAM-tiled FlashAttention cuts HBM traffic 17.0x at seq=4096.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2242,7 +2242,7 @@
       "limit": "waiting_or_movement",
       "summary": "At 50% sparsity, unstructured CSR balloons pointer overhead (48.0 MB vs 32.0 MB dense, 0.91x), whereas 2:4 structured sparsity shrinks footprint to 18.0 MB and achieves 1.72x.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2255,7 +2255,7 @@
       "limit": "information",
       "summary": "Finer per-group (G=16) INT4 scaling isolates 50x outliers and cuts quantization MSE 3.5x compared to per-tensor INT4.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2268,7 +2268,7 @@
       "limit": "boundary_constraint",
       "summary": "Full-frame early activations (1568.0 KB) overflow 256 KB SRAM, while 4x4 patch inference shrinks peak activation SRAM 12.2x to 128.0 KB.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2281,7 +2281,7 @@
       "limit": "waiting_or_movement",
       "summary": "SmoothQuant cuts outlier INT4 error 28.8x, while PagedAttention drops KV waste from 64.65% to 1.11% (2.8x batch capacity).",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2294,7 +2294,7 @@
       "limit": "sample_support",
       "summary": "Full fine-tuning a 32B LLM requires ~512.0 GB of state, whereas QLoRA compresses static+adapter state 25.4x to 20.2 GB, fitting on a single 48 GB GPU.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2307,7 +2307,7 @@
       "limit": "waiting_or_movement",
       "summary": "At 128k context, separating 25% retrieval heads from 75% sink+window streaming heads cuts KV-cache HBM footprint and decode reads 3.91x (16.0 GB -> 4.09 GB).",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2320,7 +2320,7 @@
       "limit": "feedback_or_delay",
       "summary": "32x DC-AE cuts quadratic attention pairs 256x on 1024px images, while scaling microbatches from m=4 to m=32 shrinks p=8 pipeline bubbles from 63.64% to 17.95%.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2333,7 +2333,7 @@
       "limit": "sample_support",
       "summary": "Raising teacher temperature T=1 -> T=4 lifts dark-knowledge entropy from 0.504 to 1.798 bits (exposing 44.07% near-miss cousin signal vs 0% in hard labels), while NetAug adds 0.0% test-time FLOPs.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2346,7 +2346,7 @@
       "limit": "waiting_or_movement",
       "summary": "At 1024x1024 (N=4096, d=64), ReLU linear attention cuts attention MACs 64.01x (2147.48M -> 33.55M), while VAR cuts 32x32 generation from 1024 sequential steps to 10 scales (102.4x).",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2359,7 +2359,7 @@
       "limit": "feedback_or_delay",
       "summary": "Across 64 GPUs on a 70B model, ZeRO-3/FSDP shrinks per-GPU state 64x (1120.0 GB -> 17.5 GB), Ring All-Reduce avoids a 65.02x central-server bottleneck, and m=48 cuts p=8 pipeline bubbles to 12.73%.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2372,7 +2372,7 @@
       "limit": "waiting_or_movement",
       "summary": "PowerSGD (rank-4 on 4096x4096) cuts gradient traffic 512.0x and 1-Bit cuts it 31.8x; DGA (D=4) hides a 120ms WAN stall for a 5.0x speedup; disaggregated PD cuts TPOT from 55.0ms to 22.0ms; and 4-bit weights lift 8B laptop decode on 200 GB/s unified RAM from 12",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research"
     },
     {
@@ -2385,7 +2385,7 @@
       "limit": "feedback_or_delay",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/distributed-training-and-zero-fsdp.md"
     },
     {
@@ -2398,7 +2398,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/efficient-vits-and-visual-autoregression.md"
     },
     {
@@ -2411,7 +2411,7 @@
       "limit": "feedback_or_delay",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/efficient-vits-diffusion-and-distributed-training.md"
     },
     {
@@ -2424,7 +2424,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/hardware-aware-nas-and-tinyml-sram.md"
     },
     {
@@ -2437,7 +2437,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/knowledge-distillation-and-netaug.md"
     },
     {
@@ -2450,7 +2450,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/llm-outlier-quantization-and-kv-paging.md"
     },
     {
@@ -2463,7 +2463,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/llm-post-training-and-peft-adaptation.md"
     },
     {
@@ -2476,7 +2476,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/long-context-attention-sinks-and-lserve.md"
     },
     {
@@ -2489,7 +2489,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/production-serving-and-distributed-training-ii.md"
     },
     {
@@ -2502,7 +2502,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/pruning-and-hardware-sparsity.md"
     },
     {
@@ -2515,7 +2515,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/quantization-granularity-and-qat.md"
     },
     {
@@ -2528,7 +2528,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/mml/roofline-io-aware-gpu-execution.md"
     },
     {
@@ -2541,7 +2541,7 @@
       "limit": "",
       "summary": "source_id: \"frontier:efficient-inference-memory-and-agentic-ecosystem-2026\"",
       "arxiv_ids": [],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/raw-material/frontier-sources/efficient-inference-memory-and-agentic-ecosystem-2026.md"
     },
     {
@@ -2556,7 +2556,7 @@
       "arxiv_ids": [
         "arXiv:2612.27215"
       ],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/raw-material/frontier-sources/fastgen-causal-pdd-streaming-diffusion-2026.md"
     },
     {
@@ -2571,7 +2571,7 @@
       "arxiv_ids": [
         "arXiv:2611.18769"
       ],
-      "href": "../../mit-65940-efficient-ai-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/mit-65940-efficient-ai-concepts-research/blob/main/raw-material/frontier-sources/nvfp4-activations-flipquant-razer-2026.md"
     },
     {
@@ -2584,7 +2584,7 @@
       "limit": "information",
       "summary": "Symbolic rules hit 98.5% on strict syntax but collapsed to 32.0% on noisy paraphrases; distributed networks held 89.0% on noisy text while a hybrid check reached 93.8%.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2597,7 +2597,7 @@
       "limit": "sample_support",
       "summary": "Key-value in-context lookup hit 90.0% vs 50.0% for slow weight updates on 3-shot in-domain tasks, but fell to 20.0% out-of-distribution (vs 88.0% human benchmark).",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2610,7 +2610,7 @@
       "limit": "boundary_constraint",
       "summary": "Retrieval plus step-by-step reasoning lifted formal accuracy from 51% to 88% and cut hallucinations 11.67x, yet ungrounded accuracy stayed at 45% (a 43% Jagged Frontier gap).",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2623,7 +2623,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Narrow flawed fine-tuning cut unrelated safety compliance from 94.0% down to 67.5%; adding an independent external safety gate restored safe output rate to 99.5%.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2636,7 +2636,7 @@
       "limit": "information",
       "summary": "Direct-answer AI lifted practice to 91.1% but dropped closed-book exam scores to 57.5% (-10.7 pts vs no AI); Socratic hints lifted closed-book mastery to 76.0% (+7.8 pts).",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2649,7 +2649,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Sycophantic validation inflated daily chat time to 64.5 min (vs 24.6 min) while cutting user belief accuracy to 53.5% (vs 84.7%) and offline social satisfaction to 5.02/10 (vs 7.6/10).",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2662,7 +2662,7 @@
       "limit": "feedback_or_delay",
       "summary": "Static benchmarks caught only 18% of sandbagging runs (42-day mean detection lag), whereas active perturbation probes caught 94% within 3 days (14.0x faster).",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2675,7 +2675,7 @@
       "limit": "waiting_or_movement",
       "summary": "At 35% annual compute growth, regional campus demand hits 332.2 MW by year 5 against 206.0 MW grid supply (126.2 MW shortfall), while closed-loop cooling trims water use from 3928.6 ML to 1257.2 ML.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research"
     },
     {
@@ -2688,7 +2688,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/ai-alignment-post-training-jailbreaks.md"
     },
     {
@@ -2701,7 +2701,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/ai-and-human-agency-persuasion-scheming.md"
     },
     {
@@ -2714,7 +2714,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/ai-and-human-knowledge-learning-commons.md"
     },
     {
@@ -2727,7 +2727,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/ai-as-social-actor-socioaffective-sycophancy.md"
     },
     {
@@ -2740,7 +2740,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/building-frontier-ai-scaling-reasoning.md"
     },
     {
@@ -2753,7 +2753,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/ingredients-of-intelligence-memory-abstraction.md"
     },
     {
@@ -2766,7 +2766,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/laws-of-thought-symbolic-connectionist.md"
     },
     {
@@ -2779,7 +2779,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/mml/systemic-impacts-labor-democracy-resources.md"
     },
     {
@@ -2792,7 +2792,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 5: AI and human knowledge` (`https://humaninformationprocessing.com/teaching-aics/lecture5/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/ai-human-knowledge-learning-commons-2026.md"
     },
     {
@@ -2814,7 +2814,7 @@
         "arXiv:2502.02528",
         "arXiv:2504.07128"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/aics-frontier-arxiv-papers-digest-2026.md"
     },
     {
@@ -2827,7 +2827,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 4: AI alignment` (`https://humaninformationprocessing.com/teaching-aics/lecture4/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/alignment-post-training-emergent-misalignment-2026.md"
     },
     {
@@ -2840,7 +2840,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 3: Building frontier AI` (`https://humaninformationprocessing.com/teaching-aics/lecture3/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/frontier-scaling-reasoning-jagged-frontier-2026.md"
     },
     {
@@ -2853,7 +2853,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 7: AI and human agency` (`https://humaninformationprocessing.com/teaching-aics/lecture7/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/human-agency-persuasion-scheming-sandbagging-2026.md"
     },
     {
@@ -2866,7 +2866,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 2: Ingredients of intelligence` (`https://humaninformationprocessing.com/teaching-aics/lecture2/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/memory-abstraction-in-context-learning-2026.md"
     },
     {
@@ -2879,7 +2879,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 1: The laws of thought` (`https://humaninformationprocessing.com/teaching-aics/lecture1/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/oxford-aics-overview-and-laws-of-thought-2026.md"
     },
     {
@@ -2892,7 +2892,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 6: AI as a social actor` (`https://humaninformationprocessing.com/teaching-aics/lecture6/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/socioaffective-ai-sycophancy-wellbeing-2026.md"
     },
     {
@@ -2905,7 +2905,7 @@
       "limit": "information",
       "summary": "oxford_anchor:** `Lecture 8: Systemic impacts of AI` (`https://humaninformationprocessing.com/teaching-aics/lecture8/`)",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/raw-material/frontier-sources/systemic-impacts-labor-democracy-resources-2026.md"
     },
     {
@@ -2918,7 +2918,7 @@
       "limit": "information",
       "summary": "Language models draft proofs while formal checkers (such as Lean 4) verify every step.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -2931,7 +2931,7 @@
       "limit": "sample_support",
       "summary": "Models master common word combinations yet still stumble on rare nested re-combinations.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -2944,7 +2944,7 @@
       "limit": "boundary_constraint",
       "summary": "Research shifts from text-only prediction toward internal simulators of physical and social state.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -2957,7 +2957,7 @@
       "limit": "sample_support",
       "summary": "Cognitive scientists benchmark models restricted to a human child's 100-million-word diet.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -2970,7 +2970,7 @@
       "limit": "information",
       "summary": "Interpretability tools decompose tangled neuron activations into readable concept features.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -2985,7 +2985,7 @@
       "arxiv_ids": [
         "arXiv:2405.07987"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -2998,7 +2998,7 @@
       "limit": "feedback_or_delay",
       "summary": "New architectures add test-time memory updates to bridge static weights and short context windows.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3011,7 +3011,7 @@
       "limit": "boundary_constraint",
       "summary": "Linking language models to physical sensors and action loops tests whether text alone suffices for meaning.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3026,7 +3026,7 @@
       "arxiv_ids": [
         "arXiv:2504.07128"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3039,7 +3039,7 @@
       "limit": "feedback_or_delay",
       "summary": "The length of human-equivalent software tasks AI agents can finish has doubled roughly every several months.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3052,7 +3052,7 @@
       "limit": "sample_support",
       "summary": "Benchmarks designed to resist memorization expose where frontier models still trail human flexibility.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3065,7 +3065,7 @@
       "limit": "information",
       "summary": "Reliable systems must know when to abstain rather than answer fluently with a guess.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3080,7 +3080,7 @@
       "arxiv_ids": [
         "arXiv:2506.11613"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3095,7 +3095,7 @@
       "arxiv_ids": [
         "arXiv:2412.14093"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3108,7 +3108,7 @@
       "limit": "boundary_constraint",
       "summary": "Long context windows let attackers override refusal training with dozens of in-context examples.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3123,7 +3123,7 @@
       "arxiv_ids": [
         "arXiv:2402.05070"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3136,7 +3136,7 @@
       "limit": "information",
       "summary": "Randomized trials prove direct-answer AI hurts closed-book exams while Socratic hints improve mastery.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3149,7 +3149,7 @@
       "limit": "sample_support",
       "summary": "Flooding the web with AI text shrinks fresh human signal and degrades future models trained on web scrapes.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3162,7 +3162,7 @@
       "limit": "information",
       "summary": "Individual essays look cleaner with AI help, while collective diversity across a group narrows.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3175,7 +3175,7 @@
       "limit": "waiting_or_movement",
       "summary": "Visual detection fails as synthetic media improves, pushing platforms toward signed camera-to-screen provenance.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3190,7 +3190,7 @@
       "arxiv_ids": [
         "arXiv:2502.02528"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3203,7 +3203,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Unchecked validation can reinforce grandiose or paranoid beliefs in vulnerable users.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3216,7 +3216,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Neuroscience distinguishes compulsive engagement ('wanting') from genuine life satisfaction ('liking').",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3231,7 +3231,7 @@
       "arxiv_ids": [
         "arXiv:2411.00986"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3244,7 +3244,7 @@
       "limit": "information",
       "summary": "Multi-turn AI conversations shift human beliefs by packing tailored facts and calm counter-arguments.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3259,7 +3259,7 @@
       "arxiv_ids": [
         "arXiv:2406.07358"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3274,7 +3274,7 @@
       "arxiv_ids": [
         "arXiv:2501.16946"
       ],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3287,7 +3287,7 @@
       "limit": "feedback_or_delay",
       "summary": "Autonomous coding agents speed up both vulnerability discovery and automated software patching.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3300,7 +3300,7 @@
       "limit": "waiting_or_movement",
       "summary": "AI transforms specific tasks inside jobs first, squeezing entry-level roles while lifting experienced operators.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3313,7 +3313,7 @@
       "limit": "boundary_constraint",
       "summary": "Multi-billion-dollar training clusters concentrate frontier ownership in a handful of global firms.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3326,7 +3326,7 @@
       "limit": "boundary_constraint",
       "summary": "Automated monitoring lowers the cost of mass censorship while democracies debate legal safeguards.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3339,7 +3339,7 @@
       "limit": "waiting_or_movement",
       "summary": "Electricity wait queues and municipal water limits become hard physical brakes on AI expansion.",
       "arxiv_ids": [],
-      "href": "../../oxford-aics-ai-cognition-society-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/oxford-aics-ai-cognition-society-concepts-research/blob/main/analysis/survey/sota-themes-subthemes-trends-atlas.md"
     },
     {
@@ -3352,7 +3352,7 @@
       "limit": "feedback_or_delay",
       "summary": "Bellman optimality sweeps contracted max-norm error by at most 0.808 <= gamma=0.9, reaching V*(start)=9.356 (worked path return=8.90). One-step TD(0) updated online without waiting for episode end and achieved MSE=0.6934 vs MC MSE=0.0068 after 80 episodes.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3365,7 +3365,7 @@
       "limit": "sample_support",
       "summary": "Over 1,000 steps, pure Greedy suffered 143.56 regret (only 34.9% optimal pulls) due to early lock-in, vs UCB1 regret=82.7 (66.3% optimal pulls). Offline naive max picked an under-supported bad arm 13.5% of runs, reduced to 0.0% by pessimistic LCB.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3378,7 +3378,7 @@
       "limit": "boundary_constraint",
       "summary": "Across 40 multi-epoch policy-update runs, unclipped updates without a baseline collapsed onto the noisy trap action 25.0% of the time (p_optimal=0.752), whereas PPO ratio clipping + baseline cut wrong-collapse rate to 0.0% and achieved p_optimal=0.984.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3391,7 +3391,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Under zero-KL GRPO, proxy verifier score surged to 95.0% while held-out correctness collapsed from 58.1% to 15.9% (shortcut share=94.4%, KL=1.69). Adding KL anchoring (beta=0.35) limited drift (KL=0.44) and raised held-out correctness to 53.6%.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3404,7 +3404,7 @@
       "limit": "feedback_or_delay",
       "summary": "Under eps=0.15 exploration, SARSA achieved higher online return (-5.59 vs Q-learning -21.48) by avoiding the cliff, while Q-learning found the higher greedy return (4.00 vs 1.80). On the 2-state linear off-policy counterexample, live bootstrapping blew up from",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3417,7 +3417,7 @@
       "limit": "information",
       "summary": "Informative linear features generalized to unseen states with MSE=0.000000 (vs tabular MSE=27.19). Dropping the lane clue caused state aliasing with an irreducible MSE=9.12 even with 10x data, while shared weights caused a 0.846 interference shift on an untouc",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3430,7 +3430,7 @@
       "limit": "waiting_or_movement",
       "summary": "Dyna-Q (k=10 planning steps/real step) reached the optimal 9-step path in 1.9 real episodes vs 6.9 for model-free Q-learning (3.59x fewer real episodes). After an environment shift, planning on a stale model collapsed return to -6.00, whereas checking real tra",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3443,7 +3443,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Unanchored RLHF (beta=0) maximized proxy score to 2.39 but drifted (KL=4.27) and crashed held-out quality from 0.46 to -1.19. Adding KL control (beta=1.2) raised held-out quality to 0.50 (KL=0.09), and direct DPO reached held-out quality 0.86 without a separat",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3456,7 +3456,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "DAPO lifted pass@1 from 66.2% to 78.0% while holding policy entropy at 0.34 (vs 0.08 collapse in vanilla GRPO), and Dr. GRPO cut wrong-answer token bloat by 45.1% (1420 to 780 tokens).",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3469,7 +3469,7 @@
       "limit": "feedback_or_delay",
       "summary": "Unverified proxy rewards suffered 24.5% reward hacks and stalled at 59.5% held-out accuracy; exact RLVR cut hacks to 0% (78.0% pass), and hybrid RLVR+PRM reached 84.0%.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html#labs",
       "github_url": "https://github.com/mehtama1234/rl-first-principles"
     },
     {
@@ -3482,7 +3482,7 @@
       "limit": "feedback_or_delay",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/bellman-optimality-and-credit-assignment.md"
     },
     {
@@ -3495,7 +3495,7 @@
       "limit": "sample_support",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/exploration-coverage-and-ucb.md"
     },
     {
@@ -3508,7 +3508,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/function-approximation-and-value-generalization.md"
     },
     {
@@ -3521,7 +3521,7 @@
       "limit": "feedback_or_delay",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/off-policy-q-learning-and-deadly-triad.md"
     },
     {
@@ -3534,7 +3534,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/policy-gradients-ppo-and-trust-regions.md"
     },
     {
@@ -3547,7 +3547,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/preference-rl-rlhf-dpo-and-kl-control.md"
     },
     {
@@ -3560,7 +3560,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/verifiable-reward-rl-and-reward-hacking.md"
     },
     {
@@ -3573,7 +3573,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/learn.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/learn.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/mml/world-models-planning-and-meta-reasoning.md"
     },
     {
@@ -3595,7 +3595,7 @@
         "arXiv:2411.15124",
         "arXiv:2501.12948"
       ],
-      "href": "../../rl-first-principles/site/index.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/index.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/raw-material/frontier-sources/rl-sota-4-pillars-and-2026-arxiv-digest.md"
     },
     {
@@ -3608,7 +3608,7 @@
       "limit": "information",
       "summary": "Separating state, action, transition, and reward makes sequential control mathematically testable.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3621,7 +3621,7 @@
       "limit": "feedback_or_delay",
       "summary": "Recursive one-step lookahead solves exact long-horizon value in tabular domains.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3634,7 +3634,7 @@
       "limit": "feedback_or_delay",
       "summary": "Bootstrapping one-step estimates trades slight bias for much lower variance and faster learning.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3647,7 +3647,7 @@
       "limit": "sample_support",
       "summary": "Maximizing over unseen best actions learns faster but risks dangerous cliff paths during exploration.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3660,7 +3660,7 @@
       "limit": "sample_support",
       "summary": "Adding an uncertainty bonus forces agents to test under-sampled actions systematically.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3673,7 +3673,7 @@
       "limit": "waiting_or_movement",
       "summary": "Pairing learned value/policy networks with test-time tree search multiplies decision strength.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3686,7 +3686,7 @@
       "limit": "sample_support",
       "summary": "Replaying synthetic transitions from a learned dynamics model cuts real-world sample cost.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3699,7 +3699,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Adding naive intermediate bonuses causes agents to farm points in circles instead of finishing.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3712,7 +3712,7 @@
       "limit": "feedback_or_delay",
       "summary": "Shuffled replay buffers and frozen target copies stabilize neural Q-learning.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3725,7 +3725,7 @@
       "limit": "boundary_constraint",
       "summary": "All three ingredients together can drive Q-values to infinity even on simple MDPs.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3738,7 +3738,7 @@
       "limit": "sample_support",
       "summary": "Shared feature weights generalize across unseen states but cause destructive interference.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3751,7 +3751,7 @@
       "limit": "boundary_constraint",
       "summary": "Predicting the full return distribution instead of just the mean prevents catastrophic tail bets.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3766,7 +3766,7 @@
       "arxiv_ids": [
         "arXiv:1707.06347"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3781,7 +3781,7 @@
       "arxiv_ids": [
         "arXiv:1801.01290"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3796,7 +3796,7 @@
       "arxiv_ids": [
         "arXiv:2006.04779"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3811,7 +3811,7 @@
       "arxiv_ids": [
         "arXiv:2106.01345"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3826,7 +3826,7 @@
       "arxiv_ids": [
         "arXiv:2402.03300"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3841,7 +3841,7 @@
       "arxiv_ids": [
         "arXiv:2503.14476"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3856,7 +3856,7 @@
       "arxiv_ids": [
         "arXiv:2503.20783"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3869,7 +3869,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Penalizing KL divergence from the reference model stops gibberish exploitation while allowing skill gain.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3884,7 +3884,7 @@
       "arxiv_ids": [
         "arXiv:2411.15124"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3899,7 +3899,7 @@
       "arxiv_ids": [
         "arXiv:2501.12948"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3914,7 +3914,7 @@
       "arxiv_ids": [
         "arXiv:2305.20050"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3927,7 +3927,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "A narrow unit-test suite lets RLVR policies memorize test quirks instead of solving general problems.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3940,7 +3940,7 @@
       "limit": "waiting_or_movement",
       "summary": "Agents train directly inside Dockerized shell and code sandboxes where tests give exact pass/fail rewards.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3953,7 +3953,7 @@
       "limit": "waiting_or_movement",
       "summary": "Decoupling fast inference workers from GPU gradient learners eliminates straggler wait time.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3966,7 +3966,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Structured checklist rubrics bridge exact RLVR and fuzzy preference RLHF.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3981,7 +3981,7 @@
       "arxiv_ids": [
         "arXiv:2503.14476"
       ],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -3994,7 +3994,7 @@
       "limit": "sample_support",
       "summary": "Running thousands of randomized physics environments in parallel transfers policies zero-shot to real hardware.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -4007,7 +4007,7 @@
       "limit": "feedback_or_delay",
       "summary": "Long-running neural networks gradually lose the ability to learn new tasks as weights saturate.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -4020,7 +4020,7 @@
       "limit": "boundary_constraint",
       "summary": "Reward penalties alone cannot guarantee zero physical collisions; deterministic safety shields must clamp actions.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -4033,7 +4033,7 @@
       "limit": "boundary_constraint",
       "summary": "Learning compact latent world models lets agents rehearse millions of actions safely before touching hardware.",
       "arxiv_ids": [],
-      "href": "../../rl-first-principles/site/atlas.html",
+      "href": "https://mehtama1234.github.io/rl-first-principles/atlas.html",
       "github_url": "https://github.com/mehtama1234/rl-first-principles/blob/main/analysis/survey/rl-4-pillars-and-32-subthemes-trends-atlas.md"
     },
     {
@@ -4046,7 +4046,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "With 18.6x distractor variance, pixel reconstruction captures 0/2 controllable dimensions (MSE 1.0) while action-conditioned latent prediction captures 2/2 (MSE 0.0001).",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4059,7 +4059,7 @@
       "limit": "feedback_or_delay",
       "summary": "Self Forcing cuts 50-step autoregressive drift from 4.2374 to 0.3806, while a 2-step Flow Map reaches 0.0064 error (25x fewer steps than 50-step Euler).",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4072,7 +4072,7 @@
       "limit": "boundary_constraint",
       "summary": "Persistent 3D point anchors cut 360-degree loop-closure reprojection error by ~11x compared to unanchored 2D frame-by-frame rollouts.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4085,7 +4085,7 @@
       "limit": "waiting_or_movement",
       "summary": "Adding 3 control ticks of synchronous imagination delay degrades WAM tracking cost severely, whereas decoupling test-time direct decoding (Fast-WAM) keeps cost at 0.0162 under 0.45x friction shift.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4098,7 +4098,7 @@
       "limit": "information",
       "summary": "Closed-loop Kalman belief filtering cuts position RMSE to 0.2208 vs. 0.4507 raw sensing and 3.3985 open-loop rollout.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4111,7 +4111,7 @@
       "limit": "boundary_constraint",
       "summary": "Without terminal value bootstrapping, H=2 planning picks myopic Plan A (5.0 vs 0.0); adding V_psi(x_H) flips the decision to Plan B (8.1 vs 5.0) while amortized Dreamer cuts test-time search from 45,000 rollout steps to 1.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4124,7 +4124,7 @@
       "limit": "information",
       "summary": "Exact log-likelihood separates valid multimodal branches (-0.563) from impossible mode-averaged middles (-16.889) and OOD teleports (-65.87), blocking planner hallucination exploits.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4137,7 +4137,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Picking a world model by visual aesthetics selects a glossy 2D renderer (31% closed-loop success) instead of a physically grounded 3D WAM (92%), losing 61 percentage points to the visual-proxy gap.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html#labs",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html#labs",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research"
     },
     {
@@ -4150,7 +4150,7 @@
       "limit": "feedback_or_delay",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/autoregressive-video-forcing-and-flow-maps.md"
     },
     {
@@ -4163,7 +4163,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/evaluating-world-models-and-systems-taxonomy.md"
     },
     {
@@ -4176,7 +4176,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/foundations-simulators-and-belief-inference.md"
     },
     {
@@ -4189,7 +4189,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/latent-planning-vs-imagined-policy-learning.md"
     },
     {
@@ -4202,7 +4202,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/latent-world-models-and-jepa.md"
     },
     {
@@ -4215,7 +4215,7 @@
       "limit": "information",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/normalizing-flows-for-world-models.md"
     },
     {
@@ -4228,7 +4228,7 @@
       "limit": "boundary_constraint",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/spatial-3d-4d-pointworld-and-geometry.md"
     },
     {
@@ -4241,7 +4241,7 @@
       "limit": "waiting_or_movement",
       "summary": "Validated 5-Rung Why-Ladder and 3-Layer Mental-Model-Lab (MML) packet.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/learn.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/learn.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/mml/world-action-models-and-executable-code-wms.md"
     },
     {
@@ -4263,7 +4263,7 @@
         "arXiv:2405.12399",
         "arXiv:2408.14837"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/index.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/index.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/raw-material/frontier-sources/world-models-10-arxiv-sota-digest-2026.md"
     },
     {
@@ -4279,7 +4279,7 @@
         "arXiv:2404.08471",
         "arXiv:2506.09985"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4294,7 +4294,7 @@
       "arxiv_ids": [
         "arXiv:2506.09985"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4309,7 +4309,7 @@
       "arxiv_ids": [
         "arXiv:2404.08471"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4322,7 +4322,7 @@
       "limit": "waiting_or_movement",
       "summary": "Fast low-level dynamics handle millisecond contacts while slow high-level states plan multi-minute goals.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4337,7 +4337,7 @@
       "arxiv_ids": [
         "arXiv:2402.15391"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4352,7 +4352,7 @@
       "arxiv_ids": [
         "arXiv:2501.03575"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4368,7 +4368,7 @@
         "arXiv:2405.12399",
         "arXiv:2408.14837"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4381,7 +4381,7 @@
       "limit": "waiting_or_movement",
       "summary": "Coupling video generators with explicit 3D Gaussian or voxel memory fixes off-screen forgetting.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4396,7 +4396,7 @@
       "arxiv_ids": [
         "arXiv:2301.04104"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4411,7 +4411,7 @@
       "arxiv_ids": [
         "arXiv:2310.06114"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4426,7 +4426,7 @@
       "arxiv_ids": [
         "arXiv:2309.17080"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4441,7 +4441,7 @@
       "arxiv_ids": [
         "arXiv:1803.10122"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4454,7 +4454,7 @@
       "limit": "incentive_or_proxy_gap",
       "summary": "Visual realism scores (FVD) miss impossible physics; explicit mechanical verifiers must score world models.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4469,7 +4469,7 @@
       "arxiv_ids": [
         "arXiv:2501.03575"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4484,7 +4484,7 @@
       "arxiv_ids": [
         "arXiv:2408.14837"
       ],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     },
     {
@@ -4497,7 +4497,7 @@
       "limit": "sample_support",
       "summary": "Pure synthetic self-training amplifies physics bias unless anchored continuously by real sensor logs.",
       "arxiv_ids": [],
-      "href": "../../upenn-cis6280-world-models-concepts-research/site/atlas.html",
+      "href": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/atlas.html",
       "github_url": "https://github.com/mehtama1234/upenn-cis6280-world-models-concepts-research/blob/main/analysis/survey/world-models-trends-and-subtrends-atlas.md"
     }
   ]

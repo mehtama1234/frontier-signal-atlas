@@ -117,8 +117,8 @@ def harvest_repo(repo_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     manifest = load_json(repo_dir / "signal-desk.json") or {}
     course_title = pretty_course_title(slug, manifest)
     course_short = short_course_label(slug)
-    portal_href = f"../../{slug}/site/index.html"
-    workbench_href = f"../../{slug}/site/learn.html"
+    portal_href = f"https://mehtama1234.github.io/{slug}/index.html"
+    workbench_href = f"https://mehtama1234.github.io/{slug}/learn.html"
     github_url = f"https://github.com/mehtama1234/{slug}"
 
     records: list[dict[str, Any]] = []
@@ -254,7 +254,7 @@ def harvest_repo(repo_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "limit": lim,
                     "summary": summary,
                     "arxiv_ids": arxiv_ids,
-                    "href": f"../../{slug}/site/papers-companion.html",
+                    "href": f"https://mehtama1234.github.io/{slug}/papers-companion.html",
                     "github_url": f"{github_url}/blob/main/analysis/survey/extended-papers-and-related-topics-companion.md",
                 }
             )
@@ -283,7 +283,7 @@ def harvest_repo(repo_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "limit": lim,
                     "summary": summary,
                     "arxiv_ids": arxiv_ids,
-                    "href": f"../../{slug}/site/partha-series.html",
+                    "href": f"https://mehtama1234.github.io/{slug}/partha-series.html",
                     "github_url": f"{github_url}/blob/main/analysis/survey/partha-ai4systems-day-by-day-concept-guide.md",
                 }
             )
@@ -294,7 +294,7 @@ def harvest_repo(repo_dir: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     if survey_dir.is_dir():
         for ap in sorted(survey_dir.glob("*atlas*.md")):
             txt = ap.read_text(encoding="utf-8", errors="ignore")
-            atlas_href = f"../../{slug}/site/atlas.html" if (repo_dir / "site" / "atlas.html").is_file() else portal_href
+            atlas_href = f"https://mehtama1234.github.io/{slug}/atlas.html" if (repo_dir / "site" / "atlas.html").is_file() else portal_href
             for blk in re.split(r"\n### ", txt)[1:]:
                 head = blk.splitlines()[0].strip()
                 lim_m = re.search(r"\(`([a-z_]+)`\)", head)
