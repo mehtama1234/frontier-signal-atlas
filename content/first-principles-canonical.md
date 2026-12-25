@@ -210,9 +210,9 @@ Right next door, the unglamorous verification plumbing—deterministic compilers
 - **Why-Question:** Where is startup capital heavily concentrated across AI for science and engineering, and where is it scarce?
 
 ### Explanation
-Mapping the latest funding rounds across 40 leading AI-for-R&D startups reveals an extreme capital skew. Just two clusters—engineering simulation (\$12.78 billion) and biomolecular design (\$5.64 billion)—absorb nearly eighty percent of all \$23.14 billion tracked.
+Mapping the latest funding rounds across 40 leading AI-for-R&D startups reveals an extreme capital skew. Just two clusters—engineering simulation ($12.78 billion) and biomolecular design ($5.64 billion)—absorb nearly eighty percent of all $23.14 billion tracked.
 
-Meanwhile, the physical verification layers that prove whether those designs actually work—autonomous wet labs (\$0.45 billion) and virtual cell causal models (\$0.25 billion)—capture barely three percent combined. Funding the underbuilt validation bottlenecks creates immediate leverage across all forty companies.
+Meanwhile, the physical verification layers that prove whether those designs actually work—autonomous wet labs ($0.45 billion) and virtual cell causal models ($0.25 billion)—capture barely three percent combined. Funding the underbuilt validation bottlenecks creates immediate leverage across all forty companies.
 
 - **What happens:** Five engineering simulation startups raised $12.78 billion and five biomolecular startups raised $5.64 billion across their latest rounds.
 - **Why it works:** Focusing capital on the underfunded wet-lab, data-provenance, and verification layers unlocks bottlenecks for all 40 startups.
@@ -234,7 +234,7 @@ Meanwhile, the physical verification layers that prove whether those designs act
 - **Why-Question:** What exact technical gaps still hold back the highest-funded research agent and drug-discovery startups?
 
 ### Explanation
-Auditing twenty top startups across research agents, biomolecular folding, virtual cells, and bio-data worlds (\$8.71 billion combined) uncovers a recurring blind spot. Research agents repeatedly re-test failed hypotheses because they lack shared negative-result graphs. Biomolecular models predict dry crystal poses while missing explicit water binding energy.
+Auditing twenty top startups across research agents, biomolecular folding, virtual cells, and bio-data worlds ($8.71 billion combined) uncovers a recurring blind spot. Research agents repeatedly re-test failed hypotheses because they lack shared negative-result graphs. Biomolecular models predict dry crystal poses while missing explicit water binding energy.
 
 Virtual-cell startups struggle to prove accuracy on unseen patient tissues and track biological data provenance cleanly. Selling the missing ground-truth gate—negative-result ledgers, anti-leakage audits, or calibrated wet-lab handoffs—turns every billion-dollar model lab into a customer instead of a rival.
 
@@ -258,7 +258,7 @@ Virtual-cell startups struggle to prove accuracy on unseen patient tissues and t
 - **Why-Question:** Why do industrial buyers reject fast AI physics and chemistry demos even when the pictures look realistic?
 
 ### Explanation
-Across twenty physical-world startups in autonomous labs, materials discovery, engineering simulation, and formal mathematics (\$14.43 billion combined), industrial buyers enforce a harsh standard. A turbine blade, semiconductor package, or chemical synthesis protocol cannot be merely plausible—one unverified thermal warpage error or unsafe precursor triggers million-dollar recalls or physical danger.
+Across twenty physical-world startups in autonomous labs, materials discovery, engineering simulation, and formal mathematics ($14.43 billion combined), industrial buyers enforce a harsh standard. A turbine blade, semiconductor package, or chemical synthesis protocol cannot be merely plausible—one unverified thermal warpage error or unsafe precursor triggers million-dollar recalls or physical danger.
 
 Fast neural surrogates earn production adoption only when paired with exact differential-equation residual checks, formal mathematical proof kernels, and hard laboratory safety interlocks. Certified error bounds—never raw demo speed—unlock enterprise procurement.
 
