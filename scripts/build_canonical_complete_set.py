@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Ensure EVERY canonical Markdown document (`content/canonical/00..09*.md`) has BOTH:
+"""Ensure EVERY canonical Markdown document (`content/canonical/00..11*.md`) has BOTH:
   - A full Sense-to-Silicon styled Whitepaper (`whitepapers/*.md` + `site/whitepapers/*.html`)
   - A full Sense-to-Silicon styled Slide Deck (`decks/*.md` + `site/decks/*.html`)
-and embed the handcrafted Sense-to-Silicon 2.5D architectural plates (`diag_s2s_wp00..09.svg`)
-across the Home Landing Page, Whitepapers, and Slide Decks.
-
-All prose is parsed directly from `content/canonical/*.md` (zero procedural filler, zero jargon,
-zero internal counts, `review_status: draft_awaiting_meaning_review`, `claims_allowed: false`).
+and generate bespoke handcrafted Sense-to-Silicon SVG architectural blueprints & field-horizon
+charts (`diag_s2s_platform_blocks.svg`, `diag_s2s_field_horizon.svg`) in pure Cream, Coffee,
+Espresso & Rust (`Fraunces` / `Inter Tight` / `JetBrains Mono`).
 """
 from __future__ import annotations
 
@@ -19,6 +17,7 @@ CANON = ROOT / "content" / "canonical"
 WP_DIR = ROOT / "whitepapers"
 DECK_DIR = ROOT / "decks"
 SITE = ROOT / "site"
+DIAG = SITE / "assets" / "diagrams"
 
 WALL_HUMAN = {
     "information": "Missing Facts",
@@ -66,9 +65,7 @@ def parse_canonical_md(path: Path) -> dict:
         lines = ch.splitlines()
         h2 = lines[0].strip()
         sec_body = "\n".join(lines[1:]).strip()
-        # Strip HTML comment markers like <!-- section:core -->
         sec_body = re.sub(r"<!--.*?-->", "", sec_body, flags=re.S).strip()
-        # Extract italic subhead if first line is *...*
         subhead = ""
         body_lines = sec_body.splitlines()
         if body_lines and re.fullmatch(r"\*[^*]+\*", body_lines[0].strip()):
@@ -139,34 +136,196 @@ def render_md_body_html(text: str) -> str:
     return "\n".join(out)
 
 
-def build_wp09() -> None:
-    src = CANON / "09-startup-sota-and-patents.md"
+def write_handcrafted_platform_and_horizon_svgs() -> None:
+    DIAG.mkdir(parents=True, exist_ok=True)
+
+    # 1. Handcrafted 5-Module Reusable Platform Architecture & Request-Flow Diagram
+    platform_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="auto" role="img" aria-label="Five Reusable Modular Building Blocks Request Flow">
+  <rect x="0" y="0" width="920" height="420" fill="#f4ede1"/>
+  <rect x="14" y="14" width="892" height="392" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#54493f" letter-spacing="0.1em">SYSTEM BLUEPRINT · REUSABLE MODULAR BUILDING BLOCKS</text>
+  <text x="34" y="70" font-family="'Fraunces',Georgia,serif" font-size="22" font-weight="500" fill="#211a16">How One Live Request Flows Through Five Swappable Blocks</text>
+  <line x1="34" y1="84" x2="886" y2="84" stroke="#dccfba" stroke-width="1"/>
+
+  <!-- Five modular blocks -->
+  <rect x="34" y="112" width="154" height="148" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
+  <rect x="34" y="112" width="154" height="28" rx="6" fill="#ece4d5"/>
+  <text x="46" y="130" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#211a16">BLOCK 01</text>
+  <text x="46" y="160" font-family="'Fraunces',Georgia,serif" font-size="14.5" font-weight="600" fill="#211a16">Wire Scheduler</text>
+  <text x="46" y="182" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">4-bit weights, user</text>
+  <text x="46" y="198" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">grouping, split read</text>
+  <text x="46" y="214" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">and write pools.</text>
+  <text x="46" y="244" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#9b4019">3.8x less wait</text>
+
+  <line x1="188" y1="186" x2="206" y2="186" stroke="#3a2e26" stroke-width="1.6"/>
+  <polygon points="206,181 214,186 206,191" fill="#3a2e26"/>
+
+  <rect x="214" y="112" width="154" height="148" rx="6" fill="#f3e2d8" stroke="#9b4019" stroke-width="1.8"/>
+  <rect x="214" y="112" width="154" height="28" rx="6" fill="#9b4019"/>
+  <text x="226" y="130" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#fbf8f2">BLOCK 02 · GATE</text>
+  <text x="226" y="160" font-family="'Fraunces',Georgia,serif" font-size="14.5" font-weight="600" fill="#211a16">Pass-Fail Check</text>
+  <text x="226" y="182" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#3a2e26">Exact unit tests,</text>
+  <text x="226" y="198" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#3a2e26">solvers, and proof</text>
+  <text x="226" y="214" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#3a2e26">checks before output.</text>
+  <text x="226" y="244" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#9b4019">50% fewer bugs</text>
+
+  <line x1="368" y1="186" x2="386" y2="186" stroke="#3a2e26" stroke-width="1.6"/>
+  <polygon points="386,181 394,186 386,191" fill="#3a2e26"/>
+
+  <rect x="394" y="112" width="154" height="148" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
+  <rect x="394" y="112" width="154" height="28" rx="6" fill="#211a16"/>
+  <text x="406" y="130" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#fbf8f2">BLOCK 03 · LOCK</text>
+  <text x="406" y="160" font-family="'Fraunces',Georgia,serif" font-size="14.5" font-weight="600" fill="#211a16">Permission Vault</text>
+  <text x="406" y="182" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Narrow keys, hard</text>
+  <text x="406" y="198" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">dollar caps, file</text>
+  <text x="406" y="214" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">ownership outside AI.</text>
+  <text x="406" y="244" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#9b4019">0 tool leaks</text>
+
+  <line x1="548" y1="186" x2="566" y2="186" stroke="#3a2e26" stroke-width="1.6"/>
+  <polygon points="566,181 574,186 566,191" fill="#3a2e26"/>
+
+  <rect x="574" y="112" width="154" height="148" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
+  <rect x="574" y="112" width="154" height="28" rx="6" fill="#ece4d5"/>
+  <text x="586" y="130" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#211a16">BLOCK 04</text>
+  <text x="586" y="160" font-family="'Fraunces',Georgia,serif" font-size="14.5" font-weight="600" fill="#211a16">3D &amp; Force Guard</text>
+  <text x="586" y="182" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Short lookahead,</text>
+  <text x="586" y="198" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">soft wrist caps,</text>
+  <text x="586" y="214" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">fixed 3D map anchor.</text>
+  <text x="586" y="244" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#9b4019">18 N safe cap</text>
+
+  <line x1="728" y1="186" x2="746" y2="186" stroke="#3a2e26" stroke-width="1.6"/>
+  <polygon points="746,181 754,186 746,191" fill="#3a2e26"/>
+
+  <rect x="754" y="112" width="132" height="148" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.4"/>
+  <rect x="754" y="112" width="132" height="28" rx="6" fill="#ece4d5"/>
+  <text x="764" y="130" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#211a16">BLOCK 05</text>
+  <text x="764" y="160" font-family="'Fraunces',Georgia,serif" font-size="14.5" font-weight="600" fill="#211a16">Failure Log</text>
+  <text x="764" y="182" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">Records passes,</text>
+  <text x="764" y="198" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">slips &amp; human</text>
+  <text x="764" y="214" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#54493f">sign-off trail.</text>
+  <text x="764" y="244" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="600" fill="#9b4019">4x lab lift</text>
+
+  <!-- Feedback return rail -->
+  <path d="M 820 260 L 820 296 L 111 296 L 111 268" fill="none" stroke="#9b4019" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="106,270 111,260 116,270" fill="#9b4019"/>
+  <rect x="300" y="283" width="320" height="24" rx="12" fill="#f3e2d8" stroke="#9b4019" stroke-width="1"/>
+  <text x="460" y="299" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="11.5" font-weight="600" fill="#9b4019">Closed-Loop Learning: Every Caught Slip Hardens the Stack</text>
+
+  <!-- Bottom cross-industry bar -->
+  <rect x="34" y="326" width="852" height="62" rx="6" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="50" y="348" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#54493f" letter-spacing="0.08em">REUSED ACROSS SIX INDUSTRIES WITH ZERO REWRITE</text>
+  <text x="50" y="372" font-family="'Inter Tight',sans-serif" font-size="12.5" font-weight="600" fill="#211a16">Power Grids  ·  Edge Sensors  ·  Wet Labs &amp; Materials  ·  Physical Robots  ·  Fast AI Chips  ·  Checked Software Factories</text>
+</svg>
+"""
+    (DIAG / "diag_s2s_platform_blocks.svg").write_text(platform_svg, encoding="utf-8")
+
+    # 2. Handcrafted 2026-2031 Six-Wave Field Horizon & Margin Shift Chart
+    horizon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="auto" role="img" aria-label="2026 to 2031 Six-Wave Field Horizon and Margin Shift">
+  <rect x="0" y="0" width="920" height="430" fill="#f4ede1"/>
+  <rect x="14" y="14" width="892" height="402" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#54493f" letter-spacing="0.1em">FIELD HORIZON · SIX WAVES FROM 2026 TO 2031</text>
+  <text x="34" y="70" font-family="'Fraunces',Georgia,serif" font-size="22" font-weight="500" fill="#211a16">What Ships Now, What Hits the Next Wall, and Where Margins Settle</text>
+  <line x1="34" y1="84" x2="886" y2="84" stroke="#dccfba" stroke-width="1"/>
+
+  <!-- Three horizon columns -->
+  <rect x="34" y="102" width="268" height="236" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="34" y="102" width="268" height="32" rx="6" fill="#ece4d5"/>
+  <text x="48" y="122" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="600" fill="#211a16">2026–2027 · Immediate Fixes</text>
+  <text x="48" y="156" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• 4-bit memory packing</text>
+  <text x="58" y="172" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Cuts chip wait time 3.8x today</text>
+  <text x="48" y="198" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Exact code &amp; math checkers</text>
+  <text x="58" y="214" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Replaces loose opinion scores</text>
+  <text x="48" y="240" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• External tool vaults</text>
+  <text x="58" y="256" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Hard keys &amp; caps outside AI</text>
+  <text x="48" y="282" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Look-ahead grid battery caps</text>
+  <text x="58" y="298" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Stops transformer heat trips</text>
+  <text x="48" y="324" font-family="'JetBrains Mono',monospace" font-size="10" fill="#8c7d6e">BASE TEXT: RAPID PRICE DROP</text>
+
+  <rect x="326" y="102" width="268" height="236" rx="6" fill="#f3e2d8" stroke="#9b4019" stroke-width="1.8"/>
+  <rect x="326" y="102" width="268" height="32" rx="6" fill="#9b4019"/>
+  <text x="340" y="122" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="600" fill="#fbf8f2">2028–2029 · Integration Wall</text>
+  <text x="340" y="156" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Inter-chip wire &amp; optical limits</text>
+  <text x="350" y="172" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">Memory fabric beats raw math</text>
+  <text x="340" y="198" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Private wet-lab failure logs</text>
+  <text x="350" y="214" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">4x real synthesis hit rate</text>
+  <text x="340" y="240" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Multi-agent circuit breakers</text>
+  <text x="350" y="256" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">Stops synchronized price swings</text>
+  <text x="340" y="282" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Change-only edge vision chips</text>
+  <text x="350" y="298" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">Runs inside 256 KB chip RAM</text>
+  <text x="340" y="324" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#9b4019">MOAT FORMS IN CLOSED LOOPS</text>
+
+  <rect x="618" y="102" width="268" height="236" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+  <rect x="618" y="102" width="268" height="32" rx="6" fill="#211a16"/>
+  <text x="632" y="122" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="600" fill="#fbf8f2">2030–2031 · Verified Stack</text>
+  <text x="632" y="156" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Watt-aware chip routing</text>
+  <text x="642" y="172" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Matches task to exact watt cap</text>
+  <text x="632" y="198" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Self-checking code factories</text>
+  <text x="642" y="214" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Humans review green proofs</text>
+  <text x="632" y="240" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Force-safe physical robotics</text>
+  <text x="642" y="256" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Soft grips + 3D map grounding</text>
+  <text x="632" y="282" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Run-once majority-vote ops</text>
+  <text x="642" y="298" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Zero duplicate live actions</text>
+  <text x="632" y="324" font-family="'JetBrains Mono',monospace" font-size="10" fill="#211a16">DURABLE INFRASTRUCTURE</text>
+
+  <!-- Arrows -->
+  <line x1="302" y1="220" x2="318" y2="220" stroke="#9b4019" stroke-width="2"/>
+  <polygon points="318,215 326,220 318,225" fill="#9b4019"/>
+  <line x1="594" y1="220" x2="610" y2="220" stroke="#211a16" stroke-width="2"/>
+  <polygon points="610,215 618,220 610,225" fill="#211a16"/>
+
+  <!-- Bottom margin-shift bar -->
+  <rect x="34" y="352" width="852" height="48" rx="6" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="50" y="372" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#54493f">MARGIN SHIFT ACROSS THE 5-YEAR CURVE</text>
+  <rect x="310" y="362" width="140" height="12" rx="2" fill="#8c7d6e"/>
+  <text x="458" y="372" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Thin chat apps (compress)</text>
+  <rect x="612" y="362" width="160" height="12" rx="2" fill="#9b4019"/>
+  <text x="780" y="372" font-family="'Inter Tight',sans-serif" font-size="11" font-weight="700" fill="#9b4019">Verifiers &amp; hardware</text>
+  <text x="50" y="391" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#211a16">As raw text generation turns into cheap electricity, pricing power settles in exact checks, physical caps, and private failure logs.</text>
+</svg>
+"""
+    (DIAG / "diag_s2s_field_horizon.svg").write_text(horizon_svg, encoding="utf-8")
+    print("Generated handcrafted Sense-to-Silicon blueprints: diag_s2s_platform_blocks.svg, diag_s2s_field_horizon.svg")
+
+
+def build_canonical_whitepaper(
+    canon_file: str,
+    wp_slug: str,
+    deck_slug: str,
+    plate_svg: str,
+    plate_caption: str,
+    arch_focus: str,
+    extra_svg: tuple[str, str] | None = None,
+) -> None:
+    src = CANON / canon_file
     doc = parse_canonical_md(src)
-    slug = "wp-09-startup-moats-patents-and-open-gaps"
     wall = WALL_HUMAN.get(doc["meta"].get("fundamental_limit", ""), "Hard Safety & Physics Rules")
 
     # 1. Write canonical Markdown whitepaper
-    md_out = WP_DIR / f"{slug}.md"
-    md_out.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+    (WP_DIR / f"{wp_slug}.md").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
     # 2. Write Sense-to-Silicon styled HTML whitepaper
     sec_html = []
-    for sec in doc["sections"]:
+    for idx, sec in enumerate(doc["sections"]):
         sub = f'<p class="lede" style="font-style:italic;color:var(--mute);margin-top:-0.25rem;">{esc(sec["subhead"])}</p>' if sec["subhead"] else ""
+        extra_fig = ""
+        if extra_svg and idx == 1:
+            esvg, ecap = extra_svg
+            extra_fig = (
+                f'<figure class="s2s-plate-wrap" style="margin:1.25rem 0;">'
+                f'<img src="../assets/diagrams/{esvg}" alt="{esc(ecap)}" '
+                f'style="width:100%;height:auto;border-radius:10px;border:1px solid #dccfba;display:block;"/>'
+                f'<figcaption style="font-size:0.86rem;color:#54493f;margin-top:0.5rem;">{esc(ecap)}</figcaption></figure>'
+            )
         sec_html.append(
             f'<section class="panel" style="margin-bottom:1.25rem;">'
-            f'<h2>{esc(sec["heading"])}</h2>{sub}{render_md_body_html(sec["body"])}</section>'
+            f'<h2>{esc(sec["heading"])}</h2>{sub}{extra_fig}{render_md_body_html(sec["body"])}</section>'
         )
 
     plate_html = (
-        '<figure class="s2s-plate-wrap" style="margin:1.5rem 0;">'
-        '<img src="../assets/diagrams/diag_s2s_wp09.svg" '
-        'alt="Physical Safety Caps, Failure Logs and Chip Layouts Protect Real Margins" '
-        'style="width:100%;height:auto;border-radius:10px;border:1px solid #dccfba;display:block;"/>'
-        '<figcaption style="font-size:0.86rem;color:#54493f;margin-top:0.5rem;">'
-        'Sense-to-Silicon Architectural Plate: Thin wrappers over rented models race to zero margin; '
-        'closed loops anchored in physical limits, private failure logs, and granted patents compound.'
-        '</figcaption></figure>'
+        f'<figure class="s2s-plate-wrap" style="margin:1.5rem 0;">'
+        f'<img src="../assets/diagrams/{plate_svg}" alt="{esc(doc["title"])}" '
+        f'style="width:100%;height:auto;border-radius:10px;border:1px solid #dccfba;display:block;"/>'
+        f'<figcaption style="font-size:0.86rem;color:#54493f;margin-top:0.5rem;">{esc(plate_caption)}</figcaption></figure>'
     )
 
     page_html = f"""<!doctype html>
@@ -197,7 +356,7 @@ def build_wp09() -> None:
       <h1>{esc(doc['title'])}</h1>
       <p class="lede">{esc(doc['subtitle'])}</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;">
-        <a class="pill active" href="../decks/deck-07-research-frontier-startup-landscape-and-whitespace.html">Open Companion Slide Deck</a>
+        <a class="pill active" href="../decks/{deck_slug}.html">Open Companion Slide Deck</a>
         <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
         <button class="pill" onclick="window.print()" style="cursor:pointer;">Print / Save PDF</button>
       </div>
@@ -211,56 +370,68 @@ def build_wp09() -> None:
 </body>
 </html>
 """
-    (SITE / "whitepapers" / f"{slug}.html").write_text(page_html, encoding="utf-8")
+    (SITE / "whitepapers" / f"{wp_slug}.html").write_text(page_html, encoding="utf-8")
 
-    # Add wp-09 to whitepapers/INDEX.md if missing
+    # Add to whitepapers/INDEX.md if missing
     wp_idx = WP_DIR / "INDEX.md"
     idx_txt = wp_idx.read_text(encoding="utf-8")
-    if slug not in idx_txt:
-        idx_txt = idx_txt.rstrip() + f"\n| [{doc['title']}]({slug}.md) | {wall} | Startup Moats, Physical Caps & Patents |\n"
+    if wp_slug not in idx_txt:
+        idx_txt = idx_txt.rstrip() + f"\n| [{doc['title']}]({wp_slug}.md) | {wall} | {arch_focus} |\n"
         wp_idx.write_text(idx_txt, encoding="utf-8")
 
-    # Add wp-09 card to site/whitepapers.html if missing
+    # Add card to site/whitepapers.html if missing
     wp_hub = SITE / "whitepapers.html"
     hub_txt = wp_hub.read_text(encoding="utf-8")
-    if slug not in hub_txt:
+    if wp_slug not in hub_txt:
         card_html = (
             f'<article class="card"><div class="eyebrow">{esc(wall)}</div>'
-            f'<h3><a href="whitepapers/{slug}.html">{esc(doc["title"])}</a></h3>'
+            f'<h3><a href="whitepapers/{wp_slug}.html">{esc(doc["title"])}</a></h3>'
             f'<p>{esc(doc["subtitle"])}</p>'
-            f'<p style="margin-top:0.6rem;"><a class="pill active" href="whitepapers/{slug}.html">Read Whitepaper</a> '
-            f'<a class="pill" href="decks/deck-07-research-frontier-startup-landscape-and-whitespace.html">Companion Deck</a></p>'
+            f'<p style="margin-top:0.6rem;"><a class="pill active" href="whitepapers/{wp_slug}.html">Read Whitepaper</a> '
+            f'<a class="pill" href="decks/{deck_slug}.html">Companion Deck</a></p>'
             f'</article>'
         )
-        # Insert before closing </div> of the whitepapers card grid
         hub_txt = re.sub(r'(</article>\s*</div>\s*</section>)', r'</article>' + card_html + r'</div></section>', hub_txt, count=1)
         wp_hub.write_text(hub_txt, encoding="utf-8")
-    print(f"Built canonical whitepaper: {slug}")
+    print(f"Built canonical whitepaper: {wp_slug}")
 
 
-def build_canonical_deck(canon_file: str, deck_slug: str, wp_slug: str, plate_svg: str) -> dict:
+def build_canonical_deck(
+    canon_file: str,
+    deck_slug: str,
+    wp_slug: str,
+    plate_svg: str,
+    extra_slide_svg: tuple[int, str, str] | None = None,
+    is_keynote: bool = False,
+) -> dict:
     src = CANON / canon_file
     doc = parse_canonical_md(src)
     wall = WALL_HUMAN.get(doc["meta"].get("fundamental_limit", ""), "Hard Safety & Physics Rules")
 
-    # Build clean standalone slides directly from canonical sections
     slides = [
         {
-            "kicker": wall,
+            "kicker": "Conference Keynote" if is_keynote else wall,
             "title": doc["title"],
             "subtitle": doc["subtitle"],
             "body_html": f'<p class="dv-opening">{esc(doc["subtitle"])}</p><p>Every claim below is written in plain everyday words and stays under human review until independently verified.</p>',
             "plate": f"../assets/diagrams/{plate_svg}",
+            "plate_cap": "Sense-to-Silicon Architectural Scale Model & Quantitative Comparison",
         }
     ]
-    for sec in doc["sections"]:
+    for idx, sec in enumerate(doc["sections"], start=2):
+        p_svg = ""
+        p_cap = ""
+        if extra_slide_svg and extra_slide_svg[0] == idx:
+            p_svg = f"../assets/diagrams/{extra_slide_svg[1]}"
+            p_cap = extra_slide_svg[2]
         slides.append(
             {
                 "kicker": wall,
                 "title": sec["heading"],
                 "subtitle": sec["subhead"],
                 "body_html": render_md_body_html(sec["body"]),
-                "plate": "",
+                "plate": p_svg,
+                "plate_cap": p_cap,
             }
         )
 
@@ -289,7 +460,7 @@ def build_canonical_deck(canon_file: str, deck_slug: str, wp_slug: str, plate_sv
                 f'<div class="dv-slide__fig"><figure class="hk-figure dv-fig">'
                 f'<img src="{sl["plate"]}" alt="{esc(sl["title"])}" style="width:100%;height:auto;border-radius:8px;border:1px solid #dccfba;display:block;"/>'
                 f'<figcaption class="hk-figplate"><b class="hk-figplate__n">PLATE</b>'
-                f'<span class="hk-figplate__t">Sense-to-Silicon Architectural Scale Model &amp; Quantitative Comparison</span>'
+                f'<span class="hk-figplate__t">{esc(sl["plate_cap"])}</span>'
                 f'</figcaption></figure></div>'
             )
         acts = (
@@ -351,7 +522,7 @@ def build_canonical_deck(canon_file: str, deck_slug: str, wp_slug: str, plate_sv
 """
     (SITE / "decks" / f"{deck_slug}.html").write_text(html_doc, encoding="utf-8")
     print(f"Built canonical slide deck: {deck_slug} ({total} slides)")
-    return {"slug": deck_slug, "title": doc["title"], "subtitle": doc["subtitle"], "wall": wall, "wp_slug": wp_slug}
+    return {"slug": deck_slug, "title": doc["title"], "subtitle": doc["subtitle"], "wall": wall, "wp_slug": wp_slug, "is_keynote": is_keynote}
 
 
 def wire_decks_and_home(new_decks: list[dict]) -> None:
@@ -364,31 +535,46 @@ def wire_decks_and_home(new_decks: list[dict]) -> None:
             idx_txt = idx_txt.replace("\n*Drafts under human review.*", f"\n{row}\n*Drafts under human review.*")
     idx_path.write_text(idx_txt, encoding="utf-8")
 
-    # 2. Add new deck cards to site/decks.html under the tracks section
+    # 2. Add new deck cards to site/decks.html
     hub = SITE / "decks.html"
     hub_txt = hub.read_text(encoding="utf-8")
-    cards = []
+    keynote_cards, track_cards = [], []
     for d in new_decks:
-        if d["slug"] not in hub_txt:
-            cards.append(
-                f'<li class="dv-card">'
-                f'<p class="hk-kicker"><span>{esc(d["wall"])}</span></p>'
-                f'<h3><a href="decks/{d["slug"]}.html">{esc(d["title"])}</a></h3>'
-                f'<p>{esc(d["subtitle"])}</p>'
-                f'<p class="dv-card__links"><a href="decks/{d["slug"]}.html">Open slides</a>'
-                f'<a href="whitepapers/{d["wp_slug"]}.html">Read whitepaper</a></p></li>'
-            )
-    if cards:
+        if d["slug"] in hub_txt:
+            continue
+        kicker = "Conference Keynote" if d["is_keynote"] else d["wall"]
+        card = (
+            f'<li class="dv-card">'
+            f'<p class="hk-kicker"><span>{esc(kicker)}</span></p>'
+            f'<h3><a href="decks/{d["slug"]}.html">{esc(d["title"])}</a></h3>'
+            f'<p>{esc(d["subtitle"])}</p>'
+            f'<p class="dv-card__links"><a href="decks/{d["slug"]}.html">Open slides</a>'
+            f'<a href="whitepapers/{d["wp_slug"]}.html">Read whitepaper</a></p></li>'
+        )
+        if d["is_keynote"]:
+            keynote_cards.append(card)
+        else:
+            track_cards.append(card)
+
+    if keynote_cards:
         hub_txt = re.sub(
-            r'(<section class="dv-sec" id="tracks".*?<ul class="dv-cards">)(.*?)(</ul>)',
-            lambda m: m.group(1) + m.group(2) + "".join(cards) + m.group(3),
+            r'(<section class="dv-sec" aria-labelledby="start-h".*?<ul class="dv-cards[^"]*">)(.*?)(</ul>)',
+            lambda m: m.group(1) + m.group(2) + "".join(keynote_cards) + m.group(3),
             hub_txt,
             count=1,
             flags=re.S,
         )
-        hub.write_text(hub_txt, encoding="utf-8")
+    if track_cards:
+        hub_txt = re.sub(
+            r'(<section class="dv-sec" id="tracks".*?<ul class="dv-cards">)(.*?)(</ul>)',
+            lambda m: m.group(1) + m.group(2) + "".join(track_cards) + m.group(3),
+            hub_txt,
+            count=1,
+            flags=re.S,
+        )
+    hub.write_text(hub_txt, encoding="utf-8")
 
-    # 3. Embed handcrafted Sense-to-Silicon master architectural plate on site/index.html
+    # 3. Embed handcrafted Sense-to-Silicon master plate on site/index.html
     home = SITE / "index.html"
     home_txt = home.read_text(encoding="utf-8")
     if "diag_s2s_wp00.svg" not in home_txt:
@@ -406,11 +592,38 @@ def wire_decks_and_home(new_decks: list[dict]) -> None:
         )
         home_txt = home_txt.replace('<main class="wrap">', '<main class="wrap">\n' + plate_sec, 1)
         home.write_text(home_txt, encoding="utf-8")
-        print("Embedded Sense-to-Silicon master plate on site/index.html")
 
 
 def main() -> int:
-    build_wp09()
+    write_handcrafted_platform_and_horizon_svgs()
+
+    build_canonical_whitepaper(
+        "09-startup-sota-and-patents.md",
+        "wp-09-startup-moats-patents-and-open-gaps",
+        "deck-07-research-frontier-startup-landscape-and-whitespace",
+        "diag_s2s_wp09.svg",
+        "Sense-to-Silicon Architectural Plate: Thin wrappers over rented models race to zero margin; closed loops anchored in physical limits, private failure logs, and granted patents compound.",
+        "Startup Moats, Physical Caps & Patents",
+    )
+    build_canonical_whitepaper(
+        "10-platform-architecture-and-modular-building-blocks.md",
+        "wp-10-platform-architecture-and-modular-building-blocks",
+        "deck-11-platform-architecture-and-modular-building-blocks",
+        "diag_s2s_wp10.svg",
+        "Sense-to-Silicon Architectural Plate: Splitting live AI into five swappable building blocks isolates memory speed, exact checking, and hard tool permissions.",
+        "Modular Platform System Design & Five Reusable Building Blocks",
+        extra_svg=("diag_s2s_platform_blocks.svg", "How one live request flows through five swappable building blocks across six industries."),
+    )
+    build_canonical_whitepaper(
+        "11-field-outlook-trends-subtrends-2026-2031.md",
+        "wp-11-field-outlook-trends-subtrends-2026-2031",
+        "deck-12-field-outlook-trends-subtrends-keynote",
+        "diag_s2s_wp11.svg",
+        "Sense-to-Silicon Architectural Plate: As raw text generation turns into cheap electricity, durable value shifts into verifiers, memory layouts, safety vaults, and private failure logs.",
+        "Broader Field Outlook, Trends & Subtrends (2026–2031)",
+        extra_svg=("diag_s2s_field_horizon.svg", "Three-stage horizon from 2026 to 2031 showing what ships now, what hits the next wall, and where margins settle."),
+    )
+
     new_decks = [
         build_canonical_deck(
             "05-alignment-interpretability-and-tool-safety.md",
@@ -429,6 +642,22 @@ def main() -> int:
             "deck-10-slice-checks-and-majority-vote-logs",
             "wp-08-information-convexity-causality-and-quorum-ops",
             "diag_s2s_wp08.svg",
+        ),
+        build_canonical_deck(
+            "10-platform-architecture-and-modular-building-blocks.md",
+            "deck-11-platform-architecture-and-modular-building-blocks",
+            "wp-10-platform-architecture-and-modular-building-blocks",
+            "diag_s2s_wp10.svg",
+            extra_slide_svg=(3, "diag_s2s_platform_blocks.svg", "Five Reusable Building Blocks Request Flow"),
+            is_keynote=True,
+        ),
+        build_canonical_deck(
+            "11-field-outlook-trends-subtrends-2026-2031.md",
+            "deck-12-field-outlook-trends-subtrends-keynote",
+            "wp-11-field-outlook-trends-subtrends-2026-2031",
+            "diag_s2s_wp11.svg",
+            extra_slide_svg=(4, "diag_s2s_field_horizon.svg", "Six-Wave Field Horizon & Margin Shift (2026–2031)"),
+            is_keynote=True,
         ),
     ]
     wire_decks_and_home(new_decks)

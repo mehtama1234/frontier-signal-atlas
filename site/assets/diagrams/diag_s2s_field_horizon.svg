@@ -1,42 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="auto" role="img" aria-label="2026 to 2031 Field Trends and Value Shift">
-  <rect x="0" y="0" width="920" height="420" fill="#f4ede1"/>
-  <rect x="14" y="14" width="892" height="392" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
-  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#54493f" letter-spacing="0.1em">DWG PL-02 · 2026–2031 BROAD FIELD TRENDS &amp; WHERE VALUE MOVES</text>
-  <text x="34" y="68" font-family="'Fraunces',Georgia,serif" font-size="21" font-weight="500" fill="#211a16">What Drops Toward Zero Margin vs. What Compounds Through 2031</text>
-  <line x1="34" y1="80" x2="886" y2="80" stroke="#dccfba" stroke-width="1"/>
-  <text x="48" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#54493f">FIELD</text>
-  <text x="196" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#54493f">DROPS TOWARD ZERO</text>
-  <text x="426" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#9b4019">COMPOUNDS VALUE (2026–2031)</text>
-  <text x="754" y="98" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#54493f">DURABILITY</text>
-  
-  <rect x="34" y="108" width="852" height="38" rx="4" fill="#f4ede1" stroke="#dccfba" stroke-width="0.9"/>
-  <text x="48" y="131" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="#211a16">Checked Reasoning</text>
-  <text x="196" y="131" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Single-pass chat drops toward zero</text>
-  <text x="426" y="131" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="#211a16">Exact pass-fail suites + early-stop routers</text>
-  <rect x="754" y="122" width="109" height="10" rx="2" fill="#3a2e26"/>
-  <rect x="34" y="156" width="852" height="38" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="0.9"/>
-  <text x="48" y="179" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="#211a16">Chips &amp; Live Serving</text>
-  <text x="196" y="179" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Raw server rental turns commodity</text>
-  <text x="426" y="179" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="#211a16">4-bit spike packing + split reading/writing</text>
-  <rect x="754" y="170" width="117" height="10" rx="2" fill="#9b4019"/>
-  <rect x="34" y="204" width="852" height="38" rx="4" fill="#f4ede1" stroke="#dccfba" stroke-width="0.9"/>
-  <text x="48" y="227" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="#211a16">Software Factories</text>
-  <text x="196" y="227" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Code autocomplete becomes free</text>
-  <text x="426" y="227" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="#211a16">Ownership fences + locked replay test rooms</text>
-  <rect x="754" y="218" width="104" height="10" rx="2" fill="#3a2e26"/>
-  <rect x="34" y="252" width="852" height="38" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="0.9"/>
-  <text x="48" y="275" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="#211a16">Tool &amp; Agent Safety</text>
-  <text x="196" y="275" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Polite prompt rules get bypassed</text>
-  <text x="426" y="275" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="#211a16">External badges, dollar caps &amp; safe logs</text>
-  <rect x="754" y="266" width="112" height="10" rx="2" fill="#9b4019"/>
-  <rect x="34" y="300" width="852" height="38" rx="4" fill="#f4ede1" stroke="#dccfba" stroke-width="0.9"/>
-  <text x="48" y="323" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="#211a16">Robots, Grids &amp; Edge</text>
-  <text x="196" y="323" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Glossy video clips jam in factories</text>
-  <text x="426" y="323" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="#211a16">Soft force caps, 3D maps &amp; change sensors</text>
-  <rect x="754" y="314" width="107" height="10" rx="2" fill="#3a2e26"/>
-  <rect x="34" y="348" width="852" height="38" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="0.9"/>
-  <text x="48" y="371" font-family="'Fraunces',Georgia,serif" font-size="12.5" font-weight="500" fill="#211a16">Materials &amp; Wet Labs</text>
-  <text x="196" y="371" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" fill="#54493f">Public-paper models fail 75% in labs</text>
-  <text x="426" y="371" font-family="'Inter Tight',system-ui,sans-serif" font-size="11" font-weight="600" fill="#211a16">3D symmetry checks + private failure logs</text>
-  <rect x="754" y="362" width="114" height="10" rx="2" fill="#3a2e26"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="auto" role="img" aria-label="2026 to 2031 Six-Wave Field Horizon and Margin Shift">
+  <rect x="0" y="0" width="920" height="430" fill="#f4ede1"/>
+  <rect x="14" y="14" width="892" height="402" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#54493f" letter-spacing="0.1em">FIELD HORIZON · SIX WAVES FROM 2026 TO 2031</text>
+  <text x="34" y="70" font-family="'Fraunces',Georgia,serif" font-size="22" font-weight="500" fill="#211a16">What Ships Now, What Hits the Next Wall, and Where Margins Settle</text>
+  <line x1="34" y1="84" x2="886" y2="84" stroke="#dccfba" stroke-width="1"/>
+
+  <!-- Three horizon columns -->
+  <rect x="34" y="102" width="268" height="236" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+  <rect x="34" y="102" width="268" height="32" rx="6" fill="#ece4d5"/>
+  <text x="48" y="122" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="600" fill="#211a16">2026–2027 · Immediate Fixes</text>
+  <text x="48" y="156" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• 4-bit memory packing</text>
+  <text x="58" y="172" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Cuts chip wait time 3.8x today</text>
+  <text x="48" y="198" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Exact code &amp; math checkers</text>
+  <text x="58" y="214" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Replaces loose opinion scores</text>
+  <text x="48" y="240" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• External tool vaults</text>
+  <text x="58" y="256" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Hard keys &amp; caps outside AI</text>
+  <text x="48" y="282" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Look-ahead grid battery caps</text>
+  <text x="58" y="298" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Stops transformer heat trips</text>
+  <text x="48" y="324" font-family="'JetBrains Mono',monospace" font-size="10" fill="#8c7d6e">BASE TEXT: RAPID PRICE DROP</text>
+
+  <rect x="326" y="102" width="268" height="236" rx="6" fill="#f3e2d8" stroke="#9b4019" stroke-width="1.8"/>
+  <rect x="326" y="102" width="268" height="32" rx="6" fill="#9b4019"/>
+  <text x="340" y="122" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="600" fill="#fbf8f2">2028–2029 · Integration Wall</text>
+  <text x="340" y="156" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Inter-chip wire &amp; optical limits</text>
+  <text x="350" y="172" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">Memory fabric beats raw math</text>
+  <text x="340" y="198" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Private wet-lab failure logs</text>
+  <text x="350" y="214" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">4x real synthesis hit rate</text>
+  <text x="340" y="240" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Multi-agent circuit breakers</text>
+  <text x="350" y="256" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">Stops synchronized price swings</text>
+  <text x="340" y="282" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Change-only edge vision chips</text>
+  <text x="350" y="298" font-family="'Inter Tight',sans-serif" font-size="11" fill="#3a2e26">Runs inside 256 KB chip RAM</text>
+  <text x="340" y="324" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#9b4019">MOAT FORMS IN CLOSED LOOPS</text>
+
+  <rect x="618" y="102" width="268" height="236" rx="6" fill="#fbf8f2" stroke="#211a16" stroke-width="1.4"/>
+  <rect x="618" y="102" width="268" height="32" rx="6" fill="#211a16"/>
+  <text x="632" y="122" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="600" fill="#fbf8f2">2030–2031 · Verified Stack</text>
+  <text x="632" y="156" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Watt-aware chip routing</text>
+  <text x="642" y="172" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Matches task to exact watt cap</text>
+  <text x="632" y="198" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Self-checking code factories</text>
+  <text x="642" y="214" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Humans review green proofs</text>
+  <text x="632" y="240" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Force-safe physical robotics</text>
+  <text x="642" y="256" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Soft grips + 3D map grounding</text>
+  <text x="632" y="282" font-family="'Inter Tight',sans-serif" font-size="12" font-weight="700" fill="#211a16">• Run-once majority-vote ops</text>
+  <text x="642" y="298" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Zero duplicate live actions</text>
+  <text x="632" y="324" font-family="'JetBrains Mono',monospace" font-size="10" fill="#211a16">DURABLE INFRASTRUCTURE</text>
+
+  <!-- Arrows -->
+  <line x1="302" y1="220" x2="318" y2="220" stroke="#9b4019" stroke-width="2"/>
+  <polygon points="318,215 326,220 318,225" fill="#9b4019"/>
+  <line x1="594" y1="220" x2="610" y2="220" stroke="#211a16" stroke-width="2"/>
+  <polygon points="610,215 618,220 610,225" fill="#211a16"/>
+
+  <!-- Bottom margin-shift bar -->
+  <rect x="34" y="352" width="852" height="48" rx="6" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="50" y="372" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#54493f">MARGIN SHIFT ACROSS THE 5-YEAR CURVE</text>
+  <rect x="310" y="362" width="140" height="12" rx="2" fill="#8c7d6e"/>
+  <text x="458" y="372" font-family="'Inter Tight',sans-serif" font-size="11" fill="#54493f">Thin chat apps (compress)</text>
+  <rect x="612" y="362" width="160" height="12" rx="2" fill="#9b4019"/>
+  <text x="780" y="372" font-family="'Inter Tight',sans-serif" font-size="11" font-weight="700" fill="#9b4019">Verifiers &amp; hardware</text>
+  <text x="50" y="391" font-family="'Inter Tight',sans-serif" font-size="11.5" fill="#211a16">As raw text generation turns into cheap electricity, pricing power settles in exact checks, physical caps, and private failure logs.</text>
 </svg>

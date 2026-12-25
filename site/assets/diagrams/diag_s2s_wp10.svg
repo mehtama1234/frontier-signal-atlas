@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="100%" height="auto" role="img" aria-label="Five Reusable Building Blocks Replace Tangled All-in-One Prompts">
+  <defs>
+    <pattern id="hatch_wp10" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#dccfba" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="920" height="430" fill="#f4ede1"/>
+  <rect x="14" y="14" width="892" height="402" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/>
+
+  <text x="34" y="42" font-family="'JetBrains Mono',monospace" font-size="10.5" font-weight="500" fill="#54493f" letter-spacing="0.1em">DWG 10 · SENSE-TO-SILICON MODULAR PLATFORM</text>
+  <text x="34" y="70" font-family="'Fraunces',Georgia,serif" font-size="22" font-weight="500" fill="#211a16">Five Reusable Building Blocks Replace Tangled All-in-One Prompts</text>
+  <line x1="34" y1="84" x2="886" y2="84" stroke="#dccfba" stroke-width="1"/>
+
+  <!-- L0: Failing Baseline Ghost (45° Hatched) -->
+  <polygon points="240,260 390,325 240,390 90,325" fill="url(#hatch_wp10)" stroke="#b8ab96" stroke-width="1.2"/>
+  <polygon points="90,325 240,390 240,404 90,339" fill="#ece4d5" stroke="#b8ab96" stroke-width="1"/>
+  <polygon points="390,325 240,390 240,404 390,339" fill="#e2d7c5" stroke="#b8ab96" stroke-width="1"/>
+
+  <!-- L1: Supporting Layer -->
+  <polygon points="240,208 378,268 240,328 102,268" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/>
+  <polygon points="102,268 240,328 240,342 102,282" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.1"/>
+  <polygon points="378,268 240,328 240,342 378,282" fill="#dccfba" stroke="#3a2e26" stroke-width="1.1"/>
+
+  <!-- L2: SOLE FOCAL RUST LAYER (Occasional Rust <= 8%) -->
+  <polygon points="240,148 366,204 240,260 114,204" fill="#f3e2d8" stroke="#9b4019" stroke-width="2"/>
+  <polygon points="114,204 240,260 240,276 114,220" fill="#e6c7b5" stroke="#9b4019" stroke-width="1.3"/>
+  <polygon points="366,204 240,260 240,276 366,220" fill="#d5a68c" stroke="#9b4019" stroke-width="1.3"/>
+
+  <!-- L3: Top Outcome Core (Deep Espresso) -->
+  <polygon points="240,104 322,140 240,176 158,140" fill="#3a2e26" stroke="#211a16" stroke-width="1.3"/>
+  <polygon points="158,140 240,176 240,192 158,156" fill="#211a16" stroke="#211a16" stroke-width="1.1"/>
+  <polygon points="322,140 240,176 240,192 322,156" fill="#4f4036" stroke="#211a16" stroke-width="1.1"/>
+  <text x="240" y="144" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="500" fill="#f4ede1">VERIFIED</text>
+
+  <!-- Right-Side Leader Callouts -->
+  <line x1="322" y1="140" x2="450" y2="140" stroke="#211a16" stroke-width="1.1"/>
+  <circle cx="322" cy="140" r="3" fill="#211a16"/>
+  <text x="462" y="135" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#211a16">L3 · Private Failure Log &amp; Human Sign-Off</text>
+  <text x="462" y="152" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Every pass and caught slip feeds the next verified engineering cycle.</text>
+
+  <line x1="366" y1="204" x2="450" y2="204" stroke="#9b4019" stroke-width="1.4"/>
+  <circle cx="366" cy="204" r="3.2" fill="#9b4019"/>
+  <text x="462" y="199" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#9b4019">L2 · Exact Checker, Permission Vault &amp; 3D Guard</text>
+  <text x="462" y="216" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#211a16">Enforces hard tests, spending caps, and force limits.</text>
+
+  <line x1="378" y1="268" x2="450" y2="268" stroke="#3a2e26" stroke-width="1.1"/>
+  <circle cx="378" cy="268" r="3" fill="#3a2e26"/>
+  <text x="462" y="263" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#211a16">L1 · Memory-Aware 4-Bit Wire Scheduler</text>
+  <text x="462" y="280" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Groups live users and splits pools to cut wait 3.8x.</text>
+
+  <line x1="390" y1="325" x2="450" y2="325" stroke="#8a7c6c" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <circle cx="390" cy="325" r="2.8" fill="#8a7c6c"/>
+  <text x="462" y="320" font-family="'Fraunces',Georgia,serif" font-size="14" font-weight="500" fill="#54493f">L0 · Monolithic Prompt-Only App (Silent Failures)</text>
+  <text x="462" y="337" font-family="'Inter Tight',system-ui,sans-serif" font-size="12" fill="#54493f">Mixes drafting, permissions, speed, and grading.</text>
+
+  <!-- Bottom-Left Plate Tag -->
+  <rect x="34" y="356" width="320" height="44" rx="3" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.1"/>
+  <text x="46" y="374" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="500" fill="#211a16">FIG. 10 · MODULAR SYSTEM ARCHITECTURE</text>
+  <text x="46" y="390" font-family="'JetBrains Mono',monospace" font-size="9.2" fill="#54493f">SCALE: 2.5D · SOURCE: VERIFIED LOCAL CHECK</text>
+
+  <!-- Bottom-Right Quantitative Bar Chart -->
+  <rect x="462" y="352" width="424" height="52" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="476" y="368" font-family="'JetBrains Mono',monospace" font-size="9.5" font-weight="500" fill="#54493f">PRODUCTION INCIDENTS PER 1,000 LIVE AGENT RUNS</text>
+  <text x="476" y="384" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" fill="#54493f">Monolithic prompt</text>
+  <rect x="608" y="375" width="148" height="10" rx="2" fill="#8c7d6e"/>
+  <text x="764" y="384" font-family="'JetBrains Mono',monospace" font-size="10" fill="#211a16">38 incidents</text>
+  <text x="476" y="399" font-family="'Inter Tight',system-ui,sans-serif" font-size="10.5" font-weight="600" fill="#211a16">5 modular blocks</text>
+  <rect x="608" y="390" width="18" height="10" rx="2" fill="#9b4019"/>
+  <text x="634" y="399" font-family="'JetBrains Mono',monospace" font-size="10" font-weight="600" fill="#9b4019">2 caught early</text>
+</svg>
