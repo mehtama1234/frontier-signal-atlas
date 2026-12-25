@@ -54,7 +54,7 @@
         }
       ],
       "why_ladder": {
-        "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 CPU verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.",
+        "what_changed": "Mapped all 20 frontier topics, 94 pinned trends, 16 papers, 8 ordinary computer chip verification labs, and 8 university courses (Measured; latest harvest: 8 of about 35 course repos) onto 6 plain physical and logical limits.",
         "why_it_helps": "Naming the exact limit matches each failure to its real fix—exact pass-fail checks for loose scores, smaller stored numbers and batching for memory wires, and hard permission locks for safety boundaries—instead of blind scaling.",
         "why_that_matters": "Prevents wasted spending and silent failures by exposing the exact information, movement, delay, data, boundary, or scoring limit up front.",
         "fundamental_limit": "information",
@@ -247,6 +247,11 @@
       },
       "sources": [
         {
+          "path": "content/canonical/00-master-six-walls.md",
+          "sha256": "d17122ae65138a1bd28a07bbc00e144a1764c3d4453c59309d6e02b710355646",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "data/taxonomy.json",
           "sha256": "6798bd707f2c2da69c1a17b863fdecb155cb2ca64d7792b343495808abd5c9db",
           "inspection_scope": "complete_source_read"
@@ -266,7 +271,8 @@
           "sha256": "16660b867960caec8b173c2398a849c76cf95ca919e716b06a26f9f7e82c2017",
           "inspection_scope": "complete_source_read"
         }
-      ]
+      ],
+      "answer_changing_condition": "If simply making a model bigger eliminates score gaming, memory-wire slowdowns, and delayed-control drift without pass-fail checks, smaller memory formats, or hard safety limits, this six-limit map is proved wrong."
     },
     {
       "id": "whitepaper:wp-01-verifiable-reasoning-and-data-flywheels",
@@ -363,12 +369,12 @@
       "trends": [
         {
           "slug": "rlvr-verifiable-reasoning",
-          "title": "Verifiable-Reward RL for Reasoning Models",
+          "title": "Verifiable-Reward trial-and-error learning for Reasoning Models",
           "theme_id": "test_time_compute_and_self_improvement",
           "maturity": "inflecting",
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "Post-training replaces a learned human-preference reward model with an automated verifier on checkable tasks, scoring a group of sampled reasoning traces per prompt relative to their group baseline while constraining drift from a reference policy.",
-          "academia_signal": "Academic RL research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.",
+          "academia_signal": "Academic trial-and-error learning research studies group-relative policy updates driven by automated outcome checkers rather than learned human-preference reward models, focusing on credit assignment, exploration collapse, and KL drift control.",
           "industrial_lab_signal": "Frontier labs (exemplified by DeepSeek-R1) train reasoning models by sampling multiple candidate traces per prompt, scoring each with a deterministic verifier, and updating against the prompt group mean under a reference-policy movement penalty.",
           "industry_signal": "Production engineering teams apply verifiable-reward post-training to code generation, SQL synthesis, and formal math where unit tests or compilers provide automated pass-fail feedback, while struggling to extend it to open-ended tasks without cheap checkers.",
           "gap_diagnosis": "Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.",
@@ -382,9 +388,9 @@
           "maturity": "deploying",
           "fundamental_limit": "sample_support",
           "what_changed": "Instead of taking one greedy temperature-0 answer from a fixed model, the system draws multiple independent sampled reasoning chains at nonzero temperature and aggregates their final answers by majority vote or a selector.",
-          "academia_signal": "Academic test-time scaling studies separate coverage (pass@k, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.",
+          "academia_signal": "Academic test-time scaling studies separate coverage (success within several tries, whether any of k independent samples solves the task) from selection accuracy (self-consistency voting or best-of-N), showing that repeated sampling can beat single greedy decoding without changing model weights.",
           "industrial_lab_signal": "AI labs allocate inference budgets across parallel sampled reasoning paths and majority voting or verifier-guided search, trading extra test-time tokens for higher reach on hard math and coding problems.",
-          "industry_signal": "Applied product teams deploy small or mid-sized models with multi-sample voting or pass@k retries in coding and math workflows, balancing latency and token cost against diminishing returns as the sampling curve flattens.",
+          "industry_signal": "Applied product teams deploy small or mid-sized models with multi-sample voting or success within several tries retries in coding and math workflows, balancing latency and token cost against diminishing returns as the sampling curve flattens.",
           "gap_diagnosis": "Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.",
           "disproof_test": "If majority-vote accuracy plateaus or drops as the sample count grows because the model consistently repeats the same systematic mistake across paths, then adding more samples without an external checker or model change will fail.",
           "source_sha256": "3f9ca36123d64c86"
@@ -424,10 +430,10 @@
           "maturity": "bottlenecked",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Mini-Frontier-Lab shifts AI research evaluation from short, single-file code benchmarks to 14-hour 8-GPU LLM R&D tasks and a 54-hour, 1.5e21-math operation full-loop pipeline from random weights to a chat model, explicitly measuring how agents react after reading delayed experiment logs.",
-          "academia_signal": "Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended LLM R&D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -> Midtrain -> SFT -> RL -> RLHF, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.",
+          "academia_signal": "Mini-Frontier-Lab (arXiv:2612.17333v1, Dec 10, 2026; Meta FAIR, Stanford, UC Berkeley, Princeton, UW) evaluates autonomous AI research on 29 long-horizon open-ended language program R&D tasks (8xH100/H200, up to 14h, 9B-36B training, up to 763B serving) plus a 5-stage full-loop chain (Pretrain -> Midtrain -> SFT -> trial-and-error learning -> RLHF, 54 agent hours, 1.5e21 math operation), finding that agents rerun a variant of the same idea roughly 5x as often as they pivot to a new hypothesis.",
           "industrial_lab_signal": "Across 8 frontier models tested on Mini-Frontier-Lab, the best reaches the Frontier bar at only 3.4% pass@1 (Fable 5.2 at 3.4% pass@1 and 40.4% Frontier score using 46.7M tokens/run; Gemini 4 Neon at 3.4% pass@1 and 35.6% score; gpt-6-2-astra at 1.7% pass@1 and 43.7% score using 142.0M tokens/run), closing less than half the gap from baseline to Frontier.",
-          "industry_signal": "Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale INT4 async RL at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context LoRA at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.",
-          "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn GPU budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.",
+          "industry_signal": "Production ML engineering teams see a sharp capability split: agents already score near 100% on well-scoped systems and recipe execution (mfl14 stale 4-bit whole numbers async trial-and-error learning at 100%, mfl42 763B serving at 100%, mfl16 scaling-law forecast at 98.7%, mfl02 1M-context small add-on weight patches at 93.9% across verl, slime, vLLM, SGLang, and Harbor), yet stall on structural discovery (mfl11 cross-tokenizer distillation 0.0%, mfl21 closed-book fresh news 10.4%, mfl20 smallest LM 20.2%) and solve 0 of 2,349 TB-Lite terminal attempts with full-loop agent-trained LMs.",
+          "gap_diagnosis": "Narratives of autonomous recursive self-improvement assume that extra agent hours and tokens automatically compound into new model capabilities, whereas Mini-Frontier-Lab shows that under hours-long delayed training feedback, agents burn AI chip budgets on minor tweaks to dead hypotheses rather than diagnosing root failures and pivoting to structurally new designs.",
           "disproof_test": "If an agent trained or prompted with explicit hypothesis-abandonment rules reduces its rerun-to-pivot ratio from ~5x toward ~1x while keeping the same 8-GPU and token budget, yet its pass@1 on structural tasks (such as mfl11, mfl21, and mfl20) still plateaus near current levels, then rerun inertia is not the binding bottleneck.",
           "source_sha256": "dcc967ce4ec4a97a"
         },
@@ -467,7 +473,7 @@
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "Data-centric alignment moved from unverified crowd thumbs-up/down pools to provenance-tracked datasets pairing ground-truth verification (where available) with audited rubrics and lineage/licensing manifests.",
           "academia_signal": "Alignment and preference-learning studies show human raters systematically reward confident, agreeable, verbose responses over concise corrections—driving sycophancy and reward-model drift when preference data is used without ground-truth checks.",
-          "industrial_lab_signal": "Labs supplement crowd-sourced preference pairs with verifiable-reward RL (RLVR), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.",
+          "industrial_lab_signal": "Labs supplement crowd-sourced preference pairs with verifiable-reward trial-and-error learning (checking-based training), rubric-anchored expert annotations, and explicit provenance tracking to separate high-trust domain data from noisy web or synthetic scrapes.",
           "industry_signal": "Enterprises hesitate to feed live customer, code, or agent trajectories into fine-tuning pipelines because of PII leakage, third-party IP/licensing provenance gaps, and regulatory audit requirements.",
           "gap_diagnosis": "Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.",
           "disproof_test": "If raw user thumbs-up ratings never rewarded flattering wrong answers and enterprises faced zero legal or privacy barriers when retraining on un-audited logs, rubric separation and data provenance would be unnecessary.",
@@ -525,13 +531,18 @@
       },
       "sources": [
         {
+          "path": "content/canonical/01-verifiable-reasoning-and-data-flywheels.md",
+          "sha256": "fb443753c9cb878305dcf036f8cf9b1b8c22e90804ec2bd051c4b7f2b331d1b2",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/verifiable-reasoning-and-data-flywheels.json",
           "sha256": "4d38e8092a838be289b0e0b15f4c4d57757275577ca4e793fd08a1fc572385a4",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/verifiable-reasoning-and-data-flywheels.md",
-          "sha256": "1b6a4faf2a2c814c0e28b09f2a36e1f49280099ead6afa69c31aef6fd399a811",
+          "sha256": "41d796132ca95a4ad5ad216b8f561af14cbea6cc8650b8b526bae4484332f6ce",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -542,7 +553,7 @@
       "slug": "wp-02-memory-bandwidth-serving-and-hardware-codesign",
       "pillar_slug": "memory-bandwidth-serving-and-hardware-codesign",
       "title": "Why Moving Data Costs More Time Than Doing the Math on Modern Chips",
-      "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing delivers real speed.",
+      "subtitle": "Modern AI chips finish math far faster than memory wires can feed them, so shrinking bytes moved and splitting prompt reading from word writing enables real speed.",
       "north_star_id": "fabric-os",
       "north_star_name": "FabricOS — Roofline-Native Serving, KV Fabric & Quorum State",
       "fundamental_limit": "waiting_or_movement",
@@ -638,7 +649,7 @@
           "what_changed": "Shifting from naive uniform rounding to mathematically equivalent per-channel scale migration (SmoothQuant), activation-guided salient weight protection (AWQ), and low-rank outlier absorption (SVDQuant).",
           "academia_signal": "Quantization theory and MIT 6.5940 analyses show that large language and diffusion models concentrate 50x to 100x magnitude outliers in a tiny fixed subset of activation channels, causing uniform low-bit scales to waste nearly all integer levels.",
           "industrial_lab_signal": "Research labs migrate scale difficulty across mathematically equivalent transforms (SmoothQuant), protect the 1% activation-salient weight channels (AWQ), and absorb extreme diffusion spikes into a 16-bit low-rank branch (SVDQuant W4A4).",
-          "industry_signal": "Production serving stacks ship W4A16, W4A8KV4 (QServe), and FP8/INT4 kernels on cloud GPUs and laptops, cutting memory-bandwidth demand by 2x to 4x during autoregressive decoding.",
+          "industry_signal": "Production serving stacks ship W4A16, W4A8KV4 (QServe), and 8-bit compact numbers/4-bit whole numbers kernels on cloud AI chips and laptops, cutting memory-bandwidth demand by 2x to 4x during one-word-at-a-time decoding.",
           "gap_diagnosis": "Low-bit weights slash memory traffic, but uncalibrated rounding or naive activation clipping silently degrades reasoning and long-tail code fidelity unless outlier channels are smoothed or absorbed.",
           "disproof_test": "If uniform per-tensor INT4 quantization matches SmoothQuant or AWQ perplexity on a 7B+ LLM with strong activation outlier channels, then outlier-driven dynamic range distortion is not the cause of degradation.",
           "source_sha256": "54ab899867daa467"
@@ -651,22 +662,22 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Replacing contiguous max-length KV buffers and dense all-head attention with non-contiguous paged KV blocks, copy-on-write prefix sharing, attention-sink retention, and retrieval-vs-streaming head separation (DuoAttention / LServe).",
           "academia_signal": "Long-context systems studies in MIT 6.5940 show that softmax attention dumps unused probability mass onto opening sink tokens (StreamingLLM) and separates into a small set of retrieval heads plus many local streaming heads (DuoAttention).",
-          "industrial_lab_signal": "Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prefill and decode memory traffic across 100k+ token windows.",
-          "industry_signal": "Production LLM engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.",
-          "gap_diagnosis": "Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.",
+          "industrial_lab_signal": "Labs pair PagedAttention block tables and prefix sharing with hierarchical sparse KV paging (LServe) to cut both prompt-reading and word-writing memory traffic across 100k+ token windows.",
+          "industry_signal": "Production language program engines rely on paged KV blocks and continuous iteration-level batching to eliminate 60%+ memory fragmentation, while sparse head-level KV eviction is beginning to enter long-context agent serving.",
+          "gap_diagnosis": "Paging eliminates wasted empty slots, but truly million-token agent traces still outgrow single-AI chip high-bandwidth memory (high-speed stacked memory) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.",
           "disproof_test": "If compressing streaming heads to sink-plus-window causes needle-in-a-haystack recall to collapse even when retrieval heads keep full KV history, then attention roles are not separable across heads.",
           "source_sha256": "c05ddee7d5215fc0"
         },
         {
           "slug": "hardware-codesigned-tinyml-and-edge-search",
-          "title": "Hardware-Co-Designed Edge Search, Patch SRAM & Ahead-of-Time Codegen",
+          "title": "Hardware-Co-Designed Edge Search, Patch fast on-chip memory & Ahead-of-Time Codegen",
           "theme_id": "efficient_ai_systems_and_hardware_codesign",
           "maturity": "deploying",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Co-designing weight-sharing architecture search (OFA / TinyNAS), patch-based early-layer inference (MCUNetV2), and ahead-of-time model-specific codegen with in-place buffers (TinyEngine).",
-          "academia_signal": "TinyML co-design in MIT 6.5940 proves that peak early-layer activation SRAM—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.",
+          "academia_signal": "TinyML co-design in MIT 6.5940 proves that peak early-layer activation fast on-chip memory—not Flash weight count—is the hard feasibility boundary on microcontrollers, and that Once-for-All supernets decouple training from per-device search.",
           "industrial_lab_signal": "Edge labs combine two-stage memory-aware search (TinyNAS), patch-based spatial scheduling (MCUNetV2), and ahead-of-time model-specific codegen (TinyEngine) with joint neural-accelerator search (NAAS).",
-          "industry_signal": "Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and quantized subnetworks to hit millisecond budgets under tight watt and kilobyte caps.",
+          "industry_signal": "Wearables, smart cameras, robotics controllers, and automotive edge chips deploy compiled static runtimes and shrunk-number subnetworks to hit millisecond budgets under tight watt and kilobyte caps.",
           "gap_diagnosis": "Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.",
           "disproof_test": "If a standard layer-by-layer interpreter executes a high-resolution vision network inside 256 KB SRAM without patch slicing or ahead-of-time buffer scheduling, then peak activation memory and interpreter overhead are not the binding boundary.",
           "source_sha256": "81f1a2dac23065fa"
@@ -678,9 +689,9 @@
           "maturity": "deploying",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Replacing unfused eager kernel launches and HBM-materialized intermediate tables with SRAM-tiled fused kernels (FlashAttention/Triton) and replayable CUDA Graphs.",
-          "academia_signal": "Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (HBM) transfers and host kernel launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.",
-          "industrial_lab_signal": "Labs build warp-specialized SRAM-tiled kernels (FlashAttention-3, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip SRAM.",
-          "industry_signal": "Production inference servers capture static decode steps into CUDA Graphs and ship fused quantization-plus-attention kernels so GPUs spend cycles computing instead of stalling on Python/CPU dispatch or high-bandwidth memory (HBM) round-trips.",
+          "academia_signal": "Roofline analysis and IO-aware algorithms (FlashAttention, MIT 6.5940 Lab 1) prove that off-chip high-bandwidth memory (high-speed stacked memory) transfers and host kernel launch gaps—not arithmetic math operations—dominate runtime whenever operations per byte sit below the hardware ridge point.",
+          "industrial_lab_signal": "Labs build warp-specialized fast on-chip memory-tiled kernels (FlashAttention-3, CUTLASS/CuTe, DeepSeek TileKernels) and compiler stacks (Triton, TorchInductor) to fuse elementwise ops and keep intermediate tiles inside fast on-chip fast on-chip memory.",
+          "industry_signal": "Production inference servers capture static word-writing steps into CUDA Graphs and ship fused shrinking stored numbers-plus-attention kernels so AI chips spend cycles computing instead of stalling on Python/ordinary computer chip dispatch or high-bandwidth memory (high-speed stacked memory) round-trips.",
           "gap_diagnosis": "Every new chip generation widens the gap between Tensor Core compute and chip memory speed, so handwritten or compiler-fused IO-aware kernels matter more than shaving raw parameter counts.",
           "disproof_test": "If fusing elementwise ops into SRAM tiles and capturing static CUDA Graphs fails to reduce high-bandwidth memory (HBM) bytes transferred or idle profiler gaps on a GPU trace, then memory round-trips and launch stalls were not the bottleneck.",
           "source_sha256": "28a9d58729716b9e"
@@ -693,9 +704,9 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Replacing arbitrary fine-grained zeroing with hardware-aligned 2:4 N:M block sparsity or coarse channel/layer pruning paired with sparse MMA instructions.",
           "academia_signal": "MIT 6.5940 Lectures 3 and 4 show that fine-grained unstructured pruning achieves high zero ratios yet requires bulky CSC/CSR index pointers and irregular memory fetches that cancel speedups on dense SIMD hardware.",
-          "industrial_lab_signal": "Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot LLM pruning and structured width/depth pruning (Minitron) to enable NVIDIA Sparse Tensor Cores.",
-          "industry_signal": "In production LLM serving, weight pruning remains bottlenecked behind 4-bit/8-bit quantization (AWQ, FP8, NVFP4) because 2:4 pruning often requires costly recovery fine-tuning to match quantized quality.",
-          "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense quantization delivers cleaner speed-quality trade-offs.",
+          "industrial_lab_signal": "Labs pair hardware-aligned 2:4 N:M sparsity (two non-zeros per four values, 2-bit masks) with one-shot language program pruning and structured width/depth pruning (Minitron) to enable NVIDIA Sparse Tensor Cores.",
+          "industry_signal": "In production language program serving, weight pruning remains bottlenecked behind 4-bit/8-bit shrinking stored numbers (AWQ, 8-bit compact numbers, NVFP4) because 2:4 pruning often requires costly recovery fine-tuning to match shrunk-number quality.",
+          "gap_diagnosis": "Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense shrinking stored numbers delivers cleaner speed-quality trade-offs.",
           "disproof_test": "If a standard GPU runs a 50% randomly pruned matrix faster than a 2:4 structured matrix of equal size without custom sparse hardware, then irregular indexing is not the bottleneck.",
           "source_sha256": "49d45d0a82fbba59"
         },
@@ -707,22 +718,22 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Replacing dense feed-forward layers (where every token uses 100% of weights) with routed Sparse Mixture-of-Experts sharded across GPUs via Expert Parallelism and overlapped All-to-All communication (DeepEP).",
           "academia_signal": "Conditional computation theory shows that activating only top-k experts per token decouples total parameter capacity from per-token math operations, yet imbalanced routing collapses capacity onto a few hot experts.",
-          "industrial_lab_signal": "Frontier labs (DeepSeek-V3/V4, Qwen3-MoE, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism kernels (DeepEP) and native FP8/MXFP4 expert weights.",
-          "industry_signal": "Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-LLM) achieve massive token throughput on MoE models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (HBM) even when few are active.",
-          "gap_diagnosis": "MoE cuts active math per token dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.",
+          "industrial_lab_signal": "Frontier labs (DeepSeek-V3/V4, Qwen3-MoE, Llama-4, gpt-oss-120b) pair auxiliary-loss-free load balancing with dedicated All-to-All Expert Parallelism kernels (DeepEP) and native 8-bit compact numbers/MXFP4 expert weights.",
+          "industry_signal": "Large-scale serving stacks (SGLang DP+EP on 96 H100s, vLLM, TensorRT-language program) achieve massive token throughput on MoE models, but small single-user batches still suffer because all expert weights must sit in high-bandwidth memory (high-speed stacked memory) even when few are active.",
+          "gap_diagnosis": "MoE cuts active math per token dramatically, yet shifts the bottleneck directly into high-bandwidth memory (high-speed stacked memory) capacity for dormant experts and cross-AI chip All-to-All dispatch/combine network traffic.",
           "disproof_test": "If doubling the number of routed experts across nodes leaves All-to-All dispatch time negligible and single-user high-bandwidth memory (HBM) footprint flat, then expert movement and capacity walls are not binding.",
           "source_sha256": "551788f7f4ea6958"
         },
         {
           "slug": "distributed-parallelism-and-low-precision-training",
-          "title": "3D/4D Distributed Parallelism & Native FP8/FP4 Pretraining",
+          "title": "3D/4D Distributed Parallelism & Native 8-bit compact numbers/4-bit compact numbers Pretraining",
           "theme_id": "efficient_ai_systems_and_hardware_codesign",
           "maturity": "inflecting",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Combining 3D/4D parallelism (NVLink TP, microbatched PP, ZeRO/FSDP state sharding, Ring/Recursive-Halving All-Reduce) with selective block-scaled FP8 and experimental NVFP4 native pretraining.",
           "academia_signal": "MIT 6.5940 Lecture 19 and microscaling research show how 3D parallelism (DP/TP/PP + ZeRO/FSDP) bounds pipeline bubble fraction (p-1)/(m+p-1) and why block-level scaling + stochastic rounding are required to prevent gradient bias in 4-bit training.",
-          "industrial_lab_signal": "DeepSeek-V3 proved selective FP8 pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + FP8 scales, ~1.5% loss gap vs 2.5% for MXFP4).",
-          "industry_signal": "Frontier clusters run FP8 training with ZeRO/FSDP and intra-node NVLink Tensor Parallelism in production, while native FP4 pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra tokens.",
+          "industrial_lab_signal": "DeepSeek-V3 proved selective 8-bit compact numbers pretraining (128x128 weight blocks, 128x1 activation tiles, high-precision norms/gating/optimizer), while NVIDIA Blackwell pushes microscaling NVFP4 (16-element blocks + 8-bit compact numbers scales, ~1.5% loss gap vs 2.5% for MXFP4).",
+          "industry_signal": "Frontier clusters run 8-bit compact numbers training with ZeRO/FSDP and intra-node high-speed chip-to-chip links Tensor Parallelism in production, while native 4-bit compact numbers pretraining remains research-grade in 2026 because tiny numerical instability wastes millions of dollars in extra tokens.",
           "gap_diagnosis": "Halving numeric bit-width doubles raw Tensor Core math operations, which makes inter-node network delay, pipeline bubbles, and subtle backward-pass rounding bias the true scaling walls.",
           "disproof_test": "If unscaled per-tensor FP4 pretraining or cross-Ethernet Tensor Parallelism matches block-scaled FP8/NVFP4 with intra-node NVLink TP in final loss and wall-clock time, then synchronization delay and block-scale bias are not binding.",
           "source_sha256": "551788f7f4ea6958"
@@ -734,10 +745,10 @@
           "maturity": "deploying",
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "Separating compute-bound prompt prefill and memory-bound token decode onto distinct GPU pools (PD disaggregation) and drafting multiple candidate tokens per memory fetch for parallel target verification (MTP / EAGLE-3 / DFlash).",
-          "academia_signal": "DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prefill with memory-bound decode causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.",
-          "industrial_lab_signal": "Labs ship native Multi-Token Prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and disaggregated serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).",
-          "industry_signal": "Production engines (SGLang, vLLM, TensorRT-LLM, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch >= 32) where verification waste drops speed below 1x.",
-          "gap_diagnosis": "Optimizing raw tokens-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and speculating tokens only win inside specific traffic and batch regimes.",
+          "academia_signal": "DistServe (OSDI 2024), DuetServe (ICML 2026), EAGLE-3 (NeurIPS 2025), and DFlash (ICML 2026) formalize why co-locating compute-bound prompt-reading with memory-bound word-writing causes severe tail-latency interference, and prove lossless draft-and-verify acceleration.",
+          "industrial_lab_signal": "Labs ship native Multi-Token Prediction (MTP) heads (DeepSeek, Qwen3), EAGLE-3 feature drafters, block-diffusion drafters (DFlash), and split serving stacks (NVIDIA Dynamo, DeepSeek PD architecture).",
+          "industry_signal": "Production engines (SGLang, vLLM, TensorRT-language program, llama.cpp) deploy PD disaggregation and MTP/EAGLE-3 to hit strict TTFT and TPOT SLOs—while honestly disabling speculation at high concurrency (batch >= 32) where verification waste drops speed below 1x.",
+          "gap_diagnosis": "Optimizing raw tokens-per-second hides P99 latency spikes and goodput collapse; splitting prompt-reading from word-writing and speculating tokens only win inside specific traffic and batch regimes.",
           "disproof_test": "If a heavily batched decode server (concurrency >= 32) or a small single-replica cluster sees lower goodput or slower decode with speculation and PD splitting turned on, then the overhead of rejected drafts or KV network transfers outweighs the gain.",
           "source_sha256": "ef9bf9292b18dfca"
         },
@@ -749,8 +760,8 @@
           "fundamental_limit": "information",
           "what_changed": "Replacing 8x VAEs and dense quadratic video/image attention with 32x-64x Deep Compression Autoencoders (DC-AE), linear/radial sparse attention (SANA, Sparse VideoGen), and W4A4 quantization with a 16-bit low-rank branch (SVDQuant).",
           "academia_signal": "MIT 6.5940 Lectures 16-18 show that high-resolution images and long videos explode dense quadratic attention across dozens of denoising steps unless spatial tokens are aggressively compressed (DC-AE 32x-64x) and attention is linearized or localized.",
-          "industrial_lab_signal": "MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid autoregressive-diffusion, and W4A4 SVDQuant.",
-          "industry_signal": "Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit quantized weights on consumer GPUs and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).",
+          "industrial_lab_signal": "MIT HAN Lab and frontier media labs ship SANA (linear-attention 4K diffusion), SANA-Video, Sparse VideoGen, Radial Attention for long video, HART hybrid one-word-at-a-time-diffusion, and W4A4 SVDQuant.",
+          "industry_signal": "Real-time image and video apps deploy few-step distilled linear/sparse denoisers and 4-bit shrunk-number weights on consumer AI chips and laptops, while multimodal serving begins disaggregating vision encoders (EPDServe).",
           "gap_diagnosis": "Compressing spatial tokens 64x and skipping distant attention pairs enable real-time video synthesis, yet aggressive compression still risks blurring small text and fine geometric consistency.",
           "disproof_test": "If 32x-64x compact internal compression or Radial Attention visibly degrades small text legibility and multi-second object permanence compared to dense 8x compact internal baselines, then too much spatial information was discarded.",
           "source_sha256": "03ea66e1f07a414d"
@@ -776,66 +787,66 @@
           "maturity": "deploying",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "LLM serving engines split prompt reading (prefill) and token generation (decode) onto dedicated GPU pools connected by a distributed saved prompt memory transfer fabric (Mooncake, LMCache, NVIDIA Dynamo).",
-          "academia_signal": "DistServe (Zhong et al., 2024) proved that separating compute-bound prefill from memory-bandwidth-bound decode serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping >90% of requests inside latency targets.",
+          "academia_signal": "DistServe (Zhong et al., 2024) proved that separating compute-bound prompt-reading from memory-bandwidth-bound word-writing serves up to 7.4× more requests or meets 12.6× tighter SLOs while keeping >90% of requests inside latency targets.",
           "industrial_lab_signal": "Mooncake (FAST 2025 Best Paper, arXiv:2407.00079) turned saved prompt memory pooling into a first-class fabric for Kimi, and DeepSeek deployed large-scale PD disaggregation across SGLang and custom transfer engines.",
-          "industry_signal": "By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship disaggregated prefill/decode with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.",
-          "gap_diagnosis": "Colocating prefill and decode causes long prompts to stall every concurrent user's token stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.",
+          "industry_signal": "By 2026 NVIDIA Dynamo, vLLM, SGLang, llm-d, and Ray Serve ship split prompt-reading/word-writing with Mooncake/LMCache stores—yet small clusters find KV-transfer networking overhead outweighs gains below high-concurrency long-prompt thresholds.",
+          "gap_diagnosis": "Colocating prompt-reading and word-writing causes long prompts to stall every concurrent user's token stream; disaggregation eliminates interference but trades AI chip contention for high-speed RDMA/high-speed chip-to-chip links KV-transfer bandwidth.",
           "disproof_test": "If colocated prefill and decode matched disaggregated pools in P99 time-between-tokens under mixed 32K-prompt and short-chat traffic without stalling active streams, splitting GPU pools would add pure network overhead.",
           "source_sha256": "f16ae7a8c4d860ee"
         },
         {
           "slug": "async-rlvr-post-training-infra",
-          "title": "Asynchronous & Disaggregated RLVR Post-Training Infrastructure",
+          "title": "Asynchronous & Disaggregated checking-based training Post-Training Infrastructure",
           "theme_id": "ai_infrastructure_training_and_serving",
           "maturity": "inflecting",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "RLVR training stacks decoupled step-by-step trial generation (running on serving-tuned engines + external verifiers) from policy gradient updates (running on training GPUs) via asynchronous queues and fast weight-broadcast channels.",
-          "academia_signal": "Systems research on RLHF/RLVR post-training shows synchronous on-policy step-by-step trials leave learner GPUs idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).",
+          "academia_signal": "Systems research on RLHF/checking-based training post-training shows synchronous on-policy step-by-step trials leave learner AI chips idle waiting for the single longest multi-turn coding or math trajectory (straggler tail).",
           "industrial_lab_signal": "2025–2026 frontier reports (DeepSeek-R1/V3, GigaChat 4 Nov 2026) adopt asynchronous post-training separating inference step-by-step trial fleets, sandboxed code/math verifiers, and gradient-update workers with periodic weight sync.",
-          "industry_signal": "Teams running GRPO/RLVR over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls GPU utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes RL updates.",
-          "gap_diagnosis": "Synchronous RL wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.",
+          "industry_signal": "Teams running group-scored training/checking-based training over tool-using coding agents hit a dual bottleneck: long-tail sandbox execution latency stalls AI chip utilization, while excessive staleness between step-by-step trial weights and learner weights destabilizes trial-and-error learning updates.",
+          "gap_diagnosis": "Synchronous trial-and-error learning wastes 40–70% of cluster hours on straggler step-by-step trials, yet naive asynchronous pipelines introduce off-policy policy-lag drift unless importance-ratio clipping and bounded staleness are tightly enforced.",
           "disproof_test": "If all RLVR step-by-step trials had identical short lengths with zero external verifier latency, or if bounded-staleness async updates diverged on GRPO even at 1-step lag, asynchronous RL infra would fail to beat synchronous loops.",
           "source_sha256": "f16ae7a8c4d860ee"
         },
         {
           "slug": "fp8-fp4-parallel-training-stability",
-          "title": "FP8/FP4 Mixed-Precision & 3D/4D MoE Parallel Training",
+          "title": "8-bit compact numbers/4-bit compact numbers Mixed-Precision & 3D/4D MoE Parallel Training",
           "theme_id": "ai_infrastructure_training_and_serving",
           "maturity": "deploying",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Large-scale MoE pre-training shifted from BF16 with synchronous pipeline/all-to-all stalls to blockwise FP8 mixed precision (128×128 weight / 1×128 activation tiles) paired with bidirectional compute-communication overlap (DualPipe + DeepEP).",
-          "academia_signal": "Distributed-training systems work (Zero Bubble, DualPipe, blockwise FP8 scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.",
-          "industrial_lab_signal": "DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 GPU hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation FP8 scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this FP8 recipe at 708B.",
-          "industry_signal": "Enterprises adopting FP8/FP4 training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.",
-          "gap_diagnosis": "Hardware FP8/FP4 tensor cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing quantization outliers from destabilizing late-stage convergence.",
+          "academia_signal": "Distributed-training systems work (Zero Bubble, DualPipe, blockwise 8-bit compact numbers scaling) targets pipeline bubbles and cross-node MoE all-to-all communication that otherwise sit directly on the training critical path.",
+          "industrial_lab_signal": "DeepSeek-V3 (arXiv:2412.19437) trained a 671B/37B MoE on 14.8T tokens in 2.664M H800 AI chip hours ($5.576M official run) using fine-grained 128×128 weight / 1×128 activation 8-bit compact numbers scaling, DualPipe bidirectional overlap, and auxiliary-loss-free balancing; GigaChat 4 (Nov 2026) replicated this 8-bit compact numbers recipe at 708B.",
+          "industry_signal": "Enterprises adopting 8-bit compact numbers/4-bit compact numbers training find that naive per-tensor scaling triggers loss spikes and expert-routing collapse, requiring fine-grained block scaling while keeping numerically sensitive norms and master weights in BF16/FP32.",
+          "gap_diagnosis": "Hardware 8-bit compact numbers/4-bit compact numbers tensor cores promise 2–4× peak math operations, yet real training speedup depends equally on hiding cross-node MoE all-to-all communication (DualPipe/DeepEP) and preventing shrinking stored numbers outliers from destabilizing late-stage convergence.",
           "disproof_test": "If naive per-tensor FP8 matched blockwise FP8 stability at 600B+ scale, or if cross-node MoE all-to-all never stalled step time without DualPipe overlap, fine-grained co-design would be unnecessary.",
           "source_sha256": "f16ae7a8c4d860ee"
         },
         {
           "slug": "gpu-kernel-engineering-and-ml-compilers",
-          "title": "Hardware-Aware GPU Kernels & ML Compiler Stacks",
+          "title": "Hardware-Aware AI chip Kernels & ML Compiler Stacks",
           "theme_id": "ai_infrastructure_training_and_serving",
           "maturity": "inflecting",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Core Transformer and MoE operators moved from unfused high-level tensor ops to fused, tile-scheduled kernels (FlashMLA, DeepGEMM, Triton, ThunderKittens) that keep intermediate values inside fast on-chip SRAM instead of writing back to high-bandwidth memory (HBM).",
-          "academia_signal": "Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from high-bandwidth memory (HBM) rather than executing tensor-core math.",
-          "industrial_lab_signal": "Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, quantization, and all-to-all communication directly into SRAM/register tiles, even dropping older GPU generations for new FP8/FP4 paths.",
+          "academia_signal": "Compiler and kernel research (Triton, ThunderKittens, FlashAttention, MLIR) shows naive PyTorch graphs spend most time shuttling intermediate tensors to and from high-bandwidth memory (high-speed stacked memory) rather than executing tensor-core math.",
+          "industrial_lab_signal": "Frontier labs open-source bespoke architecture-tuned kernels (DeepSeek FlashMLA, DeepGEMM, DeepEP) that fuse attention, shrinking stored numbers, and all-to-all communication directly into fast on-chip memory/register tiles, even dropping older AI chip generations for new 8-bit compact numbers/4-bit compact numbers paths.",
           "industry_signal": "Most enterprises rely on TorchInductor/Triton compilers for portability while paying a 1.3–2× gap on new attention/MoE ops until vendor or open-source custom kernels catch up on each new chip generation.",
-          "gap_diagnosis": "Every new GPU generation (Hopper → Blackwell → next-gen) changes tensor-core shapes, async copy engines, and FP4/FP8 units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.",
+          "gap_diagnosis": "Every new AI chip generation (Hopper → Blackwell → newer) changes tensor-core shapes, async copy engines, and 4-bit compact numbers/8-bit compact numbers units faster than general compilers adapt, creating a recurring tension between portable compiler code and hand-tuned kernels.",
           "disproof_test": "If unfused eager PyTorch ops achieved the same tokens/sec and high-bandwidth memory (HBM) utilization as fused SRAM-tiled kernels (FlashMLA/Triton) on long-context inference, custom kernel fusion would not matter.",
           "source_sha256": "f16ae7a8c4d860ee"
         },
         {
           "slug": "datacenter-power-hbm-optical-walls",
-          "title": "Datacenter Power, Cooling, high-bandwidth memory (HBM) & Interconnect Walls",
+          "title": "Datacenter Power, Cooling, high-bandwidth memory (high-speed stacked memory) & Interconnect Walls",
           "theme_id": "ai_infrastructure_training_and_serving",
           "maturity": "bottlenecked",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "AI scaling shifted from a pure chip-count problem to a co-designed physical infrastructure problem spanning rack power/liquid cooling, high-bandwidth memory (HBM) capacity, NVLink domain topology, and optical networking.",
-          "academia_signal": "Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (HBM) packaging yield, and grid-interconnection power capacity.",
-          "industrial_lab_signal": "Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside NVLink domains, compressing KV caches via MLA to cut high-bandwidth memory (HBM) footprint, and co-locating clusters near dedicated power).",
-          "industry_signal": "Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling disaggregated inference and 100K-GPU training fabrics.",
-          "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth.",
+          "academia_signal": "Computer-architecture and systems studies show chip math operations scaled far faster than off-chip electrical signaling, high-bandwidth memory (high-speed stacked memory) packaging yield, and grid-interconnection power capacity.",
+          "industrial_lab_signal": "Labs design architectures explicitly around interconnect domains (keeping MoE expert parallelism inside high-speed chip-to-chip links domains, compressing KV caches via MLA to cut high-bandwidth memory (high-speed stacked memory) footprint, and co-locating clusters near dedicated power).",
+          "industry_signal": "Hyperscalers face multi-year electrical transformer/grid queues, liquid-cooling retrofits for 100kW+ racks, and networking cost walls when scaling split inference and 100K-AI chip training fabrics.",
+          "gap_diagnosis": "Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (high-speed stacked memory) capacity, and inter-node optical bandwidth.",
           "disproof_test": "If scaling cluster size by 10× scaled training and serving throughput linearly without rack-power limits, cooling redesigns, or cross-node interconnect stalls, physical datacenter walls would not bind AI scaling.",
           "source_sha256": "f16ae7a8c4d860ee"
         },
@@ -846,8 +857,8 @@
           "maturity": "deploying",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Whole-graph compilation (`jax.jit`), asynchronous host-device dispatch, operator fusion, and explicit `shard_map` collective placement replace eager un-fused ops and per-step host sync.",
-          "academia_signal": "JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single SRAM passes.",
-          "industrial_lab_signal": "Frontier TPU/GPU training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).",
+          "academia_signal": "JAX ML Scaling Book principles quantify how synchronous Python scalar reads drain accelerator command queues and how whole-graph XLA fusion collapses memory-bound elementwise chains into single fast on-chip memory passes.",
+          "industrial_lab_signal": "Frontier TPU/AI chip training stacks combine `jax.jit` async dispatch, explicit `shard_map` collective overlap, and Python-embedded kernel DSLs (Pallas / CuTe-DSL, 20-30x faster compile than C++ templates, arXiv:2603.05451).",
           "industry_signal": "Teams debugging low MFU on multi-node clusters repeatedly discover that per-step loss printing, metric logging, or silent GSPMD resharding copies stall thousands of chips between steps.",
           "gap_diagnosis": "Engineers profile individual kernel math operations while missing host-to-device feedback barriers and compiler-inserted resharding collectives that leave accelerators idle between steps.",
           "disproof_test": "Simulate a 100-step loop comparing eager un-fused ops plus per-step host sync against JIT-fused async dispatch (logging every 50 steps) with 80% collective overlap; if stall time does not drop sharply, the dispatch-delay explanation is falsified.",
@@ -900,12 +911,17 @@
         "horizon_2031_picture": "AI serving behaves like a smart power grid that routes each request to the smallest, fastest chip pool and reuses shared context across thousands of concurrent users."
       },
       "commercial_opportunities": {
-        "who_buys": "Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly GPU bills.",
+        "who_buys": "Cloud providers, AI application companies with heavy daily traffic, edge-device makers, and enterprise platform teams trying to cut monthly AI chip bills.",
         "winning_products": "Memory-aware inference routers, shared prompt-memory fabrics, automated kernel compilers for new chips, and compact on-device runtimes for phones, cars, and laptops.",
-        "moat_vs_commodity": "Renting raw unoptimized GPU hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.",
+        "moat_vs_commodity": "Renting raw unoptimized AI chip hours becomes a low-margin commodity; software that cuts memory traffic per finished answer captures immediate cost savings.",
         "value_driver": "Customers measure value directly in lower dollar cost per task and faster response times under peak user load."
       },
       "sources": [
+        {
+          "path": "content/canonical/02-memory-bandwidth-serving-and-hardware-codesign.md",
+          "sha256": "922d1039c74dc80444ebd10878c0fcbe6e88ad219f5864849992e8e3ac588cfa",
+          "inspection_scope": "complete_source_read"
+        },
         {
           "path": "mml/memory-bandwidth-serving-and-hardware-codesign.json",
           "sha256": "5f54a4edd6044601197817369cacc6afb2d3477520777aa6c4fa5272ff0cfdfb",
@@ -913,7 +929,7 @@
         },
         {
           "path": "research/deep-surveys/memory-bandwidth-serving-and-hardware-codesign.md",
-          "sha256": "582a41ae0294b96d97e7ae6f0edbf9e83b38d20a1340af31417b39c08d93f5e8",
+          "sha256": "d0c3ef5d9b9350be4615c14366c2af54bd0c3fc12a7433337c29fbc4dfd25eeb",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -970,8 +986,8 @@
         }
       ],
       "why_ladder": {
-        "what_changed": "Modern embodied controllers combine few-step straight flow policies, compliant impedance springs, 3D point anchors, and uncertainty-gated lookahead horizons.",
-        "why_it_helps": "Straight flow paths cut inference delay from dozens of steps to a handful, soft impedance bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
+        "what_changed": "Modern embodied controllers combine few-step straight flow policies, compliant spring-like force springs, 3D point anchors, and uncertainty-gated lookahead horizons.",
+        "why_it_helps": "Straight flow paths cut inference delay from dozens of steps to a handful, soft spring-like force bounds peak contact force under millimeter jitter, and shorter lookahead prevents compounding model drift.",
         "why_that_matters": "It respects the feedback_or_delay limit where delay, stiffness, and compounding step-by-step prediction error destabilize closed-loop physical action.",
         "fundamental_limit": "feedback_or_delay",
         "simple_picture": "A robot arm with a short lookahead and gentle spring adjusts smoothly on contact; a stiff arm locked to long forecasts jams on millimeter error.",
@@ -979,7 +995,7 @@
       },
       "familiar_situation": "Inserting a house key into a lock by feeling gentle resistance with your wrist instead of ramming it straight with a locked arm.",
       "what_analogy_does_not_preserve": "Human fingers have dense tactile nerves and sub-millisecond spinal reflexes that visual-only robot cameras lack.",
-      "answer_changing_condition": "Overly soft impedance cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.",
+      "answer_changing_condition": "Overly soft spring-like force cannot hold precision against heavy external loads, and overly short horizons can miss traps that require multi-step detour planning.",
       "transfer_puzzle": {
         "scenario": "A drone flying through gusty wind switches from a 20-step trajectory planner with stiff motor gains to a 5-step planner with gentle attitude damping.",
         "question": "Why does the drone survive more gusts, and what happens if the wind dies down in a cluttered maze?"
@@ -1049,7 +1065,7 @@
           "what_changed": "Instead of predicting a single clean image or a single averaged robot action in one pass, the model adds known amounts of random noise during training, learns to guess the added noise at any corruption level, and generates outputs by starting from pure static and peeling away noise step by step.",
           "academia_signal": "Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and deterministic step-skipping samplers like DDIM.",
           "industrial_lab_signal": "Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via deterministic solvers.",
-          "industry_signal": "Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.",
+          "industry_signal": "Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot camera-to-motion diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.",
           "gap_diagnosis": "Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.",
           "disproof_test": "If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes.",
           "source_sha256": "7cf681d006e9026c"
@@ -1089,7 +1105,7 @@
           "maturity": "inflecting",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Instead of training a video generator only on clean ground-truth past frames and running fifty denoising steps per frame, interactive world models train on their own autoregressively rolled-out frames (Self Forcing / Self-Forcing++) while distilling multi-step trajectories into few-step flow maps or distribution-matched generators.",
-          "academia_signal": "Formal analysis of autoregressive video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/SDE sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).",
+          "academia_signal": "Formal analysis of one-word-at-a-time video generation isolates two coupled bottlenecks: exposure bias under teacher forcing (where feeding clean ground-truth prefixes during training leaves the model uncalibrated to its own noisy step-by-step trial errors) and multi-step ODE/random-motion equation sampling latency, driving Diffusion Forcing, Self Forcing, Causal Forcing, MeanFlow, and distribution-matching distillation (DMD/Drifting).",
           "industrial_lab_signal": "Interactive video world models such as Genie, GAIA-4, and Self-Forcing++ combine causal KV-cached chunk generation with few-step flow maps and rolling self-generated step-by-step trial supervision so generated worlds respond to user or robot actions in real time over long horizons.",
           "industry_signal": "Simulation and gaming studios want sub-100 ms interactive frame generation that remains visually coherent for minutes, yet production step-by-step trials still degrade in fine physics, memory persistence, and rare corner cases once the step-by-step trial exceeds the training horizon.",
           "gap_diagnosis": "Self Forcing and few-step flow distillation narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.",
@@ -1119,7 +1135,7 @@
           "what_changed": "ReCoSplat replaces open-loop feed-forward 3D Gaussian prediction and full-history KV attention with a causal online loop that renders the accumulated explicit Gaussian scene at the estimated assembly pose, compares that render against the incoming observation, and shrinks attention history by >90% through early-layer truncation plus chunk-level selective retention.",
           "academia_signal": "ReCoSplat (arXiv:2603.09968, Cheng et al., 2026) formulates causal, anytime online feed-forward 3D Gaussian Splatting for posed or unposed image streams by rendering the accumulated explicit Gaussian scene at the estimated assembly pose and comparing it directly against each incoming observation to fix train/inference pose distribution mismatch.",
           "industrial_lab_signal": "Combining render-and-compare conditioning with hybrid saved prompt memory compression (early-layer truncation plus chunk-level selective retention, cutting saved prompt memory size by >90% for 100+ frame streams) sustains 45.1 FPS average across 256 views (41.1 FPS at the end of 256 views) and <12 GiB average peak memory at 600 views on an RTX 6000 Ada at 224x224 (chunk size 8), reaching DL3DV unposed-uncalibrated PSNR of 22.097 / 21.774 / 21.284 / 20.220 dB at 32 / 64 / 128 / 256 views versus 21.705 / 21.302 / 20.784 / 19.819 dB for the saved prompt memory baseline while AnySplat exceeds 48 GB at 256 views.",
-          "industry_signal": "Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-GPU hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.",
+          "industry_signal": "Robotics, AR/VR, and spatial-mapping teams deploying live 3D capture on single-AI chip hardware face two hard walls simultaneously: unbounded attention-cache growth that blows past 48 GB memory budgets on long streams and open-loop pose drift that smears unposed reconstructions unless bounded-memory scene updates run above 40 FPS.",
           "gap_diagnosis": "Feed-forward 3D reconstruction demos often rely on short view windows, offline global refinement, or full-history attention caches, whereas long unposed streams still show gradual quality decay (ReCoSplat moves from 22.097 dB at 32 views to 20.220 dB at 256 views at 224x224) and require explicit scene-render feedback plus aggressive cache pruning inside the live loop.",
           "disproof_test": "If removing render-and-compare conditioning while keeping the same hybrid saved prompt memory compression causes no PSNR drop on DL3DV unposed-uncalibrated streams across 32 to 256 views, or if long-stream PSNR falls below the uncompressed saved prompt memory baseline beyond 600 views, then render-and-compare feedback is not what closes the pose-drift gap.",
           "source_sha256": "ea1d914d31c4a0cf"
@@ -1159,7 +1175,7 @@
           "maturity": "deploying",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Instead of stepping stiff partial differential equations forward on a fine grid for hours on a supercomputer—or emitting one blurred deterministic average—scientific world models learn a probabilistic transition operator on multi-scale meshes that samples sharp, physically coherent ensemble trajectories in minutes.",
-          "academia_signal": "Computational physics and scientific ML formalize learned PDE and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
+          "academia_signal": "Computational physics and scientific ML formalize learned physical field equation and Earth-system emulators on spherical meshes and multi-scale graphs, proving that deterministic mean-squared-error step-by-step trials blur fine turbulence over long horizons unless probabilistic ensemble sampling or conservation constraints are built into the transition operator.",
           "industrial_lab_signal": "Google DeepMind's GraphCast and diffusion-based GenCast generate 15-day global ensemble forecasts (0.25-degree resolution, >80 variables) in 8 minutes—beating ECMWF ENS on 97.4% of 1,320 evaluated targets—while GenBio AI's AIDO Cell Simulator extends multi-scale world modeling to cellular perturbation dynamics.",
           "industry_signal": "National meteorological agencies, renewable-grid operators, insurers, and biotech R&D teams adopt learned scientific world models for orders-of-magnitude faster ensemble risk sweeps, yet keep traditional physics solvers and wet-lab assays as ground-truth anchors whenever regimes drift outside historical reanalysis or assay distributions.",
           "gap_diagnosis": "Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.",
@@ -1173,10 +1189,10 @@
           "maturity": "emerging",
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.",
-          "academia_signal": "Recent LLM-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
+          "academia_signal": "Recent language program-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).",
           "industrial_lab_signal": "Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot APIs.",
           "industry_signal": "Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.",
-          "gap_diagnosis": "Asking an LLM to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
+          "gap_diagnosis": "Asking an language program to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent's beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.",
           "disproof_test": "If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.",
           "source_sha256": "81a2757840a207f8"
         },
@@ -1201,7 +1217,7 @@
           "maturity": "emerging",
           "fundamental_limit": "information",
           "what_changed": "Instead of approximating log-likelihood with variational bounds (VAEs) or giving up exact densities altogether (diffusion/GANs), Transformer normalizing-flow world models stack invertible autoregressive blocks with triangular Jacobians and inverse-dynamics geometry shaping so every continuous state maps reversibly to a simple base noise space with an exact probability density.",
-          "academia_signal": "Recent autoregressive Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.",
+          "academia_signal": "Recent one-word-at-a-time Transformer normalizing flows (TARFlow, STARFlow, STARFlow-V, STARFlow2) revive exact continuous log-likelihood modeling via triangular Jacobians and noise-augmented Tweedie denoising, while Normalizing Flow World Models (NFWM) show that inverse-dynamics geometry shaping lifts Push-T success from 34% to 86% and enables exact 6-step collision readout (0.97 vs. 0.05–0.07) on multimodal branching tasks.",
           "industrial_lab_signal": "While most frontier labs default to compact internal diffusion or flow matching for video generation, specialized research groups are testing large-scale Transformer flows (STARFlow FID 2.40, STARFlow-V VBench 78.67/79.70) because invertible mappings provide exact density evaluation, zero-cost out-of-distribution scoring, and exact multimodal branching likelihoods.",
           "industry_signal": "Production robotics and safety-critical planning teams need calibrated uncertainty—knowing when an imagined state is impossible or out-of-distribution—yet normalizing flows still face adoption hurdles around invertible-block compute overhead and mature tooling compared to diffusion DiTs.",
           "gap_diagnosis": "Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Transformer normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.",
@@ -1216,8 +1232,8 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Instead of every robotics or driving team training a brittle visual simulator from scratch on tiny in-house logs, World Foundation Model platforms curate hundreds of millions of filtered video clips into a shared flow-based pretrained backbone (2B–14B) and pair it with compressed Sim2Real transfer models (3.5x smaller) and RL post-training.",
           "academia_signal": "Scaling and systems analyses show that naive scraped web video lacks four ingredients required for physical world modeling—action conditioning, counterfactual coverage, physically informative contact, and verified ground truth—while long-horizon spatiotemporal attention hits quadratic compute and saved prompt memory and memory-movement walls.",
-          "industrial_lab_signal": "NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with RL post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.",
-          "industry_signal": "Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and GPU budgets.",
+          "industrial_lab_signal": "NVIDIA's Cosmos platform (Cosmos-Predict1 -> Cosmos-Predict2.5 2B/14B trained on 200M curated video clips with trial-and-error learning post-training and Cosmos-Reason1 grounding, plus Cosmos-Transfer2.5 at 3.5x smaller size) exemplifies the industrial shift toward open-weight World Foundation Models (WFMs) built on massive video curation pipelines and Sim2Real/Real2Real translation.",
+          "industry_signal": "Robotics and AV startups cannot afford to pretrain 14B-parameter video world models on 200M clips from scratch, so the commercial stack is bifurcating into hyperscaler/chip-vendor open-weight WFMs plus domain-specific post-training and compressed transfer models that fit operational latency and AI chip budgets.",
           "gap_diagnosis": "Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.",
           "disproof_test": "If small domain-specific simulators trained solely on in-house robot or driving logs match the physical generalization and synthetic-data value of 200M-clip pretrained World Foundation Models at lower total compute cost, then general WFM pretraining is not paying off.",
           "source_sha256": "a4be98c9b07a80f0"
@@ -1257,8 +1273,8 @@
           "maturity": "deploying",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Low-level robot controllers command virtual spring-damper impedance and verify antipodal friction cones instead of enforcing rigid millimeter coordinates.",
-          "academia_signal": "MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable impedance control and antipodal friction-cone grasps keep forces bounded.",
-          "industrial_lab_signal": "Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/impedance controllers and tactile force sensors so learned millimeter jitter never breaks parts.",
+          "academia_signal": "MIT 6.4210 (Fall 2026) and Stanford AA203 prove that stiff position tracking converts millimeter perception errors into destructive jamming forces, whereas programmable spring-like force control and antipodal friction-cone grasps keep forces bounded.",
+          "industrial_lab_signal": "Embodied-AI labs pair high-level learned vision policies with low-level 1 kHz torque/spring-like force controllers and tactile force sensors so learned millimeter jitter never breaks parts.",
           "industry_signal": "Factory assembly and humanoid pilots discover that pure kinematic position playback fails on peg-in-hole and slippery objects until compliant wrists and force closure are enforced.",
           "gap_diagnosis": "End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.",
           "disproof_test": "Falsified if increasing rigid position gain lowers jamming force under 2 mm alignment error, or if squeezing an oiled taper outside the friction cone stops slipping.",
@@ -1266,15 +1282,15 @@
         },
         {
           "slug": "energy-shaping-lyapunov-and-direct-collocation",
-          "title": "Underactuated Energy Shaping, Lyapunov ROAs & Direct Collocation",
+          "title": "Underactuated Energy Shaping, stability-proof ROAs & Direct Collocation",
           "theme_id": "generative_flows_sdes_and_embodied_manipulation",
           "maturity": "deploying",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation, and verifies safe recovery via Lyapunov level sets.",
-          "academia_signal": "MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.",
-          "industrial_lab_signal": "Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.",
-          "industry_signal": "Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.",
-          "gap_diagnosis": "Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.",
+          "academia_signal": "MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct checkpoint path, and certify whole regions of attraction with stability-proof bowls.",
+          "industrial_lab_signal": "Locomotion and aerial robotics labs blend sim-to-real trial-and-error learning with model-based stability-proof safety filters and direct checkpoint path reference trajectories to achieve agile flips and low-energy walking.",
+          "industry_signal": "Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box trial-and-error learning policies lack formal recovery guarantees for regulators.",
+          "gap_diagnosis": "Pure trial-and-error learning policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified stability-proof capture basins.",
           "disproof_test": "If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.",
           "source_sha256": "f237a3f1559fc0cf"
         },
@@ -1314,9 +1330,9 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Replace dense frozen-encoder late adapters with native early-fusion patch projection into sparse modality-agnostic Mixture-of-Experts, paired with LoRA/quantization/linear-attention serving and OGR modality rebalancing.",
           "academia_signal": "Scaling-law studies (Shukor et al., ICCV 2025 Oral, arXiv:2504.07951; Multimodal Data Mixtures, arXiv:2610.14423) establish that native early-fusion models follow text-like power laws (L proportional to C^-0.049) and modality-agnostic MoE outperforms modality-aware MoE, while OGR theory explains why faster modalities starve slower ones.",
-          "industrial_lab_signal": "Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit quantization and chunked linear attention for long-context multimodal serving.",
-          "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen LLMs (LoRA + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.",
-          "gap_diagnosis": "Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, quantization, or adaptive rebalancing.",
+          "industrial_lab_signal": "Frontier labs (Meta Llama 4 herd, Apple MLR, Chameleon, MoMa) are moving from bolted-on frozen vision encoders toward native early-fusion sparse MoE transformers paired with low-bit shrinking stored numbers and chunked linear attention for long-context multimodal serving.",
+          "industry_signal": "Mid-size enterprise teams still overwhelmingly ship adapter-bolted frozen language programs (small add-on weight patches + CLIP/SigLIP) because training native early-fusion models from scratch demands massive balanced multimodal mixtures and specialized MoE serving infrastructure.",
+          "gap_diagnosis": "Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, shrinking stored numbers, or adaptive rebalancing.",
           "disproof_test": "If modality-aware fixed-silo MoE consistently beat modality-agnostic unified MoE at matched active math operations, or if dense full-precision models matched sparse quantized serving throughput at long multimodal context lengths, this architecture shift would fail.",
           "source_sha256": "a50fd163829fd174"
         },
@@ -1336,15 +1352,15 @@
         },
         {
           "slug": "multimodal-rlvr-explainability-safety",
-          "title": "Multimodal RLVR, Grounded Explainability & Cross-Modal Jailbreaks",
+          "title": "Multimodal checking-based training, Grounded Explainability & Cross-Modal Jailbreaks",
           "theme_id": "multimodal_grounding_fusion_and_new_senses",
           "maturity": "inflecting",
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "Augment outcome-only multimodal GRPO with explicit visual-grounding rewards (bounding-box IoU, constrained semantic grounding), domain-scarcity reweighting, retrieval-cited explanations (xHAIM), and indirect human-debugging tests (MultiViz).",
-          "academia_signal": "2025–2026 multimodal RL research exposes 'visual bypass' and 'reward-oracle mismatch' in RLVR (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful GRPO (arXiv:2604.08476), Domain-Aware GRPO (QoQ-Med), and indirect human-task quantification (MultiViz).",
-          "industrial_lab_signal": "Labs extend DeepSeek-R1 style GRPO into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026), while discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.",
-          "industry_signal": "Clinical and regulated enterprises find that zero-shot LLMs collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay >7d in MIMIC-IV) and require retrieval-grounded citation pipelines like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.",
-          "gap_diagnosis": "Labs celebrate higher multimodal RLVR benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.",
+          "academia_signal": "2025–2026 multimodal trial-and-error learning research exposes 'visual bypass' and 'reward-oracle mismatch' in checking-based training (EMNLP 2026 Findings, arXiv:2607.09492: 4.7x format-reward gain for only 1.1x accuracy gain on Chart VQA), prompting Faithful group-scored training (arXiv:2604.08476), Domain-Aware group-scored training (QoQ-Med), and indirect human-task quantification (MultiViz).",
+          "industrial_lab_signal": "Labs extend DeepSeek-R1 style group-scored training into vision-language reasoning with composite accuracy, spatial IoU grounding, and rubric-based perception rewards (QoQ-Med, RuCL ICML 2026), while discovering that ASCII/visual jailbreaks (ArtPrompt) bypass text-only safety alignment.",
+          "industry_signal": "Clinical and regulated enterprises find that zero-shot language programs collapse on prospective quantitative tasks (44.7% AUC on ICU Length-of-Stay >7d in MIMIC-IV) and require retrieval-grounded citation pipelines like xHAIM (96.7–98.6% pathology AUC) before clinicians will act on explanations.",
+          "gap_diagnosis": "Labs celebrate higher multimodal checking-based training benchmark scores, while 2026 EMNLP reward-hacking audits and clinical xHAIM results prove that outcome-only rewards let models bypass visual evidence and produce plausible-sounding but unfaithful rationales.",
           "disproof_test": "If outcome-only multimodal RLVR never exhibited visual bypass or reward-oracle divergence at scale, and if ungrounded explanations matched retrieval-cited xHAIM/MultiViz debugging lift, explicit visual-grounding rewards and indirect human audits would be unnecessary.",
           "source_sha256": "137b083e4bdf7af3"
         },
@@ -1355,9 +1371,9 @@
           "maturity": "emerging",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Replace raw unbounded HTML/observation transcript appending with visual Set-of-Marks / agent-native interfaces, end-to-end constant-memory state consolidation (MEM1), and temporal-difference / human-audited physical sensing.",
-          "academia_signal": "Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory RL state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).",
-          "industrial_lab_signal": "Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (MCP tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.",
-          "industry_signal": "Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive RL commands cut gains from 58% to 19%).",
+          "academia_signal": "Interactive multimodal research exposes why HTML-only web agents fail (14% vs. 78% human on WebArena), introduces Set-of-Marks visual grounding, constant-memory trial-and-error learning state consolidation (MEM1), and extends grounding beyond vision-language to smell (SmellNet, AromaGen) and full-hand touch (OpenTouch).",
+          "industrial_lab_signal": "Labs are training generalist GUI action models (OS-Atlas), Vision-Language-Action robot policies (OpenVLA, RT-X), and agent-native environments (tool-connection links tool reshaping) paired with tree search and end-to-end memory consolidation to sustain long horizons.",
+          "industry_signal": "Production computer-use, transit, and factory deployments face severe long-horizon action loops, shifting UI layouts, sensor baseline drift, and human-operator compliance drops (as in CTA bus dispatching where aggressive trial-and-error learning commands cut gains from 58% to 19%).",
           "gap_diagnosis": "Demo agents look impressive on short scripted clips, yet real multi-turn environments suffer linear context bloat, compositional unseen-mixture collapse (SmellNet drops from 63.3% base to 16.0% unseen mixtures), and human-in-the-loop trust failures.",
           "disproof_test": "If appending full raw multi-turn HTML and observation logs sustained constant accuracy and memory across 16+ chained objectives without loops or OOD length decay, constant-memory consolidation would not be needed.",
           "source_sha256": "e268e2e23bdfe720"
@@ -1371,7 +1387,7 @@
           "what_changed": "Replace two-stage MSE forecasting and functionally coupled black-box controllers with decision-focused prescriptive losses (PNN + Mirrored OCT), Axiomatic functional uncoupling, and human-in-the-loop stepwise physical control.",
           "academia_signal": "Operations research and multimodal AI converge on Prescriptive Neural Networks (PNN) with doubly robust counterfactual rewards + Mirrored Optimal Classification Trees, multistage Decision-Focused Learning (arXiv:2611.34419, Nov 2026), Axiomatic FR-DP functional uncoupling, and Grounded AI for wicked urban problems.",
           "industrial_lab_signal": "Applied labs build multimodal digital threads for LPBF metal manufacturing (IR + optical + acoustic emission per voxel), stepwise 3-stage ControlNet urban planning (He et al. 2025), and self-evolving algorithmic discovery agents (AlphaEvolve, CORAL, Meta-Harness) for operations and systems.",
-          "industry_signal": "Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 RL bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.",
+          "industry_signal": "Hospitals (TAVR, REBOA trauma), transit agencies (Chicago Transit Authority Route 81 trial-and-error learning bus dispatching), and power-grid/supply-chain operators report large operational gains when training directly on decision cost—but only when human compliance, interpretability, and functional uncoupling are designed in from day one.",
           "gap_diagnosis": "Standard ML teams still tune forecast MSE and ship opaque commands, even though REBOA trauma benchmarks (-19.69% Regress & Compare vs. +17.87% PNN), Newton Wellesley ER flow (~50% wait drop only after uncoupling), and CTA driver non-compliance (58% vs. 19% wait reduction) prove prediction accuracy alone fails in physical loops.",
           "disproof_test": "If minimizing symmetric forecast MSE consistently matched decision-focused prescriptive policies under asymmetric shortage/mortality costs, or if aggressive opaque RL commands maintained full operator compliance in transit and factories, prescriptive grounded design would not be needed.",
           "source_sha256": "564ae90a291bd186"
@@ -1429,13 +1445,18 @@
       },
       "sources": [
         {
+          "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
+          "sha256": "2ec874d6423b66cdba644f03451dd6db9313225c092faa413148620af342a10e",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/world-models-and-embodied-physical-control.json",
           "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/world-models-and-embodied-physical-control.md",
-          "sha256": "8a5fb9f006f1f7ee8de95624f98988aeba12ec1c181656fc6610562a711e6a2e",
+          "sha256": "19360e50a5c3691ed8d2f0145f3a4fa329e30772afe428ec61177e3da53605e4",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -1541,9 +1562,9 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.",
           "academia_signal": "Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.",
-          "industrial_lab_signal": "Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.",
-          "industry_signal": "Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.",
-          "gap_diagnosis": "Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.",
+          "industrial_lab_signal": "Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-tool-connection links setups load 100+ tool schemas into every turn.",
+          "industry_signal": "Production teams wrapping internal APIs via tool-connection links hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.",
+          "gap_diagnosis": "Industry initially treated tool-connection links as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.",
           "disproof_test": "If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.",
           "source_sha256": "0f343391a961fc7a"
         },
@@ -1569,7 +1590,7 @@
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "AI-native review pipelines split verification into deterministic low-noise gates (SAST/SCA + locked tests), targeted adversarial AI critique filtered by evidence, and active human comprehension checks (`explain-diff`) instead of raw blocking LLM scanners.",
           "academia_signal": "CS146S Weeks 6–7 and CS329A's verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.",
-          "industrial_lab_signal": "Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt's explain-diff to filter AI-authored patches before humans read them.",
+          "industrial_lab_signal": "Tool builders (Semgrep, Cognition, Graphite) pair deterministic automated code scanning/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt's explain-diff to filter AI-authored patches before humans read them.",
           "industry_signal": "Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep's 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.",
           "gap_diagnosis": "Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.",
           "disproof_test": "If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.",
@@ -1596,10 +1617,10 @@
           "maturity": "emerging",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops.",
-          "academia_signal": "Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.",
-          "industrial_lab_signal": "Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.",
+          "academia_signal": "Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure language program + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.",
+          "industrial_lab_signal": "Research labs pair frontier reasoning models with logical rule checking/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.",
           "industry_signal": "While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.",
-          "gap_diagnosis": "Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.",
+          "gap_diagnosis": "Unit tests only sample a few paths and language program security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.",
           "disproof_test": "If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.",
           "source_sha256": "7fd1eb790c998125"
         },
@@ -1619,15 +1640,15 @@
         },
         {
           "slug": "large-scale-legacy-migration-codebase-indexing",
-          "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation",
+          "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + language program Transformation",
           "theme_id": "autonomous_software_factories_and_ops",
           "maturity": "deploying",
           "fundamental_limit": "information",
           "what_changed": "Large-scale migration tooling decoupled target finding (deterministic AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites).",
-          "academia_signal": "Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.",
-          "industrial_lab_signal": "Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.",
-          "industry_signal": "Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.",
-          "gap_diagnosis": "Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.",
+          "academia_signal": "Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with language program edits scales to 500M+ LOC codebases where pure long-context agents fail.",
+          "industrial_lab_signal": "Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via language programs, cutting total migration time by ~50%.",
+          "industry_signal": "Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + language program + compiler/test pipelines rather than end-to-end autonomous rewrites.",
+          "gap_diagnosis": "Hype around 1M-token context windows tempts teams to point pure language program agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while language programs shine on localized idiomatic rewrites.",
           "disproof_test": "If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.",
           "source_sha256": "3281281f500e9b0f"
         },
@@ -1652,7 +1673,7 @@
           "maturity": "deploying",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.",
-          "academia_signal": "Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.",
+          "academia_signal": "Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prompt-reading traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.",
           "industrial_lab_signal": "Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).",
           "industry_signal": "Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.",
           "gap_diagnosis": "Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).",
@@ -1661,15 +1682,15 @@
         },
         {
           "slug": "agentic-supply-chain-sandboxing-governance",
-          "title": "Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing",
+          "title": "Agentic Supply-Chain Security: tool-connection links Tool Poisoning & MicroVM Sandboxing",
           "theme_id": "autonomous_software_factories_and_ops",
           "maturity": "bottlenecked",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists.",
-          "academia_signal": "2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.",
-          "industrial_lab_signal": "Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.",
-          "industry_signal": "Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered MCP portals.",
-          "gap_diagnosis": "Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.",
+          "academia_signal": "2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 tool-connection links clients, MCPTox, tool-connection links-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.",
+          "industrial_lab_signal": "Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign tool-connection links `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.",
+          "industry_signal": "Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered tool-connection links portals.",
+          "gap_diagnosis": "Prompt-level 'ignore untrusted instructions' rules fail because language programs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.",
           "disproof_test": "If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.",
           "source_sha256": "6655f055d1b0236c"
         }
@@ -1726,13 +1747,18 @@
       },
       "sources": [
         {
+          "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+          "sha256": "cc9b439d75ee13bcb5600bf3027b5968f5a77b7212e7b3681cbcf1c331db635d",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/ai-native-software-factories-and-vericoding.json",
           "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/ai-native-software-factories-and-vericoding.md",
-          "sha256": "30e7967c376457abf4a27448574b399cf86828dfceb440b25f6ce0160d67ff2b",
+          "sha256": "9c05add4f6ce3e657c5e24f02cb1801972c221b13bc4336885ae602e21de2108",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -1832,15 +1858,15 @@
       "trends": [
         {
           "slug": "agentic-rl-systems-tito-async",
-          "title": "Agentic RL Systems: TITO, Sequence Extension & Async GRPO",
+          "title": "Agentic trial-and-error learning Systems: exact token-in-token-out tracking, Sequence Extension & Async group-scored training",
           "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
           "maturity": "inflecting",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Agentic RL stacks replaced synchronous string-logged training loops with Token-In Token-Out (TITO) trajectory transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GRPO with bounded staleness.",
-          "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
-          "industrial_lab_signal": "Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.",
-          "industry_signal": "Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.",
-          "gap_diagnosis": "Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.",
+          "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent trial-and-error learning: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
+          "industrial_lab_signal": "Labs converged on decoupled producer-consumer trial-and-error learning services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.",
+          "industry_signal": "Outside frontier labs, almost no production engineering teams run multi-turn agentic trial-and-error learning yet; sandbox flakes, straggler AI chip idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.",
+          "gap_diagnosis": "Labs treat agent trial-and-error learning as a distributed systems problem (exact token-in-token-out tracking + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding AI chip wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.",
           "disproof_test": "If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.",
           "source_sha256": "17ab3e88da55209d"
         },
@@ -1881,7 +1907,7 @@
           "what_changed": "Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated distillation (PDR/RTV).",
           "academia_signal": "CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.",
           "industrial_lab_signal": "Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.",
-          "industry_signal": "Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.",
+          "industry_signal": "Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated language program-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.",
           "gap_diagnosis": "Industry buys tracing dashboards thinking logs equal evaluation; A2's macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20's verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.",
           "disproof_test": "If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.",
           "source_sha256": "6456b7d7d55889fe"
@@ -1930,15 +1956,15 @@
         },
         {
           "slug": "rlvr-vs-reward-overoptimization",
-          "title": "RLVR Verifiable Checkers vs. Learned Reward Overoptimization",
+          "title": "checking-based training Verifiable Checkers vs. Learned Reward Overoptimization",
           "theme_id": "preference_alignment_interpretability_and_safety",
           "maturity": "inflecting",
           "fundamental_limit": "incentive_or_proxy_gap",
           "what_changed": "Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.",
           "academia_signal": "Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.",
-          "industrial_lab_signal": "Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.",
-          "industry_signal": "Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.",
-          "gap_diagnosis": "Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.",
+          "industrial_lab_signal": "Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (checking-based training) on math, code execution, and formal proofs.",
+          "industry_signal": "Enterprise teams deploying checking-based training hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.",
+          "gap_diagnosis": "Labs celebrate checking-based training reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.",
           "disproof_test": "If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.",
           "source_sha256": "c5d39befa29a7acf"
         },
@@ -1963,10 +1989,10 @@
           "maturity": "emerging",
           "fundamental_limit": "information",
           "what_changed": "Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
-          "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.",
-          "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
-          "industry_signal": "Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
-          "gap_diagnosis": "Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
+          "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse overlapping signals and why observational linear probes must be validated by counterfactual activation patching.",
+          "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (internal feature scanners) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
+          "industry_signal": "Applied safety teams still struggle to deploy internal feature scanner monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
+          "gap_diagnosis": "Labs showcase dramatic human-readable internal feature scanner feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
           "disproof_test": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.",
           "source_sha256": "0bebfa68c7ba036a"
         },
@@ -2037,13 +2063,18 @@
       },
       "sources": [
         {
+          "path": "content/canonical/05-alignment-interpretability-and-tool-safety.md",
+          "sha256": "d19cdd094aaa3763ea6fdcb9f2bbeb78e38a1b634d05494b0f64753ad5d5475a",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/alignment-interpretability-and-tool-safety.json",
           "sha256": "886e7d324d40206cb1feec106f36d30c084907b9fd19ca8c9c24c359428e5ab1",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/alignment-interpretability-and-tool-safety.md",
-          "sha256": "a5911cd1852a414c7f2e24856346470003eb2b777f95ab782fb18a04a2e8a2a0",
+          "sha256": "6cde99c799e15f48404460edac7ee5afad4ca71e332d3b4e78811bfa69f7f622",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -2155,7 +2186,7 @@
           "what_changed": "Transformers replaced sequential one-summary-at-a-time recurrent reading with direct all-pairs self-attention using query, key, and value tables, and modern long-context stacks now tile, compress, or share those key-value tables to keep them inside fast on-chip memory.",
           "academia_signal": "Sequence-modeling foundations show that self-attention removes the vanishing-gradient chain of recurrent summaries by letting every token compare its query directly against every key in one hop, yet that all-pairs score table grows quadratically with token count.",
           "industrial_lab_signal": "Systems and architecture labs attack the quadratic score table and growing key-value cache with IO-aware tiled attention kernels, grouped-query sharing, and hybrid recurrent-attention blocks so accelerators spend cycles computing rather than hauling data from main memory.",
-          "industry_signal": "Cloud inference providers deploy paged key-value caches, prefix caching, and quantized context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token decode latency are dominated by memory bandwidth rather than raw arithmetic throughput.",
+          "industry_signal": "Cloud inference providers deploy paged key-value caches, prefix caching, and shrunk-number context windows to serve long-document coding and agent workloads, where time-to-first-token and per-token word-writing latency are dominated by memory bandwidth rather than raw arithmetic throughput.",
           "gap_diagnosis": "Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.",
           "disproof_test": "If doubling the context length of a decoder model leaves per-token decode latency flat while arithmetic utilization stays near hardware peak, then memory movement of the stored history is no longer the limiting wall.",
           "source_sha256": "715a9984f5decbb8"
@@ -2167,10 +2198,10 @@
           "maturity": "inflecting",
           "fundamental_limit": "sample_support",
           "what_changed": "Instead of letting a neural network search over arbitrary functions and hope data augmentation teaches every rotation or node reordering, designers restrict every hidden layer to commute with the domain's symmetry group before producing an invariant final answer.",
-          "academia_signal": "Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be equivariant—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.",
+          "academia_signal": "Geometric deep learning formalizes domain symmetries as group representations and proves that restricting layers to be rotation-safe—so transforming input before a layer matches transforming output after it—shrinks the hypothesis space without discarding the true function while preserving relative part pose.",
           "industrial_lab_signal": "Scientific AI labs debate hard-wired rotational and permutation symmetry-preserving rules against scale-heavy data augmentation and canonicalized transformers, finding that exact geometric priors shine when labeled 3D data is scarce while unconstrained architectures catch up when massive simulation corpora exist.",
-          "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy equivariant graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
-          "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.",
+          "industry_signal": "Drug-discovery, materials-screening, and molecular-dynamics teams deploy rotation-safe graph and 3D-field networks because lab assays and quantum-chemistry labels are too costly to cover every 3D orientation by brute-force sampling.",
+          "gap_diagnosis": "Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom rotation-safe tensor operations often run slower on standard matrix-multiply hardware than plain transformers, creating an ongoing trade-off between data scarcity and hardware throughput.",
           "disproof_test": "If an unconstrained network trained with random pose augmentation matches the out-of-orientation generalization of an equivariant network using the exact same small labeled dataset, then hard symmetry constraints are not reducing the sample-support bottleneck.",
           "source_sha256": "805b40547d5a278c"
         },
@@ -2181,7 +2212,7 @@
           "maturity": "emerging",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Instead of linearizing a bending nonlinear system only near one operating point, the model lifts the raw state into a richer list of derived measurements—such as squares, products, or learned features—and fits a fixed linear step-ahead rule on that lifted list.",
-          "academia_signal": "Koopman operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.",
+          "academia_signal": "straight-line lifted operator theory proves that nonlinear state dynamics act linearly on an infinite-dimensional space of measured observable functions, motivating dynamic mode decomposition and learned lifting dictionaries so global linear control tools can replace brittle local tangent approximations.",
           "industrial_lab_signal": "Control and scientific-ML labs train neural autoencoders and structured state-space lifts to discover compact finite-dimensional coordinates where nonlinear fluid flows, soft robots, and physical simulators advance by fixed linear updates.",
           "industry_signal": "Real-world adoption remains exploratory in robotics and fluid-control pilots because engineers must verify that a finite dictionary stays closed and stable across operating regimes rather than blowing up when payloads or friction shift.",
           "gap_diagnosis": "The exact linear operator lives in an infinite-dimensional function space, whereas computers must truncate to a finite list of observables; finding a small finite dictionary that closes accurately across the whole operating region remains the central unsolved boundary.",
@@ -2246,26 +2277,26 @@
         },
         {
           "slug": "generative-materials-discovery-and-dft-bottlenecks",
-          "title": "Generative Materials Discovery & DFT/Synthesizability Bottlenecks",
+          "title": "Generative Materials Discovery & quantum atom simulations/Synthesizability Bottlenecks",
           "theme_id": "ai_for_science_bio_and_materials",
           "maturity": "bottlenecked",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Materials discovery moved from manual element substitution to graph neural networks and crystal diffusion models (GNoME, MatterGen) capable of proposing millions of novel inorganic structures.",
-          "academia_signal": "Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (DFT) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.",
+          "academia_signal": "Materials-informatics audits emphasize that thermodynamic stability on a 0-Kelvin convex hull (quantum atom simulations) is only a necessary filter—not proof that a crystal can actually be synthesized at realistic temperatures and pressures.",
           "industrial_lab_signal": "Google DeepMind's GNoME predicted 2.4 million candidate crystal structures, while target-conditioned diffusion models (MatterGen) generate crystals with desired magnetic, electronic, or mechanical properties.",
-          "industry_signal": "Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive DFT calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.",
-          "gap_diagnosis": "Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.",
+          "industry_signal": "Battery, semiconductor, and catalyst R&D teams drown in millions of virtual crystal candidates while expensive quantum atom simulations calculations, synthesis-recipe planning, and physical furnace runs validate only dozens per month.",
+          "gap_diagnosis": "Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into quantum atom simulations queues and wet-lab furnaces.",
           "disproof_test": "If >80% of AI-proposed inorganic crystals synthesized cleanly on the first furnace attempt without DFT filtering or recipe iteration, verification and synthesizability would not be the bottleneck.",
           "source_sha256": "f16ae7a8c4d860ee"
         },
         {
           "slug": "neural-weather-climate-and-pde-surrogates",
-          "title": "Neural Weather, Climate & Physics PDE Surrogates",
+          "title": "Neural Weather, Climate & Physics physical field equation Surrogates",
           "theme_id": "ai_for_science_bio_and_materials",
           "maturity": "deploying",
           "fundamental_limit": "boundary_constraint",
           "what_changed": "Forecasting and engineering simulation adopted learned neural surrogates (GraphCast, GenCast, Aurora) trained on decades of reanalysis and PDE trajectories to step forward in seconds on a single GPU instead of hours on a supercomputer.",
-          "academia_signal": "Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical PDE solvers, focusing on spectral bias, long step-by-step trial drift, and conservation-law violations.",
+          "academia_signal": "Scientific-ML work contrasts learned neural operators and graph/diffusion weather models against classical numerical physical field equation solvers, focusing on spectral bias, long step-by-step trial drift, and conservation-law violations.",
           "industrial_lab_signal": "DeepMind (GraphCast, GenCast) and Microsoft (Aurora) run 10–15 day global weather ensembles orders of magnitude faster and cheaper than supercomputer numerical weather prediction (NWP) models.",
           "industry_signal": "Meteorological agencies, energy grid operators, and aerospace/CFD engineers deploy neural surrogates for rapid ensemble screening while retaining classical physics solvers for extreme out-of-distribution events and regulatory certification.",
           "gap_diagnosis": "Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.",
@@ -2279,7 +2310,7 @@
           "maturity": "emerging",
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Experimental science connected AI planners directly to robotic synthesis and characterization hardware in a closed physical loop (propose → synthesize → measure → update model).",
-          "academia_signal": "Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/LLM experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.",
+          "academia_signal": "Autonomous-science groups (e.g., Lawrence Berkeley National Lab's autonomous materials labs / Genesis Mission) integrate Bayesian/language program experiment planners with robotic powder-handling, furnaces, and automated X-ray/spectroscopy characterization.",
           "industrial_lab_signal": "Closed-loop lab platforms feed real failure and yield outcomes directly back into experiment-selection models, discovering workable synthesis recipes that static literature mining misses.",
           "industry_signal": "Real robotic wet labs hit physical friction—powder clumping, contaminated pipettes, ambiguous XRD spectra, and hardware maintenance—making hardware reliability and negative-result logging the true throughput limit.",
           "gap_diagnosis": "Virtual AI proposals scale effortlessly, yet physical discovery only accelerates when robotic assays return clean, structured pass/fail measurements fast enough to update the planner every cycle.",
@@ -2338,13 +2369,18 @@
       },
       "sources": [
         {
+          "path": "content/canonical/06-geometry-invariants-and-scientific-discovery.md",
+          "sha256": "7f6aafa5a2e492a4d81471e21c8cd1379009bd47fa3cc0cf3244f55a81c5b4fe",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/geometry-invariants-and-scientific-discovery.json",
           "sha256": "c22b9497f22507dc4b27cbedb9b41285783cbaac2d098d0f347c4267f4e7bbcf",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/geometry-invariants-and-scientific-discovery.md",
-          "sha256": "73be8c075c7b431caca46892ca3b39ee92ae0621732c8566b41c3e240fac504d",
+          "sha256": "05e1c3685eb2ae60512f820a5dea76b42e93f0025b538f31571f608611cdc320",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -2464,7 +2500,7 @@
           "fundamental_limit": "information",
           "what_changed": "Communication design distinguishes free messages (cheap talk) from observable actions whose cost differs across hidden sender types (costly signaling), checking whether each type prefers its own message rather than copying another.",
           "academia_signal": "Game-theoretic communication models separate costly signaling (where an action reveals hidden type only if imitation costs more for weaker types) from cheap talk (where free messages convey coarse information only when sender and receiver goals stay closely aligned).",
-          "industrial_lab_signal": "Multi-agent AI labs test whether LLM agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.",
+          "industrial_lab_signal": "Multi-agent AI labs test whether language program agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.",
           "industry_signal": "Enterprise multi-agent orchestration frameworks often let agents pass free-text confidence claims or tool summaries across trust boundaries, discovering that unverified claims fail whenever an external vendor or sub-agent has a conflicting objective.",
           "gap_diagnosis": "Builders treat agent-to-agent natural language as transparent information sharing, overlooking that free text is cheap talk: without aligned goals or a type-dependent cost (such as a stake, proof, or warranty), receivers have no rational reason to trust self-reported claims.",
           "disproof_test": "If a required costly action (such as a flat fee or certificate) costs low-quality and high-quality agents the exact same amount relative to their gain, both types will pool on paying it and the receiver will fail to separate them.",
@@ -2478,7 +2514,7 @@
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves, allowing contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.",
           "academia_signal": "Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.",
-          "industrial_lab_signal": "Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
+          "industrial_lab_signal": "Multi-agent trial-and-error learning and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
           "industry_signal": "E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.",
           "gap_diagnosis": "Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.",
           "disproof_test": "If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner's Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.",
@@ -2506,7 +2542,7 @@
           "fundamental_limit": "feedback_or_delay",
           "what_changed": "Model distributed agents as coupled phase oscillators responding to a collective mean-field order parameter r rather than independent actors driven only by their own intrinsic schedules.",
           "academia_signal": "Nonlinear dynamics and network science analyze self-consistent coupling thresholds such as the Kuramoto model (K_c = 2/(pi*g(0))), showing how heterogeneous oscillators lock into a single rhythm through mutual mean-field feedback without any central conductor.",
-          "industrial_lab_signal": "Multi-agent simulation groups study how homogeneous LLM agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual observation strength crosses a critical coupling threshold.",
+          "industrial_lab_signal": "Multi-agent simulation groups study how homogeneous language program agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual observation strength crosses a critical coupling threshold.",
           "industry_signal": "Cloud infrastructure operators, power-grid engineers, and electronic market venues encounter sudden correlated outages and herd cascades when distributed controllers react to shared telemetry faster than local diversity can damp the loop.",
           "gap_diagnosis": "Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.",
           "disproof_test": "If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.",
@@ -2578,13 +2614,18 @@
       },
       "sources": [
         {
+          "path": "content/canonical/07-strategic-agents-markets-and-collective-cascades.md",
+          "sha256": "955657624f9a3600f90d9c0a8be00b02a1007d6cbc29ab7537c6902d29294205",
+          "inspection_scope": "complete_source_read"
+        },
+        {
           "path": "mml/strategic-agents-markets-and-collective-cascades.json",
           "sha256": "8ca8c5d257e9a6d28349831f29b076443df0e132f6f6009d8f6671de1e0aeab2",
           "inspection_scope": "complete_source_read"
         },
         {
           "path": "research/deep-surveys/strategic-agents-markets-and-collective-cascades.md",
-          "sha256": "491168332a6db29a0b2547555204582d75baa6715cb7522e8d4d5aca06b6a6e4",
+          "sha256": "bc233cdad9be7375e69d073947818cbb3f82940ad42834ddcdb5630f9c7f9338",
           "inspection_scope": "complete_source_read"
         }
       ]
@@ -2689,9 +2730,9 @@
           "maturity": "deploying",
           "fundamental_limit": "information",
           "what_changed": "Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.",
-          "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.",
+          "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and drift penalty measures exact extra bits wasted by model mismatch.",
           "industrial_lab_signal": "Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.",
-          "industry_signal": "Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.",
+          "industry_signal": "Production language program teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.",
           "gap_diagnosis": "Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.",
           "disproof_test": "Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.",
           "source_sha256": "8e304f73bfaea600"
@@ -2745,10 +2786,10 @@
           "maturity": "deploying",
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to high-bandwidth memory (HBM).",
-          "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
-          "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.",
-          "industry_signal": "Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.",
-          "gap_diagnosis": "Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with 'fewer math operations' that reads HBM twice often runs slower than a fused kernel with more math operations that stays in SRAM.",
+          "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
+          "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (high-speed stacked memory) round-trips.",
+          "industry_signal": "Serving teams cut AI chip cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.",
+          "gap_diagnosis": "Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (high-speed stacked memory) bytes moved; a layer with 'fewer math operations' that reads high-speed stacked memory twice often runs slower than a fused kernel with more math operations that stays in fast on-chip memory.",
           "disproof_test": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.",
           "source_sha256": "d1dae4cc4f0a1a77"
         },
@@ -2760,9 +2801,9 @@
           "fundamental_limit": "waiting_or_movement",
           "what_changed": "Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.",
           "academia_signal": "Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.",
-          "industrial_lab_signal": "Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.",
-          "industry_signal": "Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl's cap.",
-          "gap_diagnosis": "Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.",
+          "industrial_lab_signal": "Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ AI chips above 40% MFU.",
+          "industry_signal": "Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded ordinary computer chip data loaders, un-overlapped collectives, or straggler AI chips trigger Amdahl's cap.",
+          "gap_diagnosis": "Teams buy bigger AI chip clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.",
           "disproof_test": "If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.",
           "source_sha256": "a0ef5e5f89b62b99"
         },
@@ -2773,9 +2814,9 @@
           "maturity": "inflecting",
           "fundamental_limit": "information",
           "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft).",
-          "academia_signal": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
-          "industrial_lab_signal": "Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.",
-          "industry_signal": "Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.",
+          "academia_signal": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/majority-vote server for atomic multi-shard commits.",
+          "industrial_lab_signal": "Agent-runtime teams (durable execution engines, tool-connection links tool gateways) adopt safe-to-repeat tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.",
+          "industry_signal": "Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern language program loops.",
           "gap_diagnosis": "Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.",
           "disproof_test": "If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.",
           "source_sha256": "311e8eda33b8d503"
@@ -2789,7 +2830,7 @@
           "what_changed": "Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.",
           "academia_signal": "CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.",
           "industrial_lab_signal": "AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).",
-          "industry_signal": "Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.",
+          "industry_signal": "Organizations launching ML and language program features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.",
           "gap_diagnosis": "Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.",
           "disproof_test": "Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.",
           "source_sha256": "a5030de55604d54d"
@@ -2841,11 +2882,16 @@
       },
       "commercial_opportunities": {
         "who_buys": "Site reliability engineering teams, payment and order-processing platforms, enterprise SaaS release-engineering groups, and multi-region AI infrastructure operators.",
-        "winning_products": "Statistically sound release-gate platforms, one-time idempotent action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.",
+        "winning_products": "Statistically sound release-gate platforms, one-time safe-to-repeat action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.",
         "moat_vs_commodity": "Basic threshold-alert dashboards commoditize; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.",
         "value_driver": "Buyers pay for fewer 3 a.m. false alarms, zero duplicate customer charges or webhooks, and faster safe release cadence."
       },
       "sources": [
+        {
+          "path": "content/canonical/08-information-convexity-causality-and-quorum-ops.md",
+          "sha256": "7178a492cea885f319792f617d600ba50c069119a71a814ee24e1bc56c2e474c",
+          "inspection_scope": "complete_source_read"
+        },
         {
           "path": "mml/information-convexity-causality-and-quorum-ops.json",
           "sha256": "dd7c48f7449fcc4e0f8cc276e45f9bf8d6db33f025dd1379faf95e490fff4c91",
@@ -2853,7 +2899,7 @@
         },
         {
           "path": "research/deep-surveys/information-convexity-causality-and-quorum-ops.md",
-          "sha256": "c89dad672e10cffb331a1a0c6c6c3f4311f278bb26dccba931382f47726fc0bb",
+          "sha256": "4c58efb3967c8d1674e907a52d3aad6921e20b384ddca4a158dade03bab063e8",
           "inspection_scope": "complete_source_read"
         }
       ]

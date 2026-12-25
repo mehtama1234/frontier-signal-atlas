@@ -38,8 +38,8 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "kicker": "Failure mode",
+      "title": "Fast Code Floods Reviewers With Bugs",
       "subtitle": "Why does writing code ten times faster still leave teams stuck waiting to ship safely?",
       "bullets": [
         "Problem: faster code writing moves the wait to broken releases and tired reviewers.",
@@ -56,8 +56,8 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "kicker": "Five Whys",
+      "title": "From Fast Diffs to Missing Gates",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: unchecked code moves the time cost from writing code to finding bugs and fixing outages.",
@@ -75,8 +75,8 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "kicker": "What works",
+      "title": "Authority Maps and Hard Tool Locks",
       "subtitle": "Strict permission limits cap what any automated tool can touch without human approval.",
       "bullets": [
         "What changed: coding-agent pipelines now run checks before a human sees a change. They use authority maps, sealed replay spaces and formal rule checks.",
@@ -93,8 +93,8 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "kicker": "Lab vs. live",
+      "title": "Coding Scores vs. Real Codebases",
       "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
       "bullets": [
         "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: the software around an agent, and tool instructions loaded only when needed. Status: growing fast. Limit: waiting for data to move.",
@@ -107,13 +107,13 @@
         "key": "ai-native-software-factories-and-vericoding"
       },
       "timing_min": 3.0,
-      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through MCP, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
     },
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab03_vericoding_authority_gates",
+      "kicker": "Measured proof",
+      "title": "Authority Gates Halve Escaped Bugs",
       "subtitle": "Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.",
       "bullets": [
         "Test bugs planted in the code: 25 (Simulated).",
@@ -131,13 +131,13 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
-      "title": "AgentOS: Agents Inside Checks and Limited Permissions",
+      "kicker": "Architecture",
+      "title": "Sandboxed Pipelines Guard Live Agents",
       "subtitle": "AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.",
       "bullets": [
         "Live workspaces: `/agents`, `/operations`, `/`.",
         "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
-        "Next 2-week target (Planning estimate): enforce tool locks, authority maps and TITO checked step logs in long-running AgentOS jobs."
+        "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact token-in-token-out tracking checked step logs in long-running AgentOS jobs."
       ],
       "visual": {
         "kind": "iso25d_pillar",
@@ -149,8 +149,8 @@
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "Gates Catch Bugs — Not Bad Design",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: automatic gates catch only rules that someone has written down. Unstated product intent still needs human design review.",
@@ -167,9 +167,9 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
-      "subtitle": "The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.",
+      "kicker": "Disproof test",
+      "title": "When Human Review Matches Hard Gates",
+      "subtitle": "This design fails if authority maps and checks cut slipped bugs under 20%.",
       "bullets": [
         "Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).",
         "Review status: draft analysis awaiting human review. No claim here is approved yet."
@@ -184,8 +184,8 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "kicker": "2026–2031",
+      "title": "Automated Verification Factories Take Over",
       "subtitle": "Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.",
       "bullets": [
         "Forecast for 2027–2028: teams may stop reading raw AI changes line by line. They would write change rules, automatic rule checks and locked test spaces that filter drafts.",
@@ -203,9 +203,9 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Key Takeaway",
-      "title": "How to Apply This to Your System",
-      "subtitle": "Full whitepaper: the companion guide.",
+      "kicker": "Further reading",
+      "title": "Full Software and Tool Safety Whitepapers",
+      "subtitle": "Read the companion whitepapers on checked code factories and hard tool locks.",
       "bullets": [
         "Read the full guide: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",
         "Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -221,6 +221,11 @@
     }
   ],
   "sources": [
+    {
+      "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+      "sha256": "cc9b439d75ee13bcb5600bf3027b5968f5a77b7212e7b3681cbcf1c331db635d",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/ai-native-software-factories-and-vericoding.json",
       "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",

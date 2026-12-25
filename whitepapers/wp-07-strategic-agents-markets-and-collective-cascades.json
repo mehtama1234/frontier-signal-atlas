@@ -113,7 +113,7 @@
       "fundamental_limit": "information",
       "what_changed": "Communication design distinguishes free messages (cheap talk) from observable actions whose cost differs across hidden sender types (costly signaling), checking whether each type prefers its own message rather than copying another.",
       "academia_signal": "Game-theoretic communication models separate costly signaling (where an action reveals hidden type only if imitation costs more for weaker types) from cheap talk (where free messages convey coarse information only when sender and receiver goals stay closely aligned).",
-      "industrial_lab_signal": "Multi-agent AI labs test whether LLM agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.",
+      "industrial_lab_signal": "Multi-agent AI labs test whether language program agents negotiating, debating, or delegating tasks exchange trustworthy natural-language messages or collapse into uninformative chatter and strategic bluffing when incentives diverge.",
       "industry_signal": "Enterprise multi-agent orchestration frameworks often let agents pass free-text confidence claims or tool summaries across trust boundaries, discovering that unverified claims fail whenever an external vendor or sub-agent has a conflicting objective.",
       "gap_diagnosis": "Builders treat agent-to-agent natural language as transparent information sharing, overlooking that free text is cheap talk: without aligned goals or a type-dependent cost (such as a stake, proof, or warranty), receivers have no rational reason to trust self-reported claims.",
       "disproof_test": "If a required costly action (such as a flat fee or certificate) costs low-quality and high-quality agents the exact same amount relative to their gain, both types will pool on paying it and the receiver will fail to separate them.",
@@ -127,7 +127,7 @@
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Agents move from isolated one-shot encounters to infinitely or indefinitely repeated interactions with memory of past moves, allowing contingent strategies (like grim-trigger or Tit-for-Tat) to punish betrayal in later rounds.",
       "academia_signal": "Repeated-game theory (the Folk Theorem) proves that when players value future rounds enough and can monitor past actions, credible punishment threats can sustain a wide set of outcomes—from mutual cooperation to tacit price collusion—without naming which one will emerge.",
-      "industrial_lab_signal": "Multi-agent RL and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
+      "industrial_lab_signal": "Multi-agent trial-and-error learning and economic AI labs test autonomous pricing and trading agents in repeated environments, observing that adaptive agents can spontaneously learn retaliatory strategies that sustain supra-competitive prices or fragile trust without explicit communication.",
       "industry_signal": "E-commerce marketplaces, dynamic pricing software, and automated agent ecosystems face a dual challenge: building reputation systems that deter one-shot cheating while monitoring for unintended tacit collusion among automated repricers.",
       "gap_diagnosis": "Engineers often assume repeated interaction automatically produces healthy cooperation, ignoring that the exact same future-punishment mechanism sustains cartels and that noisy monitoring or short-term impatience collapses trust back to one-shot defection.",
       "disproof_test": "If the discount factor drops below the critical patience threshold (0.50 in the standard Prisoner's Dilemma model in folk_theorem.json) or players cannot observe who cheated, cooperation breaks down and defection returns as the dominant response.",
@@ -155,7 +155,7 @@
       "fundamental_limit": "feedback_or_delay",
       "what_changed": "Model distributed agents as coupled phase oscillators responding to a collective mean-field order parameter r rather than independent actors driven only by their own intrinsic schedules.",
       "academia_signal": "Nonlinear dynamics and network science analyze self-consistent coupling thresholds such as the Kuramoto model (K_c = 2/(pi*g(0))), showing how heterogeneous oscillators lock into a single rhythm through mutual mean-field feedback without any central conductor.",
-      "industrial_lab_signal": "Multi-agent simulation groups study how homogeneous LLM agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual observation strength crosses a critical coupling threshold.",
+      "industrial_lab_signal": "Multi-agent simulation groups study how homogeneous language program agents, automated trading bots, and coordinated tool-use swarms unintentionally phase-lock their actions or retry storms when mutual observation strength crosses a critical coupling threshold.",
       "industry_signal": "Cloud infrastructure operators, power-grid engineers, and electronic market venues encounter sudden correlated outages and herd cascades when distributed controllers react to shared telemetry faster than local diversity can damp the loop.",
       "gap_diagnosis": "Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.",
       "disproof_test": "If raising coupling K past 2/(pi*g(0)) in a dense, single-peaked population fails to lift order parameter r above the 1/sqrt(N) finite-size noise floor—or if r grows linearly from zero instead of jumping above threshold—then the self-consistent feedback loop fails.",
@@ -226,6 +226,11 @@
     "value_driver": "Buyers pay to prevent costly flash swings, bot-driven margin erosion, and failed automated trades."
   },
   "sources": [
+    {
+      "path": "content/canonical/07-strategic-agents-markets-and-collective-cascades.md",
+      "sha256": "955657624f9a3600f90d9c0a8be00b02a1007d6cbc29ab7537c6902d29294205",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/strategic-agents-markets-and-collective-cascades.json",
       "sha256": "8ca8c5d257e9a6d28349831f29b076443df0e132f6f6009d8f6671de1e0aeab2",

@@ -98,9 +98,9 @@
       "maturity": "deploying",
       "fundamental_limit": "information",
       "what_changed": "Information-theoretic analysis unifies BPE tokenization and cross-entropy pretraining as optimal variable-length coding approaching the source entropy floor.",
-      "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.",
+      "academia_signal": "David MacKay's ITILA and Stanford CS336 (Spring 2026) prove that next-token cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and drift penalty measures exact extra bits wasted by model mismatch.",
       "industrial_lab_signal": "Pretraining labs evaluate tokenizers by bytes-per-token fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.",
-      "industry_signal": "Production LLM teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.",
+      "industry_signal": "Production language program teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference tokens and latency purely from poor coding efficiency.",
       "gap_diagnosis": "Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay's coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.",
       "disproof_test": "Falsified if any lossless tokenizer or language model compresses uniformly random bytes below raw fixed-width length without collisions.",
       "source_sha256": "8e304f73bfaea600"
@@ -154,10 +154,10 @@
       "maturity": "deploying",
       "fundamental_limit": "waiting_or_movement",
       "what_changed": "Modern deep learning systems fuse elementwise chains and tile attention/matrix multiplies into fast on-chip SRAM/registers instead of writing large intermediates back to high-bandwidth memory (HBM).",
-      "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating SRAM-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
-      "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (HBM) round-trips.",
-      "industry_signal": "Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.",
-      "gap_diagnosis": "Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with 'fewer math operations' that reads HBM twice often runs slower than a fused kernel with more math operations that stays in SRAM.",
+      "academia_signal": "Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI kernel speed, motivating fast on-chip memory-tiled FlashAttention, cache-blocked GEMM, and elementwise operator fusion.",
+      "industrial_lab_signal": "AI compiler and kernel teams (Triton, FlashAttention-3/4, torch.compile, Cutlass) co-design fused tiled kernels and zero-copy strided views to eliminate high-bandwidth memory (high-speed stacked memory) round-trips.",
+      "industry_signal": "Serving teams cut AI chip cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused kernels—without changing a single weight.",
+      "gap_diagnosis": "Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (high-speed stacked memory) bytes moved; a layer with 'fewer math operations' that reads high-speed stacked memory twice often runs slower than a fused kernel with more math operations that stays in fast on-chip memory.",
       "disproof_test": "If a fused kernel overflows per-thread registers or SRAM tile size, values spill back to slow memory and erase the speedup.",
       "source_sha256": "d1dae4cc4f0a1a77"
     },
@@ -169,9 +169,9 @@
       "fundamental_limit": "waiting_or_movement",
       "what_changed": "Distributed training partitions optimizer states across GPUs (FSDP/ZeRO), overlaps communication with compute, and structures multi-dimensional decompositions to minimize boundary-to-interior traffic.",
       "academia_signal": "Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl's serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.",
-      "industrial_lab_signal": "Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ GPUs above 40% MFU.",
-      "industry_signal": "Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded CPU data loaders, un-overlapped collectives, or straggler GPUs trigger Amdahl's cap.",
-      "gap_diagnosis": "Teams buy bigger GPU clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.",
+      "industrial_lab_signal": "Frontier training stacks orchestrate 3D parallelism (FSDP + tensor + pipeline + context parallelism) with overlapped all-gather/reduce-scatter collectives to keep 10,000+ AI chips above 40% MFU.",
+      "industry_signal": "Companies scaling training from 1 node to 16 nodes frequently hit 3x speedups instead of 16x because single-threaded ordinary computer chip data loaders, un-overlapped collectives, or straggler AI chips trigger Amdahl's cap.",
+      "gap_diagnosis": "Teams buy bigger AI chip clusters before profiling serial fractions and network-to-compute ratios, hitting Amdahl's 10% serial wall (9.9x ceiling on 1,000 cores) immediately.",
       "disproof_test": "If inter-node bandwidth drops below the layer's communication-to-compute ratio, overlapping fails and every GPU stalls waiting on all-gather packets.",
       "source_sha256": "a0ef5e5f89b62b99"
     },
@@ -182,9 +182,9 @@
       "maturity": "inflecting",
       "fundamental_limit": "information",
       "what_changed": "Durable agent and storage runtimes attach unique idempotency keys to every side-effecting call and commit shared state through majority-vote replicated logs (Raft).",
-      "academia_signal": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/Raft for atomic multi-shard commits.",
-      "industrial_lab_signal": "Agent-runtime teams (durable execution engines, MCP tool gateways) adopt idempotent tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.",
-      "industry_signal": "Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern LLM loops.",
+      "academia_signal": "MIT 6.5840 (6.824) proves that unreliable networks make dropped requests indistinguishable from dropped replies—requiring majority quorums for split-brain safety, idempotency keys for safe retries, and 2PC/majority-vote server for atomic multi-shard commits.",
+      "industrial_lab_signal": "Agent-runtime teams (durable execution engines, tool-connection links tool gateways) adopt safe-to-repeat tool-call keys and replicated state logs so long-running multi-step agents survive crashes without double-charging or corrupting state.",
+      "industry_signal": "Production AI agents retrying timed-out billing, email, or ticket APIs without idempotency keys routinely execute duplicate side effects—repeating classic 1990s distributed-systems failures inside modern language program loops.",
       "gap_diagnosis": "Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.",
       "disproof_test": "If a server wipes its deduplication table after a crash before clients finish retrying, duplicate charges execute a second time.",
       "source_sha256": "311e8eda33b8d503"
@@ -198,7 +198,7 @@
       "what_changed": "Production AI engineering enforces shared training/serving transforms, sliced subgroup release gates, deterministic output guardrails, and bounded randomized exploration holdouts.",
       "academia_signal": "CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.",
       "industrial_lab_signal": "AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).",
-      "industry_signal": "Organizations launching ML and LLM features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.",
+      "industry_signal": "Organizations launching ML and language program features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.",
       "gap_diagnosis": "Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.",
       "disproof_test": "Replaying live logged inputs through the offline training pipeline immediately catches feature skew if any transformed column disagrees.",
       "source_sha256": "a5030de55604d54d"
@@ -250,11 +250,16 @@
   },
   "commercial_opportunities": {
     "who_buys": "Site reliability engineering teams, payment and order-processing platforms, enterprise SaaS release-engineering groups, and multi-region AI infrastructure operators.",
-    "winning_products": "Statistically sound release-gate platforms, one-time idempotent action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.",
+    "winning_products": "Statistically sound release-gate platforms, one-time safe-to-repeat action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.",
     "moat_vs_commodity": "Basic threshold-alert dashboards commoditize; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.",
     "value_driver": "Buyers pay for fewer 3 a.m. false alarms, zero duplicate customer charges or webhooks, and faster safe release cadence."
   },
   "sources": [
+    {
+      "path": "content/canonical/08-information-convexity-causality-and-quorum-ops.md",
+      "sha256": "7178a492cea885f319792f617d600ba50c069119a71a814ee24e1bc56c2e474c",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/information-convexity-causality-and-quorum-ops.json",
       "sha256": "dd7c48f7449fcc4e0f8cc276e45f9bf8d6db33f025dd1379faf95e490fff4c91",

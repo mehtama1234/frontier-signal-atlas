@@ -17,8 +17,8 @@
       "speaker_notes": "Introduce AgentOS to software engineering, agent platform and security teams. AgentOS is this project's platform plan for AI coding agents. A coding agent is an AI program that writes and changes code, and runs tools, on its own. Start with the plain question: why does faster code writing not mean faster safe releases? Pinned evidence means each claim names its source file and a fingerprint code that shows the file has not changed."
     },
     "2": {
-      "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "kicker": "Failure mode",
+      "title": "Fast Code Floods Reviewers With Bugs",
       "subtitle": "Why does writing code ten times faster still leave teams stuck waiting to ship safely?",
       "bullets": [
         "Problem: faster code writing moves the wait to broken releases and tired reviewers.",
@@ -28,8 +28,8 @@
       "speaker_notes": "Coding programs can write thousands of lines in minutes. Human reviewers then face piles of neat-looking edits with quiet bugs inside. Faster typing alone moves the wait to broken releases and tired reviewers. Without automatic checks and tight permission limits, one bad edit can damage live data or running services."
     },
     "3": {
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "kicker": "Five Whys",
+      "title": "From Fast Diffs to Missing Gates",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: unchecked code moves the time cost from writing code to finding bugs and fixing outages.",
@@ -40,8 +40,8 @@
       "speaker_notes": "The fifth why names the limit at the bottom: hard boundaries in logic and permissions. Software rules, type checks and permission locks must be enforced by machines, not hoped for. A type check is an automatic test that each value has the expected kind, such as a number or text."
     },
     "4": {
-      "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "kicker": "What works",
+      "title": "Authority Maps and Hard Tool Locks",
       "subtitle": "Strict permission limits cap what any automated tool can touch without human approval.",
       "bullets": [
         "What changed: coding-agent pipelines now run checks before a human sees a change. They use authority maps, sealed replay spaces and formal rule checks.",
@@ -51,8 +51,8 @@
       "speaker_notes": "Walk across the diagram from left to right. First, write clear rules that a machine can check. An authority map records which parts of the code each change may touch. Second, run compilers, type checks, broad tests and sealed test spaces on every edit. A sealed test space runs the code away from real data and live services. Third, a human reads only the edits that pass. Strict permission limits cap what any automated tool can touch without human approval."
     },
     "5": {
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "kicker": "Lab vs. live",
+      "title": "Coding Scores vs. Real Codebases",
       "subtitle": "Main gaps across the 10 pinned trends in this area (Measured).",
       "bullets": [
         "Agent Harnesses, Tool Ergonomics & Progressive-Disclosure Skills: the software around an agent, and tool instructions loaded only when needed. Status: growing fast. Limit: waiting for data to move.",
@@ -60,11 +60,11 @@
         "Agentic Code Review, Security Noise & The Understanding Bottleneck: AI review of code, and humans who cannot keep up. Status: held up by an unsolved problem. Limit: score versus real goal.",
         "Coding Evals, Benchmark Contamination & Private Repo Regression Suites: tests of coding agents, and test answers leaking into training data. Status: held up by an unsolved problem. Limit: score versus real goal."
       ],
-      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through MCP, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
+      "speaker_notes": "Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 tokens per turn (Simulated). Loading skills only when needed used 3,780 tokens per turn (Simulated). A token is a word piece the model reads. Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'API assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions."
     },
     "6": {
-      "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab03_vericoding_authority_gates",
+      "kicker": "Measured proof",
+      "title": "Authority Gates Halve Escaped Bugs",
       "subtitle": "Authority maps and rule checks catch boundary bugs before human review (Simulated). They cut the bugs that slip through.",
       "bullets": [
         "Test bugs planted in the code: 25 (Simulated).",
@@ -75,19 +75,19 @@
       "speaker_notes": "Every number on this slide comes from a small laptop simulation. It is not a measurement of a real engineering team. Rerun it with `python3 labs/run_all_labs.py`; it gives the same numbers each time. Planted bugs are known mistakes put in on purpose. Because the lab knows every planted bug, it can count how many each method misses."
     },
     "7": {
-      "kicker": "Platform plan",
-      "title": "AgentOS: Agents Inside Checks and Limited Permissions",
+      "kicker": "Architecture",
+      "title": "Sandboxed Pipelines Guard Live Agents",
       "subtitle": "AgentOS runs coding and operations agents inside tool locks with the fewest permissions needed. It adds authority maps, sealed replay spaces that cannot be changed, and formal rule checks.",
       "bullets": [
         "Live workspaces: `/agents`, `/operations`, `/`.",
         "Failure it avoids: relying on prompts that ask the model to refuse risky actions. A fixed tool lock blocks the same actions every time.",
-        "Next 2-week target (Planning estimate): enforce tool locks, authority maps and TITO checked step logs in long-running AgentOS jobs."
+        "Next 2-week target (Planning estimate): enforce tool locks, authority maps and exact token-in-token-out tracking checked step logs in long-running AgentOS jobs."
       ],
       "speaker_notes": "AgentOS is this project's platform plan for coding agents. A tool lock with the fewest permissions lets an agent use only the actions its task needs. A sealed replay space records each run so that it can be replayed and checked later. A formal rule check proves that a stated rule still holds after a change. The plan changes review from reading raw changes line by line to checking that stated rules still hold."
     },
     "8": {
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "Gates Catch Bugs — Not Bad Design",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: automatic gates catch only rules that someone has written down. Unstated product intent still needs human design review.",
@@ -97,9 +97,9 @@
       "speaker_notes": "Automatic gates check only the rules someone has written down. What the product should do, when nobody has stated it, stays outside their reach. People still need to review the design for that."
     },
     "9": {
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
-      "subtitle": "The gate design fails if authority maps and rule checks cut slipped bugs by less than 20% (Planning estimate). It also fails if their upkeep costs more time than review saves.",
+      "kicker": "Disproof test",
+      "title": "When Human Review Matches Hard Gates",
+      "subtitle": "This design fails if authority maps and checks cut slipped bugs under 20%.",
       "bullets": [
         "Stop rule: stop writing formal rule checks if upkeep takes more than 3 engineer-days per module (Planning estimate). Also stop if fewer than 60% of rules are proved automatically (Planning estimate).",
         "Review status: draft analysis awaiting human review. No claim here is approved yet."
@@ -107,8 +107,8 @@
       "speaker_notes": "The disproof test counts the bugs that slip past review, with and without the gates. It also counts the hours spent keeping the gates up to date. If the gates cost more time than they save, the design fails. A module is one separate part of a codebase."
     },
     "10": {
-      "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "kicker": "2026–2031",
+      "title": "Automated Verification Factories Take Over",
       "subtitle": "Forecast: by 2031, routine bug fixes, code moves and test updates may run through automatic checked pipelines. Engineers would focus on system rules, security boundaries and product design.",
       "bullets": [
         "Forecast for 2027–2028: teams may stop reading raw AI changes line by line. They would write change rules, automatic rule checks and locked test spaces that filter drafts.",
@@ -119,9 +119,9 @@
       "speaker_notes": "Say plainly that this slide is a forecast and a market view, not a result. Possible products are change-authority mapping tools, automatic rule-test generators, sealed replay spaces for coding agents, and pipelines that move old code to new systems."
     },
     "11": {
-      "kicker": "Key Takeaway",
-      "title": "How to Apply This to Your System",
-      "subtitle": "Full whitepaper: the companion guide.",
+      "kicker": "Further reading",
+      "title": "Full Software and Tool Safety Whitepapers",
+      "subtitle": "Read the companion whitepapers on checked code factories and hard tool locks.",
       "bullets": [
         "Read the full guide: Why Faster Code Generation Stalls Without Hard Checks and Authority Maps.",
         "Open all 10 trend packets (Measured) and the 8 pinned papers (Measured). A trend packet is the record file for one trend.",

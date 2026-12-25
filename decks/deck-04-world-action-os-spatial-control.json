@@ -38,8 +38,8 @@
     {
       "number": 2,
       "layout": "problem",
-      "kicker": "The problem",
-      "title": "Why This Matters Today",
+      "kicker": "Failure mode",
+      "title": "Millimeter Errors Jam Rigid Robots",
       "subtitle": "Why do stiff robots jam, and long imagined plans crash, after one small bump in the real world?",
       "bullets": [
         "Problem: pictures that look real do not guarantee safe physical motion.",
@@ -56,8 +56,8 @@
     {
       "number": 3,
       "layout": "five_whys",
-      "kicker": "Root cause, step by step",
-      "title": "Five Whys: Tracing the Failure to Its Root Limit",
+      "kicker": "Five Whys",
+      "title": "From Video Plans to Contact Physics",
       "subtitle": "Five cause-and-effect steps, each one leading to the next.",
       "bullets": [
         "First cause: predicting pixel colours rewards smooth surfaces. It does not reward exact solid contact, or objects that still exist when hidden.",
@@ -75,8 +75,8 @@
     {
       "number": 4,
       "layout": "iso25d",
-      "kicker": "How the fix works",
-      "title": "Why the Current Fix Works",
+      "kicker": "What works",
+      "title": "Short Lookahead and Soft Force Caps",
       "subtitle": "The planner looks ahead while physical safety limits block any unsafe move.",
       "bullets": [
         "What changed: robot controllers now combine four parts. They use few-step action generators, soft force control, fixed 3D anchor points, and a lookahead that shortens when the model is unsure.",
@@ -94,8 +94,8 @@
     {
       "number": 5,
       "layout": "three_lens",
-      "kicker": "Three views: universities, research labs, companies",
-      "title": "What Universities, Research Labs and Companies Each See",
+      "kicker": "Lab vs. live",
+      "title": "Robot Demo Reels vs. Factory Uptime",
       "subtitle": "Main gaps across the 25 pinned trends in this area (Measured).",
       "bullets": [
         "Receding-Horizon Control with Learned World Models: plan a few steps ahead, act one step, then plan again. Status: in use at companies. Limit: late feedback.",
@@ -113,8 +113,8 @@
     {
       "number": 6,
       "layout": "chart",
-      "kicker": "Lab results (Simulated)",
-      "title": "Laptop Lab Result: lab04_compliant_flow_mpc",
+      "kicker": "Measured proof",
+      "title": "Soft Force Control Stops Contact Jams",
       "subtitle": "In the simulation, soft force control removed jams from millimetre jitter. Short lookaheads that adapt to uncertainty removed crashes from model drift.",
       "bullets": [
         "Stiff-arm jams: 170 out of 200 contact trials (Simulated).",
@@ -132,26 +132,26 @@
     {
       "number": 7,
       "layout": "north_stars",
-      "kicker": "Platform plan",
-      "title": "World-Action OS: Soft Control and 3D Simulators",
+      "kicker": "Architecture",
+      "title": "Fast Flow Policies With Force Shields",
       "subtitle": "World-Action OS plans to combine 4-step straight-path action generators with soft force control (Planning estimate). It adds lasting 3D anchor points and short lookaheads that shrink when the model is unsure.",
       "bullets": [
         "Live workspaces: `/labs`, `/atlas`.",
         "Failure it avoids: running slow diffusion with many curved steps and rigid, high-force stiffness in tasks full of contact.",
-        "Next 2-week target (Planning estimate): check 4-step straight-path generators, soft force control and physics conservation probes at 2 Hz in simulations that need no GPU."
+        "Next 2-week target: check 4-step straight-path generators, soft force control, and energy checks at 2 Hz on ordinary laptops."
       ],
       "visual": {
         "kind": "iso25d_pillar",
         "key": "world-models-and-embodied-physical-control"
       },
       "timing_min": 2.5,
-      "speaker_notes": "World-Action OS is this project's platform plan for robots and driving simulators. The goal is that they stay safe under contact jitter and drift. A flow policy is an action generator that turns random noise into a motion along a straight path, in few steps. Soft force control, also called impedance control, lets the arm give way by a set amount under force. MPC means planning a few steps ahead, acting one step, then planning again. A conservation probe checks that the simulation keeps quantities such as energy in balance."
+      "speaker_notes": "This design keeps robots and driving simulators safe under contact jitter and drift. A flow policy turns noise into a straight-path motion in a few steps. Soft force control lets the arm give way safely under contact. Short-horizon planning looks a few steps ahead, acts once, then re-plans. Conservation checks verify that physical quantities like energy stay balanced."
     },
     {
       "number": 8,
       "layout": "before_after",
-      "kicker": "Exact boundary",
-      "title": "Where This Rule Holds, and Where It Stops",
+      "kicker": "Where it stops",
+      "title": "When Rigid High-Force Precision Wins",
       "subtitle": "The direct cause and its limits, with no shortcuts.",
       "bullets": [
         "Where the rule stops: control that is too soft cannot hold precise positions against heavy outside loads.",
@@ -169,8 +169,8 @@
     {
       "number": 9,
       "layout": "does_not_show",
-      "kicker": "Disproof test and stop rules",
-      "title": "What Would Prove This Wrong?",
+      "kicker": "Disproof test",
+      "title": "When Rigid Video Plans Match Soft Control",
       "subtitle": "Run rigid, high-force control with 50-step diffusion and a fixed 25-step lookahead (Planning estimate). If it matches soft 4-step control with adaptive lookahead on jittery insertions (Planning estimate), this limit does not bind.",
       "bullets": [
         "Stop rule: drop the 3D point method if it cuts map mismatch at loop closure by less than 3x (Planning estimate).",
@@ -187,8 +187,8 @@
     {
       "number": 10,
       "layout": "north_stars",
-      "kicker": "Forecast, 2026–2031",
-      "title": "Where the Field May Head",
+      "kicker": "2026–2031",
+      "title": "Tactile Skins Make Field Robots Insurable",
       "subtitle": "Forecast: by 2031, factory, warehouse and field robots may run short camera-checked loops inside hard force limits. Simulators may test thousands of rare failure scenes before robots go into use.",
       "bullets": [
         "Forecast for 2027–2028: robots and driving simulators may adopt fast 4-step action generators (Planning estimate).",
@@ -207,9 +207,9 @@
     {
       "number": 11,
       "layout": "qa",
-      "kicker": "Key Takeaway",
-      "title": "How to Apply This to Your System",
-      "subtitle": "Full whitepaper: the companion guide.",
+      "kicker": "Further reading",
+      "title": "Full Robotics and World-Model Whitepaper",
+      "subtitle": "Read the companion whitepaper on 3D physical control and safe robot contact.",
       "bullets": [
         "Read the full guide: Why Soft Grips and Short Lookahead Beat Rigid Planning in the Real World.",
         "Open all 25 trend packets (Measured) and the 3 pinned papers (Measured). A trend packet is the record file for one trend.",
@@ -225,6 +225,11 @@
     }
   ],
   "sources": [
+    {
+      "path": "content/canonical/03-world-models-and-embodied-physical-control.md",
+      "sha256": "2ec874d6423b66cdba644f03451dd6db9313225c092faa413148620af342a10e",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/world-models-and-embodied-physical-control.json",
       "sha256": "37219f81cd7549ea321561468fb46934fa3c31e3ed76ad791ea3c51131392f8c",

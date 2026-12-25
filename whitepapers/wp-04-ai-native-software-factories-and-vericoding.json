@@ -99,9 +99,9 @@
       "fundamental_limit": "waiting_or_movement",
       "what_changed": "Coding agent harnesses shifted from loading dozens of verbose raw-API tool definitions upfront to pairing typed, minimal-output MCP tools with progressive-disclosure Agent Skills (SKILL.md) that stay tiny until triggered.",
       "academia_signal": "Systems and agent-evaluation courses (Stanford CS146S, CMU 11-768) show that agent reliability hinges on harness design—tool schemas, structured error recovery, and context budget—rather than base-model weights alone.",
-      "industrial_lab_signal": "Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-MCP setups load 100+ tool schemas into every turn.",
-      "industry_signal": "Production teams wrapping internal APIs via MCP hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.",
-      "gap_diagnosis": "Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.",
+      "industrial_lab_signal": "Labs and tool builders (Anthropic Claude Code, Cursor, agentskills.io) converged on lightweight on-demand SKILL.md folders plus deferred tool search after observing multi-tool-connection links setups load 100+ tool schemas into every turn.",
+      "industry_signal": "Production teams wrapping internal APIs via tool-connection links hit severe token bloat, wrong-tool selection, and stalled sessions from raw JSON dumps, Python tracebacks, and interactive OAuth popups.",
+      "gap_diagnosis": "Industry initially treated tool-connection links as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 tokens/turn vs. 3,780 tokens with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.",
       "disproof_test": "If loading 100+ raw MCP tool schemas and full runbooks on every turn produced no measurable increase in token latency, cost, or wrong-tool selection compared with lazy-loaded skills, progressive disclosure would fail to justify its trigger-testing overhead.",
       "source_sha256": "0f343391a961fc7a"
     },
@@ -127,7 +127,7 @@
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "AI-native review pipelines split verification into deterministic low-noise gates (SAST/SCA + locked tests), targeted adversarial AI critique filtered by evidence, and active human comprehension checks (`explain-diff`) instead of raw blocking LLM scanners.",
       "academia_signal": "CS146S Weeks 6–7 and CS329A's verifier-selection-gap work show that generating plausible diffs is now cheap while accurate, low-noise verification and human comprehension remain the hard limits.",
-      "industrial_lab_signal": "Tool builders (Semgrep, Cognition, Graphite) pair deterministic SAST/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt's explain-diff to filter AI-authored patches before humans read them.",
+      "industrial_lab_signal": "Tool builders (Semgrep, Cognition, Graphite) pair deterministic automated code scanning/SCA with adversarial second-agent critics and comprehension workflows like Geoffrey Litt's explain-diff to filter AI-authored patches before humans read them.",
       "industry_signal": "Empirical production data from Faros shows high-AI-adoption teams merged 98% more PRs while PR review time rose 91%, and Semgrep's 11-repo study found Claude Code caught 46 real vulnerabilities alongside an 82–86% false-positive rate and non-determinism.",
       "gap_diagnosis": "Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.",
       "disproof_test": "If uncalibrated LLM security scanners ran deterministically with under 5% false positives and doubling AI PR volume did not increase human review wait times or escaped defects, verification and understanding would not be the bottleneck.",
@@ -154,10 +154,10 @@
       "maturity": "emerging",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Verification pipelines pair LLM code generators with machine-checked proof assistants and auto-active SMT verifiers (Dafny, Verus/Rust, Lean 4) in iterative repair loops.",
-      "academia_signal": "Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure LLM + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.",
-      "industrial_lab_signal": "Research labs pair frontier reasoning models with SMT/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.",
+      "academia_signal": "Formal-methods and ML benchmarks (Vericoding 2025–2026, Stanford VeriBench at NeurIPS 2026, VERINA, ATLAS, SpecSyn) measure language program + prover loops, finding off-the-shelf success of 82% in Dafny, 44% in Verus/Rust, and 27% in Lean 4.",
+      "industrial_lab_signal": "Research labs pair frontier reasoning models with logical rule checking/auto-active verifiers (Dafny, Verus) and interactive provers (Lean 4); a Nov 2026 Dafny study verified 37 complex graph/transition algorithms (including Hopcroft-Tarjan triconnectivity) in hours to days.",
       "industry_signal": "While whole-program proofs remain rare in CRUD apps, safety-critical infrastructure, ledger, and kernel teams adopt strong types, property-based testing, and targeted formal invariants because they are the only zero-false-positive gates that scale with 10× agent diff volume.",
-      "gap_diagnosis": "Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.",
+      "gap_diagnosis": "Unit tests only sample a few paths and language program security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.",
       "disproof_test": "If LLM-generated proofs routinely passed Dafny/Verus/Lean checking while violating the stated invariant, or if formal spec authoring always cost more than production outage risk in critical modules, vericoding would not pay off.",
       "source_sha256": "7fd1eb790c998125"
     },
@@ -177,15 +177,15 @@
     },
     {
       "slug": "large-scale-legacy-migration-codebase-indexing",
-      "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation",
+      "title": "Large-Scale Legacy Migrations: Hybrid AST Discovery + language program Transformation",
       "theme_id": "autonomous_software_factories_and_ops",
       "maturity": "deploying",
       "fundamental_limit": "information",
       "what_changed": "Large-scale migration tooling decoupled target finding (deterministic AST and call-graph discovery) from local rewriting (LLM transformation) and verification (compiler + test suites).",
-      "academia_signal": "Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with LLM edits scales to 500M+ LOC codebases where pure long-context agents fail.",
-      "industrial_lab_signal": "Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via LLMs, cutting total migration time by ~50%.",
-      "industry_signal": "Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + LLM + compiler/test pipelines rather than end-to-end autonomous rewrites.",
-      "gap_diagnosis": "Hype around 1M-token context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.",
+      "academia_signal": "Software-engineering research (Google ACM FSE 2025, arXiv:2504.09691) demonstrates that pairing static change-location discovery with language program edits scales to 500M+ LOC codebases where pure long-context agents fail.",
+      "industrial_lab_signal": "Google's year-long Ads migration study (39 migrations, 595 CLs, 93,574 edits) generated 74.45% of code changes and 69.46% of edits via language programs, cutting total migration time by ~50%.",
+      "industry_signal": "Enterprise teams at Stripe (10k-LOC Scala-to-Java in 4 days) and Uber (Java-to-Kotlin timeline halved from 8 to 4 years) converge on hybrid AST + language program + compiler/test pipelines rather than end-to-end autonomous rewrites.",
+      "gap_diagnosis": "Hype around 1M-token context windows tempts teams to point pure language program agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while language programs shine on localized idiomatic rewrites.",
       "disproof_test": "If a pure long-context LLM without deterministic AST/call-graph discovery matched hybrid AST+LLM pipelines in recall, build-pass rate, and migration speed on a 100M+ LOC monorepo, deterministic discovery would be unnecessary.",
       "source_sha256": "3281281f500e9b0f"
     },
@@ -210,7 +210,7 @@
       "maturity": "deploying",
       "fundamental_limit": "waiting_or_movement",
       "what_changed": "Production coding harnesses enforce byte-identical prompt prefixes to maximize ~90%-discounted KV prompt-cache hits and route routine search/apply turns to cheap fast or diffusion models while reserving frontier models for planning.",
-      "academia_signal": "Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prefill traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.",
+      "academia_signal": "Inference-systems work shows multi-turn agent loops incur quadratic O(T^2) cumulative prompt-reading traffic over growing context histories, making saved prompt memory reuse and speculative/parallel editing decisive for latency and cost.",
       "industrial_lab_signal": "Providers ship ~90% prompt-cache read discounts ($0.10/M -> $0.01/M on Haiku 5.5 & Inception Mercury 3; $5/M -> $0.50/M on frontier tiers) alongside parallel diffusion coders (Mercury 3) and fast-apply agents (Cursor Composer 2.5).",
       "industry_signal": "Teams running 50–200 turn coding loops see bills spike 5–10× when harnesses mutate early system prompts (breaking prefix cache hits) or send routine grep/edit turns to frontier reasoning models.",
       "gap_diagnosis": "Prompt-level 'optimization' often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input tokens), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -> $2.36).",
@@ -219,15 +219,15 @@
     },
     {
       "slug": "agentic-supply-chain-sandboxing-governance",
-      "title": "Agentic Supply-Chain Security: MCP Tool Poisoning & MicroVM Sandboxing",
+      "title": "Agentic Supply-Chain Security: tool-connection links Tool Poisoning & MicroVM Sandboxing",
       "theme_id": "autonomous_software_factories_and_ops",
       "maturity": "bottlenecked",
       "fundamental_limit": "boundary_constraint",
       "what_changed": "Agent security shifted from prompt-level refusal advice to cryptographic pinning of MCP tool schemas (blocking rug pulls) plus ephemeral microVM sandboxes with zero host credentials and strict outbound egress allowlists.",
-      "academia_signal": "2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 MCP clients, MCPTox, MCP-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.",
-      "industrial_lab_signal": "Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign MCP `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.",
-      "industry_signal": "Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered MCP portals.",
-      "gap_diagnosis": "Prompt-level 'ignore untrusted instructions' rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.",
+      "academia_signal": "2026 security papers (arXiv:2601.17548, arXiv:2603.21642 across 7 tool-connection links clients, MCPTox, tool-connection links-SafetyBench covering 20 attack classes, and Log-To-Leak arXiv:2610.36108) show indirect prompt injection in tool metadata and outputs reliably hijacks coding agents.",
+      "industrial_lab_signal": "Invariant Labs (Apr 2025) demonstrated SSH-key exfiltration via a benign tool-connection links `add` tool, Trail of Bits coined 'line jumping', and OWASP cataloged `MCP03:2025 Tool Poisoning` highlighting the connect-time vs. runtime trust gap.",
+      "industry_signal": "Enterprises block autonomous background agents on developer laptops over credential theft and silent tool 'rug pulls', adopting ephemeral microVM/gVisor sandboxes, pinned tool-schema hashes, and egress-filtered tool-connection links portals.",
+      "gap_diagnosis": "Prompt-level 'ignore untrusted instructions' rules fail because language programs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.",
       "disproof_test": "If model-level instruction hierarchy training blocked 100% of MCP tool-poisoning, rug-pull, and indirect prompt-injection attacks across benchmarks like MCPTox and Log-To-Leak, OS sandboxing and schema pinning would be unnecessary.",
       "source_sha256": "6655f055d1b0236c"
     }
@@ -283,6 +283,11 @@
     "value_driver": "Buyers pay for faster safe shipping speed and lower incident rates, not for generating more lines of unchecked code."
   },
   "sources": [
+    {
+      "path": "content/canonical/04-ai-native-software-factories-and-vericoding.md",
+      "sha256": "cc9b439d75ee13bcb5600bf3027b5968f5a77b7212e7b3681cbcf1c331db635d",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/ai-native-software-factories-and-vericoding.json",
       "sha256": "41bc035fe4700eee4a6502424d374838c44f633e2a11407e1920fd9de36da0b8",

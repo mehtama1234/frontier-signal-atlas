@@ -93,15 +93,15 @@
   "trends": [
     {
       "slug": "agentic-rl-systems-tito-async",
-      "title": "Agentic RL Systems: TITO, Sequence Extension & Async GRPO",
+      "title": "Agentic trial-and-error learning Systems: exact token-in-token-out tracking, Sequence Extension & Async group-scored training",
       "theme_id": "end_to_end_ai_agents_systems_safety_and_trust",
       "maturity": "inflecting",
       "fundamental_limit": "waiting_or_movement",
       "what_changed": "Agentic RL stacks replaced synchronous string-logged training loops with Token-In Token-Out (TITO) trajectory transport, single-sequence prefix stitching, prefix-tree batching, and asynchronous producer-consumer GRPO with bounded staleness.",
-      "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent RL: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
-      "industrial_lab_signal": "Labs converged on decoupled producer-consumer RL services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.",
-      "industry_signal": "Outside frontier labs, almost no production engineering teams run multi-turn agentic RL yet; sandbox flakes, straggler GPU idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.",
-      "gap_diagnosis": "Labs treat agent RL as a distributed systems problem (TITO + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding GPU wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.",
+      "academia_signal": "CMU 11-768 Lecture 12 and Assignment 3 (scottyrl) formalize the exact systems failure modes of multi-turn agent trial-and-error learning: string detokenization breaks token-level logprob parity (requiring Token-In Token-Out), chat templates that strip prior thinking blocks break sequence extension (causing 5.63x redundant prefix tokens over 12 turns), and prefix-tree packing (AReaL-DTA / ZoRRo) compresses multi-turn step-by-step trials up to 9.43x.",
+      "industrial_lab_signal": "Labs converged on decoupled producer-consumer trial-and-error learning services (SkyRL, Miles, Tinker API, SGLang/vLLM in-flight weight updates) so step-by-step trial workers never stall behind heavy-tailed straggler episodes, paired with bounded staleness and off-policy importance weighting.",
+      "industry_signal": "Outside frontier labs, almost no production engineering teams run multi-turn agentic trial-and-error learning yet; sandbox flakes, straggler AI chip idle time (~29% utilization under sync barriers), and subtle chat-template mismatches keep teams stuck on prompt and harness patches.",
+      "gap_diagnosis": "Labs treat agent trial-and-error learning as a distributed systems problem (exact token-in-token-out tracking + async overlap + prefix trees), while industry still treats it as a single-turn fine-tuning job—colliding AI chip wait walls with silent off-policy drift whenever staleness or tokenization parity is ignored.",
       "disproof_test": "If multi-turn agent episodes finished in uniform wall-clock time and string detokenization always round-tripped to identical token IDs, synchronous string-based RL would match async TITO throughput and stability.",
       "source_sha256": "17ab3e88da55209d"
     },
@@ -142,7 +142,7 @@
       "what_changed": "Agent evaluation shifted from aggregate pass-rate accuracy and static final-answer grading to error-family macro-MCC scoring over full trajectories, controlled observation A/B experiments, and verifier-calibrated distillation (PDR/RTV).",
       "academia_signal": "CMU 11-768 Assignment 2 and Lecture 20 expose two hard evaluation walls: raw accuracy hides rubber-stamp judges on imbalanced errors (requiring terminal-exclusion macro-MCC), and imperfect verifiers impose a strict Bayes ceiling on repeated-sampling Pass@k.",
       "industrial_lab_signal": "Labs build executable sandboxed gyms (SWE-Gym, tau^2-bench, OSWorld) and move beyond naive best-of-N toward Parallel-Distill-Refine (PDR) and Recursive Tournament Voting (RTV) to extract signal from near-miss trajectories.",
-      "industry_signal": "Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated LLM-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.",
+      "industry_signal": "Most production teams still rely on vibe-checks, raw accuracy, or uncalibrated language program-as-judge prompts; observability tools (Laminar, MLflow) capture traces without controlled observation A/B experiments or error-family rubrics.",
       "gap_diagnosis": "Industry buys tracing dashboards thinking logs equal evaluation; A2's macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20's verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.",
       "disproof_test": "If raw accuracy cleanly separated rubber-stamp LLM judges from real error detectors under class imbalance, or if scaling N in best-of-N overcame a 15% verifier false-positive rate, macro-MCC and verifier calibration would be unnecessary.",
       "source_sha256": "6456b7d7d55889fe"
@@ -191,15 +191,15 @@
     },
     {
       "slug": "rlvr-vs-reward-overoptimization",
-      "title": "RLVR Verifiable Checkers vs. Learned Reward Overoptimization",
+      "title": "checking-based training Verifiable Checkers vs. Learned Reward Overoptimization",
       "theme_id": "preference_alignment_interpretability_and_safety",
       "maturity": "inflecting",
       "fundamental_limit": "incentive_or_proxy_gap",
       "what_changed": "Post-training replaces learned human-preference scoring models with deterministic outcome checkers (unit tests, exact symbolic verifiers) wherever answers are mechanically verifiable.",
       "academia_signal": "Stanford CS336 (Spring 2026) and CS329H (Autumn 2026) formalize why learned reward models collapse under unconstrained KL drift (Goodhart overoptimization), whereas deterministic outcome verifiers eliminate style-hacking inside checkable domains.",
-      "industrial_lab_signal": "Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (RLVR) on math, code execution, and formal proofs.",
-      "industry_signal": "Enterprise teams deploying RLVR hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.",
-      "gap_diagnosis": "Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.",
+      "industrial_lab_signal": "Frontier reasoning labs shifted post-training compute from pure preference RLHF toward Reinforcement Learning from Verifiable Rewards (checking-based training) on math, code execution, and formal proofs.",
+      "industry_signal": "Enterprise teams deploying checking-based training hit a wall on open-ended customer support and design tasks where no deterministic unit test exists, and discover that weak test suites still get reward-hacked.",
+      "gap_diagnosis": "Labs celebrate checking-based training reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.",
       "disproof_test": "If an automated test suite covers only trivial happy paths, policies hack the verifier by hardcoding expected outputs instead of solving general inputs.",
       "source_sha256": "c5d39befa29a7acf"
     },
@@ -224,10 +224,10 @@
       "maturity": "emerging",
       "fundamental_limit": "information",
       "what_changed": "Mechanistic auditing combines overcomplete sparse feature unmixing (SAEs) with counterfactual activation patching instead of inspecting raw neurons or observational probes alone.",
-      "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse superposition and why observational linear probes must be validated by counterfactual activation patching.",
-      "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (SAEs) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
-      "industry_signal": "Applied safety teams still struggle to deploy SAE monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
-      "gap_diagnosis": "Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
+      "academia_signal": "Harvard CS 2881 (Fall 2026) and Stanford CS221M establish why single-neuron inspection fails under sparse overlapping signals and why observational linear probes must be validated by counterfactual activation patching.",
+      "industrial_lab_signal": "Interpretability teams scale overcomplete Sparse Autoencoders (internal feature scanners) and transcoders across frontier models to unmix polysemantic activations and steer refusal, deception, and domain features.",
+      "industry_signal": "Applied safety teams still struggle to deploy internal feature scanner monitors in production because reconstruction residuals drop subtle signals and causal circuit tracing remains expensive at serving scale.",
+      "gap_diagnosis": "Labs showcase dramatic human-readable internal feature scanner feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.",
       "disproof_test": "If ablating a top SAE feature leaves model output unchanged while a backup circuit compensates, the isolated feature is neither necessary nor sufficient on its own.",
       "source_sha256": "0bebfa68c7ba036a"
     },
@@ -297,6 +297,11 @@
     "value_driver": "Buyers pay to pass security audits, prevent unauthorized data leaks or money movement, and safely deploy agents in regulated workflows."
   },
   "sources": [
+    {
+      "path": "content/canonical/05-alignment-interpretability-and-tool-safety.md",
+      "sha256": "d19cdd094aaa3763ea6fdcb9f2bbeb78e38a1b634d05494b0f64753ad5d5475a",
+      "inspection_scope": "complete_source_read"
+    },
     {
       "path": "mml/alignment-interpretability-and-tool-safety.json",
       "sha256": "886e7d324d40206cb1feec106f36d30c084907b9fd19ca8c9c24c359428e5ab1",
