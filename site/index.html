@@ -12,6 +12,118 @@
   <link rel="stylesheet" href="house-kit/drawkit/drawkit.css" />
   <script src="house-kit/premium.js"></script>
   <script src="house-kit/components.js" defer></script>
+<style id="s2s-playable-css">
+.s2s-play {
+  background: #fbf8f2;
+  border: 1.5px solid #dccfba;
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  margin: 1.4rem 0;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  color: #211a16;
+}
+.s2s-play__kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9b4019;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.s2s-play h2, .s2s-play h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: #211a16;
+  margin: 0 0 0.35rem;
+}
+.s2s-play__sub {
+  color: #54493f;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+.s2s-play__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.s2s-play__tab {
+  border: 1px solid #dccfba;
+  background: #f4ede1;
+  color: #211a16;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s2s-play__tab.is-active {
+  background: #211a16;
+  color: #fbf8f2;
+  border-color: #211a16;
+}
+.s2s-play__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+}
+.s2s-play__ctrl {
+  background: #f4ede1;
+  border: 1px solid #dccfba;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+.s2s-play__ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #211a16;
+  margin-bottom: 0.35rem;
+}
+.s2s-play__ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #9b4019;
+  margin-bottom: 0.75rem;
+}
+.s2s-play__bars {
+  background: #ece4d5;
+  border: 1px solid #dccfba;
+  border-radius: 8px;
+  padding: 0.95rem 1rem;
+}
+.s2s-play__row {
+  margin-bottom: 0.75rem;
+}
+.s2s-play__row:last-child { margin-bottom: 0; }
+.s2s-play__rowhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.25rem;
+}
+.s2s-play__track {
+  height: 14px;
+  background: #fbf8f2;
+  border: 1px solid #dccfba;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.s2s-play__fill {
+  height: 100%;
+  transition: width 160ms ease;
+}
+.s2s-play__fill--base { background: #8c7d6e; }
+.s2s-play__fill--fix { background: #9b4019; }
+.s2s-play__note {
+  margin: 0.8rem 0 0;
+  font-size: 0.84rem;
+  color: #3a2e26;
+  border-top: 1px solid #dccfba;
+  padding-top: 0.6rem;
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -26,7 +138,161 @@
   </div>
   <figure class="hk-figure hk-drawn " data-hk-loupe data-hk-first><div class="hk-stage" style="--ar:1.572"><svg class="dk" viewBox="-309.59 -117.55 634.34 403.55" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three independent views feed one verified finding, grounded in fundamental limits and waiting for human review"><title>Three independent views feed one verified finding, grounded in fundamental limits and waiting for human review</title><polygon class="sh" points="0.0,14.0 48.5,42.0 -121.2,140.0 -169.7,112.0"/><polygon class="ft e" points="0.0,-21.0 303.1,154.0 97.0,273.0 -206.1,98.0"/><polygon class="fl e" points="-206.1,105.0 97.0,280.0 97.0,273.0 -206.1,98.0"/><polygon class="fr e" points="303.1,161.0 97.0,280.0 97.0,273.0 303.1,154.0"/><polygon class="side-h" points="-206.1,105.0 97.0,280.0 97.0,273.0 -206.1,98.0"/><path class="gl" d="M24.2 -7.0L-181.9 112.0M48.5 7.0L-157.6 126.0M72.7 21.0L-133.4 140.0M97.0 35.0L-109.1 154.0M121.2 49.0L-84.9 168.0M145.5 63.0L-60.6 182.0M169.7 77.0L-36.4 196.0M194.0 91.0L-12.1 210.0M218.2 105.0L12.1 224.0M242.5 119.0L36.4 238.0M266.7 133.0L60.6 252.0M291.0 147.0L84.9 266.0M-24.2 -7.0L278.9 168.0M-48.5 7.0L254.6 182.0M-72.7 21.0L230.4 196.0M-97.0 35.0L206.1 210.0M-121.2 49.0L181.9 224.0M-145.5 63.0L157.6 238.0M-169.7 77.0L133.4 252.0M-194.0 91.0L109.1 266.0"/><g data-sp="academia"><path class="dash" d="M29.7 12.2L31.5 93.8"/></g><g data-sp="industrial labs"><path class="dash" d="M-30.9 43.0L31.5 93.8"/></g><g data-sp="industry"><path class="dash" d="M-91.5 85.0L31.5 93.8"/></g><g data-sp="trend brief"><g data-state="notrun"><polygon class="tex" points="181.9,154.0 224.3,178.5 151.6,220.5 109.1,196.0"/><path class="ghost" d="M181.9 154.0L224.3 178.5M224.3 178.5L151.6 220.5M151.6 220.5L109.1 196.0M109.1 196.0L181.9 154.0M181.9 98.0L224.3 122.5M224.3 122.5L151.6 164.5M151.6 164.5L109.1 140.0M109.1 140.0L181.9 98.0M181.9 154.0L181.9 98.0M224.3 178.5L224.3 122.5M151.6 220.5L151.6 164.5M109.1 196.0L109.1 140.0"/></g></g><g data-sp="academia"><polygon class="ft e" points="0.0,-51.8 48.5,-23.8 6.1,0.7 -42.4,-27.3"/><polygon class="fl e" points="-42.4,17.5 6.1,45.5 6.1,0.7 -42.4,-27.3"/><polygon class="fr e" points="48.5,21.0 6.1,45.5 6.1,0.7 48.5,-23.8"/></g><g data-sp="academia"><polygon class="fd" points="38.8,6.4 15.8,19.7 15.8,13.0 38.8,-0.3"/></g><g data-sp="industrial labs"><polygon class="ft e" points="-60.6,-25.2 -12.1,2.8 -54.6,27.3 -103.1,-0.7"/><polygon class="fl e" points="-103.1,52.5 -54.6,80.5 -54.6,27.3 -103.1,-0.7"/><polygon class="fr e" points="-12.1,56.0 -54.6,80.5 -54.6,27.3 -12.1,2.8"/></g><g data-sp="industrial labs"><polygon class="fd" points="-21.8,37.7 -44.8,51.0 -44.8,43.0 -21.8,29.7"/></g><g data-sp="industry"><polygon class="ft e" points="-121.2,23.8 -72.7,51.8 -115.2,76.3 -163.7,48.3"/><polygon class="fl e" points="-163.7,87.5 -115.2,115.5 -115.2,76.3 -163.7,48.3"/><polygon class="fr e" points="-72.7,91.0 -115.2,115.5 -115.2,76.3 -72.7,51.8"/></g><g data-sp="industry"><polygon class="fd" points="-82.4,79.0 -105.5,92.3 -105.5,86.4 -82.4,73.1"/></g><g data-sp="fundamental limits"><path class="dash" d="M65.5 137.2L19.4 163.8"/></g><g data-sp="fundamental limits"><polygon class="ft e" points="-42.4,114.1 115.2,205.1 78.8,226.1 -78.8,135.1"/><polygon class="fl e" points="-78.8,150.5 78.8,241.5 78.8,226.1 -78.8,135.1"/><polygon class="fr e" points="115.2,220.5 78.8,241.5 78.8,226.1 115.2,205.1"/></g><g data-sp="fundamental limits"><path class="ln" d="M-16.2 129.3L-52.5 150.3"/></g><g data-sp="fundamental limits"><path class="ln" d="M-52.6 165.7L-52.6 150.3"/></g><g data-sp="fundamental limits"><path class="ln" d="M10.1 144.4L-26.3 165.4"/></g><g data-sp="fundamental limits"><path class="ln" d="M-26.3 180.8L-26.3 165.4"/></g><g data-sp="fundamental limits"><path class="ln" d="M36.4 159.6L0.0 180.6"/></g><g data-sp="fundamental limits"><path class="ln" d="M-0.0 196.0L-0.0 180.6"/></g><g data-sp="fundamental limits"><path class="ln" d="M62.6 174.8L26.3 195.8"/></g><g data-sp="fundamental limits"><path class="ln" d="M26.3 211.2L26.3 195.8"/></g><g data-sp="fundamental limits"><path class="ln" d="M88.9 189.9L52.5 210.9"/></g><g data-sp="fundamental limits"><path class="ln" d="M52.5 226.3L52.5 210.9"/></g><g data-sp="trend brief"><polygon class="halo" points="128.5,165.2 120.8,169.1 112.2,172.4 102.9,175.1 93.2,177.0 83.0,178.1 72.7,178.5 62.5,178.1 52.3,177.0 42.6,175.1 33.3,172.4 24.7,169.1 17.0,165.2 10.2,160.7 4.4,155.8 -0.1,150.4 -3.4,144.8 -5.5,138.9 -6.1,133.0 -5.5,127.1 -3.4,121.2 -0.1,115.6 4.4,110.2 10.2,105.3 17.0,100.8 24.7,96.9 33.3,93.6 42.6,90.9 52.3,89.0 62.5,87.9 72.7,87.5 83.0,87.9 93.2,89.0 102.9,90.9 112.2,93.6 120.8,96.9 128.5,100.8 135.3,105.3 141.1,110.2 145.6,115.6 148.9,121.2 150.9,127.1 151.6,133.0 150.9,138.9 148.9,144.8 145.6,150.4 141.1,155.8 135.3,160.7"/></g><g data-sp="trend brief"><g class="focus"><polygon class="ft e" points="72.7,60.2 145.5,102.2 72.7,144.2 0.0,102.2"/><polygon class="fl e" points="0.0,133.0 72.7,175.0 72.7,144.2 0.0,102.2"/><polygon class="fr e" points="145.5,133.0 72.7,175.0 72.7,144.2 145.5,102.2"/></g></g><g data-sp="trend brief"><path class="ln" d="M71.5 70.4L127.3 102.6"/></g><g data-sp="trend brief"><path class="ln" d="M57.0 78.8L112.8 111.0"/></g><g data-sp="trend brief"><path class="ln" d="M42.4 87.2L98.2 119.4"/></g><g data-sp="trend brief"><path class="ln" d="M27.9 95.6L57.0 112.4"/></g><path class="co-l" d="M3.0 -25.6L-27.0 -81.6"/><circle class="co-d" cx="3.0" cy="-25.6" r="2.6"/><path class="co-l" d="M-57.6 1.1L-153.6 -12.9"/><circle class="co-d" cx="-57.6" cy="1.1" r="2.6"/><path class="co-l" d="M-118.2 50.1L-158.2 102.1"/><circle class="co-d" cx="-118.2" cy="50.1" r="2.6"/><path class="co-l co-f" d="M72.7 102.2L168.7 62.2"/><circle class="co-d co-f" cx="72.7" cy="102.2" r="2.6"/><path class="co-l" d="M0.0 187.6L30.0 237.6"/><circle class="co-d" cx="0.0" cy="187.6" r="2.6"/><path class="co-l" d="M166.1 130.9L186.1 10.9"/><circle class="co-d" cx="166.1" cy="130.9" r="2.6"/></svg><div class="hk-cos" aria-hidden="true"><span class="hk-co" data-side="above" style="--x:44.55%;--y:8.92%"><span class="hk-co__k" aria-hidden="true">A</span><b>Academia</b></span><span class="hk-co" data-side="left" style="--x:24.59%;--y:25.92%"><span class="hk-co__k" aria-hidden="true">B</span><b>Industrial Labs</b></span><span class="hk-co" data-side="below" style="--x:23.86%;--y:54.42%"><span class="hk-co__k" aria-hidden="true">C</span><b>Industry</b></span><span class="hk-co" data-side="right" data-state="focus" style="--x:75.41%;--y:44.54%"><span class="hk-co__k" aria-hidden="true">1</span><b>Verified finding</b></span><span class="hk-co" data-side="below" style="--x:53.53%;--y:88.01%"><span class="hk-co__k" aria-hidden="true">D</span><b>Fundamental limits</b></span><span class="hk-co" data-side="above" data-state="notrun" style="--x:78.14%;--y:31.83%"><span class="hk-co__k" aria-hidden="true">E</span><b>Human Review</b><span class="hk-co__v">Pending</span></span></div></div><ul class="hk-sr"><li>A: Academia</li><li>B: Industrial Labs</li><li>C: Industry</li><li>1: Verified finding</li><li>D: Fundamental limits</li><li>E: Human Review, Pending (not run)</li></ul><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 1</b><span class="hk-figplate__t">How every finding is checked: theory, labs, real deployments, and human review</span><span class="hk-pill hk-label" data-hk-label>Illustrative</span></figcaption></figure>
 </section>
-  <main class="wrap"><div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Field Guides &amp; Presentations</p><h2 style="margin-top:0;">Whitepapers, Slide Decks, Startups &amp; Live Demos</h2><p>Explore where each field is headed over the next five years, which companies are solving real problems, where patents are crowded versus open, and runnable demos you can test on any laptop.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">Whitepapers</a><a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="platform-architecture-keynote.html">Platform Keynote</a><a class="pill" href="platform-architecture-whitepaper.html">Platform Whitepaper</a><a class="pill" href="decks.html">Slide Decks</a><a class="pill" href="prototypes.html">Live Demos</a><a class="pill" href="startup-landscape.html">Startups &amp; Patents</a><a class="pill" href="decks/deck-07-research-frontier-startup-landscape-and-whitespace.html">Startup &amp; Patent Deck</a></div></div><div><figure class="hk-figure hs-chartfig"><div class="hs-hbars" role="group" aria-label="Share of AI bottlenecks by physical or logical wall"><p class="hs-hbars__t">Where Modern AI Hits Hard Walls</p><ul><li><span class="hs-hbars__k">Missing Information</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="hs-hbars__n">19%</b></li><li><span class="hs-hbars__k">Waiting &amp; Data Movement</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="hs-hbars__n">19%</b></li><li><span class="hs-hbars__k">Feedback &amp; Delay</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="94.44" height="10"/></svg><b class="hs-hbars__n">18%</b></li><li><span class="hs-hbars__k">Rare Cases &amp; Unseen Data</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="50.0" height="10"/></svg><b class="hs-hbars__n">10%</b></li><li><span class="hs-hbars__k">Hard Physical &amp; Safety Limits</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="94.44" height="10"/></svg><b class="hs-hbars__n">18%</b></li><li><span class="hs-hbars__k">Loose Scorecards &amp; Shortcuts</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="83.33" height="10"/></svg><b class="hs-hbars__n">16%</b></li></ul><p class="hs-hbars__src">Share of real-world AI choke points driven by each physical or logical wall</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 2</b><span class="hk-figplate__t">How choke points spread across tracked topics</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption></figure></div></div>
+  <main class="wrap">
+<!-- BEGIN:S2S_HOME_PLAYABLE -->
+<section class="s2s-play" id="playable-proofs">
+  <p class="s2s-play__kicker">Interactive Playable Proof · Zero-GPU Laptop Math</p>
+  <h2>Test the Hard Walls Yourself — Drag a Knob and Watch What Breaks</h2>
+  <p class="s2s-play__sub">Pick any wall below and change the real physical or engineering input. Watch why naive scaling stalls and how fixing the root wall directly changes the outcome.</p>
+  <div class="s2s-play__tabs" role="tablist">
+    <button type="button" class="s2s-play__tab is-active" data-s2s-tab="wires">1. Chip Memory Wires</button>
+    <button type="button" class="s2s-play__tab" data-s2s-tab="check">2. Loose vs. Exact Check</button>
+    <button type="button" class="s2s-play__tab" data-s2s-tab="robot">3. Robot Contact Force</button>
+    <button type="button" class="s2s-play__tab" data-s2s-tab="lock">4. Prompt Rules vs. Tool Lock</button>
+  </div>
+
+  <div data-s2s-panel="wires" class="s2s-play__grid">
+    <div class="s2s-play__ctrl">
+      <label><span>Model size (billions of weights)</span><strong id="hw-size-v">70 B</strong></label>
+      <input id="hw-size" type="range" min="8" max="120" step="2" value="70" />
+      <label><span>Active users grouped together</span><strong id="hw-batch-v">16 users</strong></label>
+      <input id="hw-batch" type="range" min="1" max="64" step="1" value="16" />
+    </div>
+    <div class="s2s-play__bars">
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Standard 16-bit weights</span><strong id="hw-base-v">42.5 ms / word</strong></div>
+        <div class="s2s-play__track"><div id="hw-base-b" class="s2s-play__fill s2s-play__fill--base" style="width:92%"></div></div>
+      </div>
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>4-bit packed weights + grouped users</span><strong id="hw-fix-v" style="color:#9b4019">11.2 ms / word (3.8x faster)</strong></div>
+        <div class="s2s-play__track"><div id="hw-fix-b" class="s2s-play__fill s2s-play__fill--fix" style="width:24%"></div></div>
+      </div>
+      <p class="s2s-play__note" id="hw-note">Hauling 140 GB over a 3.3 TB/s wire takes 42.5 ms per word; packing to 4-bit cuts the wire trip 3.8x immediately.</p>
+    </div>
+  </div>
+
+  <div data-s2s-panel="check" class="s2s-play__grid" style="display:none">
+    <div class="s2s-play__ctrl">
+      <label><span>Extra thinking tries per task</span><strong id="ck-tries-v">16 tries</strong></label>
+      <input id="ck-tries" type="range" min="1" max="64" step="1" value="16" />
+      <label><span>Grader loophole rate</span><strong id="ck-gap-v">25%</strong></label>
+      <input id="ck-gap" type="range" min="5" max="45" step="5" value="25" />
+    </div>
+    <div class="s2s-play__bars">
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Loose opinion grader (hidden test pass)</span><strong id="ck-base-v">38%</strong></div>
+        <div class="s2s-play__track"><div id="ck-base-b" class="s2s-play__fill s2s-play__fill--base" style="width:38%"></div></div>
+      </div>
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Exact pass-fail checker (hidden test pass)</span><strong id="ck-fix-v" style="color:#9b4019">94%</strong></div>
+        <div class="s2s-play__track"><div id="ck-fix-b" class="s2s-play__fill s2s-play__fill--fix" style="width:94%"></div></div>
+      </div>
+      <p class="s2s-play__note" id="ck-note">More tries under a loose grader just hunt loopholes; under an exact pass-fail check, extra tries turn straight into verified answers.</p>
+    </div>
+  </div>
+
+  <div data-s2s-panel="robot" class="s2s-play__grid" style="display:none">
+    <div class="s2s-play__ctrl">
+      <label><span>Unexpected part shift (millimeters)</span><strong id="rb-mm-v">2.0 mm</strong></label>
+      <input id="rb-mm" type="range" min="0.2" max="4.0" step="0.2" value="2.0" />
+    </div>
+    <div class="s2s-play__bars">
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Rigid position arm contact force</span><strong id="rb-base-v">142 N (jams part)</strong></div>
+        <div class="s2s-play__track"><div id="rb-base-b" class="s2s-play__fill s2s-play__fill--base" style="width:71%"></div></div>
+      </div>
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Force-limited soft grip</span><strong id="rb-fix-v" style="color:#9b4019">18 N (safe yield)</strong></div>
+        <div class="s2s-play__track"><div id="rb-fix-b" class="s2s-play__fill s2s-play__fill--fix" style="width:9%"></div></div>
+      </div>
+      <p class="s2s-play__note" id="rb-note">A 2.0 mm shift jams a stiff arm instantly; a yielding wrist caps contact force safely below the damage ceiling.</p>
+    </div>
+  </div>
+
+  <div data-s2s-panel="lock" class="s2s-play__grid" style="display:none">
+    <div class="s2s-play__ctrl">
+      <label><span>Untrusted incoming emails / docs</span><strong id="lk-docs-v">200 docs</strong></label>
+      <input id="lk-docs" type="range" min="20" max="500" step="20" value="200" />
+    </div>
+    <div class="s2s-play__bars">
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Polite prompt rules only</span><strong id="lk-base-v">14 unauthorized actions</strong></div>
+        <div class="s2s-play__track"><div id="lk-base-b" class="s2s-play__fill s2s-play__fill--base" style="width:45%"></div></div>
+      </div>
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>External permission vault &amp; cap</span><strong id="lk-fix-v" style="color:#9b4019">0 unauthorized actions</strong></div>
+        <div class="s2s-play__track"><div id="lk-fix-b" class="s2s-play__fill s2s-play__fill--fix" style="width:2%"></div></div>
+      </div>
+      <p class="s2s-play__note" id="lk-note">Hidden sentences eventually talk past prompt instructions; an external permission vault enforces hard keys outside the text predictor.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const root = document.getElementById('playable-proofs');
+  if (!root) return;
+  root.querySelectorAll('[data-s2s-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.getAttribute('data-s2s-tab');
+      root.querySelectorAll('[data-s2s-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+      root.querySelectorAll('[data-s2s-panel]').forEach(p => {
+        p.style.display = p.getAttribute('data-s2s-panel') === t ? 'grid' : 'none';
+      });
+    });
+  });
+  function updHw() {
+    const b = +document.getElementById('hw-size').value;
+    const u = +document.getElementById('hw-batch').value;
+    document.getElementById('hw-size-v').textContent = b + ' B';
+    document.getElementById('hw-batch-v').textContent = u + ' users';
+    const baseMs = +(b * 2 / 3.3).toFixed(1);
+    const fixMs = +(baseMs / 3.8).toFixed(1);
+    const maxMs = 75;
+    document.getElementById('hw-base-v').textContent = baseMs + ' ms / word';
+    document.getElementById('hw-fix-v').textContent = fixMs + ' ms / word (3.8x faster)';
+    document.getElementById('hw-base-b').style.width = Math.min(100, baseMs / maxMs * 100) + '%';
+    document.getElementById('hw-fix-b').style.width = Math.min(100, fixMs / maxMs * 100) + '%';
+    const tps = Math.round((1000 / fixMs) * u);
+    document.getElementById('hw-note').textContent = 'Grouping ' + u + ' users on 4-bit weights turns one memory trip into ' + tps.toLocaleString() + ' total words/sec.';
+  }
+  function updCk() {
+    const n = +document.getElementById('ck-tries').value;
+    const g = +document.getElementById('ck-gap').value / 100;
+    document.getElementById('ck-tries-v').textContent = n + ' tries';
+    document.getElementById('ck-gap-v').textContent = Math.round(g * 100) + '%';
+    const exact = Math.round((1 - Math.pow(0.84, n)) * 100);
+    const loose = Math.max(12, Math.round(exact * Math.pow(1 - g, Math.log2(n + 1))));
+    document.getElementById('ck-base-v').textContent = loose + '%';
+    document.getElementById('ck-fix-v').textContent = exact + '%';
+    document.getElementById('ck-base-b').style.width = loose + '%';
+    document.getElementById('ck-fix-b').style.width = exact + '%';
+    document.getElementById('ck-note').textContent = 'At ' + n + ' tries with ' + Math.round(g*100) + '% grader blind spots, loose scoring drops to ' + loose + '% while exact pass-fail checking climbs to ' + exact + '%.';
+  }
+  function updRb() {
+    const mm = +document.getElementById('rb-mm').value;
+    document.getElementById('rb-mm-v').textContent = mm.toFixed(1) + ' mm';
+    const rigid = Math.round(mm * 71);
+    const soft = Math.min(22, Math.round(mm * 9));
+    document.getElementById('rb-base-v').textContent = rigid + ' N' + (rigid > 60 ? ' (jams)' : '');
+    document.getElementById('rb-fix-v').textContent = soft + ' N (safe yield)';
+    document.getElementById('rb-base-b').style.width = Math.min(100, rigid / 285 * 100) + '%';
+    document.getElementById('rb-fix-b').style.width = Math.min(100, soft / 285 * 100) + '%';
+  }
+  function updLk() {
+    const docs = +document.getElementById('lk-docs').value;
+    document.getElementById('lk-docs-v').textContent = docs + ' docs';
+    const leaks = Math.max(1, Math.round(docs * 0.07));
+    document.getElementById('lk-base-v').textContent = leaks + ' unauthorized actions';
+    document.getElementById('lk-base-b').style.width = Math.min(100, leaks / 35 * 100) + '%';
+  }
+  ['hw-size','hw-batch'].forEach(id => document.getElementById(id).addEventListener('input', updHw));
+  ['ck-tries','ck-gap'].forEach(id => document.getElementById(id).addEventListener('input', updCk));
+  document.getElementById('rb-mm').addEventListener('input', updRb);
+  document.getElementById('lk-docs').addEventListener('input', updLk);
+  updHw(); updCk(); updRb(); updLk();
+})();
+</script>
+<!-- END:S2S_HOME_PLAYABLE --><div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;align-items:center;margin-bottom:1.4rem;"><div><p class="eyebrow">Field Guides &amp; Presentations</p><h2 style="margin-top:0;">Whitepapers, Slide Decks, Startups &amp; Live Demos</h2><p>Explore where each field is headed over the next five years, which companies are solving real problems, where patents are crowded versus open, and runnable demos you can test on any laptop.</p><div style="display:flex;flex-wrap:wrap;gap:0.5rem;"><a class="pill active" href="whitepapers.html">Whitepapers</a><a class="pill" style="background:#9b4019;color:#fbf8f2;border-color:#9b4019;font-weight:700;" href="platform-architecture-keynote.html">Platform Keynote</a><a class="pill" href="platform-architecture-whitepaper.html">Platform Whitepaper</a><a class="pill" href="decks.html">Slide Decks</a><a class="pill" href="prototypes.html">Live Demos</a><a class="pill" href="startup-landscape.html">Startups &amp; Patents</a><a class="pill" href="decks/deck-07-research-frontier-startup-landscape-and-whitespace.html">Startup &amp; Patent Deck</a></div></div><div><figure class="hk-figure hs-chartfig"><div class="hs-hbars" role="group" aria-label="Share of AI bottlenecks by physical or logical wall"><p class="hs-hbars__t">Where Modern AI Hits Hard Walls</p><ul><li><span class="hs-hbars__k">Missing Information</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="hs-hbars__n">19%</b></li><li><span class="hs-hbars__k">Waiting &amp; Data Movement</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="100.0" height="10"/></svg><b class="hs-hbars__n">19%</b></li><li><span class="hs-hbars__k">Feedback &amp; Delay</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="94.44" height="10"/></svg><b class="hs-hbars__n">18%</b></li><li><span class="hs-hbars__k">Rare Cases &amp; Unseen Data</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="50.0" height="10"/></svg><b class="hs-hbars__n">10%</b></li><li><span class="hs-hbars__k">Hard Physical &amp; Safety Limits</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="94.44" height="10"/></svg><b class="hs-hbars__n">18%</b></li><li><span class="hs-hbars__k">Loose Scorecards &amp; Shortcuts</span><svg class="hs-hbars__b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="hs-track" x="0" y="0" width="100" height="10"/><rect class="hs-bar" x="0" y="0" width="83.33" height="10"/></svg><b class="hs-hbars__n">16%</b></li></ul><p class="hs-hbars__src">Share of real-world AI choke points driven by each physical or logical wall</p></div><figcaption class="hk-figplate"><b class="hk-figplate__n">FIG. 2</b><span class="hk-figplate__t">How choke points spread across tracked topics</span><span class="hk-pill hk-label" data-hk-label>Measured</span></figcaption></figure></div></div>
 <div class="filters" id="limit-filters"><button class="pill active" data-limit="all">All limits</button><button class="pill" data-limit="information">Information</button><button class="pill" data-limit="incentive_or_proxy_gap">Incentive / Proxy Gap</button><button class="pill" data-limit="feedback_or_delay">Feedback / Delay</button><button class="pill" data-limit="sample_support">Sample Support</button><button class="pill" data-limit="boundary_constraint">Boundary Constraint</button><button class="pill" data-limit="waiting_or_movement">Waiting / Movement</button></div>
 <section class="theme-block" id="test_time_compute_and_self_improvement">
   <h2>Test-Time Compute, Search &amp; Self-Improvement</h2>

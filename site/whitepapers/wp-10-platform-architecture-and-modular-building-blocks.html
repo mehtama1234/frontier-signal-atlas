@@ -8,6 +8,118 @@
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <link rel="stylesheet" href="../assets/s2s-editorial.css" />
   <script defer src="../cmd-palette.js"></script>
+<style id="s2s-playable-css">
+.s2s-play {
+  background: #fbf8f2;
+  border: 1.5px solid #dccfba;
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  margin: 1.4rem 0;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  color: #211a16;
+}
+.s2s-play__kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9b4019;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.s2s-play h2, .s2s-play h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: #211a16;
+  margin: 0 0 0.35rem;
+}
+.s2s-play__sub {
+  color: #54493f;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+.s2s-play__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.s2s-play__tab {
+  border: 1px solid #dccfba;
+  background: #f4ede1;
+  color: #211a16;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s2s-play__tab.is-active {
+  background: #211a16;
+  color: #fbf8f2;
+  border-color: #211a16;
+}
+.s2s-play__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+}
+.s2s-play__ctrl {
+  background: #f4ede1;
+  border: 1px solid #dccfba;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+.s2s-play__ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #211a16;
+  margin-bottom: 0.35rem;
+}
+.s2s-play__ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #9b4019;
+  margin-bottom: 0.75rem;
+}
+.s2s-play__bars {
+  background: #ece4d5;
+  border: 1px solid #dccfba;
+  border-radius: 8px;
+  padding: 0.95rem 1rem;
+}
+.s2s-play__row {
+  margin-bottom: 0.75rem;
+}
+.s2s-play__row:last-child { margin-bottom: 0; }
+.s2s-play__rowhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.25rem;
+}
+.s2s-play__track {
+  height: 14px;
+  background: #fbf8f2;
+  border: 1px solid #dccfba;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.s2s-play__fill {
+  height: 100%;
+  transition: width 160ms ease;
+}
+.s2s-play__fill--base { background: #8c7d6e; }
+.s2s-play__fill--fix { background: #9b4019; }
+.s2s-play__note {
+  margin: 0.8rem 0 0;
+  font-size: 0.84rem;
+  color: #3a2e26;
+  border-top: 1px solid #dccfba;
+  padding-top: 0.6rem;
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -28,12 +140,56 @@
       <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1rem;">
         <a class="pill active" href="../decks/deck-11-platform-architecture-and-modular-building-blocks.html">Open Companion Slide Deck</a>
         <a class="pill" href="../whitepapers.html">&larr; All Whitepapers</a>
+        <a class="pill" href="../pdf/whitepapers/wp-10-platform-architecture-and-modular-building-blocks.pdf">Download PDF</a>
         <button class="pill" onclick="window.print()" style="cursor:pointer;">Print / Save PDF</button>
       </div>
     </div>
   </section>
   <main class="wrap">
     <figure class="s2s-plate-wrap" style="margin:1.5rem 0;"><img src="../assets/diagrams/diag_s2s_wp10.svg" alt="Five Reusable Building Blocks Turn Fragile AI Demos Into Reliable Systems" style="width:100%;height:auto;border-radius:10px;border:1px solid #dccfba;display:block;"/><figcaption style="font-size:0.86rem;color:#54493f;margin-top:0.5rem;">Sense-to-Silicon Architectural Plate: Splitting live AI into five swappable building blocks isolates memory speed, exact checking, and hard tool permissions.</figcaption></figure>
+<!-- BEGIN:S2S_WP10_PLAYABLE -->
+<section class="s2s-play" id="wp10-playable">
+  <p class="s2s-play__kicker">Interactive Playable Proof · Monolithic Prompt vs. Five Modular Blocks</p>
+  <h3>Scale Live Agent Traffic and Compare Production Incidents</h3>
+  <p class="s2s-play__sub">Compare a single all-in-one prompt against five swappable blocks (wire scheduler, exact pass-fail checker, external permission vault, 3D guard, and failure log).</p>
+  <div class="s2s-play__grid">
+    <div class="s2s-play__ctrl">
+      <label><span>Live agent runs per day</span><strong id="w10-r-v">1,000 runs</strong></label>
+      <input id="w10-r" type="range" min="200" max="5000" step="200" value="1000" />
+    </div>
+    <div class="s2s-play__bars">
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Monolithic prompt-only app</span><strong id="w10-base-v">38 incidents / day</strong></div>
+        <div class="s2s-play__track"><div id="w10-base-b" class="s2s-play__fill s2s-play__fill--base" style="width:45%"></div></div>
+      </div>
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Five modular building blocks</span><strong id="w10-fix-v" style="color:#9b4019">2 caught early / day</strong></div>
+        <div class="s2s-play__track"><div id="w10-fix-b" class="s2s-play__fill s2s-play__fill--fix" style="width:4%"></div></div>
+      </div>
+      <p class="s2s-play__note" id="w10-note">External permission vaults and exact pass-fail tests intercept failures before live money or code is touched.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const rEl = document.getElementById('w10-r');
+  if (!rEl) return;
+  function upd() {
+    const r = +rEl.value;
+    document.getElementById('w10-r-v').textContent = r.toLocaleString() + ' runs';
+    const mono = Math.round(r * 0.038);
+    const mod = Math.max(1, Math.round(r * 0.002));
+    document.getElementById('w10-base-v').textContent = mono + ' incidents / day';
+    document.getElementById('w10-fix-v').textContent = mod + ' caught early / day';
+    document.getElementById('w10-base-b').style.width = Math.min(100, mono / 190 * 100) + '%';
+    document.getElementById('w10-fix-b').style.width = Math.min(100, mod / 190 * 100) + '%';
+  }
+  rEl.addEventListener('input', upd); upd();
+})();
+</script>
+<!-- END:S2S_WP10_PLAYABLE -->
+
+
     <section class="panel" style="margin-bottom:1.25rem;"><h2>Why Tangled All-in-One Prompts Break as Soon as Real Users Arrive</h2><p class="lede" style="font-style:italic;color:var(--mute);margin-top:-0.25rem;">Asking one model to plan, fetch data, check its own work, and trigger live tools mixes five separate jobs that fail for different physical reasons.</p><p><strong>The Question:</strong> Why do impressive AI prototypes collapse in production even when teams upgrade to the newest, largest model every quarter?</p>
 <p>Most prototypes wire a single text model straight to user data, live tools, and final output. That design hides five distinct bottlenecks inside one black box. A model cannot widen chip memory wires, block hidden text attacks inside emails, cap physical force on a robot arm, or grade its own hidden mistakes. When any one of those walls hits, the whole product stalls or fails silently.</p>
 <p>Splitting the system into <strong>five reusable modular building blocks</strong> solves this cleanly. Each block owns one exact physical or logical wall, exposes a simple pass-fail contract, and can be swapped or upgraded without rewriting the rest of the stack.</p>

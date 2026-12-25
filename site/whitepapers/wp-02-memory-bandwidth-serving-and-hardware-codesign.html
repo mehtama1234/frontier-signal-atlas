@@ -82,10 +82,167 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--sand); pad
   .sheet { break-inside: avoid; border: 1px solid #dccfba; }
 }
 </style>
+<style id="s2s-playable-css">
+.s2s-play {
+  background: #fbf8f2;
+  border: 1.5px solid #dccfba;
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  margin: 1.4rem 0;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  color: #211a16;
+}
+.s2s-play__kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9b4019;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.s2s-play h2, .s2s-play h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: #211a16;
+  margin: 0 0 0.35rem;
+}
+.s2s-play__sub {
+  color: #54493f;
+  font-size: 0.92rem;
+  margin: 0 0 1rem;
+}
+.s2s-play__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+.s2s-play__tab {
+  border: 1px solid #dccfba;
+  background: #f4ede1;
+  color: #211a16;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.s2s-play__tab.is-active {
+  background: #211a16;
+  color: #fbf8f2;
+  border-color: #211a16;
+}
+.s2s-play__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+}
+.s2s-play__ctrl {
+  background: #f4ede1;
+  border: 1px solid #dccfba;
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+.s2s-play__ctrl label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #211a16;
+  margin-bottom: 0.35rem;
+}
+.s2s-play__ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #9b4019;
+  margin-bottom: 0.75rem;
+}
+.s2s-play__bars {
+  background: #ece4d5;
+  border: 1px solid #dccfba;
+  border-radius: 8px;
+  padding: 0.95rem 1rem;
+}
+.s2s-play__row {
+  margin-bottom: 0.75rem;
+}
+.s2s-play__row:last-child { margin-bottom: 0; }
+.s2s-play__rowhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.25rem;
+}
+.s2s-play__track {
+  height: 14px;
+  background: #fbf8f2;
+  border: 1px solid #dccfba;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.s2s-play__fill {
+  height: 100%;
+  transition: width 160ms ease;
+}
+.s2s-play__fill--base { background: #8c7d6e; }
+.s2s-play__fill--fix { background: #9b4019; }
+.s2s-play__note {
+  margin: 0.8rem 0 0;
+  font-size: 0.84rem;
+  color: #3a2e26;
+  border-top: 1px solid #dccfba;
+  padding-top: 0.6rem;
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="topbar__inner"><a class="brand" href="../index.html">Frontier Signal Atlas</a><nav class="nav" aria-label="Primary"><a href="../index.html" class="">Topics</a><a href="../whitepapers.html" class="active">Whitepapers</a><a href="../decks.html" class="">Decks</a><a href="../press-kit.html" class="">Press Kit</a></nav></div></header>
 <main class="wrap">
+<!-- BEGIN:S2S_WP02_PLAYABLE -->
+<section class="s2s-play" id="wp02-playable">
+  <p class="s2s-play__kicker">Interactive Playable Proof · Chip Memory Wire Calculator</p>
+  <h3>Drag Weight Size &amp; Bit Packing to Watch Wire Wait Drop Live</h3>
+  <p class="s2s-play__sub">Moving stored numbers from main memory dominates single-word generation time. Adjust the model size and bit precision below.</p>
+  <div class="s2s-play__grid">
+    <div class="s2s-play__ctrl">
+      <label><span>Model weights</span><strong id="w2-b-v">70 B</strong></label>
+      <input id="w2-b" type="range" min="8" max="120" step="2" value="70" />
+      <label><span>Bits per stored number</span><strong id="w2-bits-v">4-bit packed</strong></label>
+      <input id="w2-bits" type="range" min="4" max="16" step="4" value="4" />
+    </div>
+    <div class="s2s-play__bars">
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Standard 16-bit serving</span><strong id="w2-base-v">42.4 ms / word</strong></div>
+        <div class="s2s-play__track"><div id="w2-base-b" class="s2s-play__fill s2s-play__fill--base" style="width:90%"></div></div>
+      </div>
+      <div class="s2s-play__row">
+        <div class="s2s-play__rowhead"><span>Packed weights</span><strong id="w2-fix-v" style="color:#9b4019">10.6 ms / word (4.0x faster)</strong></div>
+        <div class="s2s-play__track"><div id="w2-fix-b" class="s2s-play__fill s2s-play__fill--fix" style="width:23%"></div></div>
+      </div>
+      <p class="s2s-play__note" id="w2-note">Cutting bits per weight shrinks bytes hauled per word linearly without changing the math cores.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const bEl = document.getElementById('w2-b'), bitEl = document.getElementById('w2-bits');
+  if (!bEl || !bitEl) return;
+  function upd() {
+    const b = +bEl.value, bits = +bitEl.value;
+    document.getElementById('w2-b-v').textContent = b + ' B';
+    document.getElementById('w2-bits-v').textContent = bits + '-bit';
+    const baseMs = +(b * 2 / 3.3).toFixed(1);
+    const fixMs = +(baseMs * (bits / 16)).toFixed(1);
+    const mult = (baseMs / fixMs).toFixed(1);
+    document.getElementById('w2-base-v').textContent = baseMs + ' ms / word';
+    document.getElementById('w2-fix-v').textContent = fixMs + ' ms / word (' + mult + 'x faster)';
+    document.getElementById('w2-base-b').style.width = Math.min(100, baseMs / 75 * 100) + '%';
+    document.getElementById('w2-fix-b').style.width = Math.min(100, fixMs / 75 * 100) + '%';
+  }
+  bEl.addEventListener('input', upd); bitEl.addEventListener('input', upd); upd();
+})();
+</script>
+<!-- END:S2S_WP02_PLAYABLE -->
   <article class="sheet sheet--espresso">
     <p class="eyebrow">CHIPS &amp; SPEED · PLAIN-ENGLISH WHITEPAPER</p>
     <h1>Moving Stored Numbers Over Wires Costs More Time Than Multiplying Them on Modern Chips</h1>
