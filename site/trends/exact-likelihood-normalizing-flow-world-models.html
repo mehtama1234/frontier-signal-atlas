@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Exact-Likelihood Normalizing Flows as Probabilistic World Models · Frontier Signal Atlas</title>
+  <title>Exact-Likelihood Normalizing Flows as Guess-based World Models · Frontier Signal Atlas</title>
   <link rel="stylesheet" href="../style.css" />
   <link rel="stylesheet" href="../signal-desk-theme.css" />
   <script defer src="../cmd-palette.js"></script>
@@ -15,13 +15,13 @@
     <nav class="nav"><a href="../index.html" class="active">Themes</a><a href="../world-models.html" class="">World Models Radar</a><a href="../matrix.html" class="">3-Lens Matrix</a><a href="../labs.html" class="">Interactive Labs</a><a href="../workbench.html" class="">Review Workbench</a><a href="../watchlist.html" class="">Watchlist</a><a href="../opportunities.html" class="">Collision Bets</a><a href="../papers.html" class="">Papers</a><a href="../whitepapers.html" class="">Whitepapers</a><a href="../decks.html" class="">Conference Decks</a><a href="../prototypes.html" class="">Prototypes</a><a href="../vision.html" class="">Vision</a><a href="../digest.html" class="">Digest</a><a href="../course-bridge.html" class="">Course Portal</a><a href="../graph.html" class="">Concept Graph</a><a href="../search.html" class="">Master Search</a><a href="../fleet.html" class="">Course Hub</a><a href="../opportunities-radar.html" class="">5-Year Horizon</a><a href="../studio.html" class="">Studio</a><a href="../os/index.html" class="">Interactive Studio</a></nav>
   </header>
   <section class="hero"><div class="hero-inner"><p class="eyebrow">World-Model Evaluation, Physics Verification &amp; Deployment Economics · Information · emerging</p>
-<h1>Exact-Likelihood Normalizing Flows as Probabilistic World Models</h1>
+<h1>Exact-Likelihood Normalizing Flows as Guess-based World Models</h1>
 <p class="lede">Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?</p></div></section>
   <main class="wrap"><div class="banner"><strong>Review Gate:</strong> <code>draft_awaiting_meaning_review</code> · <code>claims_allowed: false</code> · Pinned source: <code>upenn-cis6280-world-models-concepts-research/analysis/why-ladder/st-normalizing-flows-world-models.json</code> (<code>sha256: 717427433a29…</code>, complete_source_read) · <a href="../workbench.html">Review in Workbench →</a></div>
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="3D Scene Map + Camera Check + Hard Force Limit" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
@@ -107,7 +107,7 @@
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#69574a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 1</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Bottleneck — Signal Loss Across a Narrow Wire</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Slowest step — Signal Loss Across a Narrow Wire</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -183,7 +183,7 @@
     <li><strong>Why it helps:</strong> Exact invertibility lets the world model both sample sharp multimodal future branches and compute the exact likelihood of any candidate next state in one pass, flagging out-of-distribution confident wrong guesses and preserving distinct physical branches without mode averaging.</li>
     <li><strong>Why that matters (information):</strong> Planning under uncertainty requires knowing how much information supports a predicted branch versus whether a planner has wandered into an unsupported confident wrong guess.</li>
     <li><strong>Simple picture:</strong> A two-way translator not only writes fluent sentences in a new language, but can also translate any sentence back word-for-word to prove whether it matches a real fact or was made up.</li>
-    <li><strong>Disproof / plateau test:</strong> If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal parameter count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.</li>
+    <li><strong>Disproof / plateau test:</strong> If an exact-likelihood normalizing-flow world model cannot beat a diffusion world model of equal setting count at detecting out-of-distribution step-by-step trial failures or scoring multimodal branching outcomes, then exact density tractability does not translate into a planning advantage.</li>
   </ol>
 </section>
 
@@ -196,7 +196,7 @@
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> A bank-note inspector who can both print a security pattern and run any bill back through the exact optical scanner to verify it is genuine, rather than an artist who can only sketch bills by eye.</p>
   <p><strong>What the analogy does not preserve:</strong> A bank-note scanner checks against one fixed template, whereas a normalizing flow learns a continuous density over high-dimensional multimodal futures whose exact log-likelihood still depends on training-data coverage and noise augmentation.</p>
-  <p><strong>Transfer puzzle:</strong> A robotic manipulation planner uses a learned simulator to search for push trajectories. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
+  <p><strong>Transfer puzzle:</strong> A robotic manipulation planner uses a learned simulator to search for push motion paths. Sometimes the search finds a bizarre action sequence where the simulator hallucinates the block teleporting into the goal. Explain how an exact-likelihood reversible world model helps catch this exploit compared to a sample-only generator.</p>
   <ul>
     <li><strong>Strong:</strong> Explains that sample-only generators cannot cheaply evaluate the exact density of a candidate state transition, allowing optimizers to exploit unsupported confident wrong guesses; an invertible normalizing-flow world model computes exact transition likelihoods in one pass so low-density teleportation states are flagged and rejected.</li>
     <li><strong>Partial:</strong> Notes that reversible models give an exact score for how plausible a state is, but does not connect that score to preventing planner model-exploitation.</li>
@@ -213,7 +213,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (information).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

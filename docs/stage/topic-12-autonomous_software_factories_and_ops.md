@@ -120,22 +120,22 @@ review_status: draft_awaiting_meaning_review
 
 # Durable Factory Margins Sit in Call-Graph Indexers, Cache Routers, and Zero-Key Gateways
 
-- **Who Pays:** Large enterprises with aging codebases (banks, insurers, telecoms), cloud ops teams, and engineering-platform groups pay to cut migration years and 2:00 AM outage minutes.
+- **Who Pays:** Large large companies with aging codebases (banks, insurers, telecoms), cloud ops teams, and engineering-platform groups pay to cut migration years and 2:00 AM outage minutes.
 - **Plain Unit Economics:** Suppose a team runs 10,000 80-turn background jobs per month. Cutting cost from `$22.88` to `$2.36` per run saves `$205,200` per month (`$2,462,400` per year).
-- **Where Durable Value Sits:** Raw coding models commoditize; durable advantage sits in exact multi-language call-graph indexers, locked test runners, prefix-stable routers, and hash-pinned virtual-box gateways.
-- **Concrete Product Wedges:** Enterprises should buy virtual-box security gateways, read-only incident triage tools, and hybrid migration runners while building internal test suites and rollback rules in-house.
+- **Where Durable Value Sits:** Raw coding models turn into cheap look-alikes; durable advantage sits in exact multi-language call-graph indexers, locked test runners, prefix-stable routers, and hash-pinned virtual-box gateways.
+- **Concrete Product Wedges:** Large companies should buy virtual-box security gateways, read-only incident triage tools, and hybrid migration runners while building internal test suites and rollback rules in-house.
 
 *Visual Cue: 2.5D Isometric Cutaway — 10,000 Monthly Jobs ($22.88 vs. $2.36) → $2.46M Annual Savings + Zero-Key Virtual Box Gate.*
 
-<!-- Speaker Notes: At ten thousand background runs per month, fixing prefix cache breaks alone saves over two million dollars a year. Buyers pay steep enterprise budgets for hybrid legacy migration runners, two-minute read-only incident triage, and hash-pinned virtual-box security gateways that protect production keys. -->
+<!-- Speaker Notes: At ten thousand background runs per month, fixing prefix cache breaks alone saves over two million dollars a year. Buyers pay steep company budgets for hybrid legacy migration runners, two-minute read-only incident triage, and hash-pinned virtual-box security gateways that protect production keys. -->
 
 ---
 
 # All Five Software-Factory Briefs Remain Unapproved Drafts Pinned to Repository Hashes Without Billing Guarantees
 
-- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** All 5 subtopics remain in `draft_awaiting_meaning_review` until independent human sign-off.
-- **No Universal Enterprise Cost Guarantees:** The 89.7% cost reduction reflects pinned Lab 5 cache-and-routing math, not an audited live billing statement.
+- **No Human-Approved Production Claims Yet (`claims_allowed: false`):** Tracked areas remain in `draft_awaiting_meaning_review` until independent human sign-off.
+- **No Universal Company Cost Guarantees:** The 89.7% cost reduction reflects pinned Lab 5 cache-and-routing math, not an audited live billing statement.
 - **Pinned Anchor Repository:** `stanford-cs146s-modern-software-dev-concepts-research`.
-- **Full Provenance:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
+- **Full Exact source record:** Every subtopic maps directly to `platform/frontend/src/data/frontier-landscape.json` and its recorded SHA-256 hash.
 
 <!-- Speaker Notes: Every figure on these slides comes from pinned research files in Frontier Signal Atlas and remains at claims_allowed: false until independent human review. Thank you. -->

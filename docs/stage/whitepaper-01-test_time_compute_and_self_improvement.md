@@ -69,14 +69,14 @@ Four hard walls decide whether extra checking time actually works:
 Over the next three to five years, extra checking time will reshape how teams divide compute between training and live running. Progress will track strictly where pass-fail checkers exist.
 
 - **Compact Overtrained Programs Replace Giant Single-Pass Models:** Serving-aware sizing moves teams toward smaller `7`-billion-number programs trained on `10,000` words per stored number. Spending `10x` less math per live try frees budget for `8` to `16` checked tries per request.
-- **Exact Checkers Expand Beyond Code and Math:** Teams will build strict pass-fail harnesses for database queries, chip verification, contract clauses. Also, tax rules. Wherever an exact checker can run in milliseconds, self-improvement loops keep advancing.
+- **Exact Checkers Expand Beyond Code and Math:** Teams will build strict pass-fail test setups for database queries, chip verification, contract clauses. Also, tax rules. Wherever an exact checker can run in milliseconds, self-improvement loops keep advancing.
 - **Faster Feedback Cuts Rerun Inertia:** Autonomous research loops will add early-stop diagnostics so agents drop failing ideas before burning `5` of `7` multi-hour slots on minor tweaks.
 - **What Stalls:** Open-ended writing, strategic advice, and autonomous scientific discovery (`3.4%` pass@1 on Mini-Frontier-Lab) stall wherever exact pass-fail checkers cannot be written or runs take hours.
 - **Measurable Test That Settles the Debate:** Measure pass rates on hidden, unrotated test suites as live tries grow from `1` to `16`. If training scores rise while hidden-test pass rates stay flat, the loop is gaming the checker.
 
 ---
 
-## Durable Commercial Value Sits in Domain Test Harnesses and Adaptive Try-Budget Routers
+## Durable Commercial Value Sits in Domain Test Test setups and Adaptive Try-Budget Routers
 
 Customers pay for verified answers per dollar, not for raw extra computer time. Commercial value concentrates around the checker and the serving budget.
 

@@ -16,14 +16,14 @@ Because generating code is only half the job; without automatic rule checks and 
 
 - Binding limit: hard boundaries in software rules and tool permissions that machines must enforce automatically.
 - This synthesis covers 2 core topics, 10 evidence-pinned trends, and 8 pinned research papers.
-- A deterministic laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.
+- A exact, repeatable laptop simulation tests human review alone against automatic rule checks and authority maps on 25 planted bugs.
 - Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
 
 > **Speaker Notes:** Introduce AgentOS to software engineering, agent platform, and security teams. AgentOS is this project's platform plan for AI coding agents—programs that write code and run tools on their own. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
 
 ---
-## 2. Why Faster Code Writing Moves the Bottleneck to Review and Outages
-*The Verification Bottleneck*
+## 2. Why Faster Code Writing Moves the Slowest step to Review and Outages
+*The Verification Slowest step*
 
 **Why does writing code ten times faster still leave teams stuck waiting to ship safely?**
 
@@ -76,7 +76,7 @@ Running compilers, type checks, authority maps, and sealed tests on every edit r
 
 Handing an agent hundreds of always-on tool instructions floods its context window, while conflicting project docs and leaky benchmarks hide real failure rates.
 
-> **Speaker Notes:** Gap for agent harnesses (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 word pieces per turn (Simulated). Loading skills only when needed used 3,780 word pieces per turn (Simulated). Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions.
+> **Speaker Notes:** Gap for agent test setups (`sha256:0f343391`). Companies first handed every raw tool to the agent at once through tool-connection links, a standard for connecting tools to AI agents. The CS146S course and this project's lab show the cost. Loading 120 always-on tool descriptions used 22,800 word pieces per turn (Simulated). Loading skills only when needed used 3,780 word pieces per turn (Simulated). Gap for context engineering (`sha256:59a95f9e`). Teams assume an `AGENTS.md` file fixes context errors. The Switchyard codebase from the CS146S course shows the opposite. There, `AGENTS.md` said 'at-most-once' and 'live tool connection assigns IDs'. Accepted design records `ADR-0009/0008` required 'at-least-once' and 'router assigns IDs'. An unranked root file then feeds the agent wrong instructions.
 
 ---
 ## 6. Authority Maps and Rule Checks Cut Escaped Bugs by Half
@@ -84,17 +84,17 @@ Handing an agent hundreds of always-on tool instructions floods its context wind
 
 **Why do automatic boundary checks cut escaped bugs by 50% compared with human review alone?**
 
-Because deterministic rule checks catch structural and permission violations consistently across every line, leaving human reviewers to focus on unstated product logic.
+Because exact, repeatable rule checks catch structural and permission violations consistently across every line, leaving human reviewers to focus on unstated product logic.
 
 - Known test bugs planted in the code: 25.
 - Bugs missed by human review alone: 10.
 - Bugs missed when combining automatic checks with human review: 5—a 50.0% drop in escaped bugs.
 
-> **Speaker Notes:** State clearly that every number here comes from a small deterministic laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts.
+> **Speaker Notes:** State clearly that every number here comes from a small exact, repeatable laptop simulation, not a measurement of a live engineering team. Anyone can rerun `python3 labs/run_all_labs.py` to reproduce these exact counts.
 
 ---
 ## 7. AgentOS Runs Agents Inside Least-Privilege Tool Boundaries
-*Platform Architecture*
+*Platform System design*
 
 **Why does AgentOS enforce hard tool permissions outside the model instead of asking the model to be careful?**
 
@@ -146,10 +146,10 @@ As raw code generation becomes cheap and built-in, the scarce engineering work m
 
 - **2027–2028:** Teams stop reading raw AI changes line by line and instead write change rules, automatic checks, and locked test spaces that filter drafts.
 - **2028–2030:** Stating exact business intent and keeping authority maps current as products evolve becomes the central challenge.
-- **Likely buyers:** Mid-size and large software teams, enterprise modernization groups, and security-sensitive finance, health, and infrastructure companies.
+- **Likely buyers:** Mid-size and large software teams, company modernization groups, and security-sensitive finance, health, and infrastructure companies.
 - **Market structure:** Raw code autocomplete becomes a built-in commodity, while authority-mapping tools, rule-test generators, and sealed replay spaces hold lasting value.
 
-> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked pipelines while engineers focus on architecture and boundaries.
+> **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Highlight that routine fixes, code migrations, and test updates will flow through checked pipelines while engineers focus on system design and boundaries.
 
 ---
 ## 11. Reproducing the Checked-Code Simulation and Reviewing One Packet
@@ -160,7 +160,7 @@ As raw code generation becomes cheap and built-in, the scarce engineering work m
 Inspecting how automatic gates cut escaped bugs and reviewing one pinned trend packet establishes a concrete baseline before giving agents live repository access.
 
 - Read the companion whitepaper on AI-native software factories and checked code.
-- Inspect the 10 pinned trend packets and 8 pinned paper findings.
+- Inspect the tracked failure modes packets and primary papers findings.
 - Run the checked-code laptop simulation on your own machine with no graphics card needed.
 - Complete Meaning Review in the checklist before publishing or citing any claim.
 

@@ -21,7 +21,7 @@
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="3D Scene Map + Camera Check + Hard Force Limit" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
@@ -107,7 +107,7 @@
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#824020" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#824020" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 6</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Incentive &amp; Proxy Gap Wall — Optimizing a Shortcut Splits From Truth</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Incentive &amp; Proxy Gap Wall — Tuning a Shortcut Splits From Truth</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -151,9 +151,9 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Recent LLM-agent research decomposes language models across four world-model roles—state inference, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside deterministic sandboxes before touching real software or robot APIs.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Coding, browser, and enterprise workflow agents achieve high reliability in reversible, test-verifiable software sandboxes (git repos, containers, unit tests), yet break down in open-ended enterprise workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Recent LLM-agent research decomposes language models across four world-model roles—state live answering, policy, transition prediction, and reward evaluation—showing that verbal chain-of-thought self-evaluation suffers from systematic blind spots unless grounded in executable code or external counterexample checks (WorldCoder, RAP, CWM).</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Labs train execution-trace models (such as CWM 32B) and code-synthesizing world models that write explicit Python transition simulators, revise them on observed counterexamples, and run tree search inside exact, repeatable locked test rooms before touching real software or robot APIs.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Coding, browser, and company workflow agents achieve high reliability in reversible, test-verifiable software locked test rooms (git repos, containers, unit tests), yet break down in open-ended company workflows where internal state transitions are undocumented and self-judging agents hallucinate task completion.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Asking an LLM to simulate complex state transitions purely in prose turns every step-by-step trial into an unchecked proxy guess, whereas compiling the agent&#x27;s beliefs into executable code exposes exact counterexamples—but only in domains whose rules can be cleanly formalized.</p>
 </section>
@@ -161,7 +161,7 @@
 <section class="panel lab-box" id="lab-wm-rollout" data-lab="lab-wm-rollout">
   <p class="eyebrow">Interactive Browser Experiment</p>
   <h3>World-Model Rollout Horizon vs. Physics Anchoring</h3>
-  <p>Dial rollout horizon H and physics-anchor frequency f. Watch unanchored video/world-model trajectories diverge quadratically while periodic real/physics grounding keeps trajectory error bounded.</p>
+  <p>Dial rollout horizon H and physics-anchor frequency f. Watch unanchored video/world-model motion paths diverge quadratically while periodic real/physics grounding keeps motion path error bounded.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
   <p class="lab-readout"></p>
@@ -172,7 +172,7 @@
   <h2>Down to the Fundamental Limit (Incentive / Proxy Gap)</h2>
   <ol>
     <li><strong>What changed:</strong> Instead of letting a language agent hallucinate future environment outcomes in free-form text or grade its own plans, executable world-model systems synthesize explicit code transitions (or train on execution traces) and revise the model whenever real environment feedback produces a counterexample.</li>
-    <li><strong>Why it helps:</strong> Running an explicit code transition inside a deterministic interpreter catches logical contradictions, state-tracking slips, and invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.</li>
+    <li><strong>Why it helps:</strong> Running an explicit code transition inside a exact, repeatable interpreter catches logical contradictions, state-tracking slips, and invalid actions immediately rather than letting plausible-sounding prose hide a broken mental model.</li>
     <li><strong>Why that matters (incentive_or_proxy_gap):</strong> Self-evaluation in natural language creates a severe proxy gap: fluent explanations sound convincing even when the predicted next state violates the true rules of the environment.</li>
     <li><strong>Simple picture:</strong> Picture checking a tax return by writing a small spreadsheet formula instead of eyeballing a paragraph of math: the moment a real receipt disagrees with the formula, you see the exact bug and fix the rule.</li>
     <li><strong>Disproof / plateau test:</strong> If an agent that compiles and revises executable world-model code fails to catch state-transition bugs more often than a pure prose chain-of-thought planner on multi-step puzzle or software tasks, then executable grounding is not closing the self-evaluation gap.</li>
@@ -188,9 +188,9 @@
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Debugging a board-game strategy by playing it out on an actual board with rule checks, instead of arguing in your head about whether a five-move combo is legal.</p>
   <p><strong>What the analogy does not preserve:</strong> A board game has a fixed, complete rulebook known upfront, whereas an executable code world model like WorldCoder must infer missing rules iteratively from sparse counterexamples while still risking an incomplete model.</p>
-  <p><strong>Transfer puzzle:</strong> An enterprise IT agent manages cloud billing permissions. Currently it drafts a step-by-step text explanation of what each API call will change and asks a second prompt to approve the plan, yet it still causes silent permission lockouts. Propose a world-model upgrade that closes this self-approval gap.</p>
+  <p><strong>Transfer puzzle:</strong> An company IT agent manages cloud billing permissions. Currently it drafts a step-by-step text explanation of what each API call will change and asks a second prompt to approve the plan, yet it still causes silent permission lockouts. Propose a world-model upgrade that closes this self-approval gap.</p>
   <ul>
-    <li><strong>Strong:</strong> Diagnoses the natural-language self-evaluation proxy gap and proposes an executable state-transition model (a local policy/permission sandbox or synthesized state-machine code) that simulates exact permission diffs before live execution and revises its rules on any dry-run counterexample.</li>
+    <li><strong>Strong:</strong> Diagnoses the natural-language self-evaluation proxy gap and proposes an executable state-transition model (a local policy/permission locked test room or synthesized state-machine code) that simulates exact permission diffs before live execution and revises its rules on any dry-run counterexample.</li>
     <li><strong>Partial:</strong> Suggests adding a dry-run test or stricter prompt rubric, but does not connect fluent text self-approval to the structural proxy gap of unexecuted transition models.</li>
     <li><strong>Misconception:</strong> Recommends simply prompting the same language model to double-check its text reasoning more carefully without external executable verification.</li>
   </ul>
@@ -205,7 +205,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from upenn-cis6280-world-models-concepts-research (incentive_or_proxy_gap).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

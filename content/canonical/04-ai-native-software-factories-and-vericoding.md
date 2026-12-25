@@ -26,7 +26,7 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 <!-- section:diagnosis -->
 *Why clean-looking automated edits pass quick human glances while breaking hidden security or state rules.*
 
-- **Why It Is a Problem:** Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the bottleneck into broken releases and exhausted reviewers.
+- **Why It Is a Problem:** Coding programs generate thousands of lines in minutes, flooding reviewers with tidy edits that hide quiet bugs. Faster typing alone shifts the slowest step into broken releases and exhausted reviewers.
 - **Why It Is Hard:** Human eyes miss quiet rule breaks across large code changes when tests only cover easy paths. Without machine-checked rules and tight permission limits, one bad edit can corrupt live data or running services.
 - **What Works Today:** Writing explicit checkable rules first, then running compilers, type checkers, broad property tests, and isolated test rooms on every edit catches breaks before a human opens the review. Strict permission limits cap what any automated tool can touch without human approval.
 
@@ -53,7 +53,7 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 - **Direct Cause:** Automated boundary checks reject illegal state transitions and unauthorized file edits in seconds, shrinking the exact code change a human must read.
 - **Why That Matters:** Enforcing hard safety and logic boundaries directly in automated gates stops subtle rule breaks instead of relying on tired human reviewers to spot them by eye.
 - **Physical Reality:** Running compilers, property checkers, and isolated test rooms on every draft removes broken edits automatically before a human reviewer ever opens the pull request.
-- **Where This Rule Stops:** Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system architecture still require human design review.
+- **Where This Rule Stops:** Automated gates only enforce rules that someone wrote down. Unstated product goals, trade-offs, and system system design still require human design review.
 - **What Would Prove This Wrong:** If adding ownership lists and automated property checks fails to cut escaped production bugs by at least 20 percent—or costs more hours to maintain than it saves in review—the gate design fails.
 
 ## Continuous Verification Pipelines Replace Line-by-Line Code Review Through 2031
@@ -61,17 +61,17 @@ Generating a neat code draft is cheap, while proving that the draft obeys every 
 *Routine bug fixes, migrations, and test updates flow through isolated check pipelines with machine-checked proof logs.*
 
 - **What Changes First (2027–2028):** Engineering teams shift from reading raw automated edits line by line to writing explicit change rules, automated property checks, and isolated test rooms that filter drafts automatically.
-- **Next Bottleneck (2028–2030):** Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary bottleneck for senior engineers.
-- **What Stays Hard Through 2031:** Automated gates only enforce rules that someone explicitly specified. Unstated product trade-offs and long-term architecture remain human decisions.
+- **Next Slowest step (2028–2030):** Stating exact business intent and keeping ownership rule lists current as products evolve becomes the primary slowest step for senior engineers.
+- **What Stays Hard Through 2031:** Automated gates only enforce rules that someone explicitly specified. Unstated product trade-offs and long-term system design remain human decisions.
 - **Everyday 2031 Picture:** Routine bug fixes, migrations, and test updates pass through automated verified pipelines while engineers focus on system rules, security boundaries, and product design.
 
 ## Engineering Leaders Pay for Fewer Outages Rather Than More Lines of Code
 <!-- section:commercial -->
-*Enterprise software buyers fund automated test harnesses, permissioned merge gates, and verifiable regression checks.*
+*Company software buyers fund automated test test setups, permissioned merge gates, and verifiable regression checks.*
 
-- **Who Buys:** Mid-to-large engineering organizations, enterprise modernization teams, and security-strict fintech, healthcare, and infrastructure companies.
+- **Who Buys:** Mid-to-large engineering organizations, company modernization teams, and security-strict fintech, healthcare, and infrastructure companies.
 - **Winning Product Categories:** Ownership-rule checkers, automated property-test generators, isolated replay test rooms for coding agents, and verified legacy-code migration pipelines.
-- **Lasting Advantage vs. Commodity:** Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting enterprise budgets.
+- **Lasting Advantage vs. Commodity:** Raw code autocomplete becomes built-in and cheap. Verifiable merge gates that cut escaped production bugs and human review hours command lasting company budgets.
 - **How Buyers Measure Value:** Buyers pay for faster safe releases and lower incident rates, not for generating more lines of unchecked code.
 
 *Draft under human review.*

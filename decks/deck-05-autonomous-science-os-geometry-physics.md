@@ -51,7 +51,7 @@
 
 **Building physical laws into the model's structure blocks impossible answers before a lab test runs.**
 
-- What changed: science pipelines now encode rotation rules, shape-preserving invariants, and failed lab outcomes directly into models and filters.
+- What changed: science pipelines now encode rotation rules, shape-preserving unchanging physical rules, and failed lab outcomes directly into models and filters.
 - Direct cause: symmetry rules group all rotated copies of a molecule into one family, multiplying the reach of each real measurement.
 - Logging failed furnace and bench runs removes dead regions from the candidate list instead of repeating the same failure.
 - Underlying rule: physical laws do not depend on which way a lab bench faces, so models should not waste data relearning rotations.
@@ -81,19 +81,19 @@
 - Hits per 100 furnace runs, filter trained on both successes and failures: 33.4 hits (Simulated).
 - Physical hit-rate gain from logging failed runs: 2.2x per 100 furnace runs (Simulated).
 
-> **Speaker Notes:** Every number on this slide comes from a deterministic Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.
+> **Speaker Notes:** Every number on this slide comes from a exact, repeatable Python simulation on a standard laptop, not a physical furnace. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same numbers. A furnace run is one simulated synthesis attempt; a hit is an attempt that yields the target material.
 
 ---
 ## 7. Autonomous Science OS Unifies Symmetry Filters With Failed-Run Memory
-*Platform Architecture Plan*
+*Platform System design Plan*
 
-**Autonomous Science OS builds rotation rules, shape invariants, and failure labels into experiment selection (Planning estimate).**
+**Autonomous Science OS builds rotation rules, shape unchanging physical rules, and failure labels into experiment selection (Planning estimate).**
 
 - Live studio workspaces: `/labs` and `/evidence`.
 - Failure avoided: training discovery models only on published successes while discarding failed bench and furnace results.
 - Near-term check (Planning estimate): measure hit-rate lift from failure labels and test sparse equation recovery at 12% measurement noise.
 
-> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape invariant is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
+> **Speaker Notes:** Autonomous Science OS is this project's plan for closed-loop scientific discovery. An assay is a lab test measuring one property of a sample; a shape unchanging physical rule is a property that stays unchanged under smooth stretching without tearing. Keeping failed runs in the record prevents labs from repeatedly testing dead candidates.
 
 ---
 ## 8. Hard Symmetry Rules Fail When Hidden External Fields Break the Symmetry
@@ -119,13 +119,13 @@
 > **Speaker Notes:** The disproof test intentionally uses small sample sizes, because scarce lab data is where built-in rules should matter most. If plain models trained only on published successes perform just as well on rotated multi-step simulations and real furnace hit rates, then the sample-support thesis is proved wrong.
 
 ---
-## 10. By 2031, Physical Lab Throughput Outweighs Computer Candidate Speed
+## 10. By 2031, Physical Lab Output speed Outweighs Computer Candidate Speed
 *Five-Year Outlook (2026–2031)*
 
 **Once symmetry-guided filters double hit rates, making and measuring real compounds becomes the slowest step (Planning estimate).**
 
 - 2027–2028 shift (Planning estimate): drug, battery, and materials teams pair symmetry-preserving models with automatic failed-run logs.
-- 2028–2030 bottleneck (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
+- 2028–2030 slowest step (Planning estimate): physical bench speed—synthesizing, heating, and characterizing real samples—limits progress more than compute.
 - Likely buyers: drug discovery groups, battery and specialty chemical firms, weather forecasters, and engineering simulation teams.
 - What becomes cheap: unconstrained models trained only on free public research papers.
 

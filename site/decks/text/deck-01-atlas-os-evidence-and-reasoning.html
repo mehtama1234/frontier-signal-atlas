@@ -21,7 +21,7 @@
   </header>
   <section class="hs-open" aria-labelledby="page-h">
   <div class="hs-open__text">
-    <p class="hk-kicker"><span>DECK-01</span><span>11 slides</span><span>Text version</span></p>
+    <p class="hk-kicker"><span>DECK-01</span><span>concise steps</span><span>Text version</span></p>
     <h1 id="page-h">AtlasOS: Checkable Reasoning and Pinned Evidence</h1>
     <p class="hs-lede">**Review Gate:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`</p><p class="dv-acts"><a class="dv-btn" href="../deck-01-atlas-os-evidence-and-reasoning.html">Open the slides</a></p>
   </div>
@@ -33,8 +33,8 @@
 <p>This talk explains what goes wrong when an AI program is scored by a judge that can be fooled. It is written for research leads and evaluation teams, with or without a technical background.</p></blockquote></div><div class="dv-md"><section class="dv-mdslide" id="slide-1" aria-label="Slide 1 of 12"><p class="dv-mdslide__n">Slide 1 of 12</p><h3>1. Exact Pass-or-Fail Checks Keep Reasoning Tied to Reality</h3>
 <p><em>AtlasOS Deep Dive</em></p>
 <p><strong>Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?</strong></p>
-<p>When an AI program is graded by a flexible judge, optimizing harder teaches the program how to please the judge&#x27;s quirks instead of solving the actual problem.</p>
-<ul><li>Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.</li><li>This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.</li><li>A deterministic laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.</li><li>Every claim stays at <code>review_status: draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until a human completes Meaning Review.</li></ul>
+<p>When an AI program is graded by a flexible judge, tuning harder teaches the program how to please the judge&#x27;s quirks instead of solving the actual problem.</p>
+<ul><li>Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.</li><li>This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.</li><li>A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.</li><li>Every claim stays at <code>review_status: draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until a human completes Meaning Review.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project&#x27;s platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.</p></details></section>
 <section class="dv-mdslide" id="slide-2" aria-label="Slide 2 of 12"><p class="dv-mdslide__n">Slide 2 of 12</p><h3>2. Why Extra Guesses and Self-Training Degrade Under a Loose Judge</h3>
 <p><em>The Core Reasoning Failure</em></p>
@@ -64,9 +64,9 @@
 <p><strong>Why does an exact pass-or-fail check deliver more than double the true quality of a noisy judge at 64 tries?</strong></p>
 <p>Because the noisy judge picks whichever guess had the largest positive scoring error, while the exact check selects only from genuinely valid solutions.</p>
 <ul><li>True quality of the best of 64 guesses picked by a noisy judge: 1.142.</li><li>True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.</li><li>The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun <code>python3 labs/run_all_labs.py</code> and reproduce these exact numbers. The simulation knows each guess&#x27;s true quality, while the noisy judge sees true quality plus random error.</p></details></section>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a exact, repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun <code>python3 labs/run_all_labs.py</code> and reproduce these exact numbers. The simulation knows each guess&#x27;s true quality, while the noisy judge sees true quality plus random error.</p></details></section>
 <section class="dv-mdslide" id="slide-7" aria-label="Slide 7 of 12"><p class="dv-mdslide__n">Slide 7 of 12</p><h3>7. AtlasOS Pins Every Research Claim to a Verified Source File</h3>
-<p><em>Platform Architecture</em></p>
+<p><em>Platform System design</em></p>
 <p><strong>Why does AtlasOS block every claim from publication until a human checks both its source hash and its plain meaning?</strong></p>
 <p>Because AI-written summaries silently drift from original sources unless every claim carries a cryptographic file fingerprint and waits for independent human review.</p>
 <ul><li>Live workspace views cover the trend atlas, pinned evidence, blind human review, and system overview.</li><li>This prevents teams from treating unverified AI summaries as settled facts when no source fingerprint backs them.</li><li>Near-term engineering plan: connect the paper-findings store with the drift watchlist and blind human review queue within two weeks.</li></ul>
@@ -86,14 +86,14 @@
 <section class="dv-mdslide" id="slide-10" aria-label="Slide 10 of 12"><p class="dv-mdslide__n">Slide 10 of 12</p><h3>10. How Reasoning Systems and Checkers Evolve From 2026 to 2031</h3>
 <p><em>Five-Year Forecast</em></p>
 <p><strong>Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?</strong></p>
-<p>As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.</p>
+<p>As general text generation becomes cheap and interchangeable, the scarce slowest step shifts to trustworthy, tamper-proof test suites that verify real-world work.</p>
 <ul><li><strong>2027–2028:</strong> Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.</li><li><strong>2028–2030:</strong> Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.</li><li><strong>Likely buyers:</strong> Software teams, financial modeling desks, chip-design verification groups, and regulated industries that cannot tolerate confident wrong answers.</li><li><strong>Market structure:</strong> General chat models make cheap to copy, while domain checkers and well-curated failure archives gain value every quarter.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>State plainly that this slide is a forward-looking forecast, not a measured result. Likely products include field-specific checking tools, clean practice-data engines, and hidden-test monitors that catch score tricks early.</p></details></section>
 <section class="dv-mdslide" id="slide-11" aria-label="Slide 11 of 12"><p class="dv-mdslide__n">Slide 11 of 12</p><h3>11. Reproducing the Evidence and Running Human Review</h3>
 <p><em>Practical Next Steps</em></p>
 <p><strong>Why should teams verify the laptop simulation and complete one human review before adopting any claim?</strong></p>
-<p>Running the deterministic check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.</p>
-<ul><li>Read the companion whitepaper on verifiable reasoning and data flywheels.</li><li>Inspect the 8 pinned trend packets and 6 pinned paper findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete Meaning Review in the checklist before publishing or citing any claim.</li></ul>
+<p>Running the exact, repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.</p>
+<ul><li>Read the companion whitepaper on verifiable reasoning and data self-feeding loops.</li><li>Inspect the tracked failure modes packets and primary papers findings.</li><li>Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.</li><li>Complete Meaning Review in the checklist before publishing or citing any claim.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Close with one concrete action: run <code>python3 labs/run_all_labs.py</code> to confirm the exact numbers from this talk, then complete Meaning Review on one trend packet in the Workbench.</p></details></section>
 <section class="dv-mdslide" id="slide-12" aria-label="Slide 12 of 12"><p class="dv-mdslide__n">Slide 12 of 12</p><p><em>Draft under human review (<code>review_status: draft_awaiting_meaning_review</code>, <code>claims_allowed: false</code>).</em></p></section></div><section class="dv-sec dv-next" aria-labelledby="next-h"><h2 id="next-h">Next step</h2><p>Present the deck from its slide page, or read the next deck.</p><p class="dv-acts"><a class="dv-btn" href="../deck-01-atlas-os-evidence-and-reasoning.html">Present these slides</a><a class="dv-btn dv-btn--line" href="index.html">All decks as text</a></p></section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

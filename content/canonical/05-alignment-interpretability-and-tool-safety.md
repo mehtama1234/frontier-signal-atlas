@@ -61,17 +61,17 @@ Inspecting internal numbers inside a program can flag unusual activity early, ye
 *Production tool connections require narrow credentials, dry-run checks, and complete undo records.*
 
 - **What Changes First (2027–2028):** Companies stop relying on polite text instructions for safety and enforce narrow tool permissions, scoped account keys, and signed action logs on every live agent.
-- **Next Bottleneck (2028–2030):** Catching subtle multi-step misuse inside allowed read and write permissions—especially when several automated agents pass tasks between each other—becomes the central security challenge.
+- **Next Slowest step (2028–2030):** Catching subtle multi-step misuse inside allowed read and write permissions—especially when several automated agents pass tasks between each other—becomes the central security challenge.
 - **What Stays Hard Through 2031:** No single text filter or internal scan catches 100% of bad actions, so hard outside permission boundaries and human sign-off gates remain mandatory for high-impact tools.
 - **Everyday 2031 Picture:** Every production agent runs with explicit per-tool permissions, a live dollar and action cap, and a tamper-evident log audited under strict accounting rules.
 
 ## Security and Compliance Budgets Pay for Hard Permission Controls Over Chat Filters
 <!-- section:commercial -->
-*Companies fund deterministic permission planes so security and legal teams can approve live agent deployments.*
+*Companies fund exact, repeatable permission planes so security and legal teams can approve live agent deployments.*
 
-- **Who Buys:** Chief Information Security Officers, enterprise governance teams, banks, healthcare networks, and software platforms exposing live customer tools to automated agents.
-- **Winning Product Categories:** Minimal-permission agent gateways, signed action-audit ledgers, automated attack stress-testing suites, and human sign-off workflow tools.
-- **Lasting Advantage vs. Commodity:** Basic text-moderation wrappers commoditize rapidly; deterministic access-control planes tied directly to corporate identity systems and compliance logs remain sticky core infrastructure.
+- **Who Buys:** Chief Information Security Officers, company safety oversight teams, banks, healthcare networks, and software platforms exposing live customer tools to automated agents.
+- **Winning Product Categories:** Minimal-permission agent gateways, signed action-audit signed record books, automated attack stress-testing suites, and human sign-off workflow tools.
+- **Lasting Advantage vs. Commodity:** Basic text-moderation wrappers turn into cheap look-alikes rapidly; exact, repeatable access-control planes tied directly to corporate identity systems and compliance logs remain sticky core infrastructure.
 - **How Buyers Measure Value:** Buyers pay to pass security audits, stop unauthorized data leaks or money transfers, and deploy agents safely inside regulated operations.
 
 *Draft under human review.*

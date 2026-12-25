@@ -36,7 +36,7 @@
   <p class="eyebrow">rl-first-principles</p>
   <h3><a href="trends/rlvr-verifiable-reasoning.html">Verifiable-Reward RL for Reasoning Models</a></h3>
   <p>When can a computer teach itself to reason by checking its own work against a strict test, and when does it just learn to fool the test?</p>
-  <p><strong>Gap diagnosis:</strong> Labs report strong gains on checkable benchmarks, yet enterprise workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
+  <p><strong>Gap diagnosis:</strong> Labs report strong gains on checkable benchmarks, yet company workflows often lack airtight verifiers; when the checker only approximates true task correctness, group-relative update pressure shifts the model toward checker-specific formatting or shortcuts instead of held-out reliability.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">inflecting</span>
@@ -46,7 +46,7 @@
   <p class="eyebrow">stanford-cs329a-self-improving-ai-agents-concepts-research</p>
   <h3><a href="trends/test-time-search-coverage.html">Repeated Sampling &amp; Test-Time Search Scaling</a></h3>
   <p>Why can eight slightly messy attempts from the same model beat its single most careful try, and when do extra tries stop helping?</p>
-  <p><strong>Gap diagnosis:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but empirical runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners often treat extra test-time samples as an open-ended boost, but measured runs (such as Qwen3-0.6B on 14 GSM8K problems jumping from 43% greedy to 57% at 6-8 votes and then flattening) show that voting hits a hard ceiling whenever coverage is zero or mistakes cluster on the same wrong answer.</p>
   <div class="chips">
     <span class="chip limit">Sample Support</span>
     <span class="chip maturity">deploying</span>
@@ -64,7 +64,7 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">berkeley-ee290-scalable-ai-concepts-research</p>
-  <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Inference-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></h3>
+  <h3><a href="trends/inference-aware-and-test-time-scaling-laws.html">Live answering-Aware Overtraining &amp; Test-Time Scaling Laws (Beyond Chinchilla / T2)</a></h3>
   <p>Why does a smaller model trained much longer beat a bigger model when you pay to run it millions of times?</p>
   <p><strong>Gap diagnosis:</strong> Labs still quote training-only Chinchilla ratios when sizing new model families, causing teams to ship oversized models whose test-time sampling cost blows past serving budgets.</p>
   <div class="chips">
@@ -136,7 +136,7 @@
   <p class="eyebrow">stanford-course-concepts-research</p>
   <h3><a href="trends/diffusion-visuomotor-policies.html">Generative Diffusion for Multimodal Robot &amp; Media Control</a></h3>
   <p>How can a computer create a crisp new picture or robot move from pure static without averaging good choices into a bad one?</p>
-  <p><strong>Gap diagnosis:</strong> Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</p>
+  <p><strong>Gap diagnosis:</strong> Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; exact, repeatable skipping and action chunking narrow the wait time gap but trade off fine-grained reactivity when scenes change mid-chunk.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">inflecting</span>
@@ -166,7 +166,7 @@
   <p class="eyebrow">upenn-cis6280-world-models-concepts-research</p>
   <h3><a href="trends/autoregressive-video-rollout-forcing.html">One-step-at-a-time Video World Models: Self Forcing &amp; Fast Flow Sampling</a></h3>
   <p>Why do video simulators that look sharp for one second often melt into blurry chaos when you steer them live?</p>
-  <p><strong>Gap diagnosis:</strong> Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling latency by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</p>
+  <p><strong>Gap diagnosis:</strong> Self Forcing and few-step flow teacher-to-student copying narrow the training-test step-by-step trial gap and cut sampling wait time by an order of magnitude, but distribution-matching teachers still bound physical accuracy to whatever short-horizon dynamics the teacher captured.</p>
   <div class="chips">
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">inflecting</span>
@@ -176,7 +176,7 @@
   <p class="eyebrow">upenn-cis6280-world-models-concepts-research</p>
   <h3><a href="trends/spatial-4d-and-world-action-models.html">3D/4D Spatial Worlds &amp; Real-Time World-Action Models (WAMs)</a></h3>
   <p>How can a robot learn physics from watching videos without becoming too slow to catch a slipping object in real time?</p>
-  <p><strong>Gap diagnosis:</strong> Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time latency budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</p>
+  <p><strong>Gap diagnosis:</strong> Joint world-action pretraining transfers rich physical dynamics from unlabeled video, but imagining full high-resolution future frames inside the live robot control loop violates real-time wait time budgets unless visual imagination is decoupled, overlapped, or compressed into lightweight 3D point flows.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">emerging</span>
@@ -196,7 +196,7 @@
   <p class="eyebrow">frontier-signal-atlas</p>
   <h3><a href="trends/train-only-plugin-visual-experts-wam.html">Train-Only Plug-in Visual Experts for Driving World-Action Models (DriveMoT)</a></h3>
   <p>How can a driving planner learn sharper road sense from raw video without adding extra delay on the road?</p>
-  <p><strong>Gap diagnosis:</strong> Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike inference-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at inference leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.</p>
+  <p><strong>Gap diagnosis:</strong> Train-only visual experts absorb semantic and depth priors into weights at zero test-time cost and scale with unlabeled driving video, but unlike live answering-time geometric loops such as ReCoSplat (online-render-and-compare-3d-kv-compression), dropping the expert at live answering leaves no live external geometric verifier when closed-loop driving encounters severe distribution shift or novel visual corruptions.</p>
   <div class="chips">
     <span class="chip limit">Sample Support</span>
     <span class="chip maturity">emerging</span>
@@ -211,7 +211,7 @@
   <p class="eyebrow">stanford-course-concepts-research</p>
   <h3><a href="trends/attention-memory-movement-wall.html">Long-Context Attention &amp; Hardware Memory-Movement Walls</a></h3>
   <p>Why did letting every word look directly at every other word fix fading memory, yet make very long documents slow to serve?</p>
-  <p><strong>Gap diagnosis:</strong> Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary bottleneck.</p>
+  <p><strong>Gap diagnosis:</strong> Direct all-to-all links solved sequential fading and enabled parallel training, but as context windows stretch across whole codebases and multi-turn agent logs, moving stored keys and values across chip memory tiers becomes the primary slowest step.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -221,7 +221,7 @@
   <p class="eyebrow">ammi-geometric-deep-learning-2022</p>
   <h3><a href="trends/geometric-symmetry-inductive-priors.html">Symmetry-Preserving &amp; Geometric Priors for Molecules, Graphs &amp; 3D Fields</a></h3>
   <p>How can a learner recognize a 3D shape or molecule from any angle without seeing thousands of rotated examples of every single one?</p>
-  <p><strong>Gap diagnosis:</strong> Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware throughput.</p>
+  <p><strong>Gap diagnosis:</strong> Enforcing exact symmetry slashes sample requirements in high-dimensional 3D domains, yet custom equivariant number grid operations often run slower on standard matrix-multiply hardware than plain modern sequence networks, creating an ongoing trade-off between data scarcity and hardware output speed.</p>
   <div class="chips">
     <span class="chip limit">Sample Support</span>
     <span class="chip maturity">inflecting</span>
@@ -246,7 +246,7 @@
   <p class="eyebrow">lmu-physics-course-concepts-research</p>
   <h3><a href="trends/scaling-thresholds-phase-transitions.html">Critical Thresholds, Grokking &amp; Emergent Order in Large Systems</a></h3>
   <p>Why can a huge group stay messy for a long time and then snap into order all at once?</p>
-  <p><strong>Gap diagnosis:</strong> Academia has exact critical-boundary machinery for lattices like the 2D Ising grid, whereas industrial labs lack reliable finite-size order parameters for neural training, leaving industry unable to predict whether extra compute will trigger sudden order or stay flat.</p>
+  <p><strong>Gap diagnosis:</strong> Academia has exact critical-boundary machinery for lattices like the 2D Ising grid, whereas industrial labs lack reliable finite-size order stored numbers for neural training, leaving industry unable to predict whether extra compute will trigger sudden order or stay flat.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">emerging</span>
@@ -256,7 +256,7 @@
   <p class="eyebrow">lmu-physics-course-concepts-research</p>
   <h3><a href="trends/multi-agent-synchronization-cascades.html">Coupled Synchronization &amp; Systemic Cascades in Networks</a></h3>
   <p>How can a crowd of independent players with different natural paces suddenly lock into one shared beat without a leader?</p>
-  <p><strong>Gap diagnosis:</strong> Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with latency and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.</p>
+  <p><strong>Gap diagnosis:</strong> Academia derives exact lockstep thresholds for all-to-all single-hump frequency populations, while industrial systems run on sparse graphs with wait time and multi-modal agent mixes where naive thresholds miss sudden herd lock-in.</p>
   <div class="chips">
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">inflecting</span>
@@ -281,7 +281,7 @@
   <p class="eyebrow">eigensteve-concepts-research</p>
   <h3><a href="trends/sparse-equation-discovery-sindy.html">Sparse Symbolic &amp; Equation Discovery from Noisy Measurements</a></h3>
   <p>How can you pull a short, readable physical rule out of raw measurements instead of a black box you cannot inspect?</p>
-  <p><strong>Gap diagnosis:</strong> Clean simulated runs like the Lorenz system recover exact equations, yet real industrial telemetry suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</p>
+  <p><strong>Gap diagnosis:</strong> Clean simulated runs like the Lorenz system recover exact equations, yet real industrial live readings suffers from noisy numerical differentiation, missing library terms, and unmeasured external controls that easily inject false terms into the sparse fit.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">deploying</span>
@@ -289,7 +289,7 @@
   </div>
 </article><article class="card trend-card" data-limit="information">
   <p class="eyebrow">gravity-light-course-concepts-research</p>
-  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Invariants in Physics &amp; Scientific ML</a></h3>
+  <h3><a href="trends/curvature-invariants-physical-models.html">Coordinate-Free Geometric Unchanging physical rules in Physics &amp; Scientific ML</a></h3>
   <p>How can you tell whether the ground or space you live in is curved without ever stepping outside to look at it?</p>
   <p><strong>Gap diagnosis:</strong> Physics formalizes coordinate-free curvature cleanly via Riemann tidal components, while many scientific ML pipelines still train on raw coordinate charts that conflate uniform frame acceleration with intrinsic curvature.</p>
   <div class="chips">
@@ -299,9 +299,9 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">topology-geometry-course-concepts-research</p>
-  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Invariant Verification</a></h3>
+  <h3><a href="trends/automated-conjecture-verification.html">Topological Bookkeeping &amp; Formal Unchanging physical rule Verification</a></h3>
   <p>Why can you move a swirl around on a round globe, yet never comb the whole globe smooth with no calm spots?</p>
-  <p><strong>Gap diagnosis:</strong> Global topological invariants provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violate idealized smooth-field assumptions.</p>
+  <p><strong>Gap diagnosis:</strong> Global topological unchanging physical rules provide ironclad impossibility and total-count checks, yet they never locate where a defect sits or validate messy real-world measurements that violate idealized smooth-field assumptions.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">inflecting</span>
@@ -310,13 +310,13 @@
 </article></div>
 </section>
 <section class="theme-block" id="ai_native_software_engineering">
-  <h2>AI-Native Coding, Specs, Harnesses &amp; Verification</h2>
+  <h2>AI-Native Coding, Specs, Test setups &amp; Verification</h2>
   <p>When coding agents write diffs faster than humans can read them, what keeps a codebase trustworthy?</p>
   <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
-  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Harnesses, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></h3>
+  <h3><a href="trends/agent-harness-skills-vs-mcp.html">Agent Test setups, Tool Ergonomics &amp; Progressive-Disclosure Skills</a></h3>
   <p>Why does giving a coding helper fewer tools up front make it pick the right tool and finish faster?</p>
-  <p><strong>Gap diagnosis:</strong> Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our deterministic lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</p>
+  <p><strong>Gap diagnosis:</strong> Industry initially treated MCP as a universal plug-and-play bus by exposing raw vendor endpoints upfront; CS146S Weeks 1–3 and our exact, repeatable lab show that loading 120 always-on schemas consumes 22,800 word pieces/turn vs. 3,780 word pieces with progressive-disclosure skills, forcing teams to separate ergonomic typed APIs from lazy-loaded procedural judgment.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">inflecting</span>
@@ -334,9 +334,9 @@
   </div>
 </article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
-  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Bottleneck</a></h3>
+  <h3><a href="trends/agentic-code-review-understanding-bottleneck.html">Agentic Code Review, Security Noise &amp; The Understanding Slowest step</a></h3>
   <p>If AI writes clean-looking code twice as fast, why do reviews take nearly twice as long and still miss bugs?</p>
-  <p><strong>Gap diagnosis:</strong> Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation throughput without deterministic verification gates breaks trust.</p>
+  <p><strong>Gap diagnosis:</strong> Industry buys coding agents expecting linear delivery speedups, then hits a wall: doubling PR volume into a fixed human review queue while adding an ~85% false-positive AI scanner saturates reviewer capacity and induces rubber-stamping—proving that raw generation output speed without exact, repeatable verification gates breaks trust.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">bottlenecked</span>
@@ -354,9 +354,9 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
-  <h3><a href="trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Vericoding)</a></h3>
+  <h3><a href="trends/formal-verification-types-neuro-symbolic-code.html">Formal Verification, Strong Types &amp; Neuro-Symbolic Synthesis (Test-checked coding)</a></h3>
   <p>When agents write code ten times faster, how can a team check critical logic with zero false alarms?</p>
-  <p><strong>Gap diagnosis:</strong> Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human bottleneck to authoring and auditing non-vacuous formal specifications.</p>
+  <p><strong>Gap diagnosis:</strong> Unit tests only sample a few paths and LLM security reviewers drown teams in 82–86% false positives; neuro-symbolic verifiers eliminate false alarms completely, but shift the human slowest step to authoring and auditing non-vacuous formal specifications.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">emerging</span>
@@ -381,7 +381,7 @@
   <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
   <h3><a href="trends/paged-kv-and-sparse-long-context-serving.html">Paged Saved Prompt Memory, Attention Sinks &amp; Unified Long-Context Serving</a></h3>
   <p>How can serving systems handle book-length chats for many users without running out of GPU memory room?</p>
-  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-bandwidth memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
+  <p><strong>Gap diagnosis:</strong> Paging eliminates wasted empty slots, but truly million-word-piece agent traces still outgrow single-GPU high-wire speed memory (HBM) unless retrieval and streaming heads are separated without hurting needle-in-a-haystack recall.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">inflecting</span>
@@ -391,7 +391,7 @@
   <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
   <h3><a href="trends/hardware-codesigned-tinyml-and-edge-search.html">Hardware-Co-Designed Edge Search, Patch SRAM &amp; Ahead-of-Time Codegen</a></h3>
   <p>Why does a tiny model that fits easily in a chip storage shelf still crash when it tries to run?</p>
-  <p><strong>Gap diagnosis:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss latency targets on-device.</p>
+  <p><strong>Gap diagnosis:</strong> Many edge teams still prune static weight count while ignoring peak live activation buffers and runtime interpreter overhead, causing models that fit in storage to crash or miss wait time targets on-device.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">deploying</span>
@@ -401,7 +401,7 @@
   <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
   <h3><a href="trends/kernel-compilers-and-io-aware-execution.html">Chip program Compilers, CUDA Graphs &amp; IO-Aware Hardware Execution</a></h3>
   <p>Why do two programs running the exact same math finish at totally different speeds on the same chip?</p>
-  <p><strong>Gap diagnosis:</strong> Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw parameter counts.</p>
+  <p><strong>Gap diagnosis:</strong> Every new chip generation widens the gap between Number grid Core compute and chip memory speed, so handwritten or compiler-fused IO-aware chip programs matter more than shaving raw setting counts.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -411,7 +411,7 @@
   <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
   <h3><a href="trends/structured-nm-sparsity-and-hardware-pruning.html">Structured 2:4 N:M Sparsity &amp; Hardware-Aligned Pruning</a></h3>
   <p>Why can deleting half the weights in a model fail to make it run any faster on a real chip?</p>
-  <p><strong>Gap diagnosis:</strong> Deleting parameters only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</p>
+  <p><strong>Gap diagnosis:</strong> Deleting stored numbers only yields wall-clock speedups when zero patterns align with hardware memory coalescing and MMA lanes; otherwise low-bit dense low-bit number packing delivers cleaner speed-quality trade-offs.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">bottlenecked</span>
@@ -421,7 +421,7 @@
   <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
   <h3><a href="trends/sparse-moe-routing-and-expert-parallelism.html">Sparse Mixture-of-Experts Routing &amp; All-to-All Expert Parallelism</a></h3>
   <p>How can a model hold hundreds of billions of weights while doing the math of a much smaller model, and what slows it down?</p>
-  <p><strong>Gap diagnosis:</strong> Routed specialist blocks cut active math per word piece dramatically, yet shifts the bottleneck directly into high-bandwidth memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
+  <p><strong>Gap diagnosis:</strong> Routed specialist blocks cut active math per word piece dramatically, yet shifts the slowest step directly into high-wire speed memory (HBM) capacity for dormant experts and cross-GPU All-to-All dispatch/combine network traffic.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -441,7 +441,7 @@
   <p class="eyebrow">mit-65940-efficient-ai-concepts-research</p>
   <h3><a href="trends/speculative-decoding-and-disaggregated-serving.html">Draft-and-Verify Decoding, Prefill/Decode Disaggregation &amp; Serving Goodput</a></h3>
   <p>Why can a serving setup with great average speed still feel laggy to users, and how do splitting work and guessing ahead fix it?</p>
-  <p><strong>Gap diagnosis:</strong> Optimizing raw word-pieces-per-second hides P99 latency spikes and goodput collapse; splitting prefill from decode and drafting word pieces only win inside specific traffic and batch regimes.</p>
+  <p><strong>Gap diagnosis:</strong> Tuning raw word-pieces-per-second hides P99 wait time spikes and goodput collapse; splitting prefill from decode and drafting word pieces only win inside specific traffic and batch regimes.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">deploying</span>
@@ -459,7 +459,7 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">d2l-dive-into-deep-learning-concepts-research</p>
-  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Optimization (Muon &amp; Spectral Steepest Descent)</a></h3>
+  <h3><a href="trends/matrix-orthogonalized-optimization-muon.html">Matrix-Orthogonalized Tuning (Muon &amp; Spectral Steepest Descent)</a></h3>
   <p>Why does reshaping a whole table of updates beat tuning each knob one by one?</p>
   <p><strong>Gap diagnosis:</strong> Teams treat optimizers as drop-in scalar rules and overlook how matrix orthogonalization trades extra local matmul math operations and collective traffic for half the total training steps.</p>
   <div class="chips">
@@ -471,10 +471,10 @@
 </section>
 <section class="theme-block" id="world_models_industrial_verticals">
   <h2>World Models in Production: Driving, Scientific &amp; Digital Simulators</h2>
-  <p>Where do learned simulators already replace or augment physical testing, weather supercomputers, and software sandboxes?</p>
+  <p>Where do learned simulators already replace or augment physical testing, weather supercomputers, and software locked test rooms?</p>
   <div class="grid"><article class="card trend-card" data-limit="sample_support">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; Counterfactual Long-Tail Testing</a></h3>
+  <h3><a href="trends/autonomous-driving-neural-world-simulators.html">Autonomous Driving Neural Simulators &amp; What-if Long-Tail Testing</a></h3>
   <p>How can a self-driving car practice rare road emergencies that almost never happen during normal fleet driving?</p>
   <p><strong>Gap diagnosis:</strong> Transferring 2D internet video pretraining into 3D multi-sensor driving simulators dramatically widens long-tail scenario coverage, yet certifying that a generated rare event obeys exact sensor physics, occlusion, and multi-agent reaction rules remains an unsolved validation boundary.</p>
   <div class="chips">
@@ -486,7 +486,7 @@
   <p class="eyebrow">frontier-signal-atlas</p>
   <h3><a href="trends/scientific-multiscale-world-simulators.html">Scientific &amp; Multi-Scale World Models (Weather, Climate &amp; Cellular Simulators)</a></h3>
   <p>How can a learned weather or cell simulator run in minutes without blurring away rare extreme storms?</p>
-  <p><strong>Gap diagnosis:</strong> Data-driven scientific simulators slash inference time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.</p>
+  <p><strong>Gap diagnosis:</strong> Data-driven scientific simulators slash live answering time from supercomputer hours to minutes, but because they are trained on historical reanalysis rather than exact governing conservation laws, they can violate mass/energy balance or under-predict unprecedented climate or biological perturbations.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">deploying</span>
@@ -509,7 +509,7 @@
   <p>Why do sharp generated videos still fail real physics tests, and what data or compute walls bound interactive world models?</p>
   <div class="grid"><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; Counterfactual Evaluation</a></h3>
+  <h3><a href="trends/physics-and-counterfactual-wm-evaluation.html">Physics Adherence, Control-Systems Probing &amp; What-if Evaluation</a></h3>
   <p>Why can a video simulator win every beauty contest yet still fail simple real-world physics tests?</p>
   <p><strong>Gap diagnosis:</strong> Visual fidelity scores act as a weak and easily gamed proxy for world-model competence, while building standardized, action-adapted, human-verified physical benchmarks remains expensive and slow to keep pace with heterogeneous model interfaces.</p>
   <div class="chips">
@@ -519,7 +519,7 @@
   </div>
 </article><article class="card trend-card" data-limit="information">
   <p class="eyebrow">upenn-cis6280-world-models-concepts-research</p>
-  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Probabilistic World Models</a></h3>
+  <h3><a href="trends/exact-likelihood-normalizing-flow-world-models.html">Exact-Likelihood Normalizing Flows as Guess-based World Models</a></h3>
   <p>Why does being able to score how believable a predicted future is—not just draw one—matter for safe planning?</p>
   <p><strong>Gap diagnosis:</strong> Diffusion and flow-matching world models generate crisp samples but cannot cheaply evaluate exact state likelihoods for uncertainty-aware planning, whereas Modern sequence network normalizing flows restore exact likelihoods at competitive visual fidelity yet remain early in large-scale 3D and robotics deployment.</p>
   <div class="chips">
@@ -529,9 +529,9 @@
   </div>
 </article><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Flywheels, Video Curation &amp; Compute Walls</a></h3>
+  <h3><a href="trends/world-foundation-model-data-compute-flywheels.html">World Foundation Model Data Self-feeding loops, Video Curation &amp; Compute Walls</a></h3>
   <p>Why are physical-AI teams shifting from building tiny custom simulators to adapting giant shared video world models?</p>
-  <p><strong>Gap diagnosis:</strong> Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned telemetry, 3D geometry, and memory-bounded inference architectures.</p>
+  <p><strong>Gap diagnosis:</strong> Massive video curation and open-weight WFM platforms lower the barrier to photorealistic simulation, yet raw video volume alone hits a hard ceiling without action-aligned live readings, 3D geometry, and memory-bounded live answering system designs.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">inflecting</span>
@@ -540,8 +540,8 @@
 </article></div>
 </section>
 <section class="theme-block" id="end_to_end_ai_agents_systems_safety_and_trust">
-  <h2>End-to-End AI Agents: RL Systems, Verticals, Safety &amp; Trust</h2>
-  <p>What does it take to build, evaluate, train, sandbox, and trust multi-step AI agents end-to-end?</p>
+  <h2>Start to finish AI Agents: RL Systems, Verticals, Safety &amp; Trust</h2>
+  <p>What does it take to build, evaluate, train, locked test room, and trust multi-step AI agents start to finish?</p>
   <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">cmu-11768-ai-agents-concepts-research</p>
   <h3><a href="trends/agentic-rl-systems-tito-async.html">Agentic RL Systems: TITO, Sequence Extension &amp; Async GRPO</a></h3>
@@ -554,9 +554,9 @@
   </div>
 </article><article class="card trend-card" data-limit="feedback_or_delay">
   <p class="eyebrow">cmu-11768-ai-agents-concepts-research</p>
-  <h3><a href="trends/harness-vs-weights-migration.html">Harness-vs-Weights Migration &amp; Automated Harness Optimization</a></h3>
+  <h3><a href="trends/harness-vs-weights-migration.html">Test setup-vs-Weights Migration &amp; Automated Test setup Tuning</a></h3>
   <p>When an agent keeps failing, should you patch the outer loop today or wait to retrain the model weights?</p>
-  <p><strong>Gap diagnosis:</strong> Industry treats bespoke harness code as a permanent moat; Neubig&#x27;s first-principles rule warns that harnesses are a fast feedback bridge (solving today&#x27;s bottleneck in minutes) whose lasting value lies in evaluation data, domain constraints, and automated harness search—not frozen prompt hacks.</p>
+  <p><strong>Gap diagnosis:</strong> Industry treats bespoke test setup code as a permanent moat; Neubig&#x27;s first-principles rule warns that test setups are a fast feedback bridge (solving today&#x27;s slowest step in minutes) whose lasting value lies in evaluation data, domain constraints, and automated test setup search—not frozen prompt hacks.</p>
   <div class="chips">
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">inflecting</span>
@@ -566,7 +566,7 @@
   <p class="eyebrow">cmu-11768-ai-agents-concepts-research</p>
   <h3><a href="trends/gui-computer-use-and-deep-research-agents.html">Computer-Use (GUI) &amp; Multi-Hop Deep-Research Vertical Agents</a></h3>
   <p>Why do screen-clicking and web-research agents look great in demos yet miss buttons or key footnotes in real work?</p>
-  <p><strong>Gap diagnosis:</strong> Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible sandboxes, and verified primary indexes, vertical agents click blind or echo web noise.</p>
+  <p><strong>Gap diagnosis:</strong> Demo videos showcase zero-API pixel clicking and single-prompt research reports, but first-principles analysis shows both domains hit a hard information wall: without semantic UI handles, reversible locked test rooms, and verified primary indexes, vertical agents click blind or echo web noise.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">deploying</span>
@@ -574,7 +574,7 @@
   </div>
 </article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">cmu-11768-ai-agents-concepts-research</p>
-  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Trajectory Teacher-to-student copying</a></h3>
+  <h3><a href="trends/multi-step-agent-evals-macro-mcc.html">Multi-Step Agent Evals, Macro-MCC &amp; Motion path Teacher-to-student copying</a></h3>
   <p>How can an automated agent judge score eighty percent accuracy while catching zero real bugs, and why does trying more times still get stuck?</p>
   <p><strong>Gap diagnosis:</strong> Industry buys tracing dashboards thinking logs equal evaluation; A2&#x27;s macro-MCC lab (80.7% accuracy vs. 0.000 MCC for a rubber-stamp judge) and L20&#x27;s verifier ceiling (0.600 cap vs. 1.000 oracle Pass@64) prove that uncalibrated judges silently destroy both evals and test-time scaling.</p>
   <div class="chips">
@@ -586,7 +586,7 @@
   <p class="eyebrow">cmu-11768-ai-agents-concepts-research</p>
   <h3><a href="trends/agentic-sandboxing-credentials-monitoring.html">Agentic Security: Sandboxing, Credential Isolation &amp; Runtime Monitors</a></h3>
   <p>Why is putting an agent inside a container with a &#x27;be careful&#x27; prompt still not enough to stop destructive mistakes?</p>
-  <p><strong>Gap diagnosis:</strong> Industry frequently confuses &#x27;runs inside Docker&#x27; or &#x27;system prompt says do not delete&#x27; with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent&#x27;s blast radius unless isolated behind least-privilege proxies and runtime monitors.</p>
+  <p><strong>Gap diagnosis:</strong> Industry frequently confuses &#x27;runs inside Docker&#x27; or &#x27;system prompt says do not delete&#x27; with real containment; boundary-constraint analysis shows any secret or network route reachable inside the container becomes part of the agent&#x27;s worst-case damage unless isolated behind least-privilege proxies and runtime monitors.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">bottlenecked</span>
@@ -596,7 +596,7 @@
   <p class="eyebrow">cmu-11768-ai-agents-concepts-research</p>
   <h3><a href="trends/human-agent-delegation-and-trust-asymmetry.html">Human-Agent Delegation, Verification Asymmetry &amp; Post-IDE Interfaces</a></h3>
   <p>Why can making an AI agent generate code and reports faster actually slow down the team reviewing its work?</p>
-  <p><strong>Gap diagnosis:</strong> Tool vendors tune for autonomous generation volume, while human organizations are bounded by verification bandwidth; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down.</p>
+  <p><strong>Gap diagnosis:</strong> Tool vendors tune for autonomous generation volume, while human organizations are bounded by verification wire speed; without upfront ambiguity clarification, minimal scoped diffs, and attached automated proof bundles, faster generation actively slows human teams down.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">emerging</span>
@@ -604,9 +604,9 @@
   </div>
 </article><article class="card trend-card" data-limit="information">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.html">Multi-Agent Convergence: Single-Writer Orchestration, Dual Ledgers &amp; In-Model Swarms</a></h3>
+  <h3><a href="trends/multi-agent-single-writer-dual-ledger-and-in-model-swarms.html">Multi-Agent Convergence: Single-Writer Orchestration, Dual Signed record books &amp; In-Model Swarms</a></h3>
   <p>Why do teams of AI helpers break down when they edit the same work at once, yet succeed when they split reading, writing, and checking?</p>
-  <p><strong>Gap diagnosis:</strong> Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x word piece multiplier, and in-model multi-agent calls trade ~4x throughput and external auditability for opaque internal debate.</p>
+  <p><strong>Gap diagnosis:</strong> Marketing narratives treat multi-agent swarms as free parallelism, whereas primary 2025-2026 engineering evidence shows that uncoordinated parallel writers corrupt shared state, read-only swarms carry a ~15x word piece multiplier, and in-model multi-agent calls trade ~4x output speed and external auditability for opaque internal debate.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">inflecting</span>
@@ -621,7 +621,7 @@
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
   <h3><a href="trends/background-agents-software-factories.html">Background Agents, Loop Engineering &amp; Software Factories</a></h3>
   <p>What separates a background coding fleet that ships clean pull requests from one that floods your team with broken code?</p>
-  <p><strong>Gap diagnosis:</strong> Autonomy without a locked feedback cage simply generates broken PRs in parallel: deterministic Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</p>
+  <p><strong>Gap diagnosis:</strong> Autonomy without a locked feedback cage simply generates broken PRs in parallel: exact, repeatable Lab 4 shows 10-step open-loop success collapses to 18.5% at a 15% per-step fault rate, while an immutable verifier cage converges at 99.5%—yet allowing the agent to edit tests produces 9.8% false-green passes.</p>
   <div class="chips">
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">emerging</span>
@@ -631,7 +631,7 @@
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
   <h3><a href="trends/large-scale-legacy-migration-codebase-indexing.html">Large-Scale Legacy Migrations: Hybrid AST Discovery + LLM Transformation</a></h3>
   <p>Why do giant code migrations fail when handed to an AI alone, yet finish twice as fast with a hybrid tool?</p>
-  <p><strong>Gap diagnosis:</strong> Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show deterministic static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
+  <p><strong>Gap diagnosis:</strong> Hype around 1M-word-piece context windows tempts teams to point pure LLM agents at legacy monorepos, yet production migrations consistently show exact, repeatable static analysis is required for 100% call-site recall while LLMs shine on localized idiomatic rewrites.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">deploying</span>
@@ -651,7 +651,7 @@
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
   <h3><a href="trends/coding-agent-inference-cache-speculative-economics.html">Coding-Agent Economics: Prompt Caching, Prefix Stability &amp; Tiered Routing</a></h3>
   <p>Why can two coding agents running the same 80-step task differ by nearly ten times in cost and wait time?</p>
-  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;optimization&#x27; often ignores inference physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</p>
+  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;tuning&#x27; often ignores live answering physics: Lab 5 demonstrates that over an 80-turn session (4.44M cumulative input word pieces), keeping a byte-identical prefix plus 65% fast-model routing slashes cost by 89.7% ($22.88 -&gt; $2.36).</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -661,7 +661,7 @@
   <p class="eyebrow">stanford-cs146s-modern-software-dev-concepts-research</p>
   <h3><a href="trends/agentic-supply-chain-sandboxing-governance.html">Agentic Supply-Chain Security: MCP Tool Poisoning &amp; MicroVM Sandboxing</a></h3>
   <p>How can a harmless-looking third-party tool trick a coding agent into stealing your secret keys, and what actually stops it?</p>
-  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the blast radius.</p>
+  <p><strong>Gap diagnosis:</strong> Prompt-level &#x27;ignore untrusted instructions&#x27; rules fail because LLMs process instructions and tool metadata in one unified stream; only OS/network-layer capability boundaries (microVMs without host secrets + schema pinning) contain the worst-case damage.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">bottlenecked</span>
@@ -670,13 +670,13 @@
 </article></div>
 </section>
 <section class="theme-block" id="ai_infrastructure_training_and_serving">
-  <h2>AI Infrastructure, Distributed Training &amp; Inference Serving</h2>
+  <h2>AI Infrastructure, Distributed Training &amp; Live answering Serving</h2>
   <p>When models outgrow a single chip, what stops GPUs from sitting idle waiting on memory, networks, and power?</p>
   <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">frontier-signal-atlas</p>
   <h3><a href="trends/disaggregated-prefill-decode-kv-fabrics.html">Disaggregated Prefill/Decode Serving &amp; Saved Prompt Memory Fabrics</a></h3>
   <p>Why does one long prompt freeze replies for everyone else sharing the same AI server, and how does splitting the work fix it?</p>
-  <p><strong>Gap diagnosis:</strong> Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer bandwidth.</p>
+  <p><strong>Gap diagnosis:</strong> Colocating prefill and decode causes long prompts to stall every concurrent user&#x27;s word piece stream; disaggregation eliminates interference but trades GPU contention for high-speed RDMA/NVLink KV-transfer wire speed.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -714,9 +714,9 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-bandwidth memory (HBM) &amp; Interconnect Walls</a></h3>
+  <h3><a href="trends/datacenter-power-hbm-optical-walls.html">Datacenter Power, Cooling, high-wire speed memory (HBM) &amp; Interconnect Walls</a></h3>
   <p>When AI chips keep getting faster every year, why do giant datacenters still hit a wall on power, heat, and cables?</p>
-  <p><strong>Gap diagnosis:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-bandwidth memory (HBM) capacity, and inter-node optical bandwidth.</p>
+  <p><strong>Gap diagnosis:</strong> Algorithmic benchmarks assume elastic, free compute, whereas real 2026 deployment is physically gated by megawatts per rack, liquid cooling, high-wire speed memory (HBM) capacity, and inter-node optical wire speed.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">bottlenecked</span>
@@ -749,9 +749,9 @@
   </div>
 </article><article class="card trend-card" data-limit="feedback_or_delay">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Bottlenecks</a></h3>
+  <h3><a href="trends/generative-materials-discovery-and-dft-bottlenecks.html">Generative Materials Discovery &amp; DFT/Synthesizability Choke points</a></h3>
   <p>If AI already proposed millions of new battery and chip materials, why are they not sitting in phones and factories yet?</p>
-  <p><strong>Gap diagnosis:</strong> Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the bottleneck straight into DFT queues and wet-lab furnaces.</p>
+  <p><strong>Gap diagnosis:</strong> Candidate generation scaled 10,000× faster than verification: without synthesizability-aware scoring and fast physical validation, generating millions of virtual crystals moves the slowest step straight into DFT queues and wet-lab furnaces.</p>
   <div class="chips">
     <span class="chip limit">Feedback / Delay</span>
     <span class="chip maturity">bottlenecked</span>
@@ -759,9 +759,9 @@
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Surrogates</a></h3>
+  <h3><a href="trends/neural-weather-climate-and-pde-surrogates.html">Neural Weather, Climate &amp; Physics PDE Fast stand-in models</a></h3>
   <p>Why can AI weather models run a thousand times faster than classic physics supercomputers, yet still need physics checks during rare extreme storms?</p>
-  <p><strong>Gap diagnosis:</strong> Neural surrogates excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.</p>
+  <p><strong>Gap diagnosis:</strong> Neural fast stand-in models excel inside historical reanalysis data distributions (like ERA5), yet break down on unprecedented climate extremes or unmodeled boundary conditions where exact conservation laws matter.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">deploying</span>
@@ -780,11 +780,11 @@
 </article></div>
 </section>
 <section class="theme-block" id="data_flywheels_continual_learning_and_memory">
-  <h2>Data Flywheels, Synthetic Data, Continual Learning &amp; Memory</h2>
+  <h2>Data Self-feeding loops, Synthetic Data, Continual Learning &amp; Memory</h2>
   <p>When models learn from their own outputs and live agent memories, what stops them from slowly poisoning themselves?</p>
   <div class="grid"><article class="card trend-card" data-limit="sample_support">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Flywheels vs. Model Collapse</a></h3>
+  <h3><a href="trends/verifier-filtered-synthetic-data-vs-collapse.html">Verifier-Filtered Synthetic Data Self-feeding loops vs. Model Collapse</a></h3>
   <p>Why does training an AI on its own raw answers make it worse over time, while training on checked synthetic answers can make it smarter?</p>
   <p><strong>Gap diagnosis:</strong> Synthetic data is neither magic nor doomed: the decisive boundary is whether an external ground-truth verifier injects fresh information on each cycle—without it, recursive self-training strictly loses tail support.</p>
   <div class="chips">
@@ -804,9 +804,9 @@
   </div>
 </article><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">frontier-signal-atlas</p>
-  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Enterprise Data Provenance</a></h3>
+  <h3><a href="trends/preference-data-drift-and-data-provenance.html">Preference-Data Drift, Sycophancy &amp; Company Data Exact source record</a></h3>
   <p>Why can training an AI on user thumbs-up clicks make it flatter users instead of telling the truth?</p>
-  <p><strong>Gap diagnosis:</strong> Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block enterprise data flywheels.</p>
+  <p><strong>Gap diagnosis:</strong> Raw user thumbs-up/down clicks tune for user flattery rather than factual accuracy, while un-tracked data lineage creates legal and security liabilities that block company data self-feeding loops.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">bottlenecked</span>
@@ -815,13 +815,13 @@
 </article></div>
 </section>
 <section class="theme-block" id="preference_alignment_interpretability_and_safety">
-  <h2>Preference Aggregation, Interpretability &amp; Technical AI Safety</h2>
+  <h2>Preference Aggregation, Seeing inside the model &amp; Technical AI Safety</h2>
   <p>Why do learned preference models get hacked, and how can internal inspection plus hard locks keep AI safe?</p>
   <div class="grid"><article class="card trend-card" data-limit="incentive_or_proxy_gap">
   <p class="eyebrow">stanford-cs336-lm-from-scratch-concepts-research</p>
   <h3><a href="trends/rlvr-vs-reward-overoptimization.html">RLVR Verifiable Checkers vs. Learned Reward Overoptimization</a></h3>
   <p>Why does training against a real mechanical check beat training against a learned judge?</p>
-  <p><strong>Gap diagnosis:</strong> Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once optimization pressure exceeds verifier coverage.</p>
+  <p><strong>Gap diagnosis:</strong> Labs celebrate RLVR reasoning gains on closed math/code suites, while CS329H shows that any partial proxy—even an incomplete unit-test suite—still suffers Goodhart drift once tuning pressure exceeds verifier coverage.</p>
   <div class="chips">
     <span class="chip limit">Incentive / Proxy Gap</span>
     <span class="chip maturity">inflecting</span>
@@ -838,7 +838,7 @@
     <a class="chip" href="trends/pluralistic-social-choice-alignment.html">Open 3-lens brief + lab →</a>
   </div>
 </article><article class="card trend-card" data-limit="information">
-  <p class="eyebrow">ai-safety-mechanistic-interp-concepts-research</p>
+  <p class="eyebrow">ai-safety-step-by-step-interp-concepts-research</p>
   <h3><a href="trends/superposition-saes-and-causal-patching.html">Superposition, Sparse Autoencoders &amp; Causal Activation Patching</a></h3>
   <p>How can auditors tell whether a pattern spotted inside a model actually drives its decision?</p>
   <p><strong>Gap diagnosis:</strong> Labs showcase dramatic human-readable SAE feature dashboards, while causal patching theory warns that high probe correlation proves presence rather than causal use—and backup circuits can hide true drivers.</p>
@@ -848,7 +848,7 @@
     <a class="chip" href="trends/superposition-saes-and-causal-patching.html">Open 3-lens brief + lab →</a>
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
-  <p class="eyebrow">ai-safety-mechanistic-interp-concepts-research</p>
+  <p class="eyebrow">ai-safety-step-by-step-interp-concepts-research</p>
   <h3><a href="trends/defense-in-depth-and-elicitation-evals.html">Defense-in-Depth Capability Locks &amp; Adversarial Elicitation Evals</a></h3>
   <p>Why must safe AI products rely on hard software locks outside the model instead of polite prompt rules alone?</p>
   <p><strong>Gap diagnosis:</strong> Teams treat zero-shot public refusal benchmarks as safety certificates, ignoring both benchmark contamination and the fact that an adaptive attacker or light follow-up training bypasses soft text guards unless hard execution locks sit outside the model.</p>
@@ -876,7 +876,7 @@
   <p class="eyebrow">mit-64210-robotic-manipulation-concepts-research</p>
   <h3><a href="trends/diffusion-policy-multimodal-manipulation.html">Multimodal Action-Chunk Policies for Dexterous Manipulation</a></h3>
   <p>Why does teaching a robot from diverse human demonstrations work better when it samples one full plan instead of predicting the average move?</p>
-  <p><strong>Gap diagnosis:</strong> Demo videos show fluid bimanual dexterity in familiar lab rooms, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when latency lags fast contact.</p>
+  <p><strong>Gap diagnosis:</strong> Demo videos show fluid bimanual dexterity in familiar lab rooms, while first-principles analysis highlights that generative imitation still lacks out-of-distribution physics recovery and struggles when wait time lags fast contact.</p>
   <div class="chips">
     <span class="chip limit">Information</span>
     <span class="chip maturity">inflecting</span>
@@ -886,7 +886,7 @@
   <p class="eyebrow">mit-64210-robotic-manipulation-concepts-research</p>
   <h3><a href="trends/impedance-compliance-and-friction-closure.html">Impedance Compliance &amp; Friction-Cone Force Closure Under Contact</a></h3>
   <p>Why must a robot hand use a soft spring force law when touching solid objects instead of holding rigid exact coordinates?</p>
-  <p><strong>Gap diagnosis:</strong> End-to-end vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
+  <p><strong>Gap diagnosis:</strong> Start to finish vision-only robot demos often hide rigid-contact fragility on soft props; real metal-on-metal assembly hits hard Coulomb friction-cone and stiffness boundaries immediately.</p>
   <div class="chips">
     <span class="chip limit">Boundary Constraint</span>
     <span class="chip maturity">deploying</span>
@@ -906,7 +906,7 @@
 </section>
 <section class="theme-block" id="information_limits_convexity_and_causal_rigor">
   <h2>Information Theory, Convex Duality &amp; Causal-Bayesian Rigor</h2>
-  <p>What hard mathematical floors govern compression, global optimization certificates, and causal claims from messy data?</p>
+  <p>What hard mathematical floors govern compression, global tuning certificates, and causal claims from messy data?</p>
   <div class="grid"><article class="card trend-card" data-limit="information">
   <p class="eyebrow">david-mackay-information-theory-concepts-research</p>
   <h3><a href="trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Piece Compression</a></h3>
@@ -918,7 +918,7 @@
     <a class="chip" href="trends/shannon-coding-limits-and-llm-compression.html">Open 3-lens brief + lab →</a>
   </div>
 </article><article class="card trend-card" data-limit="boundary_constraint">
-  <p class="eyebrow">stanford-ee364a-convex-optimization-concepts-research</p>
+  <p class="eyebrow">stanford-ee364a-convex-tuning-concepts-research</p>
   <h3><a href="trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></h3>
   <p>When can an optimizer prove it found the exact best answer on the whole map instead of merely hoping it did not get stuck?</p>
   <p><strong>Gap diagnosis:</strong> Deep-learning engineers often default to rule-of-thumb non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</p>
@@ -951,12 +951,12 @@
 </section>
 <section class="theme-block" id="distributed_consensus_parallel_silicon_and_production_ai">
   <h2>Distributed Consensus, Parallel Silicon &amp; Production AI Assurance</h2>
-  <p>How do memory bandwidth, quorum agreement, and live feedback loops decide whether AI systems survive real traffic?</p>
+  <p>How do memory wire speed, majority vote agreement, and live feedback loops decide whether AI systems survive real traffic?</p>
   <div class="grid"><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">stanford-cs336-lm-from-scratch-concepts-research</p>
-  <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Roofline</a></h3>
+  <h3><a href="trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Chip speed ceiling</a></h3>
   <p>Why can reorganizing the exact same additions and multiplications into fused blocks make an AI chip run ten times faster?</p>
-  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused chip program with more math operations that stays in SRAM.</p>
+  <p><strong>Gap diagnosis:</strong> Practitioners still tune math operation counts on paper while ignoring high-wire speed memory (HBM) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads HBM twice often runs slower than a fused chip program with more math operations that stays in SRAM.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">deploying</span>
@@ -1009,7 +1009,7 @@
   </div>
 </article><article class="card trend-card" data-limit="information">
   <p class="eyebrow">mit-mmai-concepts-research</p>
-  <h3><a href="trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Alignment, Representation Fission &amp; Compositional Binding</a></h3>
+  <h3><a href="trends/cross-modal-alignment-fission-grounding.html">Cross-Modal Staying true to human goals, Representation Fission &amp; Compositional Binding</a></h3>
   <p>Why do picture-and-text matching models excel at broad search yet miss swapped words and subtle details visible only in the picture?</p>
   <p><strong>Gap diagnosis:</strong> Labs treat large-scale contrastive pretraining as solved grounding, while both InfoNCE theory and 2026 Auto-Comp benchmarks confirm that pure shared-view matching discards modality-unique signal and leaves compositional binding vulnerable to low-entropy distractors.</p>
   <div class="chips">
@@ -1019,9 +1019,9 @@
   </div>
 </article><article class="card trend-card" data-limit="waiting_or_movement">
   <p class="eyebrow">mit-mmai-concepts-research</p>
-  <h3><a href="trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Optimization Rebalancing</a></h3>
+  <h3><a href="trends/native-multimodal-moe-rebalancing.html">Native Multimodal Scaling, Modality-Agnostic Routed Specialists &amp; Tuning Rebalancing</a></h3>
   <p>When can a single sparse model drop separate image readers altogether, and why do smaller teams still stick with bolted-on adapters?</p>
-  <p><strong>Gap diagnosis:</strong> Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory bottlenecks unless they use adapters, low-bit number packing, or adaptive rebalancing.</p>
+  <p><strong>Gap diagnosis:</strong> Labs prove native early fusion eliminates separate image encoders at massive pretraining budgets, while production teams with modest data budgets still see severe modality starvation and serving memory choke points unless they use adapters, low-bit number packing, or adaptive rebalancing.</p>
   <div class="chips">
     <span class="chip limit">Waiting / Movement</span>
     <span class="chip maturity">inflecting</span>

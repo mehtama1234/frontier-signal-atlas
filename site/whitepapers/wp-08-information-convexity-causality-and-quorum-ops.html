@@ -32,7 +32,7 @@
 <figure class="s2s-plate" id="s2s-wp08"><img src="../assets/diagrams/diag_s2s_wp08.svg" alt="Controlled Rollouts and Majority-Vote Logs Stop Double Actions" /><figcaption><strong>FIG. 08 · Sense-to-Silicon Architectural Plate:</strong> Controlled change tests separate cause from noise while majority-vote logs and unique retry keys eliminate split-brain corruption.</figcaption></figure>
 
 
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Partial Pooling and Quorum Locks Keep Distributed AI Decisions Honest</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">How Partial Pooling and Majority vote Locks Keep Distributed AI Decisions Honest</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Why shrinking noisy slice estimates toward group baselines prevents chasing random spikes.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0;">
   <div><svg viewBox="0 0 560 330" role="img" aria-label="Cause-and-Effect Filter -&gt; Clean Balance -&gt; Majority-Vote Ring" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
@@ -121,7 +121,7 @@
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#69574a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 1</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Bottleneck — Signal Loss Across a Narrow Wire</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Slowest step — Signal Loss Across a Narrow Wire</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -173,11 +173,11 @@
 <div class="grid">
   <div class="card"><div class="eyebrow">Why It Is a Problem</div><p>Live engineering teams often mistake two numbers moving together for true cause and effect, tune fragile alerts on tiny noisy slices, or corrupt shared records when network links drop between servers.</p></div>
   <div class="card"><div class="eyebrow">Why It Is Hard</div><p>Past logs mix true causes with hidden third factors, and separated servers cannot tell a slow partner from a dead partner during a network drop. No amount of extra computing can recover causal proof or shared agreement that was never carried by the signals.</p></div>
-  <div class="card"><div class="eyebrow">What Works Today</div><p>Running controlled change tests separates real causes from coincidence, well-shaped optimization problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.</p></div>
+  <div class="card"><div class="eyebrow">What Works Today</div><p>Running controlled change tests separates real causes from coincidence, well-shaped tuning problems have one reliable best answer, and majority-vote server logs keep shared records consistent even when machines fail.</p></div>
 </div>
 
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Five Whys: From Noisy Production Alerts Down to Information and Consensus Limits</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why statistical pooling and strict quorum rules beat reactive manual overrides.</p>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Tracing why statistical pooling and strict majority vote rules beat reactive manual overrides.</p>
 <div class="panel" style="margin:0.55rem 0;border-left:4px solid var(--accent);">
   <div class="eyebrow">Why 1</div>
   <strong>Why 1: Why do programs trained on past logs often fail when a team changes a real-world rule?</strong>
@@ -200,8 +200,8 @@
   <p style="margin:0.35rem 0 0;">Missing Information: you cannot recover true cause-and-effect or shared agreement from signals that never carried the needed facts.</p>
 </div>
 
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Pooling Blurs Real Subgroup Failures — and When Strict Locks Add Too Much Latency</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact operational test that would disprove pooled alarms and quorum state locks.</p>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Pooling Blurs Real Subgroup Failures — and When Strict Locks Add Too Much Wait time</h2>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">The exact operational test that would disprove pooled alarms and majority vote state locks.</p>
 <div class="grid" style="margin-top:0.8rem;">
   <div class="card">
     <div class="eyebrow">Where This Rule Stops</div>
@@ -225,12 +225,12 @@
   <div class="card"><div class="eyebrow">Business Model</div><p><strong>Trap:</strong> </p><p style="margin-bottom:0;"><strong>Model:</strong> </p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Measured Proof: Partial Pooling Eliminates False Rollbacks on Noisy Slices</h2>
-<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Controlled telemetry checks compare raw slice triggers against hierarchical shrinkage.</p>
+<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Controlled live readings checks compare raw slice triggers against hierarchical shrinkage.</p>
 <div class="panel">
   <p><strong>Takeaway:</strong> Hierarchical partial pooling suppresses small-slice false rollbacks while one-time majority-vote receipts eliminate duplicate side effects under packet drops.</p>
   <div class="table-wrap"><table><thead><tr><th>Metric</th><th>Result</th></tr></thead><tbody><tr><td><code>raw_slice_false_rollbacks_of_20</code></td><td><strong>3</strong></td></tr><tr><td><code>pooled_false_rollbacks_of_20</code></td><td><strong>0</strong></td></tr><tr><td><code>naive_retry_duplicate_writes</code></td><td><strong>17</strong></td></tr><tr><td><code>idempotent_quorum_duplicate_writes</code></td><td><strong>0</strong></td></tr></tbody></table></div>
 </div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Causal Inference Theory Meets Messy Distributed Production Systems</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">Where Causal Live answering Theory Meets Messy Distributed Production Systems</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Comparing statistical and consensus proofs with real-world observability and incident ops.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Topic</th><th>Academia</th><th>Industrial Lab</th><th>Real-World Deployment</th><th>Open Gap</th></tr></thead>
@@ -238,13 +238,13 @@
   <td><strong><a href="../trends/shannon-coding-limits-and-llm-compression.html">Shannon Coding Floors, KL Mismatch &amp; Subword Piece Compression</a></strong></td>
   <td>David MacKay&#x27;s ITILA and Stanford CS336 (Spring 2026) prove that next-piece cross-entropy loss is literally average compressed message length: Shannon entropy sets the unbreakable floor and KL divergence measures exact extra bits wasted by model mismatch.</td>
   <td>Pretraining labs evaluate tokenizers by bytes-per-piece fertility and treat frontier language modeling as universal lossless compression across text, code, and multimodal streams.</td>
-  <td>Production AI language model teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra inference word pieces and latency purely from poor coding efficiency.</td>
+  <td>Production AI language model teams routinely overlook tokenizer mismatch on non-English languages, JSON, and domain logs—paying 2x–4x extra live answering word pieces and wait time purely from poor coding efficiency.</td>
   <td>Teams treat cross-entropy as an abstract ML score and tokenization as a minor preprocessing detail, whereas MacKay&#x27;s coding theorem proves every extra bit of mismatch translates directly into sequence length, memory, and dollar cost.</td>
 </tr><tr>
   <td><strong><a href="../trends/convex-duality-certificates-and-interior-point.html">Convex Duality Certificates, KKT Slackness &amp; Log-Barrier Paths</a></strong></td>
   <td>Stanford EE364A (Boyd &amp; Vandenberghe) proves that convex formulations eliminate non-global local traps, produce exact primal-dual optimality certificates under Slater&#x27;s condition, and solve hard constraints in polynomial time via log-barrier paths.</td>
   <td>Control, robotics, and ML-systems labs embed fast convex QPs/SOCPs (OSQP, Clarabel, GCS) inside real-time safety filters, resource schedulers, and motion planners where formal optimality guarantees are non-negotiable.</td>
-  <td>Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active bottlenecks in milliseconds.</td>
+  <td>Cloud routing, power-grid dispatch, and portfolio engines rely on convex relaxations and KKT shadow prices to prove global optimality and pinpoint exact active choke points in milliseconds.</td>
   <td>Deep-learning engineers often default to rule-of-thumb non-convex gradient search even on subproblems (routing, safety projection, resource allocation) that have exact convex formulations with zero-gap certificates.</td>
 </tr><tr>
   <td><strong><a href="../trends/causal-dags-collider-traps-and-partial-pooling.html">Causal DAGs, Collider Bias Traps &amp; Hierarchical Partial Pooling</a></strong></td>
@@ -255,15 +255,15 @@
 </tr><tr>
   <td><strong><a href="../trends/bayesian-occams-razor-and-measurement-error.html">Marginal-Evidence Occam&#x27;s Razor &amp; Sensor Attenuation Correction</a></strong></td>
   <td>David MacKay (Ch. 28) and Statistical Rethinking 2026 (Lecture 17) prove that marginal likelihood automatically penalizes over-flexible models by probability conservation, while ignoring noisy predictor sensors systematically flattens real slopes toward zero.</td>
-  <td>Scientific-ML and probabilistic-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</td>
+  <td>Scientific-ML and guess-based-programming labs combine marginal-evidence model selection with compact internal measurement-error submodels so noisy instruments neither overfit nor understate physical laws.</td>
   <td>Applied teams relying on raw self-reported surveys or uncalibrated IoT sensors routinely underestimate true business and clinical effects even on millions of rows, because input noise bias does not average out with N.</td>
   <td>Teams assume &#x27;more rows fix noisy sensors&#x27; and &#x27;cross-validation alone picks complexity,&#x27; missing that predictor measurement error attenuates slopes permanently at infinite N unless modeled explicitly.</td>
 </tr><tr>
-  <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Roofline</a></strong></td>
+  <td><strong><a href="../trends/io-aware-kernels-and-roofline-tiling.html">IO-Aware Chip programs, Cache Tiling &amp; Operator Fusion at the Chip speed ceiling</a></strong></td>
   <td>Stanford CS336 (Spring 2026), CMU 10-714 (Fall 2026), and Stanford CS149 show that arithmetic intensity—not peak math operations—governs modern AI chip program speed, motivating fast on-chip memory-tiled `FlashAttention`, cache-blocked GEMM, and elementwise operator fusion.</td>
-  <td>AI compiler and chip program teams (Triton, `FlashAttention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate high-bandwidth memory (high-speed chip memory) round-trips.</td>
+  <td>AI compiler and chip program teams (Triton, `FlashAttention-3/4`, torch.compile, Cutlass) co-design fused tiled chip programs and zero-copy strided views to eliminate high-wire speed memory (high-speed chip memory) round-trips.</td>
   <td>Serving teams cut GPU cluster bills by 2x–5x simply by replacing unfused eager PyTorch ops and naive O(N^2) attention with IO-aware fused chip programs—without changing a single weight.</td>
-  <td>Practitioners still tune math operation counts on paper while ignoring high-bandwidth memory (high-speed chip memory) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads high-speed chip memory twice often runs slower than a fused chip program with more math operations that stays in fast on-chip memory.</td>
+  <td>Practitioners still tune math operation counts on paper while ignoring high-wire speed memory (high-speed chip memory) bytes moved; a layer with &#x27;fewer math operations&#x27; that reads high-speed chip memory twice often runs slower than a fused chip program with more math operations that stays in fast on-chip memory.</td>
 </tr><tr>
   <td><strong><a href="../trends/sharded-training-and-surface-to-volume-locality.html">Sharded State Parallelism, Amdahl Ceilings &amp; Surface-to-Volume Locality</a></strong></td>
   <td>Stanford CS149 and CS336 (Spring 2026) quantify the hard laws of multi-node scaling: Amdahl&#x27;s serial ceiling, FSDP/ZeRO state sharding, SIMD warp coherence, and 2D/3D surface-to-volume communication ratios.</td>
@@ -278,33 +278,33 @@
   <td>Agent frameworks treat tool calls like reliable local Python functions and add naive retry loops, violating MIT 6.5840 at-most-once semantics and triggering duplicate external actions under network timeouts.</td>
 </tr><tr>
   <td><strong><a href="../trends/production-ai-assurance-skew-and-closed-loops.html">Production AI Assurance: Feature Parity, Sliced Evals &amp; Exploration Loops</a></strong></td>
-  <td>CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level deterministic guardrails and bounded exploration.</td>
-  <td>AI-engineering and eval-ops teams pair unified feature pipelines with sliced canary gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).</td>
-  <td>Organizations launching ML and AI language model features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 latency budgets, and post-launch drift telemetry.</td>
+  <td>CMU MLiP (Spring 2026) demonstrates that silent training-serving skew, majority-masked subgroup failures, and closed feedback loops break deployed models with zero software crashes—requiring system-level exact, repeatable guardrails and bounded exploration.</td>
+  <td>AI-engineering and eval-ops teams pair unified feature pipelines with sliced small live test gates, shadow replay parity checks, and cascaded model routing (fast cheap model + heavy fallback).</td>
+  <td>Organizations launching ML and AI language model features still over-invest in offline leaderboard tuning while under-investing in logged-feature parity, p99 wait time budgets, and post-launch drift live readings.</td>
   <td>Offline test sets are frozen snapshots with zero software-pipeline skew and zero closed-loop censoring; production systems fail silently whenever feature code diverges or the model stops exploring rejected options.</td>
 </tr></tbody>
 </table></div>
-<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Causal Telemetry and Quorum State Layers Replace Brittle Alert Dashboards</h2>
+<h2 style="margin-top:2rem;margin-bottom:0.25rem;">2026–2031: Causal Live readings and Majority vote State Layers Replace Brittle Alert Dashboards</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Automated rollouts verify true causal lift before shifting traffic across distributed regions.</p>
 <div class="grid">
   <div class="card"><div class="eyebrow">What Changes First (2027–2028)</div><p>Production AI operations adopt group-level slice pooling to stop false rollback alarms and require one-time majority-vote receipts on every external agent action.</p></div>
-  <div class="card"><div class="eyebrow">Next Bottleneck (2028–2030)</div><p>Keeping causal release metrics honest as hundreds of autonomous agents change code, prompts, and customer state simultaneously becomes the core reliability challenge.</p></div>
+  <div class="card"><div class="eyebrow">Next Slowest step (2028–2030)</div><p>Keeping causal release metrics honest as hundreds of autonomous agents change code, prompts, and customer state simultaneously becomes the core reliability challenge.</p></div>
   <div class="card"><div class="eyebrow">What Stays Hard Through 2031</div><p>Small sample slices will always carry random noise, and unreliable networks will always drop or delay messages, making statistical pooling and one-time logs permanent necessities.</p></div>
   <div class="card"><div class="eyebrow">Everyday 2031 Picture</div><p>Autonomous production systems run on mathematically clean release gates and tamper-proof majority-vote state logs that survive network splits without double-charging or false alarms.</p></div>
 </div>
 <h2 style="margin-top:2rem;margin-bottom:0.25rem;">Who Pays: Cloud, Fintech, and AI Platform Teams Stopping Costly False Rollbacks</h2>
 <p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;">Engineering and ops leaders fund causal experimentation engines and zero-drift state planes.</p>
 <div class="grid">
-  <div class="card"><div class="eyebrow">Who Buys</div><p>Site reliability engineering teams, payment and order-processing platforms, enterprise SaaS release-engineering groups, and multi-region AI infrastructure operators.</p></div>
-  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Statistically sound release-gate platforms, one-time idempotent action ledgers for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.</p></div>
-  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Basic threshold-alert dashboards commoditize; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.</p></div>
+  <div class="card"><div class="eyebrow">Who Buys</div><p>Site reliability engineering teams, payment and order-processing platforms, company SaaS release-engineering groups, and multi-region AI infrastructure operators.</p></div>
+  <div class="card"><div class="eyebrow">Winning Product Categories</div><p>Statistically sound release-gate platforms, one-time idempotent action signed record books for AI agents, and causal incident-diagnosis tools that separate real bugs from noise.</p></div>
+  <div class="card"><div class="eyebrow">Lasting Advantage vs. Commodity</div><p>Basic threshold-alert dashboards turn into cheap look-alikes; reliability engines that eliminate both false rollbacks and duplicate external mutations earn mission-critical budgets.</p></div>
   <div class="card"><div class="eyebrow">How Buyers Measure Value</div><p>Buyers pay for fewer 3 a.m. false alarms, zero duplicate customer charges or webhooks, and faster safe release cadence.</p></div>
 </div>
 
 <h2>Sources</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Source File</th><th>Fingerprint</th></tr></thead>
-  <tbody><tr><td><code>mml/information-convexity-causality-and-quorum-ops.json</code></td><td><code>dd7c48f7449fcc4e...</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-quorum-ops.md</code></td><td><code>f38d56a477b32072...</code></td></tr></tbody>
+  <tbody><tr><td><code>mml/information-convexity-causality-and-majority vote-ops.json</code></td><td><code>dd7c48f7449fcc4e...</code></td></tr><tr><td><code>research/deep-surveys/information-convexity-causality-and-majority vote-ops.md</code></td><td><code>f38d56a477b32072...</code></td></tr></tbody>
 </table></div>
 <p style="font-size:0.84rem;color:var(--muted);margin-top:0.8rem;">Draft under human review.</p></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>

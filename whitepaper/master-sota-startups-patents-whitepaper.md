@@ -1,4 +1,4 @@
-# Master Executive Whitepaper: Frontier AI Research, $23.14B Startup Landscape & Patent Whitespace
+# Master Executive Whitepaper: Frontier AI Research, $23.14B Startup Landscape & Patent Open market
 
 > **Draft Status:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false` | Technical signal only, not legal freedom-to-operate (FTO) or investment advice.
 

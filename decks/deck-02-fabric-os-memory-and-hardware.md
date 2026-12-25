@@ -16,21 +16,21 @@ Because fetching stored numbers across wires from main memory takes far longer t
 
 - Binding limit: waiting for data to move across wires from memory to the math circuits.
 - This synthesis covers 2 core topics, 16 evidence-pinned trends, and 6 pinned research papers.
-- A deterministic laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.
+- A exact, repeatable laptop simulation tests 16-bit versus 4-bit numbers and single-user versus 32-user serving.
 - Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
 
 > **Speaker Notes:** Introduce FabricOS to systems, hardware, and infrastructure teams. FabricOS is this project's platform plan for serving AI answers around memory limits. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if the file changes.
 
 ---
 ## 2. Why Faster Math Circuits Sit Idle During Single-User Replies
-*The Memory-Bandwidth Bottleneck*
+*The Memory-Wire speed Slowest step*
 
 **Why do faster math circuits fail to speed up single-user text generation?**
 
 When generating one word at a time for a single user, the chip spends almost all its time waiting for model numbers and conversation notes to cross the memory wires, leaving faster math units sitting idle.
 
 - Most of the chip's math circuits wait idle while numbers travel from main memory.
-- Buying faster math circuits does not help a chip whose bottleneck sits on the memory wires.
+- Buying faster math circuits does not help a chip whose slowest step sits on the memory wires.
 - Shrinking the size of each stored number or sharing one memory trip across a group of users directly cuts the wait.
 
 > **Speaker Notes:** Explain that to write each new word, the chip pulls billions of stored numbers from main memory plus the saved notes from the conversation so far. A batch is simply a group of users whose next words the chip computes in a single shared memory trip.
@@ -102,7 +102,7 @@ Because the chip spends that 41.79 milliseconds hauling the model's stored numbe
 
 ---
 ## 7. FabricOS Schedules Serving Around Memory Speed and Safe Logs
-*Platform Architecture*
+*Platform System design*
 
 **Why does FabricOS combine traffic-aware routing with majority-vote state logs?**
 
@@ -120,7 +120,7 @@ Splitting question reading from word writing, sharing prompt notes, and routing 
 
 **Why do 4-bit numbers stop making serving faster once user groups grow large enough?**
 
-When a batch of users or a long prompt gives the math circuits enough multiplications to stay completely busy, the math units—not the memory wires—become the bottleneck, so shrinking stored numbers no longer helps.
+When a batch of users or a long prompt gives the math circuits enough multiplications to stay completely busy, the math units—not the memory wires—become the slowest step, so shrinking stored numbers no longer helps.
 
 - With large enough user groups or long questions read all at once, math units fill up first.
 - From that point on, raw math speed sets the pace rather than memory wire speed.
@@ -132,15 +132,15 @@ When a batch of users or a long prompt gives the math circuits enough multiplica
 ## 9. How to Disprove This Memory-Wall Thesis
 *Disproof Test and Stop Rules*
 
-**Why would doubling math speed while holding memory speed fixed test whether memory is truly the bottleneck?**
+**Why would doubling math speed while holding memory speed fixed test whether memory is truly the slowest step?**
 
-If you double raw math speed without changing memory bandwidth and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
+If you double raw math speed without changing memory wire speed and single-user time per word still drops by nearly half, then the chip was waiting on math, not on memory—disproving the claim.
 
-- Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the bottleneck.
+- Disproof test: double math speed while keeping memory speed fixed; if single-user time per word falls by nearly half, memory movement is not the slowest step.
 - Operational stop rule: drop traffic-based switching if moving saved notes adds over 15 milliseconds, or fails to beat the best fixed setup by 20% within time targets.
 - All findings remain `review_status: draft_awaiting_meaning_review` with `claims_allowed: false` until human sign-off.
 
-> **Speaker Notes:** Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their latency targets.
+> **Speaker Notes:** Explain that the disproof test isolates math speed alone. If time per word falls by half when only math speeds up, this talk's main claim is wrong. Also note that useful output counts only requests finishing within their wait time targets.
 
 ---
 ## 10. How AI Serving Infrastructure Evolves From 2026 to 2031
@@ -148,11 +148,11 @@ If you double raw math speed without changing memory bandwidth and single-user t
 
 **Why will raw GPU rental make cheap to copy while memory-aware routers and compilers gain lasting value?**
 
-As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its latency target.
+As compact number formats and separated reading-and-writing pools become standard, the durable advantage shifts to software that packs memory tightly and routes each request to the smallest pool that meets its wait time target.
 
 - **2027–2028:** Splitting question reading from word writing, sharing saved prompt notes, and defaulting to compact 4-bit numbers become standard practice.
 - **2028–2030:** As single-chip math speeds up, wires between chips, rack cooling, and electrical grid power become the next capacity ceiling.
-- **Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and enterprise platform teams cutting monthly GPU bills.
+- **Likely buyers:** Cloud providers, high-traffic AI app companies, device makers, and company platform teams cutting monthly GPU bills.
 - **Market structure:** Untuned GPU rental makes cheap to copy, while memory-aware routers, shared context engines, and chip compilers hold value.
 
 > **Speaker Notes:** State plainly that this slide is a forecast and market view, not a measured result. Clarify that a GPU is the graphics chip most AI serving runs on today.
@@ -163,10 +163,10 @@ As compact number formats and separated reading-and-writing pools become standar
 
 **Why should infrastructure teams test whether their own serving jobs are memory-bound or math-bound before buying hardware?**
 
-Running a quick roofline check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
+Running a quick chip speed ceiling check tells a team immediately whether it needs smaller number formats and batching—or more raw math capacity.
 
-- Read the companion whitepaper on memory bandwidth, serving, and hardware co-design.
-- Inspect the 16 pinned trend packets and 6 pinned paper findings.
+- Read the companion whitepaper on memory wire speed, serving, and hardware co-design.
+- Inspect the tracked failure modes packets and primary papers findings.
 - Run the memory-traffic laptop simulation on your own machine with no graphics card needed.
 - Complete Meaning Review in the checklist before publishing or citing any claim.
 

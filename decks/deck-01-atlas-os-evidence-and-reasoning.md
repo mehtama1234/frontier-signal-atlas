@@ -12,11 +12,11 @@
 
 **Why do AI reasoning systems need strict pass-or-fail checks instead of flexible approval scores?**
 
-When an AI program is graded by a flexible judge, optimizing harder teaches the program how to please the judge's quirks instead of solving the actual problem.
+When an AI program is graded by a flexible judge, tuning harder teaches the program how to please the judge's quirks instead of solving the actual problem.
 
 - Binding limit: the score drifts away from the real goal whenever a grader can be fooled by wording tricks.
 - This synthesis covers 2 core topics, 8 evidence-pinned trends, and 6 pinned research papers.
-- A deterministic laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.
+- A exact, repeatable laptop simulation tests noisy grading against exact pass-or-fail filtering across 64 tries.
 - Every claim stays at `review_status: draft_awaiting_meaning_review` and `claims_allowed: false` until a human completes Meaning Review.
 
 > **Speaker Notes:** Introduce AtlasOS to research leads and evaluation teams. AtlasOS is this project's platform plan for keeping research claims tied to checked sources. Pinned evidence means each claim names its source file and a SHA-256 fingerprint that changes if a single character in the file changes.
@@ -95,11 +95,11 @@ Because the noisy judge picks whichever guess had the largest positive scoring e
 - True quality of the best of 64 guesses picked by a strict pass-or-fail check: 2.351.
 - The strict pass-or-fail check reaches 2.06x the true quality of the noisy judge under the exact same 64-guess budget.
 
-> **Speaker Notes:** Every number on this slide comes from a deterministic laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
+> **Speaker Notes:** Every number on this slide comes from a exact, repeatable laptop simulation, not a measurement of a live frontier model. Anyone can rerun `python3 labs/run_all_labs.py` and reproduce these exact numbers. The simulation knows each guess's true quality, while the noisy judge sees true quality plus random error.
 
 ---
 ## 7. AtlasOS Pins Every Research Claim to a Verified Source File
-*Platform Architecture*
+*Platform System design*
 
 **Why does AtlasOS block every claim from publication until a human checks both its source hash and its plain meaning?**
 
@@ -145,7 +145,7 @@ If scaling search from 4 to 64 tries against a learned preference judge kept rai
 
 **Why will domain-specific checkers and curated failure records gain value even as base chat models make cheap to copy?**
 
-As general text generation becomes cheap and interchangeable, the scarce bottleneck shifts to trustworthy, tamper-proof test suites that verify real-world work.
+As general text generation becomes cheap and interchangeable, the scarce slowest step shifts to trustworthy, tamper-proof test suites that verify real-world work.
 
 - **2027–2028:** Training shifts from copying public web text toward generating many practice attempts filtered by exact math, code, and simulation checkers.
 - **2028–2030:** Building trustworthy, tamper-proof test suites for messy real-world business tasks becomes the central hard problem.
@@ -160,10 +160,10 @@ As general text generation becomes cheap and interchangeable, the scarce bottlen
 
 **Why should teams verify the laptop simulation and complete one human review before adopting any claim?**
 
-Running the deterministic check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.
+Running the exact, repeatable check and inspecting one pinned packet firsthand shows exactly how source fingerprints, disproof tests, and human sign-off work together.
 
-- Read the companion whitepaper on verifiable reasoning and data flywheels.
-- Inspect the 8 pinned trend packets and 6 pinned paper findings.
+- Read the companion whitepaper on verifiable reasoning and data self-feeding loops.
+- Inspect the tracked failure modes packets and primary papers findings.
 - Run the verifiable-reasoning laptop simulation on your own machine with no graphics card needed.
 - Complete Meaning Review in the checklist before publishing or citing any claim.
 

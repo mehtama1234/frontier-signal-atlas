@@ -40,7 +40,7 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 **Hard Limit:** `waiting_or_movement`. Any un-parallelized serial fraction or slow cable barrier bounds cluster utilization regardless of how many extra chips are added.
 
-**What Proves It Wrong:** If cross-server cable speed drops below a layer's transfer-to-math ratio, overlapping fails and every chip stalls waiting on incoming packets. Conversely, growing total batch work alongside cluster size while keeping serial setup tiny pushes useful throughput much further.
+**What Proves It Wrong:** If cross-server cable speed drops below a layer's transfer-to-math ratio, overlapping fails and every chip stalls waiting on incoming packets. Conversely, growing total batch work alongside cluster size while keeping serial setup tiny pushes useful output speed much further.
 
 **Pinned Source:** `stanford-cs149-parallel-computing-concepts-research` (`analysis/why-ladder/amdahls-law-serial-bottleneck.json`) | SHA-256: `a0ef5e5f89b62b99efd8c82937057e2e17ba85d5639355729a5501f5bfec4d17`
 
@@ -78,20 +78,20 @@ Reliable production AI combines memory-aware chip tiling, overlapped cluster tra
 
 Over the next 3 to 5 years, production AI systems shift from fragile notebook prototypes to hardware-tiled, majority-replicated, and continuously audited services.
 
-1. **Concrete Engineering Milestones:** Compilers will auto-generate tiled on-chip math loops and cross-server transfer overlap for most common model shapes. Enterprise agent platforms will embed durable request-ID tables and majority-vote state logs directly into every external tool call.
+1. **Concrete Engineering Milestones:** Compilers will auto-generate tiled on-chip math loops and cross-server transfer overlap for most common model shapes. Company agent platforms will embed durable request-ID tables and majority-vote state logs directly into every external tool call.
 2. **Walls That Move vs. Walls That Hold:** Automated on-chip tiling eases memory-wire waits (`waiting_or_movement`) for standard workloads. Network message ambiguity (`information`) and silent closed-loop data drift (`feedback_or_delay`) remain permanent engineering limits.
 3. **Measurable Test That Settles the Debate:** Run live fault-injection drills that drop network packets, reboot 2 of 5 servers. Also, shift 1 input unit. Suppose 1% of 100,000 daily $50 agent actions retry over flaky links, risking $50,000 per day in double charges. A production stack passes only when duplicate actions stay at 0 and subgroup release gates catch every unit shift.
 4. **What Stalls:** Multi-agent workflows built on simple retry loops without durable request IDs, and deployment pipelines that track only 1 global average score while rare groups collapse.
 
 ---
 
-## 4. Commercial Value Sits in Durable Action Ledgers and Shared Parity Pipelines
+## 4. Commercial Value Sits in Durable Action Signed record books and Shared Parity Pipelines
 
-1. **Who Pays:** Payment networks, online retailers, banks, cloud operators, and enterprise software teams running live AI decisions across thousands of concurrent users.
+1. **Who Pays:** Payment networks, online retailers, banks, cloud operators, and company software teams running live AI decisions across thousands of concurrent users.
 2. **Unit Economics in Plain Numbers:** Suppose silent input skew breaks 5% of orders on a $20,000,000 monthly transaction stream, costing $1,000,000 per month. Deploying a $60,000 shared-transform and subgroup-gate platform pays for itself in 2 days of avoided losses.
-3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic retry scripts and simple average-score charts are free. Durable commercial value sits in durable-execution agent ledgers, unified training-and-serving transform engines. Also, automated 5% holdout audit platforms. Most product teams should buy durable state runtimes and parity monitors while defining domain-specific subgroup slices in-house.
+3. **Where Durable Value Sits (Build vs. Buy, Open vs. Proprietary):** Basic retry scripts and simple average-score charts are free. Durable commercial value sits in durable-execution agent signed record books, unified training-and-serving transform engines. Also, automated 5% holdout audit platforms. Most product teams should buy durable state runtimes and parity monitors while defining domain-specific subgroup slices in-house.
 4. **Concrete Product Wedges:**
-   - **Durable Agent Action Ledgers:** Majority-replicated request-ID services that guarantee exactly-once payments, bookings, and database writes across retries and server crashes.
+   - **Durable Agent Action Signed record books:** Majority-replicated request-ID services that guarantee exactly-once payments, bookings, and database writes across retries and server crashes.
    - **Train-Serve Parity Checkers:** Automated replay tools that run live inputs through offline training code and block releases whenever any transformed value differs.
    - **Sliced Release & Holdout Gates:** Deployment monitors that enforce minimum subgroup floors and reserve 5% randomized traffic to measure true live outcomes.
 

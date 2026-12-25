@@ -61,7 +61,7 @@ When every automated agent adjusts its price or bid by watching nearby agents, s
 *Platforms and regulators mandate verifiable speed limits, dispute logs, and liability caps for automated commerce.*
 
 - **What Changes First (2027–2028):** Automated pricing, procurement, ad-bidding, and compute-scheduling agents spread rapidly, pushing platforms to add early synchronization monitors and automatic pause switches.
-- **Next Bottleneck (2028–2030):** Designing clearing rules that prevent independent agents from synchronizing into sudden price spikes, dry order books, or quiet price alignment becomes a core platform challenge.
+- **Next Slowest step (2028–2030):** Designing clearing rules that prevent independent agents from synchronizing into sudden price spikes, dry order books, or quiet price staying true to human goals becomes a core platform challenge.
 - **What Stays Hard Through 2031:** Whenever many fast agents react to the same shared signals, small feedback delays still trigger sudden group swings unless explicit dampers and commitment rules sit inside the market.
 - **Everyday 2031 Picture:** Digital marketplaces and cloud compute exchanges run with built-in stability meters, sealed-bid clearing rules, and automatic pause switches engineered for machine participants.
 
@@ -71,7 +71,7 @@ When every automated agent adjusts its price or bid by watching nearby agents, s
 
 - **Who Buys:** Cloud compute exchanges, travel and retail pricing platforms, financial trading venues, supply-chain procurement networks, and multi-agent platform operators.
 - **Winning Product Categories:** Multi-agent stability monitors, truthful compute-auction engines, held-deposit clearing layers, and automatic crash-pause switches.
-- **Lasting Advantage vs. Commodity:** Simple bidding bots commoditize quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.
+- **Lasting Advantage vs. Commodity:** Simple bidding bots turn into cheap look-alikes quickly; trusted clearinghouses and stability layers that keep entire agent markets from crashing build lasting network value.
 - **How Buyers Measure Value:** Buyers pay to prevent costly flash swings, bot-driven margin drops, and failed automated settlements.
 
 *Draft under human review.*

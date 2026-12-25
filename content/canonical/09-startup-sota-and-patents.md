@@ -16,7 +16,7 @@ claims_allowed: false
 
 **The Question:** Why do most simple AI chat add-ons lose pricing power within months while a small set of companies across power grids, edge sensors, wet labs, robotics, chips, and checked software build lasting, patent-protected leads?
 
-When a startup's main product is a thin interface over a rented public text model, rivals can copy the interface in days and undercut the price immediately. Across six real-world industries, the companies that keep high margins solve a hard physical or logical bottleneck that bigger base models cannot fix on their own: keeping power transformers below heat limits, fitting vision inside tiny on-chip memory, recording failed chemical recipes, capping robot contact force, cutting memory-wire trips per word, and locking automated code edits inside tested rooms.
+When a startup's main product is a thin interface over a rented public text model, rivals can copy the interface in days and undercut the price immediately. Across six real-world industries, the companies that keep high margins solve a hard physical or logical slowest step that bigger base models cannot fix on their own: keeping power transformers below heat limits, fitting vision inside tiny on-chip memory, recording failed chemical recipes, capping robot contact force, cutting memory-wire trips per word, and locking automated code edits inside tested rooms.
 
 **Worked Example:** Suppose a thin chat startup charges $20 per user per month while paying $8 per user for a rented base model. When a competitor copies the interface and charges $12, margins collapse from 60% to 33% in one quarter. By contrast, a robotics or lab-discovery company that owns 50,000 logged physical failures and a patented force-limit controller gets better every time base models drop in price — its underlying cost falls while its private failure record stays impossible to copy.
 
@@ -46,14 +46,14 @@ When a startup's main product is a thin interface over a rented public text mode
 4. **Why do patents matter more in power, sensors, chips, and robotics than in prompt tools?**
    Granted claims protect concrete physical circuits, electrical amp caps, force-yielding joints, and shared memory layouts that cannot be cloned with a prompt change.
 5. **What hard limit sits at the bottom?**
-   Hard Physical and Logic Boundaries: lasting enterprise margins form where software meets physical ceilings, exact pass-fail checks, and private real-world failure data.
+   Hard Physical and Logic Boundaries: lasting company margins form where software meets physical ceilings, exact pass-fail checks, and private real-world failure data.
 
 ## What Real Patents Protect — And What Would Prove This Wrong
 <!-- section:boundary -->
 *Verified patent filings protect physical limits, chip layouts, and closed-loop verification — never generic chat prompts.*
 
-- **What Patents Actually Cover:** Across all six industries, granted patents protect hard electrical amp caps, change-only sensor circuits, compute-inside-memory layouts, failure-logged lab screening, force-yielding robot joints, shared memory trees, and isolated execution sandboxes.
+- **What Patents Actually Cover:** Across all six industries, granted patents protect hard electrical amp caps, change-only sensor circuits, compute-inside-memory layouts, failure-logged lab screening, force-yielding robot joints, shared memory trees, and isolated execution locked test rooms.
 - **Where This Rule Stops:** In pure consumer entertainment or quick one-off writing tools where brand, distribution, or habit drives retention more than technical reliability, thin interfaces can still earn strong revenue without deep hardware or verification barriers.
-- **What Would Prove This Wrong:** If simple rented-model chat apps with zero private failure data, zero hardware integration, and zero verification gates maintained high gross margins and low churn across enterprise buyers for three straight years, this barrier diagnosis would be proved wrong.
+- **What Would Prove This Wrong:** If simple rented-model chat apps with zero private failure data, zero hardware integration, and zero verification gates maintained high gross margins and low churn across company buyers for three straight years, this barrier diagnosis would be proved wrong.
 
 *Draft under human review.*

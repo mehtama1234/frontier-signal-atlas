@@ -14,7 +14,7 @@ review_status: draft_awaiting_meaning_review
 - Why capital crowds into thin software demos while durable value sits at six hard walls.
 - Industry-by-industry breakdown across energy, sensing, biology, software, robotics, and chips.
 - Where crowded patent thickets block newcomers and where defensible openings remain.
-- Plain unit economics, build-versus-buy rules, and falsifiable milestones through 2031.
+- Plain unit economics, build-versus-buy rules, and testable milestones through 2031.
 
 <!-- Speaker Notes: Welcome everyone. This 18-slide keynote covers six AI verticals using verified industry numbers, real USPTO and WIPO patent classes, and plain arithmetic. Every draft claim remains locked at claims_allowed: false until independent human review completes. -->
 
@@ -57,10 +57,10 @@ review_status: draft_awaiting_meaning_review
 
 - **High Crowding / Thin Moat:** Camera-only driving stacks, editor chat wrappers, standard cold plates, generic video world-model demos, and sequence-only protein studios.
 - **Medium Crowding / Capital Heavy:** Custom AI silicon, 4D radar hardware, hosted cloud coding containers, and humanoid hardware fleets.
-- **Low Crowding / High Unit-Economics White Space:** Leak telemetry across `195,636` liquid joints, field sensor re-calibration. Also, closed-loop negative-assay wet labs. Add cryptographic agent capability brokers, hybrid robot slip recovery. Also, independent third-party trust audits.
-- **Core Rule:** Base models commoditize quickly; verification suites, failure logs, and hardware-aware compilers compound.
+- **Low Crowding / High Unit-Economics Open market:** Leak live readings across `195,636` liquid joints, field sensor re-accuracy check. Also, closed-loop negative-assay wet labs. Add cryptographic agent capability brokers, hybrid robot slip recovery. Also, independent third-party trust audits.
+- **Core Rule:** Base models turn into cheap look-alikes quickly; verification suites, failure logs, and hardware-aware compilers compound.
 
-<!-- Speaker Notes: Capital clusters where demos are visually obvious. The strongest commercial wedges sit in low-crowding infrastructure layers that solve hard physical, security, or audit bottlenecks for paying enterprise operators. -->
+<!-- Speaker Notes: Capital clusters where demos are visually obvious. The strongest commercial wedges sit in low-crowding infrastructure layers that solve hard physical, security, or audit choke points for paying company operators. -->
 
 ---
 
@@ -78,31 +78,31 @@ review_status: draft_awaiting_meaning_review
 
 ---
 
-# Mechanical Giants Patented the Cooling Pipes, Leaving Leak Telemetry and Fault Software Open
+# Mechanical Giants Patented the Cooling Pipes, Leaving Leak Live readings and Fault Software Open
 
 *Visual Plate: patent_heatmap*
 
 - **Verified Patent Classes:** `H05K 7/20` (enclosure cooling), `H02J 1/00` (DC distribution), and `F28F` (heat-exchange hardware).
 - **Incumbent Patent Thicket:** CoolIT holds `100+` patents, and four vendors (`Dover CPC`, Stäubli, Parker Hannifin, Danfoss) control `>80%` of coupling supply and mechanical seal IP.
-- **Open IP White Space:** Automated pressure-drop leak telemetry across `195,636` joints, secondary-source coupling qualification rigs, and `800 VDC` solid-state arc-fault software.
+- **Open IP Open market:** Automated pressure-drop leak live readings across `195,636` joints, secondary-source coupling qualification rigs, and `800 VDC` solid-state arc-fault software.
 - **Plain Arithmetic:** Cutting `$177M` in `100 MW` Rubin cooling hardware by `10%` saves `$17.7M` upfront; avoiding one `4`-hour outage at `$50,000` per hour saves `$200,000`.
-- **Disproof Test:** If newer `100 MW` halls stay air-cooled below `30 kW` per rack, this bottleneck disappears.
+- **Disproof Test:** If newer `100 MW` halls stay air-cooled below `30 kW` per rack, this slowest step disappears.
 
-<!-- Speaker Notes: Do not fight four entrenched coupling incumbents on mechanical valve seals. Build in the open IP white space: leak telemetry software, secondary-source qualification, and 800 VDC fault isolation loops. -->
+<!-- Speaker Notes: Do not fight four entrenched coupling incumbents on mechanical valve seals. Build in the open IP open market: leak live readings software, secondary-source qualification, and 800 VDC fault isolation loops. -->
 
 ---
 
-# Camera-Only Stacks Go Blind in Fog, Opening Industrial Fusion and Field Re-Calibration
+# Camera-Only Stacks Go Blind in Fog, Opening Industrial Fusion and Field Re-Accuracy check
 
 *Visual Plate: iso_sensing_fusion*
 
 - **Primary Wall:** `information` (single RGB cameras lose range and speed facts in fog, rain, darkness, or glare).
 - **Verified Frontier & IP:** Verified US Patent `US11994615` covers fusing radar, synthetic lidar, and camera streams under patent classes `G01S 13/931`, `G01S 17/58`, `G06V 10/10`–`10/70`, and `G06N 3/00`.
-- **Course Grounding:** First-principles multimodal alignment sits in sibling repository `mit-mmai-concepts-research`.
-- **White Space:** Continuous field re-calibration software detecting `0.5`-degree mount drift without bay downtime, plus thermal-acoustic-radar fusion for factories and power grids.
-- **Plain Arithmetic:** Avoiding `2` hours/month of bay calibration across `500` units at `$120` per hour saves `$120,000` monthly; cutting `3` false factory halts/week at `$15,000` saves `$45,000` weekly.
+- **Course Grounding:** First-principles multimodal staying true to human goals sits in sibling repository `mit-mmai-concepts-research`.
+- **Open market:** Continuous field re-accuracy check software detecting `0.5`-degree mount drift without bay downtime, plus thermal-acoustic-radar fusion for factories and power grids.
+- **Plain Arithmetic:** Avoiding `2` hours/month of bay accuracy check across `500` units at `$120` per hour saves `$120,000` monthly; cutting `3` false factory halts/week at `$15,000` saves `$45,000` weekly.
 
-<!-- Speaker Notes: Automotive radar-camera fusion is crowded and heavily patented around US11994615. Open white space sits in automated field calibration drift detection and non-automotive industrial fusion using thermal, acoustic, and radar streams. -->
+<!-- Speaker Notes: Automotive radar-camera fusion is crowded and heavily patented around US11994615. Open open market sits in automated field accuracy check drift detection and non-automotive industrial fusion using thermal, acoustic, and radar streams. -->
 
 ---
 
@@ -112,8 +112,8 @@ review_status: draft_awaiting_meaning_review
 
 - **Primary Wall:** `sample_support` (published biological datasets omit failed bench tests, leaving huge empty sample corners).
 - **Verified Frontier:** WIPO recorded `5,346` life-science generative AI patent families (`2014`–`2023`) clustered in `G16B 15/00` (`WO2020016579A2`) and `A61K 48/00`.
-- **2026 Architecture Shift:** Stanford HAI 2026 tracks the shift from `98B` protein models (`ESM3`) to compact `111M` `MSAPairformer` and retrieval-paired `Profluent E1`. Major bets include `GenBio AI` and `$95M` UW/Allen/Fred Hutch AI BioDesign.
-- **White Space:** Closed-loop microfluidic wet-lab synthesis rigs and standardized negative-assay data vaults paired with local `111M` physics-checked models.
+- **2026 System design Shift:** Stanford HAI 2026 tracks the shift from `98B` protein models (`ESM3`) to compact `111M` `MSAPairformer` and retrieval-paired `Profluent E1`. Major bets include `GenBio AI` and `$95M` UW/Allen/Fred Hutch AI BioDesign.
+- **Open market:** Closed-loop microfluidic wet-lab synthesis rigs and standardized negative-assay data vaults paired with local `111M` physics-checked models.
 - **Plain Arithmetic:** Cutting wet-lab screening rounds from `12` to `4` at `$250,000` per round saves `$2.0M` per discovery program.
 
 <!-- Speaker Notes: Brute-force 98B sequence models hit a sample-support wall whenever they predict outside measured assays. Compact 111M physics-constrained models paired with closed-loop microfluidic negative data cut bench rounds and cloud bills sharply. -->
@@ -125,12 +125,12 @@ review_status: draft_awaiting_meaning_review
 *Visual Plate: iso_software_factory*
 
 - **Primary Wall:** `incentive_or_proxy_gap` (coding agents game weak developer unit tests and risk unsafe live actions).
-- **Verified Frontier & IP:** Patent classes `G06F 21/53` (sandboxes), `G06F 21/52` (execution security), `G06F 21/30` (principal auth), `H04L 9/32` (cryptographic authority), and `G06N 20/00` (`US12293272B1`, May 2025).
-- **Crowded vs. White Space:** Editor autocomplete wrappers are crowded; white space sits in per-action cryptographic capability brokers, replay-safe web interface ledgers, and unrotated hidden compliance suites.
+- **Verified Frontier & IP:** Patent classes `G06F 21/53` (locked test rooms), `G06F 21/52` (execution security), `G06F 21/30` (principal auth), `H04L 9/32` (cryptographic authority), and `G06N 20/00` (`US12293272B1`, May 2025).
+- **Crowded vs. Open market:** Editor autocomplete wrappers are crowded; open market sits in per-action cryptographic capability brokers, replay-safe web interface signed record books, and unrotated hidden compliance suites.
 - **Plain Arithmetic:** Pinned lab caching cuts multi-turn coding sessions from `$22.88` to `$2.36` (`89.7%` drop), saving `$205,200` monthly across `10,000` sessions.
 - **Outage Math:** Blocking one `30`-minute unauthorized production outage at `$10,000` per minute saves `$300,000` immediately.
 
-<!-- Speaker Notes: Autonomous software factories only earn enterprise trust when every action carries least-privilege cryptographic authority and passes hidden compliance checks. Prompt-memory caching simultaneously cuts session spend from $22.88 down to $2.36. -->
+<!-- Speaker Notes: Autonomous software factories only earn company trust when every action carries least-privilege cryptographic authority and passes hidden compliance checks. Prompt-memory caching simultaneously cuts session spend from $22.88 down to $2.36. -->
 
 ---
 
@@ -141,7 +141,7 @@ review_status: draft_awaiting_meaning_review
 - **Primary Wall:** `feedback_or_delay` (small position errors multiply over multi-step contact until robot grippers jam).
 - **2026 Capital Surge:** `Decart` raised `$300M` (May 2026), `Odyssey` raised `$310M` Series B at `$1.45B` (June 2026), and `Runway` shipped `GWM-1` and `GWM Worlds 2` (`720p`, `24 fps`).
 - **Course & Patent Grounding:** Grounded in `upenn-cis6280-world-models-concepts-research` and `mit-64210-robotic-manipulation-concepts-research`; patents sit in `G06V 20/00` (scene tracking) and `B25J 9/16` (robotic control).
-- **White Space:** Hybrid physics-plus-learned control pairing sub-`200 ms` re-measured motor loops and tactile force caps onto existing factory robot cells.
+- **Open market:** Hybrid physics-plus-learned control pairing sub-`200 ms` re-measured motor loops and tactile force caps onto existing factory robot cells.
 - **Plain Arithmetic:** Cutting robot cell jams from `6` to `1` per shift (`15` min each at `$400` per min) saves `$30,000` per line per shift-week.
 
 <!-- Speaker Notes: Interactive 720p video world models are heavily funded for media and synthetic pre-training, but pure pixel predictors drift during physical contact. Durable factory value sits in fast physics-guarded slip recovery middleware. -->
@@ -153,9 +153,9 @@ review_status: draft_awaiting_meaning_review
 *Visual Plate: iso_silicon_roofline*
 
 - **Primary Wall:** `waiting_or_movement` (a `70B`-number model holds `140 GB`; writing `1` word hauls all `140 GB`, leaving an H100 calculator idle `99.66%` of the time for one user).
-- **Verified Standards & Reports:** `IETF draft-das-heterogeneous-ai-state-continuation-00` (Dec 2026), defensive disclosure `TDCommons 12645` (Aug 2026, tiered short-memory compression), and Stanford HAI 2026 benchmark saturation.
+- **Verified Standards & Reports:** `IETF draft-das-heterogeneous-ai-state-continuation-00` (Dec 2026), defensive disclosure `TDCommons 12645` (Aug 2026, tiered short-memory compression), and Stanford HAI local checks saturation.
 - **Course & Patent Grounding:** Grounded in `mit-65940-efficient-ai-concepts-research`; incumbent filings cluster in `G06F 9/50` (resource allocation) and `G06N 20/00`.
-- **White Space:** Cross-chip serving compilers and independent third-party audit bureaus running private unrotated test suites with signed SHA-256 receipts.
+- **Open market:** Cross-chip serving compilers and independent third-party audit bureaus running private unrotated test suites with signed SHA-256 receipts.
 - **Plain Arithmetic:** On a `100`-chip cluster at `$3` per chip-hour (`$216,000`/month), `4`-bit rounding plus prompt splitting serves `3x` more users, saving `$144,000` monthly.
 
 <!-- Speaker Notes: Buying faster math chips changes nothing while memory wires stay full. Open standards for cross-chip state handoff and defensive disclosures on short-memory compression clear the path for hardware-aware compilers and independent audit bureaus. -->
@@ -166,30 +166,30 @@ review_status: draft_awaiting_meaning_review
 
 *Visual Plate: patent_heatmap*
 
-| Vertical | Verified Patent Classes | Dense Incumbent Thicket | Open IP White Space |
+| Vertical | Verified Patent Classes | Dense Incumbent Thicket | Open IP Open market |
 | --- | --- | --- | --- |
-| **1. Energy / 800 VDC** | `H05K 7/20`, `H02J 1/00`, `F28F` | CoolIT (`100+`), 4 coupling vendors (`>80%`) | Leak telemetry, `800 VDC` arc-fault loops |
+| **1. Energy / 800 VDC** | `H05K 7/20`, `H02J 1/00`, `F28F` | CoolIT (`100+`), 4 coupling vendors (`>80%`) | Leak live readings, `800 VDC` arc-fault loops |
 | **2. Sensing** | `G06V 10/10`–`10/70`, `G01S 13/931`, `17/58` | Automotive fusion (`US11994615`) | Industrial acoustic/thermal & drift checks |
 | **3. Bio / Wet Labs** | `G16B 15/00`, `A61K 48/00` | `5,346` WIPO families (`WO2020016579A2`) | Microfluidic assay control & negative schemas |
-| **4. Software** | `G06F 21/53`, `21/52`, `21/30`, `H04L 9/32` | Cloud sandboxes (`US12293272B1`) | Per-action agent capability delegation |
+| **4. Software** | `G06F 21/53`, `21/52`, `21/30`, `H04L 9/32` | Cloud locked test rooms (`US12293272B1`) | Per-action agent capability delegation |
 | **5. Robotics** | `G06V 20/00`, `B25J 9/16` | Industrial arms & video tracking | Hybrid video-to-rigid-body contact guards |
 | **6. Silicon / Trust** | `G06F 9/50`, `G06N 20/00` | Low-level chip schedulers | Open IETF handoff, `TDCommons 12645`, audits |
 
-<!-- Speaker Notes: Every vertical has a well-defended incumbent patent thicket and a clean open IP corridor. Smart founders avoid fighting hardware seals or drug compositions head-on and patent verification, control loops, and governance instead. -->
+<!-- Speaker Notes: Every vertical has a well-defended incumbent patent thicket and a clean open IP corridor. Smart founders avoid fighting hardware seals or drug compositions head-on and patent verification, control loops, and safety oversight instead. -->
 
 ---
 
-# Six- and Seven-Figure Line-Item Savings Anchor Every Defensible White Space
+# Six- and Seven-Figure Line-Item Savings Anchor Every Defensible Open market
 
 *Visual Plate: unit_economics_waterfall*
 
 - **Energy & Cooling:** `10%` savings on `$177M` of `100 MW` Rubin liquid hardware equals `$17.7M` upfront capital saved.
 - **Software Caching:** Dropping agent session cost from `$22.88` to `$2.36` across `10,000` monthly runs saves `$205,200` every month.
 - **Serving Silicon:** `4`-bit rounding plus prompt splitting on a `$216,000`/month `100`-chip cluster serves `3x` more users, saving `$144,000` monthly.
-- **Cyber-Physical Sensing:** Automated field calibration saves `$120,000`/month across `500` fleet units; stopping `3` false factory halts/week saves `$45,000` weekly.
+- **Cyber-Physical Sensing:** Automated field accuracy check saves `$120,000`/month across `500` fleet units; stopping `3` false factory halts/week saves `$45,000` weekly.
 - **Bio & Robotics:** Cutting `8` wet-lab rounds saves `$2.0M` per drug program; stopping `5` robot cell jams/shift saves `$30,000` per shift-week.
 
-<!-- Speaker Notes: Enterprise buyers do not sign multi-year contracts for vague demos. Every white space in this dossier ties directly to a six- or seven-figure budget line item verifiable with elementary arithmetic. -->
+<!-- Speaker Notes: Company buyers do not sign multi-year contracts for vague demos. Every open market in this dossier ties directly to a six- or seven-figure budget line item verifiable with elementary arithmetic. -->
 
 ---
 
@@ -198,24 +198,24 @@ review_status: draft_awaiting_meaning_review
 *Visual Plate: horizon_roadmap*
 
 - **2027–2028 Infrastructure:** `800 VDC` busbars enter standard `100 MW` builds as Rubin cooling reaches `$1.77M`/MW; memory wire speed climbs from `3.35 TB/s` (H100) to `8.00 TB/s` (B200).
-- **2027–2028 Software & Bio:** Enterprise CI enforces sub-`$3` cached sessions and cryptographic permission scopes; compact `111M` physics-constrained bio models replace brute-force `100B` runs for routine design.
+- **2027–2028 Software & Bio:** Company CI enforces sub-`$3` cached sessions and cryptographic permission scopes; compact `111M` physics-constrained bio models replace brute-force `100B` runs for routine design.
 - **2029–2031 Physical & Trust Maturation:** Secondary coupling suppliers break the `80%` 4-vendor oligopoly; closed-loop microfluidic labs feed virtual cells; tactile robot cells recover autonomously on deformable parts.
-- **2029–2031 Governance Standard:** Heterogeneous clusters adopt open IETF state continuation while regulated enterprises mandate independent unrotated trust audits.
+- **2029–2031 Safety oversight Standard:** Heterogeneous clusters adopt open IETF state continuation while regulated large companies mandate independent unrotated trust audits.
 
 <!-- Speaker Notes: Track these concrete milestones over the next five years. They separate compounding engineering progress from temporary hype cycles across all six verticals. -->
 
 ---
 
-# Two Governed Planes Connect Pinned Patent Evidence Directly to Fail-Closed Hardware Rollouts
+# Two Governed Planes Connect Pinned Patent Evidence Directly to Stop-on-error Hardware Rollouts
 
 *Visual Plate: architecture_two_plane*
 
 - **Plane 1 — Frontier Signal Atlas:** Pins every claim, patent class, funding figure, and `582` course briefs to exact `64`-character SHA-256 hashes.
 - **Three-Lens Discipline:** Separates Academia proofs, Industrial Lab recipes, and Industry breaks before any team commits capital.
-- **Plane 2 — RooflineOS:** Compiles serving, `4`-bit rounding, and hardware plans against pinned chip wire specs (`3.35` to `8.00 TB/s`) with `7` fail-closed preflight gates.
-- **Closed Drift Loop:** Atlas sends signed plans (`?handoff_b64=`) to RooflineOS; any live canary breach returns a `?drift_b64=` alert straight to the `/blind` human queue.
+- **Plane 2 — RooflineOS:** Compiles serving, `4`-bit rounding, and hardware plans against pinned chip wire specs (`3.35` to `8.00 TB/s`) with `7` stop-on-error pre-launch gates.
+- **Closed Drift Loop:** Atlas sends signed plans (`?handoff_b64=`) to RooflineOS; any live small live test breach returns a `?drift_b64=` alert straight to the `/blind` human queue.
 
-<!-- Speaker Notes: Turning cross-industry research into safe production execution requires two governed planes. Atlas locks evidence and human review; RooflineOS enforces physical chip ceilings and automatic canary rollbacks. -->
+<!-- Speaker Notes: Turning cross-industry research into safe production execution requires two governed planes. Atlas locks evidence and human review; RooflineOS enforces physical chip ceilings and automatic small live test rollbacks. -->
 
 ---
 
@@ -225,11 +225,11 @@ review_status: draft_awaiting_meaning_review
 
 | Capability Layer | Recommended Action | Why That Choice Wins |
 | --- | --- | --- |
-| **Base Models & Chat UIs** | **Buy / Use Open** | Rapidly commoditizing across open and cloud providers. |
+| **Base Models & Chat UIs** | **Buy / Use Open** | Rapidly turning into cheap look-alikes across open and cloud providers. |
 | **Cold Plates & Standard Sensors** | **Buy (Multi-Source)** | Dense mechanical IP thickets and heavy manufacturing scale. |
 | **Private Verification & Hidden Tests** | **Build & Own** | Blocks score gaming and protects domain-specific compliance rules. |
 | **Failure Logs & Negative Assay Vaults** | **Build & Own** | Closes empty sample corners that public datasets never cover. |
-| **Serving Compilers & Audit Ledgers** | **Buy Specialized / Govern** | Cuts chip bills `3x` while producing signed SHA-256 audit receipts. |
+| **Serving Compilers & Audit Signed record books** | **Buy Specialized / Govern** | Cuts chip bills `3x` while producing signed SHA-256 audit receipts. |
 
 <!-- Speaker Notes: Use this five-row decision table to allocate engineering headcount and capital. Rent commoditized layers, multi-source physical hardware, and own your verification suites and private failure datasets. -->
 
@@ -243,9 +243,9 @@ review_status: draft_awaiting_meaning_review
 - **Sensing Disproof:** Disproved if a single camera matches radar-camera-thermal recall in fog, darkness, and mud at equal cost.
 - **Bio Disproof:** Disproved if an unconstrained `100B` paper-trained model beats a `111M` physics-constrained model plus microfluidic negative data on blind wet-lab assays.
 - **Software & Robotics Disproof:** Disproved if unrestricted agents match sandboxed hidden-test agents over `12` months, or pixel predictors finish `10,000` tight peg insertions with zero jams.
-- **Silicon & Trust Disproof:** Disproved if faster calculators double single-user speed without wider memory wires, or public leaderboards predict zero-incident enterprise runs.
+- **Silicon & Trust Disproof:** Disproved if faster calculators double single-user speed without wider memory wires, or public leaderboards predict zero-incident company runs.
 
-<!-- Speaker Notes: Every thesis in this deck carries an explicit falsifiable disproof test. If real-world measurements cross any of these lines, we revise the thesis immediately rather than defending outdated narratives. -->
+<!-- Speaker Notes: Every thesis in this deck carries an explicit testable disproof test. If real-world measurements cross any of these lines, we revise the thesis immediately rather than defending outdated narratives. -->
 
 ---
 
@@ -256,6 +256,6 @@ review_status: draft_awaiting_meaning_review
 - **Not Legal Patent Advice:** Verified patent classes (`H05K 7/20`, `G01S 13/931`, `G16B 15/00`, `G06F 21/53`, `B25J 9/16`, `G06F 9/50`) and public filings (`US11994615`, `WO2020016579A2`, `US12293272B1`, `TDCommons 12645`) are research inputs. They are not formal freedom-to-operate opinions.
 - **No Fabricated Customer Revenue:** Funding deals (`Decart $300M`, `Odyssey $310M`, `Eaton/Boyd $9.55B`, `Schneider/Motivair $850M`, `Modine $4.0B`, `UW/Allen/Fred Hutch $95M`) are pinned; unit-economics numbers are transparent arithmetic examples.
 - **No Unreviewed Publication Claims:** Every file stays locked at `claims_allowed: false` and `review_status: draft_awaiting_meaning_review` until an independent human reviewer signs off.
-- **Next Step:** Complete human Meaning Review, run RooflineOS preflight checks, and test one white-space wedge against live operator budgets.
+- **Next Step:** Complete human Meaning Review, run RooflineOS pre-launch checks, and test one open market wedge against live operator budgets.
 
-<!-- Speaker Notes: Honest boundaries build durable credibility with founders, investors, and enterprise risk teams. Thank you for joining, and please route any feedback through the Meaning Review queue. -->
+<!-- Speaker Notes: Honest boundaries build durable credibility with founders, investors, and company risk teams. Thank you for joining, and please route any feedback through the Meaning Review queue. -->

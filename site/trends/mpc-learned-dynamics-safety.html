@@ -21,7 +21,7 @@
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="3D Scene Map + Camera Check + Hard Force Limit" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
@@ -156,16 +156,16 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Control theory formalizes model predictive control as repeated short-horizon open-loop optimization with terminal costs and control-invariant sets that guarantee persistent feasibility and stability, alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Control theory formalizes model predictive control as repeated short-horizon open-loop tuning with terminal costs and control-unchanging physical rule sets that guarantee persistent feasibility and stability, alongside backward reachable tubes that score the worst safety margin along an entire path rather than only its endpoint.</p></div>
     <div class="lens"><h3>Industrial Lab Signal</h3><p>Frontier robotics and autonomous-driving labs replace hand-written physics equations inside the short-horizon planner with learned neural world models and approximate reachability filters, trying to keep real-time replanning fast enough for high-dimensional state spaces where grid solvers fail.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Chemical plants, industrial manipulators, drones, and autonomous vehicle stacks deploy receding-horizon controllers because explicit state and actuator bounds can be enforced directly, yet teams still wrap learned predictors inside conservative fallback controllers whenever solver time or model mismatch spikes.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Chemical plants, industrial manipulators, drones, and autonomous vehicle stacks deploy receding-horizon controllers because explicit state and motor bounds can be enforced directly, yet teams still wrap learned predictors inside conservative fallback controllers whenever solver time or model mismatch spikes.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Exact reachability grids stall past roughly five or six state dimensions, while learned world models break the exact control-invariance assumptions that guarantee a next feasible plan exists, leaving a gap between fast high-dimensional planning and hard safety certificates.</p>
 </section>
 
 <section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <h3>Receding-Horizon MPC vs. Open-Loop Input-mix Shift</h3>
   <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
@@ -178,7 +178,7 @@
   <ol>
     <li><strong>What changed:</strong> Instead of precomputing a full closed-loop policy over every possible state or committing blindly to one open-loop plan, the controller measures the live state, solves a constrained finite-horizon plan over the next N steps, applies only the first action, discards the rest, and replans from the new measurement.</li>
     <li><strong>Why it helps:</strong> Re-anchoring every short plan to the newly measured state injects fresh real-world feedback at every tick without paying the exponential cost of solving for a global policy across the whole state space, while explicit terminal sets keep the horizon from steering into a state with no legal future move.</li>
-    <li><strong>Why that matters (feedback_or_delay):</strong> Physical systems face disturbances, sensor lag, and tight actuator bounds; closing the loop through frequent replanning bounds how far reality can drift between corrections before a safety margin runs out.</li>
+    <li><strong>Why that matters (feedback_or_delay):</strong> Physical systems face disturbances, sensor lag, and tight motor bounds; closing the loop through frequent replanning bounds how far reality can drift between corrections before a safety margin runs out.</li>
     <li><strong>Simple picture:</strong> Picture walking through a crowded train station: you look ahead five paces, pick a path around moving people, take only the first step, look up again to see who moved, and immediately plan a fresh five-pace path from where your foot actually landed.</li>
     <li><strong>Disproof / plateau test:</strong> If a receding-horizon controller with a learned dynamics model keeps hitting infeasible planning steps or crossing safety boundaries even when the replanning rate is doubled and the terminal set is tightened, then model mismatch or unmodeled disturbances—not feedback delay—is the binding failure.</li>
   </ol>
@@ -192,25 +192,25 @@
   <p><strong>What flips the answer:</strong> This loop breaks if solving one short plan takes longer than the time before the system drifts past its safe buffer, or if the predictor misjudges where the next step lands.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Driving on a foggy highway at night: your headlights only show a short stretch of road ahead, so you continuously adjust steering and speed to stay within a stopping buffer rather than trying to memorize every curve of the whole trip beforehand.</p>
-  <p><strong>What the analogy does not preserve:</strong> A human driver relies on informal intuition for what counts as a safe stopping distance, whereas model predictive control solves an explicit constrained optimization at every tick and needs a mathematical terminal set so the solver does not become infeasible one step later.</p>
+  <p><strong>What the analogy does not preserve:</strong> A human driver relies on informal intuition for what counts as a safe stopping distance, whereas model predictive control solves an explicit constrained tuning at every tick and needs a mathematical terminal set so the solver does not become infeasible one step later.</p>
   <p><strong>Transfer puzzle:</strong> A warehouse forklift uses a short-horizon planner that respects speed and aisle-width limits at every planned step. Today it starts at a legal speed inside the aisle, yet three seconds later the planner reports no valid move exists and triggers an emergency halt. Explain why obeying every limit right now was not enough.</p>
   <ul>
-    <li><strong>Strong:</strong> Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-invariant safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal invariant set.</li>
+    <li><strong>Strong:</strong> Explains that satisfying current limits does not guarantee persistent feasibility: the forklift entered a state outside the control-unchanging physical rule safe set where braking limits make a future wall violation unavoidable, so the short horizon was too greedy without a proper terminal unchanging physical rule set.</li>
     <li><strong>Partial:</strong> Notes that the planner did not look far enough ahead or that momentum carried the forklift too fast, but misses the distinction between currently legal states and states from which a legal plan continues to exist.</li>
-    <li><strong>Misconception:</strong> Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control invariant.</li>
+    <li><strong>Misconception:</strong> Claims the solver only failed because of a software bug or sensor noise, overlooking that even an exact model can drive into a doomed state if the terminal set is not control unchanging physical rule.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Model Predictive Control (MPC)</code></td><td>Repeated short-horizon planning that applies only the first step and re-measures</td><td>Turns an open-loop constrained optimization into a closed-loop feedback policy pi(x(t)) by re-solving from the measured state x(t) at every time step.</td></tr><tr><td><code>Control-Invariant Set</code></td><td>A safe buffer zone you can always stay inside</td><td>A set C such that from every state in C, some admissible control keeps the next state in C, providing the structural foundation for persistent feasibility.</td></tr><tr><td><code>Backward Reachable Tube</code></td><td>The set of starts that never dip into danger at any moment along the path</td><td>Scores a trajectory by the minimum signed distance h(x(tau)) over the entire horizon rather than only the final time, rejecting paths that cut through an avoid set and exit later.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Model Predictive Control (MPC)</code></td><td>Repeated short-horizon planning that applies only the first step and re-measures</td><td>Turns an open-loop constrained tuning into a closed-loop feedback policy pi(x(t)) by re-solving from the measured state x(t) at every time step.</td></tr><tr><td><code>Control-Unchanging physical rule Set</code></td><td>A safe buffer zone you can always stay inside</td><td>A set C such that from every state in C, some admissible control keeps the next state in C, providing the structural foundation for persistent feasibility.</td></tr><tr><td><code>Backward Reachable Tube</code></td><td>The set of starts that never dip into danger at any moment along the path</td><td>Scores a motion path by the minimum signed distance h(x(tau)) over the entire horizon rather than only the final time, rejecting paths that cut through an avoid set and exit later.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/11.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md</code></a> — Derives backward reachable tubes for two-aircraft collision avoidance, introduces the online MPC loop, and defines persistent feasibility via control-invariant sets.</li></ul>
-  <p><strong>Scope limits:</strong> Anchor lecture 11 covers linear discrete-time MPC formulation, control-invariant set definitions, and low-dimensional grid reachability (up to roughly five or six dimensions), while deferring proofs of terminal-set conditions and learned-model approximations to later lectures.</p>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/11.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/11.md</code></a> — Derives backward reachable tubes for two-aircraft collision avoidance, introduces the online MPC loop, and defines persistent feasibility via control-unchanging physical rule sets.</li></ul>
+  <p><strong>Scope limits:</strong> Anchor lecture 11 covers linear discrete-time MPC formulation, control-unchanging physical rule set definitions, and low-dimensional grid reachability (up to roughly five or six dimensions), while deferring proofs of terminal-set conditions and learned-model approximations to later lectures.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-aa203-optimal-learning-control-concepts-research (feedback_or_delay).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

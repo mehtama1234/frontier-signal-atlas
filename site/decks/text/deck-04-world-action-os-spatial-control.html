@@ -21,7 +21,7 @@
   </header>
   <section class="hs-open" aria-labelledby="page-h">
   <div class="hs-open__text">
-    <p class="hk-kicker"><span>DECK-04</span><span>11 slides</span><span>Text version</span></p>
+    <p class="hk-kicker"><span>DECK-04</span><span>concise steps</span><span>Text version</span></p>
     <h1 id="page-h">World-Action OS: Steady 3D Maps and Safe Robot Contact</h1>
     <p class="hs-lede">This talk explains why robots and driving systems fail when small real-world bumps meet stiff plans. It is for robotics, self-driving, and physical control teams, with or without a control background. You will learn why soft force control and short lookahead plans stop crashes, where they stop helping, and which test would prove the idea wrong.</p><p class="dv-acts"><a class="dv-btn" href="../deck-04-world-action-os-spatial-control.html">Open the slides</a></p>
   </div>
@@ -59,9 +59,9 @@
 <p><em>Measured Simulation Check</em></p>
 <p><strong>In our repeatable laptop simulation, soft force control removed jams and short adaptive lookahead removed crashes (Simulated).</strong></p>
 <ul><li>Stiff-arm jams under millimetre jitter: 170 out of 200 contact trials (Simulated).</li><li>Soft-control jams under millimetre jitter: 0 out of 200 contact trials (Simulated).</li><li>Crashes with a long 25-step forecast: 106 out of 200 runs (Simulated).</li><li>Crashes with a short adaptive 6-step forecast: 0 out of 200 runs (Simulated).</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with <code>python3 labs/run_all_labs.py</code> and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.</p></details></section>
+<details class="dv-notes"><summary>Speaker notes</summary><p>Every number on this slide comes from a small exact, repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with <code>python3 labs/run_all_labs.py</code> and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.</p></details></section>
 <section class="dv-mdslide" id="slide-7" aria-label="Slide 7 of 12"><p class="dv-mdslide__n">Slide 7 of 12</p><h3>7. World-Action OS Unites 4-Step Action Generators With Hard Force Limits</h3>
-<p><em>Platform Architecture Plan</em></p>
+<p><em>Platform System design Plan</em></p>
 <p><strong>World-Action OS pairs 4-step straight-path action generators with soft contact control and steady 3D anchors (Planning estimate).</strong></p>
 <ul><li>Live studio workspaces: <code>/labs</code> and <code>/atlas</code>.</li><li>Failure avoided: running slow 50-step curved generators and rigid high-force stiffness in contact-heavy assembly tasks.</li><li>Near-term check (Planning estimate): verify 4-step straight-path generators, soft force control, and energy-balance probes at 2 Hz with zero GPU.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>World-Action OS is this project&#x27;s plan for robots and physical simulators. Rather than chasing longer video clips, it enforces physical grounding: 3D anchor points that do not vanish when occluded, soft force limits at the wrist, and short lookaheads that shrink whenever uncertainty rises.</p></details></section>
@@ -69,7 +69,7 @@
 <p><em>Exact Scope &amp; Boundary</em></p>
 <p><strong>Every physical fix has a clear edge where its benefit reverses.</strong></p>
 <ul><li>Where soft control stops helping: an arm that gives way too easily sags under heavy loads and misses tight tolerances.</li><li>Where short lookahead stops helping: a 6-step horizon cannot see a dead end that requires a 20-step detour.</li><li>Binding limit behind this boundary: late feedback paired with hard physical force ceilings.</li><li>Linked stress tests: 4 measured benchmarks recorded in this repository (Measured).</li></ul>
-<details class="dv-notes"><summary>Speaker notes</summary><p>State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre alignment jitter, and pair short local plans with a coarser long-range map.</p></details></section>
+<details class="dv-notes"><summary>Speaker notes</summary><p>State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre staying true to human goals jitter, and pair short local plans with a coarser long-range map.</p></details></section>
 <section class="dv-mdslide" id="slide-9" aria-label="Slide 9 of 12"><p class="dv-mdslide__n">Slide 9 of 12</p><h3>9. Disproof Test: When Rigid 50-Step Control Would Prove This Thesis Wrong</h3>
 <p><em>Disproof Test &amp; Stop Rules</em></p>
 <p><strong>If rigid high-force control with a 25-step fixed lookahead matches soft 4-step adaptive control on jittery insertions, this limit does not bind (Planning estimate).</strong></p>
@@ -77,8 +77,8 @@
 <details class="dv-notes"><summary>Speaker notes</summary><p>An insertion task fits one part into another under millimetre jitter. Loop closure is the moment a robot returns to a previously mapped spot and checks whether its new map matches its old map. Defining exact stop rules up front prevents teams from keeping methods that only look good in curated videos.</p></details></section>
 <section class="dv-mdslide" id="slide-10" aria-label="Slide 10 of 12"><p class="dv-mdslide__n">Slide 10 of 12</p><h3>10. By 2031, Rare Contact Data Matters More Than Video Generation Speed</h3>
 <p><em>Five-Year Outlook (2026–2031)</em></p>
-<p><strong>Once short camera-checked control loops become standard, scarce rare-contact data becomes the main bottleneck (Planning estimate).</strong></p>
-<ul><li>2027–2028 shift (Planning estimate): factory and driving teams adopt fast 4-step action generators with soft contact control and 3D camera anchors.</li><li>2028–2030 bottleneck (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.</li><li>Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.</li><li>What becomes cheap: realistic video demos that have no grounding in solid contact physics.</li></ul>
+<p><strong>Once short camera-checked control loops become standard, scarce rare-contact data becomes the main slowest step (Planning estimate).</strong></p>
+<ul><li>2027–2028 shift (Planning estimate): factory and driving teams adopt fast 4-step action generators with soft contact control and 3D camera anchors.</li><li>2028–2030 slowest step (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.</li><li>Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.</li><li>What becomes cheap: realistic video demos that have no grounding in solid contact physics.</li></ul>
 <details class="dv-notes"><summary>Speaker notes</summary><p>Be explicit that this slide is a 3-to-5-year planning estimate, not a measured result. As generating smooth pixels becomes cheap and common, lasting value moves to contact-safe controllers and simulators that test thousands of rare physical failure scenes before deployment.</p></details></section>
 <section class="dv-mdslide" id="slide-11" aria-label="Slide 11 of 12"><p class="dv-mdslide__n">Slide 11 of 12</p><h3>11. Inspect the Full Guide and Run the Contact Simulation on Your Laptop</h3>
 <p><em>Practical Next Steps</em></p>

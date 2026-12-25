@@ -82,11 +82,11 @@
 - Crashes with a long 25-step forecast: 106 out of 200 runs (Simulated).
 - Crashes with a short adaptive 6-step forecast: 0 out of 200 runs (Simulated).
 
-> **Speaker Notes:** Every number on this slide comes from a small deterministic Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
+> **Speaker Notes:** Every number on this slide comes from a small exact, repeatable Python simulation on a standard laptop, not a physical robot test. Anyone can rerun it with `python3 labs/run_all_labs.py` and get the exact same counts. It isolates two causes: stiff position control jams on millimetre errors, and long unchecked forecasts crash when model drift accumulates.
 
 ---
 ## 7. World-Action OS Unites 4-Step Action Generators With Hard Force Limits
-*Platform Architecture Plan*
+*Platform System design Plan*
 
 **World-Action OS pairs 4-step straight-path action generators with soft contact control and steady 3D anchors (Planning estimate).**
 
@@ -107,7 +107,7 @@
 - Binding limit behind this boundary: late feedback paired with hard physical force ceilings.
 - Linked stress tests: 4 measured benchmarks recorded in this repository (Measured).
 
-> **Speaker Notes:** State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre alignment jitter, and pair short local plans with a coarser long-range map.
+> **Speaker Notes:** State the boundary plainly so engineers know how to tune the system. Softness and short lookaheads are not free: teams must set stiffness high enough to carry the payload while staying soft enough to survive millimetre staying true to human goals jitter, and pair short local plans with a coarser long-range map.
 
 ---
 ## 9. Disproof Test: When Rigid 50-Step Control Would Prove This Thesis Wrong
@@ -125,10 +125,10 @@
 ## 10. By 2031, Rare Contact Data Matters More Than Video Generation Speed
 *Five-Year Outlook (2026–2031)*
 
-**Once short camera-checked control loops become standard, scarce rare-contact data becomes the main bottleneck (Planning estimate).**
+**Once short camera-checked control loops become standard, scarce rare-contact data becomes the main slowest step (Planning estimate).**
 
 - 2027–2028 shift (Planning estimate): factory and driving teams adopt fast 4-step action generators with soft contact control and 3D camera anchors.
-- 2028–2030 bottleneck (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.
+- 2028–2030 slowest step (Planning estimate): collecting rare failure data—slippery parts, bendable cables, sudden human moves—outweighs raw video speed.
 - Likely buyers: factory automation teams, warehouse operators, self-driving fleets, surgical robot builders, and simulation vendors.
 - What becomes cheap: realistic video demos that have no grounding in solid contact physics.
 

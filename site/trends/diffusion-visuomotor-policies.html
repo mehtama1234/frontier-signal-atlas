@@ -21,7 +21,7 @@
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="3D Scene Map + Camera Check + Hard Force Limit" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
@@ -107,7 +107,7 @@
   <rect x="16" y="12" width="140" height="21" rx="10.5" fill="#efe7dc" stroke="#69574a" stroke-opacity="0.65" stroke-width="0.9" />
   <text x="86.0" y="25.8" text-anchor="middle" font-size="8.8" font-weight="700" letter-spacing="0.05em" fill="#69574a" font-family="'Inter Tight',system-ui,sans-serif">FUNDAMENTAL LIMIT 1</text>
   <text x="544" y="25.5" text-anchor="end" font-size="8.8" fill="#66584f" font-family="'JetBrains Mono',monospace">2.5D DIAGRAM</text>
-  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Bottleneck — Signal Loss Across a Narrow Wire</text>
+  <text x="18" y="51" font-size="13" font-weight="700" fill="#2c221e" font-family="'Fraunces',Georgia,serif">Information Slowest step — Signal Loss Across a Narrow Wire</text>
   <line x1="16" y1="60" x2="544" y2="60" stroke="#e4d8c8" stroke-width="0.8" />
   <polygon points="265.3,164.0 397.8,240.5 294.7,300.0 162.2,223.5" fill="#f3eadc" stroke="#cbbba6" stroke-width="1" />
   <line x1="280.0" y1="172.5" x2="176.9" y2="232.0" stroke="rgba(44,34,30,0.10)" stroke-width="0.75" />
@@ -159,16 +159,16 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and deterministic step-skipping samplers like DDIM.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via deterministic solvers.</p></div>
-    <div class="lens"><h3>Industry Deployment Signal</h3><p>Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step inference latency must be amortized by predicting short action chunks.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>Generative modeling theory shows that corrupting clean samples with scheduled Gaussian noise allows a single-jump closed-form forward step, reducing an intractable path-sum likelihood bound into a simple squared-error noise-prediction objective and exact, repeatable step-skipping samplers like DDIM.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Vision and robotics labs extend iterative denoising and flow matching from images to continuous action chunks, letting a single policy represent multi-peaked human demonstrations without collapsing onto unsafe averages while cutting sampling passes via exact, repeatable solvers.</p></div>
+    <div class="lens"><h3>Industry Deployment Signal</h3><p>Media studios deploy accelerated diffusion models in production pipelines, while robotics teams pilot visuomotor diffusion policies in bimanual manipulation workcells where multi-step live answering wait time must be amortized by predicting short action chunks.</p></div>
   </div>
-  <p><strong>Gap diagnosis:</strong> Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; deterministic skipping and action chunking narrow the latency gap but trade off fine-grained reactivity when scenes change mid-chunk.</p>
+  <p><strong>Gap diagnosis:</strong> Iterative denoising preserves multi-modal structure that single-pass regression destroys, yet every extra refinement pass adds wall-clock delay; exact, repeatable skipping and action chunking narrow the wait time gap but trade off fine-grained reactivity when scenes change mid-chunk.</p>
 </section>
 
 <section class="panel lab-box" id="lab-mpc-shift" data-lab="lab-mpc-shift">
   <p class="eyebrow">Interactive Browser Experiment</p>
-  <h3>Receding-Horizon MPC vs. Open-Loop Covariate Shift</h3>
+  <h3>Receding-Horizon MPC vs. Open-Loop Input-mix Shift</h3>
   <p>Dial disturbance / model mismatch σ and MPC lookahead H. Watch open-loop imitation drift quadratically off-track while closed-loop MPC recovers — unless H is too short to stop before the boundary.</p>
   <div class="lab-controls"></div>
   <div class="lab-stage"></div>
@@ -183,7 +183,7 @@
     <li><strong>Why it helps:</strong> Breaking a complex high-dimensional generation problem into many small local noise-removal steps turns an intractable global density calculation into a simple regression at each noise level, preserving distinct valid modes instead of blurring them together.</li>
     <li><strong>Why that matters (information):</strong> Real images and physical demonstrations contain rich, multi-peaked structure with no simple closed-form formula; gradual noise removal recovers the fine detail encoded in the training data without forcing a single average answer.</li>
     <li><strong>Simple picture:</strong> A sculptor chips away a rough block of stone in small passes: each pass removes a thin layer of unwanted rock based on how rough the block still looks, gradually revealing one clear statue rather than mushing ten statues into one lump.</li>
-    <li><strong>Disproof / plateau test:</strong> If a deterministic few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes.</li>
+    <li><strong>Disproof / plateau test:</strong> If a exact, repeatable few-step sampler collapses distinct valid modes into blurry blends or fails to match full-chain quality even as the step budget increases, then the training noise schedule or conditioning signal lacks the information needed to separate those modes.</li>
   </ol>
 </section>
 
@@ -198,14 +198,14 @@
   <p><strong>What the analogy does not preserve:</strong> A real sculptor sees a single finished statue in mind from the beginning, whereas a diffusion model has no fixed target plan at generation time and relies on the random starting static to decide which valid outcome emerges.</p>
   <p><strong>Transfer puzzle:</strong> A robotics team replaces a single-step steering predictor with a denoising policy that starts from random static and runs 50 refinement passes to pick an arm path around an obstacle. It stops crashing into the obstacle, but the robot now pauses awkwardly between moves. What causes the pause, and what two design changes keep the multi-path benefit while removing the pause?</p>
   <ul>
-    <li><strong>Strong:</strong> Identifies that iterative denoising costs one network pass per step; proposes switching from noisy reverse steps to deterministic step-skipping (like DDIM) to cut the pass count, and predicting a short chunk of actions per call to amortize compute.</li>
-    <li><strong>Partial:</strong> Recognizes that running 50 passes is slow and suggests using fewer steps or a smaller network, without mentioning deterministic skipping or action chunking.</li>
+    <li><strong>Strong:</strong> Identifies that iterative denoising costs one network pass per step; proposes switching from noisy reverse steps to exact, repeatable step-skipping (like DDIM) to cut the pass count, and predicting a short chunk of actions per call to amortize compute.</li>
+    <li><strong>Partial:</strong> Recognizes that running 50 passes is slow and suggests using fewer steps or a smaller network, without mentioning exact, repeatable skipping or action chunking.</li>
     <li><strong>Misconception:</strong> Recommends switching back to single-pass squared-error regression for speed, ignoring that this reintroduces unsafe averaging across left and right paths.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
   <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Variance-Preserving Forward Process (DDPM)</code></td><td>Adding scheduled noise in small steps while keeping overall spread steady</td><td>Defines a known Gaussian corruption chain q(x_t | x_{t-1}) whose closed-form single-jump property lets training sample any step t directly from x_0.</td></tr><tr><td><code>Evidence Lower Bound (ELBO) Noise-Prediction Loss</code></td><td>Guessing the added noise instead of summing over all possible paths</td><td>Replaces the intractable marginal likelihood integral with per-step KL comparisons between Gaussians that simplify to squared error between true and predicted noise.</td></tr><tr><td><code>Denoising Diffusion Implicit Models (DDIM)</code></td><td>Removing fresh randomness at each reverse step so large jumps stay sharp</td><td>Sets reverse-step variance sigma to zero while matching DDPM single-jump marginals, enabling 10x to 50x step-skipping with an already trained noise predictor.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
-  <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme296-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme296-01.md</code></a> — Derives the forward Gaussian schedule, single-jump formula, ELBO-to-noise-prediction reduction, and deterministic DDIM step-skipping.</li><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code></a> — Connects diffusion, flow matching, and action chunking directly to continuous multimodal robot control.</li></ul>
+  <ul><li><a href="https://github.com/mehtama1234/stanford-course-concepts-research/blob/HEAD/analysis/lectures/cme296-01.md" target="_blank" rel="noopener"><code>stanford-course-concepts-research/analysis/lectures/cme296-01.md</code></a> — Derives the forward Gaussian schedule, single-jump formula, ELBO-to-noise-prediction reduction, and exact, repeatable DDIM step-skipping.</li><li><a href="https://github.com/mehtama1234/stanford-aa203-optimal-learning-control-concepts-research/blob/HEAD/analysis/lectures/15.md" target="_blank" rel="noopener"><code>stanford-aa203-optimal-learning-control-concepts-research/analysis/lectures/15.md</code></a> — Connects diffusion, flow matching, and action chunking directly to continuous multimodal robot control.</li></ul>
   <p><strong>Scope limits:</strong> Anchor CME296 Lecture 1 derives unconditional pixel-space DDPM and DDIM without prompt conditioning, latent autoencoders, or robot observation encoders, which are deferred to later lectures and AA203 Lecture 15.</p>
 </section>
 
@@ -213,7 +213,7 @@
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
   <ul><li><code>2026-11-29</code> · <strong>baseline</strong> (course_anchor) — Baseline mechanism pinned from stanford-course-concepts-research (information).</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>

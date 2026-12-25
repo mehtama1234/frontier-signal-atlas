@@ -21,7 +21,7 @@
 
 <section class="panel">
   <p class="eyebrow">Bespoke 2.5D Coffee &amp; Cream Architectural Plates</p>
-  <h2>System Architecture &amp; Binding Fundamental Limit</h2>
+  <h2>System System design &amp; Binding Fundamental Limit</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem;">
     <div><svg viewBox="0 0 560 330" role="img" aria-label="3D Scene Map + Camera Check + Hard Force Limit" class="iso25d-svg" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;border-radius:10px;background:linear-gradient(155deg,#fbf8f2 0%,#f4ede1 55%,#f2e8da 100%);border:1px solid #dccfba;">
   <defs>
@@ -150,8 +150,8 @@
   <p class="eyebrow">Three-Lens Triangulation</p>
   <h2>Academia · Industrial Lab · Industry Reality</h2>
   <div class="lens-grid">
-    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</p></div>
-    <div class="lens"><h3>Industrial Lab Signal</h3><p>Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference trajectories to achieve agile flips and low-energy walking.</p></div>
+    <div class="lens"><h3>Academia Signal</h3><p>MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long motion paths via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</p></div>
+    <div class="lens"><h3>Industrial Lab Signal</h3><p>Locomotion and aerial robotics labs blend sim-to-real RL with model-based Lyapunov safety filters and direct collocation reference motion paths to achieve agile flips and low-energy walking.</p></div>
     <div class="lens"><h3>Industry Deployment Signal</h3><p>Humanoid and drone companies face hard battery and safety-certification walls: brute-force stiff controllers drain batteries fast, and black-box RL policies lack formal recovery guarantees for regulators.</p></div>
   </div>
   <p><strong>Gap diagnosis:</strong> Pure RL policies often learn twitchy, energy-hungry gaits without formal safety boundaries, whereas underactuated control theory supplies natural limit cycles and certified Lyapunov capture basins.</p>
@@ -170,11 +170,11 @@
   <p class="eyebrow">5-Rung Why-Ladder</p>
   <h2>Down to the Fundamental Limit (Boundary Constraint)</h2>
   <ol>
-    <li><strong>What changed:</strong> Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes trajectories via direct collocation, and verifies safe recovery via Lyapunov level sets.</li>
-    <li><strong>Why it helps:</strong> Pumping natural dynamics overcomes actuator torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.</li>
-    <li><strong>Why that matters (boundary_constraint):</strong> Brute-force static control hits actuator/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.</li>
+    <li><strong>What changed:</strong> Control design cooperates with natural momentum (energy shaping, passive limit cycles), transcribes motion paths via direct collocation, and verifies safe recovery via Lyapunov level sets.</li>
+    <li><strong>Why it helps:</strong> Pumping natural dynamics overcomes motor torque ceilings, collocation eliminates exponential shooting sensitivity, and Lyapunov bowls certify infinitely many initial states at once.</li>
+    <li><strong>Why that matters (boundary_constraint):</strong> Brute-force static control hits motor/battery ceilings, and finite random test flights can never prove safety across a continuous disturbance region.</li>
     <li><strong>Simple picture:</strong> Pumping a playground swing in rhythm with gravity to climb higher than a weak push ever could, while checking that a smooth funnel catches every wobble near the top.</li>
-    <li><strong>Disproof / plateau test:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and trajectories can escape the safe rim.</li>
+    <li><strong>Disproof / plateau test:</strong> If real hardware friction or payload mass differs sharply from the equations, the certified Lyapunov basin shrinks and motion paths can escape the safe rim.</li>
   </ol>
 </section>
 
@@ -186,7 +186,7 @@
   <p><strong>What flips the answer:</strong> If a gust or heavy load shoves the robot outside that safe rim where motors max out, the recovery proof no longer holds.</p>
   <h3>Layer 2 — Familiar Analogy &amp; Transfer</h3>
   <p><strong>Familiar situation:</strong> Rocking a stuck car in rhythm to climb out of a snow rut, then keeping it centered on a banked track where gentle slopes always pull you back to the lane.</p>
-  <p><strong>What the analogy does not preserve:</strong> Physical bankings act passively, whereas a robot&#x27;s Lyapunov bowl is a mathematical certificate over coupled positions and velocities computed via convex optimization.</p>
+  <p><strong>What the analogy does not preserve:</strong> Physical bankings act passively, whereas a robot&#x27;s Lyapunov bowl is a mathematical certificate over coupled positions and velocities computed via convex tuning.</p>
   <p><strong>Transfer puzzle:</strong> A legged delivery robot burns 3x too much battery walking stiffly and regulators ask for a recovery guarantee against 15 N side shoves. What two underactuated tools address both problems?</p>
   <ul>
     <li><strong>Strong:</strong> Uses dynamic limit-cycle / energy-aware walking to cooperate with gravity and Lyapunov region-of-attraction certificates (or safety filters) to prove recovery from all pushes up to 15 N.</li>
@@ -194,17 +194,17 @@
     <li><strong>Misconception:</strong> Thinks running 1,000 random simulations formally proves no 15 N shove can tip the robot.</li>
   </ul>
   <h3>Layer 3 — Precise Terms, Course Anchors &amp; Scope Limits</h3>
-  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Energy-shaping &amp; limit cycles</code></td><td>Pumping natural swing and repeating motion loops instead of fighting gravity statically</td><td>Overcomes actuator torque ceilings and slashes locomotion energy cost.</td></tr><tr><td><code>Lyapunov Region of Attraction</code></td><td>Certified safe rim of starting states guaranteed to drain back to balance</td><td>Replaces incomplete random simulation with continuous safety certificates.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Term</th><th>Plain Anchor</th><th>Technical Role</th></tr></thead><tbody><tr><td><code>Energy-shaping &amp; limit cycles</code></td><td>Pumping natural swing and repeating motion loops instead of fighting gravity statically</td><td>Overcomes motor torque ceilings and slashes locomotion energy cost.</td></tr><tr><td><code>Lyapunov Region of Attraction</code></td><td>Certified safe rim of starting states guaranteed to drain back to balance</td><td>Replaces incomplete random simulation with continuous safety certificates.</td></tr></tbody></table></div>
   <h4>Course-Repo Anchors</h4>
   <ul><li><a href="https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/energy-shaping-pendulum-swingup.json" target="_blank" rel="noopener"><code>mit-68210-underactuated-robotics-concepts-research/analysis/why-ladder/energy-shaping-pendulum-swingup.json</code></a> — Pins torque-limited pendulum swing-up lab (31% gravity motor reaches full top).</li><li><a href="https://github.com/mehtama1234/mit-68210-underactuated-robotics-concepts-research/blob/HEAD/analysis/why-ladder/lyapunov-region-of-attraction.json" target="_blank" rel="noopener"><code>mit-68210-underactuated-robotics-concepts-research/analysis/why-ladder/lyapunov-region-of-attraction.json</code></a> — Pins monotonic Lyapunov bowl decay lab.</li></ul>
-  <p><strong>Scope limits:</strong> Grounded in MIT 6.8210; model mismatch between idealized equations and real hardware requires robust margins or online adaptation.</p>
+  <p><strong>Scope limits:</strong> Grounded in MIT 6.8210; model mismatch between idealized equations and real hardware requires reliable under stress margins or online adaptation.</p>
 </section>
 
 <section class="panel">
   <p class="eyebrow">Signal Timeline</p>
   <h3>Pinned Evidence Signals</h3>
-  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long trajectories via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</li></ul>
-  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Ledger →</a></p>
+  <ul><li><code>2026-11-30</code> · <strong>strengthens</strong> (academia) — MIT 6.8210 and Stanford AA203 show how torque-limited systems exploit natural dynamics via energy shaping, plan long motion paths via sparse direct collocation, and certify whole regions of attraction with Lyapunov bowls.</li></ul>
+  <p><a href="../watchlist.html">Open full Watchlist &amp; Signal Signed record book →</a></p>
 </section></main>
   <footer>Frontier Signal Atlas · Research drafts awaiting human review.</footer>
   <script src="../labs.js"></script>
