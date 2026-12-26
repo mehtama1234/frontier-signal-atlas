@@ -440,7 +440,7 @@ def _v05_chart() -> str:
         f'<text x="558" y="100" fill="{RUST}" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">150 leaks / month</text>',
         f'<text x="220" y="148" text-anchor="end" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11.5">Internal monitor + text filter</text>',
         f'<rect x="230" y="134" width="64" height="24" rx="2" fill="{SAND}" stroke="{INK}"/>',
-        f'<text x="302" y="150" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="10.5">~30 leaks / month (still probabilistic)</text>',
+        f'<text x="302" y="150" fill="{SOFT}" font-family="JetBrains Mono,monospace" font-size="10.5">~30 leaks / month (still chance-based)</text>',
         f'<text x="220" y="198" text-anchor="end" fill="{INK}" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="600">Hard outside tool permission lock</text>',
         f'<rect x="230" y="184" width="6" height="24" rx="2" fill="{ESPRESSO}"/>',
         f'<text x="244" y="200" fill="{ESPRESSO}" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600">0 unauthorized tool calls</text>',
