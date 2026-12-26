@@ -1,5 +1,7 @@
 # Five Reusable Building Blocks Turn Fragile AI Demos Into Reliable Systems
 
+> **Review Gate:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`
+
 > Big tangled prompts break quietly whenever one assumption shifts. Splitting live AI into five small, swappable building blocks lets teams fix speed, safety, and accuracy one wall at a time.
 
 ---

@@ -1,5 +1,7 @@
 # Where Modern AI Is Headed (2026–2031): Six Waves, Subtrends, and What Breaks Next
 
+> **Review Gate:** `review_status: "draft_awaiting_meaning_review"` | `claims_allowed: false`
+
 > Raw text generation is rapidly turning into cheap electricity. Over the next five years, real breakthroughs and durable value move into verified reasoning, wire-fast chips, checked software, safe physical robots, closed-loop wet labs, and stable multi-agent markets.
 
 ---

@@ -944,6 +944,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
       <a href="constellation.html" class="active">10-Site Explorer</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
+      <a href="conference-kit.html">Print Kit</a>
       <a href="fleet.html">Course Hub</a>
     </nav>
   </header>
