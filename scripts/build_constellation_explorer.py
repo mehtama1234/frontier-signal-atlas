@@ -942,6 +942,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
       <a href="constellation.html" class="active">10-Site Explorer</a>
+      <a href="wall-map.html">Wall Map</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
       <a href="conference-kit.html">Print Kit</a>
