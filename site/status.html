@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Health &amp; Coverage Ledger · Sense-to-Silicon Research Atlas</title>
+  <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
+  <style>
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    :root {
+      --page:#f4ede1;
+      --paper:#fbf8f2;
+      --sand:#ece4d5;
+      --line:#dccfba;
+      --ink:#211a16;
+      --muted:#54493f;
+      --espresso:#3a2e26;
+      --rust:#9b4019;
+      --crema:#e3b98f;
+      --rust-tint:rgba(155,64,25,0.10);
+    }
+
+    * { box-sizing:border-box; }
+    html, body {
+      margin:0;
+      padding:0;
+      background:var(--page);
+      color:var(--ink);
+      font-family:'Inter Tight',system-ui,sans-serif;
+      line-height:1.56;
+      overflow-x:hidden;
+    }
+
+    /* Top bar */
+    .topbar {
+      background:var(--espresso);
+      color:var(--page);
+      min-height:52px;
+      padding:10px 20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px 18px;
+    }
+    .topbar__brand {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.05rem;
+      color:var(--paper);
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .topbar nav {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 16px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.78rem;
+    }
+    .topbar nav a {
+      color:var(--crema);
+      text-decoration:none;
+      padding:2px 0;
+    }
+    .topbar nav a:hover {
+      color:var(--paper);
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+    .topbar nav a.active {
+      color:var(--paper);
+      border-bottom:2px solid var(--rust);
+    }
+
+    .wrap {
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px 20px 64px;
+    }
+
+    /* Status Banner */
+    .status-banner {
+      background:var(--espresso);
+      color:var(--paper);
+      border-radius:8px;
+      border-left:5px solid var(--rust);
+      padding:18px 22px;
+      margin-bottom:20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px 20px;
+    }
+    .banner-flags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    .flag-pill {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.75rem;
+      padding:4px 10px;
+      border-radius:4px;
+      background:rgba(251,248,242,0.10);
+      border:1px solid rgba(227,185,143,0.45);
+      color:var(--crema);
+    }
+    .flag-pill--rust {
+      background:var(--rust);
+      border-color:var(--rust);
+      color:var(--paper);
+      font-weight:500;
+    }
+    .banner-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:38px;
+      padding:6px 14px;
+      border-radius:5px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.75rem;
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:var(--page);
+      color:var(--ink);
+      cursor:pointer;
+      transition:border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .btn:hover {
+      border-color:var(--rust);
+      color:var(--rust);
+    }
+    .btn--crema {
+      background:var(--crema);
+      border-color:var(--crema);
+      color:var(--ink);
+      font-weight:600;
+    }
+    .btn--crema:hover {
+      background:var(--paper);
+      border-color:var(--paper);
+      color:var(--ink);
+    }
+    .btn--ghost-light {
+      background:transparent;
+      border-color:rgba(227,185,143,0.55);
+      color:var(--paper);
+    }
+    .btn--ghost-light:hover {
+      background:rgba(251,248,242,0.12);
+      border-color:var(--paper);
+      color:var(--paper);
+    }
+
+    /* Hero & KPI Strip */
+    .hero {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-top:5px solid var(--rust);
+      border-radius:8px;
+      padding:24px 26px;
+      margin-bottom:24px;
+    }
+    .eyebrow {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.74rem;
+      letter-spacing:0.09em;
+      text-transform:uppercase;
+      color:var(--rust);
+      font-weight:600;
+      margin:0 0 8px;
+    }
+    h1 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:clamp(1.6rem,3.1vw,2.3rem);
+      line-height:1.16;
+      margin:0 0 10px;
+      color:var(--ink);
+    }
+    .hero__lede {
+      font-size:1rem;
+      color:var(--muted);
+      max-width:78ch;
+      margin:0 0 20px;
+    }
+    .kpi-grid {
+      display:grid;
+      grid-template-columns:repeat(9,minmax(0,1fr));
+      gap:8px;
+    }
+    .kpi-card {
+      background:var(--sand);
+      border:1px solid var(--line);
+      border-radius:6px;
+      padding:11px 10px;
+    }
+    @media (max-width:1040px) {
+      .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width:520px) {
+      .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    .kpi-card--accent {
+      background:var(--espresso);
+      border-color:var(--espresso);
+      color:var(--paper);
+    }
+    .kpi-card__val {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.55rem;
+      line-height:1.1;
+      color:var(--ink);
+    }
+    .kpi-card--accent .kpi-card__val {
+      color:var(--crema);
+    }
+    .kpi-card__lbl {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.69rem;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      color:var(--muted);
+      margin-top:5px;
+    }
+    .kpi-card--accent .kpi-card__lbl {
+      color:var(--paper);
+      opacity:0.86;
+    }
+
+    /* Section Head */
+    .sec-head {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:8px 16px;
+      margin:0 0 12px;
+    }
+    .sec-head h2 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:1.42rem;
+      margin:0;
+      color:var(--ink);
+    }
+    .sec-head__note {
+      font-size:0.88rem;
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* Health Matrix Table */
+    .ledger-card {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-radius:8px;
+      padding:18px 20px;
+      margin-bottom:24px;
+    }
+    .table-wrap {
+      width:100%;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      border:1px solid var(--line);
+      border-radius:6px;
+      background:var(--paper);
+    }
+    table.health-table {
+      width:100%;
+      min-width:820px;
+      border-collapse:collapse;
+      font-size:0.86rem;
+    }
+    table.health-table thead th {
+      background:var(--espresso);
+      color:var(--crema);
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.69rem;
+      font-weight:500;
+      letter-spacing:0.05em;
+      text-transform:uppercase;
+      text-align:left;
+      padding:10px 9px;
+      white-space:nowrap;
+      border-bottom:2px solid var(--rust);
+    }
+    table.health-table tbody td {
+      padding:9px 9px;
+      border-bottom:1px solid var(--line);
+      vertical-align:middle;
+      color:var(--ink);
+    }
+    table.health-table tbody tr:last-child td {
+      border-bottom:none;
+    }
+    table.health-table tbody tr:nth-child(even) {
+      background:var(--page);
+    }
+    table.health-table tbody tr:hover {
+      background:var(--sand);
+    }
+    .col-num {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-weight:600;
+      color:var(--rust);
+      width:38px;
+    }
+    .col-site {
+      min-width:175px;
+    }
+    .site-link {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:0.98rem;
+      color:var(--ink);
+      text-decoration:none;
+      border-bottom:1px solid var(--line);
+    }
+    .site-link:hover {
+      color:var(--rust);
+      border-bottom-color:var(--rust);
+    }
+    .role-pill {
+      display:inline-block;
+      margin-left:6px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.65rem;
+      text-transform:uppercase;
+      letter-spacing:0.05em;
+      padding:2px 6px;
+      border-radius:3px;
+      background:var(--sand);
+      border:1px solid var(--line);
+      color:var(--muted);
+      vertical-align:middle;
+    }
+    .sha-chip {
+      display:inline-block;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.73rem;
+      padding:3px 7px;
+      border-radius:4px;
+      background:var(--espresso);
+      color:var(--crema);
+      cursor:help;
+      white-space:nowrap;
+    }
+    .col-pdfs {
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:4px;
+      min-width:165px;
+    }
+    .dl-link {
+      display:inline-block;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      padding:3px 7px;
+      border-radius:4px;
+      background:var(--sand);
+      border:1px solid var(--line);
+      color:var(--ink);
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .dl-link:hover {
+      border-color:var(--rust);
+      color:var(--rust);
+      background:var(--paper);
+    }
+    .muted-tag {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      color:var(--muted);
+    }
+    .miss-tag {
+      display:inline-block;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      padding:3px 7px;
+      border-radius:4px;
+      background:var(--rust-tint);
+      border:1px solid var(--rust);
+      color:var(--rust);
+      font-weight:600;
+    }
+    .badge {
+      display:inline-block;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      padding:3px 8px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    .badge--clean {
+      background:var(--sand);
+      border:1px solid var(--line);
+      color:var(--espresso);
+    }
+    .badge--pass {
+      background:var(--espresso);
+      border:1px solid var(--espresso);
+      color:var(--crema);
+      font-weight:500;
+    }
+    .badge--alert {
+      background:var(--rust);
+      border:1px solid var(--rust);
+      color:var(--paper);
+      font-weight:600;
+    }
+
+    /* Endpoints Strip */
+    .endpoints-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:14px;
+    }
+    .ep-card {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-radius:8px;
+      padding:16px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .ep-card h3 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:1.1rem;
+      margin:0;
+      color:var(--ink);
+    }
+    .ep-card p {
+      margin:0;
+      font-size:0.9rem;
+      color:var(--muted);
+    }
+    .ep-card .btn {
+      align-self:flex-start;
+      margin-top:4px;
+    }
+
+    /* Quiet Source Tracking Footer */
+    .site-footer {
+      background:var(--espresso);
+      color:var(--crema);
+      padding:18px 24px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.76rem;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px 16px;
+    }
+    .site-footer a {
+      color:var(--paper);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    @media (max-width:600px) {
+      .wrap { padding:16px 12px 48px; }
+      .status-banner { padding:15px 14px; }
+      .hero { padding:18px 16px; }
+      .ledger-card { padding:14px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html">Sense-to-Silicon · System Status</a>
+    <nav aria-label="Primary">
+      <a href="index.html">Themes</a>
+      <a href="constellation.html">10-Site Explorer</a>
+      <a href="wall-map.html">Wall Map</a>
+      <a href="patents-explorer.html">Patents</a>
+      <a href="master-whitepaper.html">Whitepaper</a>
+      <a href="master-keynote.html">Keynote Deck</a>
+      <a href="conference-kit.html">Print Kit</a>
+      <a href="review-gate.html">Review Gate</a>
+      <a href="status.html" class="active">Status</a>
+      <a href="fleet.html">Course Hub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="status-banner" aria-label="Release status and machine-readable exports">
+      <div class="banner-flags">
+        <span class="flag-pill flag-pill--rust">review_status: "draft_awaiting_meaning_review"</span>
+        <span class="flag-pill">claims_allowed: false</span>
+        <span class="flag-pill s2s-num">Scanned: 2026-12-27 05:15 UTC</span>
+      </div>
+      <div class="banner-actions">
+        <a class="btn btn--crema" href="downloads/constellation-manifest.json" download>Download Constellation Manifest (JSON)</a>
+        <a class="btn btn--ghost-light" href="sitemap.xml">View Sitemap XML</a>
+      </div>
+    </section>
+
+    <section class="hero" aria-labelledby="status-title">
+      <p class="eyebrow">Sense-to-Silicon Live Coverage Ledger · Verified Directly From Disk</p>
+      <h1 id="status-title">System Health &amp; Coverage Ledger</h1>
+      <p class="hero__lede">Every file fingerprint, chapter count, core page check, print copy size, audio brief script, and plain-English wording audit below is measured directly across all 10 Sense-to-Silicon repositories on disk.</p>
+      <div class="kpi-grid" role="list" aria-label="Constellation coverage totals">
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">10</div>
+          <div class="kpi-card__lbl">Repos</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">113</div>
+          <div class="kpi-card__lbl">Chapters</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">20</div>
+          <div class="kpi-card__lbl">Print PDFs</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">9</div>
+          <div class="kpi-card__lbl">Interactive Labs</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">9</div>
+          <div class="kpi-card__lbl">Mastery Checks</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">9</div>
+          <div class="kpi-card__lbl">Audio Briefs</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">40</div>
+          <div class="kpi-card__lbl">Startups</div>
+        </div>
+        <div class="kpi-card" role="listitem">
+          <div class="kpi-card__val s2s-num">24</div>
+          <div class="kpi-card__lbl">Patent Drafts</div>
+        </div>
+        <div class="kpi-card kpi-card--accent" role="listitem">
+          <div class="kpi-card__val s2s-num">0</div>
+          <div class="kpi-card__lbl">Jargon Hits</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger-card" aria-labelledby="matrix-title">
+      <div class="sec-head">
+        <h2 id="matrix-title">10-Repository Health Matrix</h2>
+        <p class="sec-head__note s2s-num">73 / 73 core pages · 20 core PDFs (32.97 MB) · 9 audio scripts (82.0 KB)</p>
+      </div>
+      <div class="table-wrap" role="region" aria-label="10-repository health matrix" tabindex="0">
+        <table class="health-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Site</th>
+              <th>Ch.</th>
+              <th>SHA-256</th>
+              <th>Pages</th>
+              <th>Print PDFs</th>
+              <th>Audio Brief</th>
+              <th>Jargon</th>
+              <th>Health</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="col-num s2s-num">01</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/frontier-signal-atlas/" target="_blank" rel="noopener">Research Atlas Hub</a>
+              <span class="role-pill">Hub</span>
+            </td>
+            <td class="s2s-num">20</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: ac9be4910c6425db6e02dd221ddaa0955e4256c372bc745783dd82f708f0fc9f">ac9be4910c64</span></td>
+            <td class="s2s-num">9 / 9</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/frontier-signal-atlas/downloads/frontier-signal-atlas-master-whitepaper.pdf" target="_blank" rel="noopener" title="frontier-signal-atlas-master-whitepaper.pdf (3.70 MB)">Whitepaper (3.70 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/frontier-signal-atlas/downloads/frontier-signal-atlas-master-keynote.pdf" target="_blank" rel="noopener" title="frontier-signal-atlas-master-keynote.pdf (3.57 MB)">Keynote (3.57 MB)</a></td>
+            <td><span class="muted-tag">Hub index</span></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">02</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" target="_blank" rel="noopener">AI for Systems</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: 8e254189a5f92d05af2b12019e42c0ef7fd8e8ea525d1b8dd3a64515f5a4e0fa">8e254189a5f9</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/downloads/ai-for-systems-unified-whitepaper.pdf" target="_blank" rel="noopener" title="ai-for-systems-unified-whitepaper.pdf (2.67 MB)">Whitepaper (2.67 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/downloads/ai-for-systems-unified-keynote.pdf" target="_blank" rel="noopener" title="ai-for-systems-unified-keynote.pdf (1.02 MB)">Keynote (1.02 MB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/downloads/ai-for-systems-unified-notebooklm-brief.txt" target="_blank" rel="noopener" title="ai-for-systems-unified-notebooklm-brief.txt">Script (8.9 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">03</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" target="_blank" rel="noopener">AI, Cognition &amp; Society</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: a3b8bf6958f75c69dbf8aae2eda2839e2585200cb2c8b71175ddc10821770596">a3b8bf6958f7</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/downloads/oxford-aics-ai-cognition-society-whitepaper.pdf" target="_blank" rel="noopener" title="oxford-aics-ai-cognition-society-whitepaper.pdf (3.10 MB)">Whitepaper (3.10 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/downloads/oxford-aics-ai-cognition-society-keynote.pdf" target="_blank" rel="noopener" title="oxford-aics-ai-cognition-society-keynote.pdf (1.29 MB)">Keynote (1.29 MB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/downloads/oxford-aics-ai-cognition-society-notebooklm-brief.txt" target="_blank" rel="noopener" title="oxford-aics-ai-cognition-society-notebooklm-brief.txt">Script (8.6 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">04</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/rl-first-principles/" target="_blank" rel="noopener">Reinforcement Learning</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: 547a9f75258a0d727aacfe8d084054c68be18e0018d3840dd16c623bb4816779">547a9f75258a</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/rl-first-principles/downloads/rl-first-principles-whitepaper.pdf" target="_blank" rel="noopener" title="rl-first-principles-whitepaper.pdf (2.67 MB)">Whitepaper (2.67 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/rl-first-principles/downloads/rl-first-principles-keynote.pdf" target="_blank" rel="noopener" title="rl-first-principles-keynote.pdf (1.20 MB)">Keynote (1.20 MB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/rl-first-principles/downloads/rl-first-principles-notebooklm-brief.txt" target="_blank" rel="noopener" title="rl-first-principles-notebooklm-brief.txt">Script (9.0 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">05</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" target="_blank" rel="noopener">Language Models &amp; Reasoning</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: 1c55518dcd3e1d7b45be152574c3b0715254db273d75d61673bc75cd0036fbdf">1c55518dcd3e</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/downloads/llm-architecture-reasoning-whitepaper.pdf" target="_blank" rel="noopener" title="llm-architecture-reasoning-whitepaper.pdf (2.18 MB)">Whitepaper (2.18 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/downloads/llm-architecture-reasoning-keynote.pdf" target="_blank" rel="noopener" title="llm-architecture-reasoning-keynote.pdf (970.0 KB)">Keynote (970.0 KB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/downloads/llm-architecture-reasoning-notebooklm-brief.txt" target="_blank" rel="noopener" title="llm-architecture-reasoning-notebooklm-brief.txt">Script (9.2 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">06</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" target="_blank" rel="noopener">Efficient AI &amp; Chips</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">13</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: 1a16d890cc325b22b06c6da35d482fd21a6a7f00c91fff1c022210394db62cea">1a16d890cc32</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/downloads/mit-65940-efficient-ai-whitepaper.pdf" target="_blank" rel="noopener" title="mit-65940-efficient-ai-whitepaper.pdf (493.5 KB)">Whitepaper (493.5 KB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/downloads/mit-65940-efficient-ai-keynote.pdf" target="_blank" rel="noopener" title="mit-65940-efficient-ai-keynote.pdf (480.2 KB)">Keynote (480.2 KB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/downloads/mit-65940-efficient-ai-notebooklm-brief.txt" target="_blank" rel="noopener" title="mit-65940-efficient-ai-notebooklm-brief.txt">Script (12.0 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">07</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" target="_blank" rel="noopener">Agent Harnesses &amp; Safety</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: 599630b9f74260015627720d17ea1f6c0d463a9bb053a316dcd01c2f156560d9">599630b9f742</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/downloads/agentic-engineering-harnesses-whitepaper.pdf" target="_blank" rel="noopener" title="agentic-engineering-harnesses-whitepaper.pdf (2.26 MB)">Whitepaper (2.26 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/downloads/agentic-engineering-harnesses-keynote.pdf" target="_blank" rel="noopener" title="agentic-engineering-harnesses-keynote.pdf (938.6 KB)">Keynote (938.6 KB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/downloads/agentic-engineering-harnesses-notebooklm-brief.txt" target="_blank" rel="noopener" title="agentic-engineering-harnesses-notebooklm-brief.txt">Script (8.4 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">08</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" target="_blank" rel="noopener">AI for Biology &amp; Drugs</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: 6970d0070569a0af5f16f52e58a092dbe5791fa6be7bf01d3dc0c4f238679d18">6970d0070569</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/downloads/ai-for-biology-virtual-cells-whitepaper.pdf" target="_blank" rel="noopener" title="ai-for-biology-virtual-cells-whitepaper.pdf (1.57 MB)">Whitepaper (1.57 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/downloads/ai-for-biology-virtual-cells-keynote.pdf" target="_blank" rel="noopener" title="ai-for-biology-virtual-cells-keynote.pdf (446.7 KB)">Keynote (446.7 KB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/downloads/ai-for-biology-virtual-cells-notebooklm-brief.txt" target="_blank" rel="noopener" title="ai-for-biology-virtual-cells-notebooklm-brief.txt">Script (8.3 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">09</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" target="_blank" rel="noopener">World Models &amp; Video</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: bdd37399095141e73d782632ae556de0cd8a9c578339949b264141aaa998a74a">bdd373990951</span></td>
+            <td class="s2s-num">7 / 7</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/downloads/upenn-cis6280-world-models-whitepaper.pdf" target="_blank" rel="noopener" title="upenn-cis6280-world-models-whitepaper.pdf (2.53 MB)">Whitepaper (2.53 MB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/downloads/upenn-cis6280-world-models-keynote.pdf" target="_blank" rel="noopener" title="upenn-cis6280-world-models-keynote.pdf (1.24 MB)">Keynote (1.24 MB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/downloads/upenn-cis6280-world-models-notebooklm-brief.txt" target="_blank" rel="noopener" title="upenn-cis6280-world-models-notebooklm-brief.txt">Script (8.7 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          <tr>
+            <td class="col-num s2s-num">10</td>
+            <td class="col-site">
+              <a class="site-link" href="https://mehtama1234.github.io/ai-for-rd-40-startups/" target="_blank" rel="noopener">40 Science AI Startups</a>
+              <span class="role-pill">Site</span>
+            </td>
+            <td class="s2s-num">10</td>
+            <td><span class="sha-chip s2s-num" title="Full SHA-256: f38064eafc17b48d3142beb41bfbf35cbab1a29a05ea1722389e19d7abda202a">f38064eafc17</span></td>
+            <td class="s2s-num">8 / 8</td>
+            <td class="col-pdfs"><a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-rd-40-startups/downloads/ai-for-rd-40-startups-whitepaper.pdf" target="_blank" rel="noopener" title="ai-for-rd-40-startups-whitepaper.pdf (356.7 KB)">Whitepaper (356.7 KB)</a> <a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-rd-40-startups/downloads/ai-for-rd-40-startups-keynote.pdf" target="_blank" rel="noopener" title="ai-for-rd-40-startups-keynote.pdf (379.0 KB)">Keynote (379.0 KB)</a></td>
+            <td><a class="dl-link s2s-num" href="https://mehtama1234.github.io/ai-for-rd-40-startups/downloads/ai-for-rd-40-startups-notebooklm-brief.txt" target="_blank" rel="noopener" title="ai-for-rd-40-startups-notebooklm-brief.txt">Script (8.9 KB)</a></td>
+            <td><span class="badge badge--clean s2s-num">0 hits</span></td>
+            <td><span class="badge badge--pass">Verified</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="exports-title">
+      <div class="sec-head">
+        <h2 id="exports-title">Machine-Readable Index &amp; Verification Links</h2>
+        <p class="sec-head__note">Static files regenerated together by the Constellation Sentinel script.</p>
+      </div>
+      <div class="endpoints-grid">
+        <article class="ep-card">
+          <h3>Constellation Manifest (JSON)</h3>
+          <p>Complete catalog of all 10 sites, live page addresses, SHA-256 fingerprints, chapter tallies, PDF byte sizes, and audio brief download links.</p>
+          <a class="btn" href="downloads/constellation-manifest.json" download>Download JSON Manifest</a>
+        </article>
+        <article class="ep-card">
+          <h3>Search Engine Sitemap &amp; Rules</h3>
+          <p>Valid XML sitemap listing all primary Research Atlas pages alongside a standard crawler rules file for clean indexing.</p>
+          <div class="banner-actions">
+            <a class="btn" href="sitemap.xml">Open sitemap.xml</a>
+            <a class="btn" href="robots.txt">Open robots.txt</a>
+          </div>
+        </article>
+        <article class="ep-card">
+          <h3>Human Meaning-Review Gate</h3>
+          <p>Inspect each site, check primary sources and plain-English wording, and export a timestamped local sign-off record.</p>
+          <a class="btn" href="review-gate.html">Open Review Gate</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Quiet Source Tracking · 10 / 10 sites verified on disk · 0 jargon hits across Markdown and rendered HTML</span>
+    <span><a href="index.html">Themes</a> · <a href="patents-explorer.html">Patents</a> · <a href="review-gate.html">Review Gate</a> · <a href="downloads/constellation-manifest.json">Manifest JSON</a></span>
+  </footer>
+</body>
+</html>

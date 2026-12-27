@@ -882,10 +882,13 @@ def build_html(records: list[dict], scanned_at: str) -> str:
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
       <a href="constellation.html">10-Site Explorer</a>
+      <a href="wall-map.html">Wall Map</a>
+      <a href="patents-explorer.html">Patents</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
       <a href="conference-kit.html">Print Kit</a>
       <a href="review-gate.html" class="active">Review Gate</a>
+      <a href="status.html">Status</a>
       <a href="fleet.html">Course Hub</a>
     </nav>
   </header>
@@ -949,7 +952,7 @@ def build_html(records: list[dict], scanned_at: str) -> str:
 
   <footer class="site-footer">
     <span>Sense-to-Silicon Research Atlas · Human Meaning-Review Gate</span>
-    <span><a href="index.html">Themes</a> · <a href="constellation.html">10-Site Explorer</a> · <a href="conference-kit.html">Print Kit</a></span>
+    <span><a href="index.html">Themes</a> · <a href="constellation.html">10-Site Explorer</a> · <a href="patents-explorer.html">Patents</a> · <a href="conference-kit.html">Print Kit</a> · <a href="status.html">Status</a></span>
   </footer>
 
   <script id="s2s-review-seed" type="application/json">{export_json}</script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehtama1234.github.io/frontier-signal-atlas/sitemap.xml

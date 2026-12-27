@@ -1,0 +1,1116 @@
+{
+  "name": "Sense-to-Silicon Research Atlas",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false,
+  "generated_at": "2026-12-27T05:15:36Z",
+  "hub_url": "https://mehtama1234.github.io/frontier-signal-atlas/",
+  "status_url": "https://mehtama1234.github.io/frontier-signal-atlas/status.html",
+  "sitemap_url": "https://mehtama1234.github.io/frontier-signal-atlas/sitemap.xml",
+  "summary": {
+    "repositories": 10,
+    "repositories_passing": 10,
+    "chapters": 113,
+    "core_pdfs": 20,
+    "extra_pdfs": 3,
+    "core_pdfs_bytes": 34571051,
+    "interactive_labs": 9,
+    "mastery_checks": 9,
+    "audio_briefs": 9,
+    "audio_briefs_bytes": 83960,
+    "startups_cataloged": 40,
+    "patent_drafts_indexed": 24,
+    "core_pages_present": 73,
+    "core_pages_expected": 73,
+    "markdown_jargon_hits": 0,
+    "html_jargon_hits": 0,
+    "total_jargon_hits": 0
+  },
+  "repositories": [
+    {
+      "num": "01",
+      "repo": "frontier-signal-atlas",
+      "label": "Research Atlas Hub",
+      "role": "hub",
+      "live_url": "https://mehtama1234.github.io/frontier-signal-atlas/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 20,
+        "sha256": "ac9be4910c6425db6e02dd221ddaa0955e4256c372bc745783dd82f708f0fc9f",
+        "sha12": "ac9be4910c64",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/",
+          "exists": true,
+          "bytes": 126854,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "constellation.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/constellation.html",
+          "exists": true,
+          "bytes": 461627,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "wall-map.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html",
+          "exists": true,
+          "bytes": 289114,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "patents-explorer.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/patents-explorer.html",
+          "exists": true,
+          "bytes": 94568,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "conference-kit.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/conference-kit.html",
+          "exists": true,
+          "bytes": 37909,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "review-gate.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/review-gate.html",
+          "exists": true,
+          "bytes": 78146,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "status.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/status.html",
+          "exists": true,
+          "bytes": 35579,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "master-whitepaper.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html",
+          "exists": true,
+          "bytes": 85834,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "master-keynote.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/master-keynote.html",
+          "exists": true,
+          "bytes": 66048,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 9,
+      "core_pages_expected": 9,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "frontier-signal-atlas-master-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/downloads/frontier-signal-atlas-master-whitepaper.pdf",
+          "exists": true,
+          "bytes": 3880707
+        },
+        {
+          "filename": "frontier-signal-atlas-master-keynote.pdf",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/downloads/frontier-signal-atlas-master-keynote.pdf",
+          "exists": true,
+          "bytes": 3743515
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 7624222,
+      "extra_pdfs": [
+        {
+          "filename": "startup-landscape-2026-2030-deck.pdf",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/downloads/startup-landscape-2026-2030-deck.pdf",
+          "exists": true,
+          "bytes": 5023696
+        },
+        {
+          "filename": "startup-landscape-2026-2030-handout.pdf",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/downloads/startup-landscape-2026-2030-handout.pdf",
+          "exists": true,
+          "bytes": 194607
+        },
+        {
+          "filename": "startup-landscape-2026-2030-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/downloads/startup-landscape-2026-2030-whitepaper.pdf",
+          "exists": true,
+          "bytes": 5035290
+        }
+      ],
+      "notebooklm_scripts": [],
+      "notebooklm_expected": false,
+      "health_status": "pass"
+    },
+    {
+      "num": "02",
+      "repo": "ai-for-systems-unified-concepts-research",
+      "label": "AI for Systems",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "8e254189a5f92d05af2b12019e42c0ef7fd8e8ea525d1b8dd3a64515f5a4e0fa",
+        "sha12": "8e254189a5f9",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/",
+          "exists": true,
+          "bytes": 34932,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 52210,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 44220,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 25592,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35343,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 49830,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 59162,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "ai-for-systems-unified-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/downloads/ai-for-systems-unified-whitepaper.pdf",
+          "exists": true,
+          "bytes": 2799309
+        },
+        {
+          "filename": "ai-for-systems-unified-keynote.pdf",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/downloads/ai-for-systems-unified-keynote.pdf",
+          "exists": true,
+          "bytes": 1070936
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 3870245,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "ai-for-systems-unified-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/downloads/ai-for-systems-unified-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 9069
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "03",
+      "repo": "oxford-aics-ai-cognition-society-concepts-research",
+      "label": "AI, Cognition & Society",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "a3b8bf6958f75c69dbf8aae2eda2839e2585200cb2c8b71175ddc10821770596",
+        "sha12": "a3b8bf6958f7",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/",
+          "exists": true,
+          "bytes": 34836,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 51654,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 43617,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 25404,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35431,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 38909,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 58486,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "oxford-aics-ai-cognition-society-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/downloads/oxford-aics-ai-cognition-society-whitepaper.pdf",
+          "exists": true,
+          "bytes": 3252318
+        },
+        {
+          "filename": "oxford-aics-ai-cognition-society-keynote.pdf",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/downloads/oxford-aics-ai-cognition-society-keynote.pdf",
+          "exists": true,
+          "bytes": 1353821
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 4606139,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "oxford-aics-ai-cognition-society-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/downloads/oxford-aics-ai-cognition-society-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 8849
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "04",
+      "repo": "rl-first-principles",
+      "label": "Reinforcement Learning",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/rl-first-principles/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "547a9f75258a0d727aacfe8d084054c68be18e0018d3840dd16c623bb4816779",
+        "sha12": "547a9f75258a",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/",
+          "exists": true,
+          "bytes": 35176,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/whitepaper.html",
+          "exists": true,
+          "bytes": 52568,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/deck.html",
+          "exists": true,
+          "bytes": 44605,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/playground.html",
+          "exists": true,
+          "bytes": 27160,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/quiz.html",
+          "exists": true,
+          "bytes": 35333,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/sources.html",
+          "exists": true,
+          "bytes": 28745,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/rl-first-principles/briefing.html",
+          "exists": true,
+          "bytes": 59632,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "rl-first-principles-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/rl-first-principles/downloads/rl-first-principles-whitepaper.pdf",
+          "exists": true,
+          "bytes": 2799557
+        },
+        {
+          "filename": "rl-first-principles-keynote.pdf",
+          "url": "https://mehtama1234.github.io/rl-first-principles/downloads/rl-first-principles-keynote.pdf",
+          "exists": true,
+          "bytes": 1254589
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 4054146,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "rl-first-principles-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/rl-first-principles/downloads/rl-first-principles-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 9229
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "05",
+      "repo": "llm-architecture-and-reasoning-concepts-research",
+      "label": "Language Models & Reasoning",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "1c55518dcd3e1d7b45be152574c3b0715254db273d75d61673bc75cd0036fbdf",
+        "sha12": "1c55518dcd3e",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/",
+          "exists": true,
+          "bytes": 36027,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 53521,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 45339,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 26428,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35810,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 32455,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 60326,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "llm-architecture-reasoning-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/downloads/llm-architecture-reasoning-whitepaper.pdf",
+          "exists": true,
+          "bytes": 2287671
+        },
+        {
+          "filename": "llm-architecture-reasoning-keynote.pdf",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/downloads/llm-architecture-reasoning-keynote.pdf",
+          "exists": true,
+          "bytes": 993293
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 3280964,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "llm-architecture-reasoning-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/downloads/llm-architecture-reasoning-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 9444
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "06",
+      "repo": "mit-65940-efficient-ai-concepts-research",
+      "label": "Efficient AI & Chips",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 13,
+        "sha256": "1a16d890cc325b22b06c6da35d482fd21a6a7f00c91fff1c022210394db62cea",
+        "sha12": "1a16d890cc32",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/",
+          "exists": true,
+          "bytes": 39146,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 62723,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 53443,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 26960,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35972,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 38177,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 71941,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "mit-65940-efficient-ai-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/downloads/mit-65940-efficient-ai-whitepaper.pdf",
+          "exists": true,
+          "bytes": 505315
+        },
+        {
+          "filename": "mit-65940-efficient-ai-keynote.pdf",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/downloads/mit-65940-efficient-ai-keynote.pdf",
+          "exists": true,
+          "bytes": 491705
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 997020,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "mit-65940-efficient-ai-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/downloads/mit-65940-efficient-ai-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 12300
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "07",
+      "repo": "agentic-engineering-and-harness-verification-concepts-research",
+      "label": "Agent Harnesses & Safety",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "599630b9f74260015627720d17ea1f6c0d463a9bb053a316dcd01c2f156560d9",
+        "sha12": "599630b9f742",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/",
+          "exists": true,
+          "bytes": 35473,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 52739,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 44779,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 23051,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35768,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 26220,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 60777,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "agentic-engineering-harnesses-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/downloads/agentic-engineering-harnesses-whitepaper.pdf",
+          "exists": true,
+          "bytes": 2366292
+        },
+        {
+          "filename": "agentic-engineering-harnesses-keynote.pdf",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/downloads/agentic-engineering-harnesses-keynote.pdf",
+          "exists": true,
+          "bytes": 961139
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 3327431,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "agentic-engineering-harnesses-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/downloads/agentic-engineering-harnesses-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 8563
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "08",
+      "repo": "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research",
+      "label": "AI for Biology & Drugs",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "6970d0070569a0af5f16f52e58a092dbe5791fa6be7bf01d3dc0c4f238679d18",
+        "sha12": "6970d0070569",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/",
+          "exists": true,
+          "bytes": 35665,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 52935,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 44934,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 22547,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35980,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 26528,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 60702,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "ai-for-biology-virtual-cells-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/downloads/ai-for-biology-virtual-cells-whitepaper.pdf",
+          "exists": true,
+          "bytes": 1646083
+        },
+        {
+          "filename": "ai-for-biology-virtual-cells-keynote.pdf",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/downloads/ai-for-biology-virtual-cells-keynote.pdf",
+          "exists": true,
+          "bytes": 457432
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 2103515,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "ai-for-biology-virtual-cells-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/downloads/ai-for-biology-virtual-cells-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 8534
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "09",
+      "repo": "upenn-cis6280-world-models-concepts-research",
+      "label": "World Models & Video",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "bdd37399095141e73d782632ae556de0cd8a9c578339949b264141aaa998a74a",
+        "sha12": "bdd373990951",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/",
+          "exists": true,
+          "bytes": 35728,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 53526,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 45277,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 22766,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 35612,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 34650,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 61684,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 7,
+      "core_pages_expected": 7,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "upenn-cis6280-world-models-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/downloads/upenn-cis6280-world-models-whitepaper.pdf",
+          "exists": true,
+          "bytes": 2654450
+        },
+        {
+          "filename": "upenn-cis6280-world-models-keynote.pdf",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/downloads/upenn-cis6280-world-models-keynote.pdf",
+          "exists": true,
+          "bytes": 1299596
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 3954046,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "upenn-cis6280-world-models-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/downloads/upenn-cis6280-world-models-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 8877
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "10",
+      "repo": "ai-for-rd-40-startups",
+      "label": "40 Science AI Startups",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/ai-for-rd-40-startups/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "f38064eafc17b48d3142beb41bfbf35cbab1a29a05ea1722389e19d7abda202a",
+        "sha12": "f38064eafc17",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/",
+          "exists": true,
+          "bytes": 36180,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html",
+          "exists": true,
+          "bytes": 54276,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/deck.html",
+          "exists": true,
+          "bytes": 46397,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html",
+          "exists": true,
+          "bytes": 22369,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/quiz.html",
+          "exists": true,
+          "bytes": 35786,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/sources.html",
+          "exists": true,
+          "bytes": 39577,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/briefing.html",
+          "exists": true,
+          "bytes": 62584,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "directory.html",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/directory.html",
+          "exists": true,
+          "bytes": 90507,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 8,
+      "core_pages_expected": 8,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "ai-for-rd-40-startups-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/downloads/ai-for-rd-40-startups-whitepaper.pdf",
+          "exists": true,
+          "bytes": 365228
+        },
+        {
+          "filename": "ai-for-rd-40-startups-keynote.pdf",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/downloads/ai-for-rd-40-startups-keynote.pdf",
+          "exists": true,
+          "bytes": 388095
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 753323,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "ai-for-rd-40-startups-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/downloads/ai-for-rd-40-startups-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 9095
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    }
+  ]
+}
