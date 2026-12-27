@@ -80,6 +80,7 @@ HUB_CORE_PAGES = [
     "paths.html",
     "wall-map.html",
     "compare.html",
+    "flashcards.html",
     "glossary.html",
     "handout.html",
     "patents-explorer.html",
@@ -231,6 +232,7 @@ SITEMAP_KEY_PAGES = [
     ("paths.html", "0.95", "weekly"),
     ("wall-map.html", "0.90", "weekly"),
     ("compare.html", "0.90", "weekly"),
+    ("flashcards.html", "0.90", "weekly"),
     ("glossary.html", "0.85", "weekly"),
     ("handout.html", "0.90", "weekly"),
     ("patents-explorer.html", "0.90", "weekly"),
@@ -575,6 +577,8 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>System Health &amp; Coverage Ledger · Sense-to-Silicon Research Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
     @font-face {{ font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }}

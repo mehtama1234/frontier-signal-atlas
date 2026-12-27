@@ -2,7 +2,7 @@
   "name": "Sense-to-Silicon Research Atlas",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
-  "generated_at": "2026-12-27T08:45:43Z",
+  "generated_at": "2026-12-27T20:06:35Z",
   "hub_url": "https://mehtama1234.github.io/frontier-signal-atlas/",
   "status_url": "https://mehtama1234.github.io/frontier-signal-atlas/status.html",
   "sitemap_url": "https://mehtama1234.github.io/frontier-signal-atlas/sitemap.xml",
@@ -19,8 +19,8 @@
     "audio_briefs_bytes": 83960,
     "startups_cataloged": 40,
     "patent_drafts_indexed": 24,
-    "core_pages_present": 86,
-    "core_pages_expected": 86,
+    "core_pages_present": 87,
+    "core_pages_expected": 87,
     "markdown_jargon_hits": 0,
     "html_jargon_hits": 0,
     "total_jargon_hits": 0
@@ -46,7 +46,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/",
           "exists": true,
-          "bytes": 126894,
+          "bytes": 127008,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -54,7 +54,7 @@
           "file": "constellation.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/constellation.html",
           "exists": true,
-          "bytes": 461761,
+          "bytes": 461875,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -62,7 +62,7 @@
           "file": "paths.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/paths.html",
           "exists": true,
-          "bytes": 84942,
+          "bytes": 85056,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -70,7 +70,7 @@
           "file": "wall-map.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html",
           "exists": true,
-          "bytes": 289248,
+          "bytes": 289362,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -78,7 +78,15 @@
           "file": "compare.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/compare.html",
           "exists": true,
-          "bytes": 132546,
+          "bytes": 132660,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "flashcards.html",
+          "url": "https://mehtama1234.github.io/frontier-signal-atlas/flashcards.html",
+          "exists": true,
+          "bytes": 191085,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -86,7 +94,7 @@
           "file": "glossary.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/glossary.html",
           "exists": true,
-          "bytes": 138300,
+          "bytes": 138414,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -94,7 +102,7 @@
           "file": "handout.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/handout.html",
           "exists": true,
-          "bytes": 35996,
+          "bytes": 36110,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -102,7 +110,7 @@
           "file": "patents-explorer.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/patents-explorer.html",
           "exists": true,
-          "bytes": 94621,
+          "bytes": 94735,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -110,7 +118,7 @@
           "file": "conference-kit.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/conference-kit.html",
           "exists": true,
-          "bytes": 39200,
+          "bytes": 39314,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -118,7 +126,7 @@
           "file": "review-gate.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/review-gate.html",
           "exists": true,
-          "bytes": 78238,
+          "bytes": 78352,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -126,7 +134,7 @@
           "file": "status.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/status.html",
           "exists": true,
-          "bytes": 35862,
+          "bytes": 35976,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -134,7 +142,7 @@
           "file": "master-whitepaper.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html",
           "exists": true,
-          "bytes": 85887,
+          "bytes": 86001,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -142,13 +150,13 @@
           "file": "master-keynote.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/master-keynote.html",
           "exists": true,
-          "bytes": 66048,
+          "bytes": 66162,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
       ],
-      "core_pages_present": 13,
-      "core_pages_expected": 13,
+      "core_pages_present": 14,
+      "core_pages_expected": 14,
       "missing_pages": [],
       "html_jargon_hits": 0,
       "core_pdfs": [
@@ -217,7 +225,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/",
           "exists": true,
-          "bytes": 35024,
+          "bytes": 35134,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -225,7 +233,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 52261,
+          "bytes": 52371,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -233,7 +241,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html",
           "exists": true,
-          "bytes": 44220,
+          "bytes": 44330,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -241,7 +249,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html",
           "exists": true,
-          "bytes": 25643,
+          "bytes": 25753,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -249,7 +257,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 35394,
+          "bytes": 35504,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -257,7 +265,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/sources.html",
           "exists": true,
-          "bytes": 49881,
+          "bytes": 49991,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -265,7 +273,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 59213,
+          "bytes": 59323,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -273,7 +281,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 22111,
+          "bytes": 22221,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -330,7 +338,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/",
           "exists": true,
-          "bytes": 34928,
+          "bytes": 35038,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -338,7 +346,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 51705,
+          "bytes": 51815,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -346,7 +354,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/deck.html",
           "exists": true,
-          "bytes": 43617,
+          "bytes": 43727,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -354,7 +362,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html",
           "exists": true,
-          "bytes": 25455,
+          "bytes": 25565,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -362,7 +370,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 35482,
+          "bytes": 35592,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -370,7 +378,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/sources.html",
           "exists": true,
-          "bytes": 38960,
+          "bytes": 39070,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -378,7 +386,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 58537,
+          "bytes": 58647,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -386,7 +394,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 22045,
+          "bytes": 22155,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -443,7 +451,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/",
           "exists": true,
-          "bytes": 35268,
+          "bytes": 35378,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -451,7 +459,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/whitepaper.html",
           "exists": true,
-          "bytes": 52619,
+          "bytes": 52729,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -459,7 +467,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/deck.html",
           "exists": true,
-          "bytes": 44605,
+          "bytes": 44715,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -467,7 +475,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/playground.html",
           "exists": true,
-          "bytes": 27211,
+          "bytes": 27321,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -475,7 +483,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/quiz.html",
           "exists": true,
-          "bytes": 35384,
+          "bytes": 35494,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -483,7 +491,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/sources.html",
           "exists": true,
-          "bytes": 28796,
+          "bytes": 28906,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -491,7 +499,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/briefing.html",
           "exists": true,
-          "bytes": 59683,
+          "bytes": 59793,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -499,7 +507,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/rl-first-principles/cheatsheet.html",
           "exists": true,
-          "bytes": 22209,
+          "bytes": 22319,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -556,7 +564,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/",
           "exists": true,
-          "bytes": 36119,
+          "bytes": 36229,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -564,7 +572,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 53572,
+          "bytes": 53682,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -572,7 +580,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/deck.html",
           "exists": true,
-          "bytes": 45339,
+          "bytes": 45449,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -580,7 +588,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html",
           "exists": true,
-          "bytes": 26479,
+          "bytes": 26589,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -588,7 +596,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 35861,
+          "bytes": 35971,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -596,7 +604,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/sources.html",
           "exists": true,
-          "bytes": 32506,
+          "bytes": 32616,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -604,7 +612,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 60377,
+          "bytes": 60487,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -612,7 +620,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 22461,
+          "bytes": 22571,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -669,7 +677,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/",
           "exists": true,
-          "bytes": 39238,
+          "bytes": 39348,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -677,7 +685,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 62774,
+          "bytes": 62884,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -685,7 +693,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html",
           "exists": true,
-          "bytes": 53443,
+          "bytes": 53553,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -693,7 +701,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html",
           "exists": true,
-          "bytes": 27011,
+          "bytes": 27121,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -701,7 +709,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 36023,
+          "bytes": 36133,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -709,7 +717,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/sources.html",
           "exists": true,
-          "bytes": 38228,
+          "bytes": 38338,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -717,7 +725,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 71992,
+          "bytes": 72102,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -725,7 +733,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 26044,
+          "bytes": 26154,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -782,7 +790,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/",
           "exists": true,
-          "bytes": 35565,
+          "bytes": 35675,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -790,7 +798,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 52790,
+          "bytes": 52900,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -798,7 +806,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/deck.html",
           "exists": true,
-          "bytes": 44779,
+          "bytes": 44889,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -806,7 +814,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html",
           "exists": true,
-          "bytes": 23102,
+          "bytes": 23212,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -814,7 +822,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 35819,
+          "bytes": 35929,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -822,7 +830,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/sources.html",
           "exists": true,
-          "bytes": 26271,
+          "bytes": 26381,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -830,7 +838,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 60828,
+          "bytes": 60938,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -838,7 +846,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 22656,
+          "bytes": 22766,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -895,7 +903,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/",
           "exists": true,
-          "bytes": 35757,
+          "bytes": 35867,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -903,7 +911,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 52986,
+          "bytes": 53096,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -911,7 +919,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/deck.html",
           "exists": true,
-          "bytes": 44934,
+          "bytes": 45044,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -919,7 +927,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html",
           "exists": true,
-          "bytes": 22598,
+          "bytes": 22674,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -927,7 +935,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 36031,
+          "bytes": 36107,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -935,7 +943,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/sources.html",
           "exists": true,
-          "bytes": 26579,
+          "bytes": 26689,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -943,7 +951,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 60753,
+          "bytes": 60863,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -951,7 +959,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 22691,
+          "bytes": 22801,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -1008,7 +1016,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/",
           "exists": true,
-          "bytes": 35820,
+          "bytes": 35930,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1016,7 +1024,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html",
           "exists": true,
-          "bytes": 53577,
+          "bytes": 53687,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1024,7 +1032,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html",
           "exists": true,
-          "bytes": 45277,
+          "bytes": 45387,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1032,7 +1040,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html",
           "exists": true,
-          "bytes": 22817,
+          "bytes": 22893,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1040,7 +1048,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/quiz.html",
           "exists": true,
-          "bytes": 35663,
+          "bytes": 35739,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1048,7 +1056,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/sources.html",
           "exists": true,
-          "bytes": 34701,
+          "bytes": 34811,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1056,7 +1064,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/briefing.html",
           "exists": true,
-          "bytes": 61735,
+          "bytes": 61845,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1064,7 +1072,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/cheatsheet.html",
           "exists": true,
-          "bytes": 22834,
+          "bytes": 22944,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }
@@ -1121,7 +1129,7 @@
           "file": "index.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/",
           "exists": true,
-          "bytes": 36272,
+          "bytes": 36382,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1129,7 +1137,7 @@
           "file": "whitepaper.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html",
           "exists": true,
-          "bytes": 54327,
+          "bytes": 54437,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1137,7 +1145,7 @@
           "file": "deck.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/deck.html",
           "exists": true,
-          "bytes": 46397,
+          "bytes": 46507,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1145,7 +1153,7 @@
           "file": "playground.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html",
           "exists": true,
-          "bytes": 22420,
+          "bytes": 22496,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1153,7 +1161,7 @@
           "file": "quiz.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/quiz.html",
           "exists": true,
-          "bytes": 35837,
+          "bytes": 35913,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1161,7 +1169,7 @@
           "file": "sources.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/sources.html",
           "exists": true,
-          "bytes": 39628,
+          "bytes": 39738,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1169,7 +1177,7 @@
           "file": "briefing.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/briefing.html",
           "exists": true,
-          "bytes": 62635,
+          "bytes": 62745,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1177,7 +1185,7 @@
           "file": "cheatsheet.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/cheatsheet.html",
           "exists": true,
-          "bytes": 22993,
+          "bytes": 23103,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -1185,7 +1193,7 @@
           "file": "directory.html",
           "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/directory.html",
           "exists": true,
-          "bytes": 90558,
+          "bytes": 90668,
           "html_jargon_hits": 0,
           "jargon_samples": []
         }

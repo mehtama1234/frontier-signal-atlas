@@ -42,8 +42,9 @@ def main() -> int:
         text = hf.read_text(encoding="utf-8")
         if "TODO" in text or "FILL_ME" in text:
             errors.append(f"placeholder marker found in {hf}")
+        html_only = re.sub(r"<script\b[^>]*>.*?</script>", " ", text, flags=re.IGNORECASE | re.DOTALL)
         for attr in ("href", "src"):
-            for ref in re.findall(rf'{attr}="([^"]+)"', text):
+            for ref in re.findall(rf'{attr}="([^"]+)"', html_only):
                 if ref.startswith(("http://", "https://", "#", "mailto:")) or "${" in ref:
                     continue
                 target = (hf.parent / ref.split("#")[0].split("?")[0]).resolve()

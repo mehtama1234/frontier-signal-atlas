@@ -1,0 +1,18 @@
+{
+  "name": "Sense-to-Silicon Research Atlas",
+  "short_name": "Sense-to-Silicon",
+  "description": "Ten-site plain-English research atlas covering chips, systems, language models, biology, robotics, and science AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4ede1",
+  "theme_color": "#3a2e26",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
