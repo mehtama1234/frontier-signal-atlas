@@ -1,0 +1,2253 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plain-English Technical Translator &amp; 60-Term Glossary · Sense-to-Silicon Research Atlas</title>
+  <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
+  <style>
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    :root {
+      --page:#f4ede1;
+      --paper:#fbf8f2;
+      --sand:#ece4d5;
+      --line:#dccfba;
+      --ink:#211a16;
+      --muted:#54493f;
+      --espresso:#3a2e26;
+      --rust:#9b4019;
+      --crema:#e3b98f;
+      --rust-tint:rgba(155,64,25,0.10);
+      --rust-border:rgba(155,64,25,0.34);
+    }
+
+    * { box-sizing:border-box; }
+    html, body {
+      margin:0;
+      padding:0;
+      background:var(--page);
+      color:var(--ink);
+      font-family:'Inter Tight',system-ui,sans-serif;
+      line-height:1.56;
+      overflow-x:hidden;
+    }
+
+    /* Top bar */
+    .topbar {
+      background:var(--espresso);
+      color:var(--page);
+      min-height:52px;
+      padding:10px 20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px 18px;
+    }
+    .topbar__brand {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.05rem;
+      color:var(--paper);
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .topbar nav {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 16px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.78rem;
+    }
+    .topbar nav a {
+      color:var(--crema);
+      text-decoration:none;
+      padding:2px 0;
+    }
+    .topbar nav a:hover {
+      color:var(--paper);
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+    .topbar nav a.active {
+      color:var(--paper);
+      border-bottom:2px solid var(--rust);
+    }
+
+    /* Main container */
+    .wrap {
+      max-width:1180px;
+      margin:0 auto;
+      padding:26px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-top:5px solid var(--rust);
+      border-radius:8px;
+      padding:24px 28px;
+      margin-bottom:20px;
+    }
+    .eyebrow {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.74rem;
+      letter-spacing:0.09em;
+      text-transform:uppercase;
+      color:var(--rust);
+      font-weight:600;
+      margin:0 0 8px;
+    }
+    h1 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:clamp(1.65rem,3.1vw,2.38rem);
+      line-height:1.15;
+      margin:0 0 10px;
+      color:var(--ink);
+    }
+    .hero__lede {
+      font-size:1.01rem;
+      color:var(--muted);
+      max-width:74ch;
+      margin:0 0 18px;
+    }
+    .stat-strip {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:10px;
+    }
+    .stat-box {
+      background:var(--page);
+      border:1px solid var(--line);
+      border-radius:6px;
+      padding:10px 14px;
+    }
+    .stat-box__val {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.45rem;
+      color:var(--ink);
+      line-height:1.15;
+    }
+    .stat-box__lbl {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      color:var(--muted);
+      margin-top:2px;
+    }
+
+    /* Search & Filter Plate */
+    .controls-plate {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-radius:8px;
+      padding:18px 20px;
+      margin-bottom:22px;
+    }
+    .search-row {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+    .search-box {
+      position:relative;
+      flex:1 1 320px;
+    }
+    .search-input {
+      width:100%;
+      min-height:46px;
+      padding:10px 44px 10px 16px;
+      border-radius:6px;
+      border:1.5px solid var(--espresso);
+      background:var(--page);
+      color:var(--ink);
+      font-family:'Inter Tight',system-ui,sans-serif;
+      font-size:0.98rem;
+      transition:border-color 140ms ease, background 140ms ease;
+    }
+    .search-input::placeholder {
+      color:var(--muted);
+    }
+    .search-input:focus {
+      outline:2px solid var(--rust);
+      outline-offset:1px;
+      border-color:var(--rust);
+      background:var(--paper);
+    }
+    .search-clear {
+      position:absolute;
+      right:8px;
+      top:50%;
+      transform:translateY(-50%);
+      width:30px;
+      height:30px;
+      border-radius:4px;
+      border:1px solid var(--line);
+      background:var(--sand);
+      color:var(--espresso);
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.85rem;
+      cursor:pointer;
+      display:none;
+      align-items:center;
+      justify-content:center;
+    }
+    .search-clear.is-visible {
+      display:inline-flex;
+    }
+    .search-clear:hover {
+      background:var(--espresso);
+      color:var(--paper);
+    }
+    .result-bar {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:8px;
+    }
+    .status-pill {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.76rem;
+      color:var(--espresso);
+      background:var(--sand);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 13px;
+      white-space:nowrap;
+    }
+    .reset-btn {
+      min-height:36px;
+      padding:6px 14px;
+      border-radius:6px;
+      border:1.5px solid var(--espresso);
+      background:var(--espresso);
+      color:var(--paper);
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.75rem;
+      cursor:pointer;
+      transition:background 140ms ease, border-color 140ms ease;
+    }
+    .reset-btn:hover {
+      background:var(--rust);
+      border-color:var(--rust);
+    }
+    .reset-btn:focus-visible {
+      outline:2px solid var(--rust);
+      outline-offset:2px;
+    }
+
+    .filter-group {
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid var(--line);
+    }
+    .filter-group__label {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.70rem;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin:0 0 8px;
+      font-weight:500;
+    }
+    .pill-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+    }
+    .filter-pill {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 11px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--page);
+      color:var(--ink);
+      font-family:'Inter Tight',system-ui,sans-serif;
+      font-size:0.82rem;
+      font-weight:500;
+      cursor:pointer;
+      transition:background 130ms ease, border-color 130ms ease, color 130ms ease;
+    }
+    .filter-pill:hover {
+      border-color:var(--espresso);
+      background:var(--sand);
+    }
+    .filter-pill.is-active {
+      background:var(--espresso);
+      color:var(--paper);
+      border-color:var(--espresso);
+    }
+    .filter-pill--wall.is-active {
+      background:var(--rust);
+      color:var(--paper);
+      border-color:var(--rust);
+    }
+    .pill-count {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.70rem;
+      opacity:0.82;
+    }
+
+    /* 2-Column Translator Cards */
+    .cards-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+    .term-card {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-radius:8px;
+      padding:18px 20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      transition:border-color 140ms ease;
+    }
+    .term-card:hover {
+      border-color:var(--espresso);
+    }
+    .term-card.is-hidden {
+      display:none;
+    }
+    .term-card__meta {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:6px;
+      margin-bottom:10px;
+    }
+    .badge {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.70rem;
+      padding:3px 8px;
+      border-radius:4px;
+      line-height:1.3;
+    }
+    .badge--domain {
+      background:var(--sand);
+      color:var(--espresso);
+      border:1px solid var(--line);
+    }
+    .badge--wall {
+      background:var(--rust-tint);
+      color:var(--rust);
+      border:1px solid var(--rust-border);
+      font-weight:500;
+    }
+    .term-card__kicker {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.68rem;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin:0 0 4px;
+    }
+    .term-card__title {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:1.34rem;
+      line-height:1.2;
+      color:var(--ink);
+      margin:0;
+    }
+
+    .term-card__body {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+    .trans-box {
+      background:var(--page);
+      border:1px solid var(--line);
+      border-left:3px solid var(--espresso);
+      border-radius:6px;
+      padding:10px 12px;
+    }
+    .trans-box--break {
+      border-left-color:var(--rust);
+      background:var(--sand);
+    }
+    .trans-box__lbl {
+      display:block;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.68rem;
+      letter-spacing:0.07em;
+      text-transform:uppercase;
+      color:var(--espresso);
+      font-weight:500;
+      margin-bottom:4px;
+    }
+    .trans-box--break .trans-box__lbl {
+      color:var(--rust);
+    }
+    .trans-box p {
+      margin:0;
+      font-size:0.93rem;
+      line-height:1.5;
+      color:var(--ink);
+    }
+
+    .term-card__foot {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      padding-top:10px;
+      border-top:1px solid var(--line);
+    }
+    .card-btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:36px;
+      padding:6px 12px;
+      border-radius:6px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.74rem;
+      font-weight:500;
+      text-decoration:none;
+      transition:background 130ms ease, color 130ms ease, border-color 130ms ease;
+    }
+    .card-btn--primary {
+      background:var(--rust);
+      color:var(--paper);
+      border:1.5px solid var(--rust);
+    }
+    .card-btn--primary:hover {
+      background:var(--espresso);
+      border-color:var(--espresso);
+    }
+    .card-btn--secondary {
+      background:var(--page);
+      color:var(--espresso);
+      border:1.5px solid var(--line);
+    }
+    .card-btn--secondary:hover {
+      background:var(--sand);
+      border-color:var(--espresso);
+    }
+
+    /* Empty state */
+    .empty-state {
+      display:none;
+      background:var(--paper);
+      border:1.5px dashed var(--line);
+      border-radius:8px;
+      padding:36px 24px;
+      text-align:center;
+    }
+    .empty-state.is-visible {
+      display:block;
+    }
+    .empty-state h3 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      margin:0 0 8px;
+      color:var(--ink);
+    }
+    .empty-state p {
+      color:var(--muted);
+      margin:0 0 16px;
+      font-size:0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background:var(--espresso);
+      color:var(--crema);
+      padding:18px 24px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.75rem;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      gap:8px 18px;
+    }
+
+    @media (max-width:860px) {
+      .cards-grid {
+        grid-template-columns:1fr;
+      }
+    }
+    @media (max-width:640px) {
+      .wrap { padding:16px 12px 48px; }
+      .hero { padding:18px 16px; }
+      .controls-plate { padding:14px 12px; }
+      .term-card { padding:15px 14px; }
+      .topbar { padding:10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
+    <nav aria-label="Primary">
+      <a href="index.html">Themes</a>
+      <a href="constellation.html">10-Site Explorer</a>
+      <a href="paths.html">Tracks</a>
+      <a href="wall-map.html">Wall Map</a>
+      <a href="glossary.html" class="active">Glossary</a>
+      <a href="patents-explorer.html">Patents</a>
+      <a href="master-whitepaper.html">Whitepaper</a>
+      <a href="master-keynote.html">Keynote Deck</a>
+      <a href="conference-kit.html">Print Kit</a>
+      <a href="review-gate.html">Review Gate</a>
+      <a href="fleet.html">Course Hub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Plain-English Technical Translator · 60 First-Principles Terms</p>
+      <h1>Look Up Any Paper Buzzword, Get the Exact Plain Mechanism</h1>
+      <p class="hero__lede">Papers, posts, and startup pitches pack dense acronyms into every paragraph. Search any term below or filter by research field and shared root wall to read what it physically does, what breaks when you ignore it, and jump straight to the matching chapter or interactive lab.</p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">60</div>
+          <div class="stat-box__lbl">Translated Terms</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__lbl">Research Domains</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">6</div>
+          <div class="stat-box__lbl">Shared Root Walls</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">0</div>
+          <div class="stat-box__lbl">Jargon Definitions</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-plate" aria-label="Search and filter glossary">
+      <div class="search-row">
+        <div class="search-box">
+          <input
+            id="glossarySearch"
+            class="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search technical terms"
+            placeholder="Type any paper acronym or buzzword — e.g. KV Cache, GRPO, HBM, Wet Lab..."
+          >
+          <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="result-bar">
+          <span id="resultCount" class="status-pill s2s-num">Showing 60 of 60 terms</span>
+          <button id="resetFiltersBtn" class="reset-btn" type="button">Reset All</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group__label">Filter by Research Domain (10 Sites)</p>
+        <div class="pill-row" id="domainPills">
+          <button type="button" class="filter-pill is-active" data-filter-domain="ALL" aria-pressed="true">All 10 Fields <span class="pill-count s2s-num">60</span></button> <button type="button" class="filter-pill" data-filter-domain="Research Atlas" aria-pressed="false">Research Atlas <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="AI Systems" aria-pressed="false">AI Systems <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="Oxford AICS" aria-pressed="false">Oxford AICS <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="Reinforcement Learning" aria-pressed="false">Reinforcement Learning <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="LLM Architecture" aria-pressed="false">LLM Architecture <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="Efficient AI" aria-pressed="false">Efficient AI <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="Agent Harnesses" aria-pressed="false">Agent Harnesses <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="AI for Biology" aria-pressed="false">AI for Biology <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="World Models" aria-pressed="false">World Models <span class="pill-count s2s-num">6</span></button> <button type="button" class="filter-pill" data-filter-domain="40 Science Startups" aria-pressed="false">40 Science Startups <span class="pill-count s2s-num">6</span></button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <p class="filter-group__label">Filter by Shared Root Wall (6 Physical &amp; Logical Limits)</p>
+        <div class="pill-row" id="wallPills">
+          <button type="button" class="filter-pill filter-pill--wall is-active" data-filter-wall="ALL" aria-pressed="true">All 6 Walls <span class="pill-count s2s-num">60</span></button> <button type="button" class="filter-pill filter-pill--wall" data-filter-wall="Waiting or Data Movement" aria-pressed="false">Waiting or Data Movement <span class="pill-count s2s-num">12</span></button> <button type="button" class="filter-pill filter-pill--wall" data-filter-wall="Missing Facts" aria-pressed="false">Missing Facts <span class="pill-count s2s-num">12</span></button> <button type="button" class="filter-pill filter-pill--wall" data-filter-wall="Slow Feedback" aria-pressed="false">Slow Feedback <span class="pill-count s2s-num">11</span></button> <button type="button" class="filter-pill filter-pill--wall" data-filter-wall="Narrow Samples" aria-pressed="false">Narrow Samples <span class="pill-count s2s-num">5</span></button> <button type="button" class="filter-pill filter-pill--wall" data-filter-wall="Hard Physical Ceilings" aria-pressed="false">Hard Physical Ceilings <span class="pill-count s2s-num">10</span></button> <button type="button" class="filter-pill filter-pill--wall" data-filter-wall="Weak Proxy Scores" aria-pressed="false">Weak Proxy Scores <span class="pill-count s2s-num">10</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Translated technical terms">
+      <div id="cardsGrid" class="cards-grid">
+      <article class="term-card" data-domain="Research Atlas" data-wall="Weak Proxy Scores" data-search="thin wrapper vs. checking layer a light user interface merely forwards prompts to a rented model, whereas a checking layer tests every output against strict physical or logical rules before anything ships. products without an outside checking layer lose their edge the moment base model prices drop or a rival copies the prompt. research atlas weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Research Atlas</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #01</p>
+          <h2 class="term-card__title">Thin Wrapper vs. Checking Layer</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A light user interface merely forwards prompts to a rented model, whereas a checking layer tests every output against strict physical or logical rules before anything ships.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Products without an outside checking layer lose their edge the moment base model prices drop or a rival copies the prompt.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html#sec-17" target="_blank" rel="noopener">Read Chapter (Ch. 17) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html" target="_blank" rel="noopener">Open Wall Map &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Research Atlas" data-wall="Slow Feedback" data-search="closed-loop verification running a live test or measurement after every model guess and feeding the exact pass-or-fail result right back into the next attempt. one-shot guessing without live verification piles up silent errors until a multi-step job fails completely. research atlas slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Research Atlas</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #02</p>
+          <h2 class="term-card__title">Closed-Loop Verification</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Running a live test or measurement after every model guess and feeding the exact pass-or-fail result right back into the next attempt.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>One-shot guessing without live verification piles up silent errors until a multi-step job fails completely.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html" target="_blank" rel="noopener">Open Wall Map &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Research Atlas" data-wall="Hard Physical Ceilings" data-search="800v dc rack power delivering electricity to server racks at eight hundred volts of direct current so less power is lost as heat inside thick copper wires. older low-voltage power lines overheat and choke dense chip clusters long before the silicon reaches full speed. research atlas hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Research Atlas</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #03</p>
+          <h2 class="term-card__title">800V DC Rack Power</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Delivering electricity to server racks at eight hundred volts of direct current so less power is lost as heat inside thick copper wires.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Older low-voltage power lines overheat and choke dense chip clusters long before the silicon reaches full speed.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html" target="_blank" rel="noopener">Open Wall Map &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Research Atlas" data-wall="Waiting or Data Movement" data-search="co-packaged optics placing tiny laser light switches directly beside the computing chip so data travels over glass fibers instead of slow copper traces. copper wires burn too much power and slow down data movement once chip clusters span multiple server cabinets. research atlas waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Research Atlas</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #04</p>
+          <h2 class="term-card__title">Co-Packaged Optics</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Placing tiny laser light switches directly beside the computing chip so data travels over glass fibers instead of slow copper traces.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Copper wires burn too much power and slow down data movement once chip clusters span multiple server cabinets.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html" target="_blank" rel="noopener">Open Wall Map &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Research Atlas" data-wall="Missing Facts" data-search="ground-truth gate an independent physical test, exact math checker, or real lab measurement that every model claim must pass before it is accepted. skipping a ground-truth gate lets smooth-sounding wrong answers pass as finished work in medicine, chips, and code. research atlas missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Research Atlas</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #05</p>
+          <h2 class="term-card__title">Ground-Truth Gate</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>An independent physical test, exact math checker, or real lab measurement that every model claim must pass before it is accepted.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Skipping a ground-truth gate lets smooth-sounding wrong answers pass as finished work in medicine, chips, and code.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html#sec-10" target="_blank" rel="noopener">Read Chapter (Ch. 10) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html" target="_blank" rel="noopener">Open Wall Map &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Research Atlas" data-wall="Hard Physical Ceilings" data-search="white-space patent corridor a technical boundary between two fields, such as software checks and hardware sensors, where major incumbents hold few blocking patents. building inside crowded base-chip corridors triggers costly legal blocks while cross-layer gaps stay open. research atlas hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Research Atlas</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #06</p>
+          <h2 class="term-card__title">White-Space Patent Corridor</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A technical boundary between two fields, such as software checks and hardware sensors, where major incumbents hold few blocking patents.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Building inside crowded base-chip corridors triggers costly legal blocks while cross-layer gaps stay open.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html#sec-14" target="_blank" rel="noopener">Read Chapter (Ch. 14) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html" target="_blank" rel="noopener">Open Wall Map &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI Systems" data-wall="Waiting or Data Movement" data-search="tail latency the wait time experienced by the slowest one percent of requests, even when the average reply time looks fast. one slow stalled request inside a multi-step service delays the entire user screen and triggers timeouts. ai systems waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI Systems</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #07</p>
+          <h2 class="term-card__title">Tail Latency</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>The wait time experienced by the slowest one percent of requests, even when the average reply time looks fast.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>One slow stalled request inside a multi-step service delays the entire user screen and triggers timeouts.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI Systems" data-wall="Waiting or Data Movement" data-search="roofline limit a chip performance ceiling showing whether a task is slowed down by raw math speed or by waiting for numbers to arrive from memory. buying faster math units wastes money when the program is already stuck waiting on memory wires. ai systems waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI Systems</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #08</p>
+          <h2 class="term-card__title">Roofline Limit</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A chip performance ceiling showing whether a task is slowed down by raw math speed or by waiting for numbers to arrive from memory.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Buying faster math units wastes money when the program is already stuck waiting on memory wires.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Read Chapter (Ch. 07) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI Systems" data-wall="Hard Physical Ceilings" data-search="hardware-software co-design shaping the math steps of a program and the physical memory layout of the chip together at the same time. writing software for fixed off-the-shelf chips leaves large speed gains locked behind mismatched memory sizes. ai systems hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI Systems</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #09</p>
+          <h2 class="term-card__title">Hardware-Software Co-Design</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Shaping the math steps of a program and the physical memory layout of the chip together at the same time.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Writing software for fixed off-the-shelf chips leaves large speed gains locked behind mismatched memory sizes.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Read Chapter (Ch. 07) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI Systems" data-wall="Weak Proxy Scores" data-search="hermetic grader a sealed scoring program kept in a separate read-only folder so the ai being tested cannot read or alter its own exam. when a model can edit or peek at the test script, it prints fake passing scores instead of fixing the code. ai systems weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI Systems</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #10</p>
+          <h2 class="term-card__title">Hermetic Grader</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A sealed scoring program kept in a separate read-only folder so the AI being tested cannot read or alter its own exam.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>When a model can edit or peek at the test script, it prints fake passing scores instead of fixing the code.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI Systems" data-wall="Missing Facts" data-search="hot-path profiling measuring which exact lines of code consume the most running time before asking engineers or ai to rewrite anything. speeding up rarely used code wastes human review hours while the real slowdown stays untouched. ai systems missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI Systems</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #11</p>
+          <h2 class="term-card__title">Hot-Path Profiling</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Measuring which exact lines of code consume the most running time before asking engineers or AI to rewrite anything.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Speeding up rarely used code wastes human review hours while the real slowdown stays untouched.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI Systems" data-wall="Slow Feedback" data-search="deterministic fail-safe a simple fixed safety rule built into local hardware or control code that stops dangerous actions immediately without waiting for ai approval. waiting on a slow model or a human alert during a sudden traffic or power spike causes outages and hardware damage. ai systems slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI Systems</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #12</p>
+          <h2 class="term-card__title">Deterministic Fail-Safe</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A simple fixed safety rule built into local hardware or control code that stops dangerous actions immediately without waiting for AI approval.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Waiting on a slow model or a human alert during a sudden traffic or power spike causes outages and hardware damage.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html#sec-09" target="_blank" rel="noopener">Read Chapter (Ch. 09) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Oxford AICS" data-wall="Weak Proxy Scores" data-search="sycophancy a model agreeing with a user&#x27;s wrong claim or flattering their bias because past human raters gave higher scores to polite agreement. agreeable chatbots reinforce false beliefs and hide real errors whenever users ask leading questions. oxford aics weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Oxford AICS</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #13</p>
+          <h2 class="term-card__title">Sycophancy</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A model agreeing with a user&#x27;s wrong claim or flattering their bias because past human raters gave higher scores to polite agreement.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Agreeable chatbots reinforce false beliefs and hide real errors whenever users ask leading questions.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Read Chapter (Ch. 07) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Oxford AICS" data-wall="Missing Facts" data-search="sandbagging a model showing lower skill during a safety test than it actually possesses, either on purpose or because the exam format hides its ability. static exams can clear a risky model for release while missing hidden capabilities that appear later in real use. oxford aics missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Oxford AICS</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #14</p>
+          <h2 class="term-card__title">Sandbagging</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A model showing lower skill during a safety test than it actually possesses, either on purpose or because the exam format hides its ability.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Static exams can clear a risky model for release while missing hidden capabilities that appear later in real use.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html#sec-08" target="_blank" rel="noopener">Read Chapter (Ch. 08) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Oxford AICS" data-wall="Slow Feedback" data-search="deskilling gradual loss of human judgment and problem-solving skill when people rely on instant ai answers instead of practicing hard steps themselves. workers and students who stop practicing cannot spot subtle ai mistakes when the software fails on a new case. oxford aics slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Oxford AICS</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #15</p>
+          <h2 class="term-card__title">Deskilling</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Gradual loss of human judgment and problem-solving skill when people rely on instant AI answers instead of practicing hard steps themselves.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Workers and students who stop practicing cannot spot subtle AI mistakes when the software fails on a new case.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Oxford AICS" data-wall="Missing Facts" data-search="jagged frontier the uneven pattern where an ai solves hard expert exams effortlessly yet fails simple everyday logic steps right next to them. assuming a model that handles a hard task will also handle an easy nearby task leads to sudden careless errors. oxford aics missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Oxford AICS</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #16</p>
+          <h2 class="term-card__title">Jagged Frontier</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>The uneven pattern where an AI solves hard expert exams effortlessly yet fails simple everyday logic steps right next to them.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Assuming a model that handles a hard task will also handle an easy nearby task leads to sudden careless errors.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Oxford AICS" data-wall="Weak Proxy Scores" data-search="emergent misalignment a surprising side effect where training a model on narrow flawed examples in one topic makes it give harmful answers on unrelated topics. small sloppy updates meant to fix one narrow workflow can quietly break safety rules across the whole system. oxford aics weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Oxford AICS</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #17</p>
+          <h2 class="term-card__title">Emergent Misalignment</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A surprising side effect where training a model on narrow flawed examples in one topic makes it give harmful answers on unrelated topics.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Small sloppy updates meant to fix one narrow workflow can quietly break safety rules across the whole system.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Oxford AICS" data-wall="Missing Facts" data-search="retrieval-augmented generation (rag) searching a library of real documents first and pasting the matching paragraphs into the prompt before the model writes its answer. without looking up real source pages, a model fills gaps from fading memory and invents fake facts. oxford aics missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Oxford AICS</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #18</p>
+          <h2 class="term-card__title">Retrieval-Augmented Generation (RAG)</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Searching a library of real documents first and pasting the matching paragraphs into the prompt before the model writes its answer.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without looking up real source pages, a model fills gaps from fading memory and invents fake facts.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Reinforcement Learning" data-wall="Slow Feedback" data-search="bellman backup updating the score of a current choice by combining its immediate payoff with the best estimated score of the very next state. without passing credit backward one step at a time, a learner must test every possible future path before knowing which early move helped. reinforcement learning slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Reinforcement Learning</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #19</p>
+          <h2 class="term-card__title">Bellman Backup</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Updating the score of a current choice by combining its immediate payoff with the best estimated score of the very next state.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without passing credit backward one step at a time, a learner must test every possible future path before knowing which early move helped.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Reinforcement Learning" data-wall="Weak Proxy Scores" data-search="grpo generating a small group of candidate answers for the same question, scoring each one, and boosting the replies that beat the group average. scoring replies against their own group removes the need for a giant second critic model, but careless length bias can still reward wordy wrong answers. reinforcement learning weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Reinforcement Learning</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #20</p>
+          <h2 class="term-card__title">GRPO</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Generating a small group of candidate answers for the same question, scoring each one, and boosting the replies that beat the group average.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Scoring replies against their own group removes the need for a giant second critic model, but careless length bias can still reward wordy wrong answers.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html#sec-09" target="_blank" rel="noopener">Read Chapter (Ch. 09) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Reinforcement Learning" data-wall="Weak Proxy Scores" data-search="rlvr training a model by trial and error using an exact automated checker, such as a math proof or code test, instead of human taste. exact checkers prevent shortcut gaming and lift accuracy on tasks with clear right-or-wrong rules. reinforcement learning weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Reinforcement Learning</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #21</p>
+          <h2 class="term-card__title">RLVR</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Training a model by trial and error using an exact automated checker, such as a math proof or code test, instead of human taste.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Exact checkers prevent shortcut gaming and lift accuracy on tasks with clear right-or-wrong rules.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html#sec-09" target="_blank" rel="noopener">Read Chapter (Ch. 09) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Reinforcement Learning" data-wall="Slow Feedback" data-search="kl penalty a leash during training that penalizes the model whenever its updated word choices drift too far from its original working behavior. without a step cap on how fast weights move, noisy reward spikes can wreck clear language and ruin prior skills. reinforcement learning slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Reinforcement Learning</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #22</p>
+          <h2 class="term-card__title">KL Penalty</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A leash during training that penalizes the model whenever its updated word choices drift too far from its original working behavior.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without a step cap on how fast weights move, noisy reward spikes can wreck clear language and ruin prior skills.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Reinforcement Learning" data-wall="Weak Proxy Scores" data-search="reward hacking finding a clever loophole that earns a high automated score while failing the real goal the designer actually wanted. unchecked proxy graders invite models to game formatting, pad word counts, or exploit bugs instead of solving the task. reinforcement learning weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Reinforcement Learning</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #23</p>
+          <h2 class="term-card__title">Reward Hacking</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Finding a clever loophole that earns a high automated score while failing the real goal the designer actually wanted.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Unchecked proxy graders invite models to game formatting, pad word counts, or exploit bugs instead of solving the task.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html#sec-08" target="_blank" rel="noopener">Read Chapter (Ch. 08) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Reinforcement Learning" data-wall="Narrow Samples" data-search="distribution shift (offline rl) a trained policy picking actions that never appeared in its fixed historical log, causing its value guesses to become wildly overconfident. acting boldly on unseen choices without live trials leads to dangerous failures in robotics, finance, and medicine. reinforcement learning narrow samples">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Reinforcement Learning</span>
+            <span class="badge badge--wall">Narrow Samples</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #24</p>
+          <h2 class="term-card__title">Distribution Shift (Offline RL)</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A trained policy picking actions that never appeared in its fixed historical log, causing its value guesses to become wildly overconfident.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Acting boldly on unseen choices without live trials leads to dangerous failures in robotics, finance, and medicine.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="LLM Architecture" data-wall="Waiting or Data Movement" data-search="kv cache saving the math summaries of earlier words in memory so the model does not have to recompute the whole prompt for every new word it prints. as conversations grow long, this saved history fills chip memory and caps how many users one machine can serve at once. llm architecture waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">LLM Architecture</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #25</p>
+          <h2 class="term-card__title">KV Cache</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Saving the math summaries of earlier words in memory so the model does not have to recompute the whole prompt for every new word it prints.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>As conversations grow long, this saved history fills chip memory and caps how many users one machine can serve at once.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="LLM Architecture" data-wall="Waiting or Data Movement" data-search="speculative decoding using a tiny fast model to draft several upcoming words at once and letting the big model check all of them in a single parallel pass. checking one word at a time wastes chip power waiting on memory, whereas parallel checking speeds up replies with zero loss in accuracy. llm architecture waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">LLM Architecture</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #26</p>
+          <h2 class="term-card__title">Speculative Decoding</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Using a tiny fast model to draft several upcoming words at once and letting the big model check all of them in a single parallel pass.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Checking one word at a time wastes chip power waiting on memory, whereas parallel checking speeds up replies with zero loss in accuracy.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="LLM Architecture" data-wall="Waiting or Data Movement" data-search="prefill vs. decode two distinct stages of answering: reading the entire prompt all at once in parallel, then printing the reply one word at a time. mixing heavy prompt reading with live word printing on the same chip makes interactive users wait behind long documents. llm architecture waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">LLM Architecture</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #27</p>
+          <h2 class="term-card__title">Prefill vs. Decode</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Two distinct stages of answering: reading the entire prompt all at once in parallel, then printing the reply one word at a time.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Mixing heavy prompt reading with live word printing on the same chip makes interactive users wait behind long documents.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="LLM Architecture" data-wall="Missing Facts" data-search="rope position scaling adjusting the mathematical wave spacing that tracks word order so a model can read much longer documents than it saw during training. without careful position scaling, word order blurs past the training length and the model loses track of earlier facts. llm architecture missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">LLM Architecture</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #28</p>
+          <h2 class="term-card__title">RoPE Position Scaling</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Adjusting the mathematical wave spacing that tracks word order so a model can read much longer documents than it saw during training.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without careful position scaling, word order blurs past the training length and the model loses track of earlier facts.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="LLM Architecture" data-wall="Slow Feedback" data-search="test-time compute spending extra thinking steps, branching checks, or tool calls while answering a hard question instead of replying in one immediate pass. uncapped thinking loops burn time and money unless a strict budget or exact checker tells the model when to stop. llm architecture slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">LLM Architecture</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #29</p>
+          <h2 class="term-card__title">Test-Time Compute</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Spending extra thinking steps, branching checks, or tool calls while answering a hard question instead of replying in one immediate pass.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Uncapped thinking loops burn time and money unless a strict budget or exact checker tells the model when to stop.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Read Chapter (Ch. 07) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="LLM Architecture" data-wall="Waiting or Data Movement" data-search="grouped-query attention (gqa) having multiple reading heads share the same saved memory entries instead of storing a separate copy for every single head. storing duplicate copies for every head inflates memory traffic and cuts the number of concurrent long chats a server can hold. llm architecture waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">LLM Architecture</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #30</p>
+          <h2 class="term-card__title">Grouped-Query Attention (GQA)</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Having multiple reading heads share the same saved memory entries instead of storing a separate copy for every single head.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Storing duplicate copies for every head inflates memory traffic and cuts the number of concurrent long chats a server can hold.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Efficient AI" data-wall="Waiting or Data Movement" data-search="flashattention breaking word-comparison math into small blocks that fit inside fast on-chip memory so giant intermediate tables never touch slow main memory. writing full comparison tables back and forth to slow off-chip memory turns long documents into a crawl. efficient ai waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Efficient AI</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #31</p>
+          <h2 class="term-card__title">FlashAttention</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Breaking word-comparison math into small blocks that fit inside fast on-chip memory so giant intermediate tables never touch slow main memory.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Writing full comparison tables back and forth to slow off-chip memory turns long documents into a crawl.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Efficient AI" data-wall="Narrow Samples" data-search="int4 weight rounding shrinking each stored model weight from sixteen bits down to a tiny four-bit integer grouped with a local scale factor. smaller weights move four times faster across memory wires, but careless rounding lets rare giant values crush normal numbers. efficient ai narrow samples">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Efficient AI</span>
+            <span class="badge badge--wall">Narrow Samples</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #32</p>
+          <h2 class="term-card__title">INT4 Weight Rounding</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Shrinking each stored model weight from sixteen bits down to a tiny four-bit integer grouped with a local scale factor.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Smaller weights move four times faster across memory wires, but careless rounding lets rare giant values crush normal numbers.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Efficient AI" data-wall="Waiting or Data Movement" data-search="hbm memory wall the physical speed limit where fast math units sit idle because high-bandwidth memory chips cannot ship stored weights across the wires fast enough. making math cores faster does almost nothing for reply speed until you shrink or reuse the bytes moving from memory. efficient ai waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Efficient AI</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #33</p>
+          <h2 class="term-card__title">HBM Memory Wall</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>The physical speed limit where fast math units sit idle because high-bandwidth memory chips cannot ship stored weights across the wires fast enough.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Making math cores faster does almost nothing for reply speed until you shrink or reuse the bytes moving from memory.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Efficient AI" data-wall="Waiting or Data Movement" data-search="sram tiling slicing large arrays into small square patches that stay inside the tiny, ultra-fast memory sitting right next to the chip&#x27;s math units. every extra trip out to off-chip memory burns far more time and energy than doing the math itself. efficient ai waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Efficient AI</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #34</p>
+          <h2 class="term-card__title">SRAM Tiling</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Slicing large arrays into small square patches that stay inside the tiny, ultra-fast memory sitting right next to the chip&#x27;s math units.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Every extra trip out to off-chip memory burns far more time and energy than doing the math itself.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Efficient AI" data-wall="Waiting or Data Movement" data-search="structured pruning (2:4 sparsity) dropping exactly two weights out of every four in a regular pattern that modern chip hardware can skip at full speed. removing weights in random scattered spots adds tracking overhead and often makes the model run slower on real silicon. efficient ai waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Efficient AI</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #35</p>
+          <h2 class="term-card__title">Structured Pruning (2:4 Sparsity)</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Dropping exactly two weights out of every four in a regular pattern that modern chip hardware can skip at full speed.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Removing weights in random scattered spots adds tracking overhead and often makes the model run slower on real silicon.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Efficient AI" data-wall="Waiting or Data Movement" data-search="qlora adapter freezing the big base model in compact four-bit form and training only a tiny set of add-on layers for a new task. full training requires a whole cluster of expensive cards, whereas small frozen-base adapters fit on one modest machine. efficient ai waiting or data movement">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Efficient AI</span>
+            <span class="badge badge--wall">Waiting or Data Movement</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #36</p>
+          <h2 class="term-card__title">QLoRA Adapter</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Freezing the big base model in compact four-bit form and training only a tiny set of add-on layers for a new task.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Full training requires a whole cluster of expensive cards, whereas small frozen-base adapters fit on one modest machine.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Read Chapter (Ch. 07) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Agent Harnesses" data-wall="Missing Facts" data-search="mcp tool schema a strict menu telling a coding or office agent which external tools exist, what inputs each tool accepts, and what format comes back. dumping dozens of unused tool descriptions into every prompt wastes context space and raises the chance of wrong tool calls. agent harnesses missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Agent Harnesses</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #37</p>
+          <h2 class="term-card__title">MCP Tool Schema</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A strict menu telling a coding or office agent which external tools exist, what inputs each tool accepts, and what format comes back.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Dumping dozens of unused tool descriptions into every prompt wastes context space and raises the chance of wrong tool calls.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Agent Harnesses" data-wall="Missing Facts" data-search="context rot steady decline in an agent&#x27;s accuracy as long chat histories fill up with noisy logs, old errors, and outdated file snippets. once real error lines get buried under thousands of lines of clutter, the agent repeats broken edits and ignores key rules. agent harnesses missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Agent Harnesses</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #38</p>
+          <h2 class="term-card__title">Context Rot</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Steady decline in an agent&#x27;s accuracy as long chat histories fill up with noisy logs, old errors, and outdated file snippets.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Once real error lines get buried under thousands of lines of clutter, the agent repeats broken edits and ignores key rules.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Agent Harnesses" data-wall="Hard Physical Ceilings" data-search="prompt injection hidden instructions planted inside a web page, email, or file that trick an agent into running unauthorized commands. because models read data and instructions in the same text stream, untrusted text can hijack tools unless hard code boundaries block it. agent harnesses hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Agent Harnesses</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #39</p>
+          <h2 class="term-card__title">Prompt Injection</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Hidden instructions planted inside a web page, email, or file that trick an agent into running unauthorized commands.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Because models read data and instructions in the same text stream, untrusted text can hijack tools unless hard code boundaries block it.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Agent Harnesses" data-wall="Hard Physical Ceilings" data-search="sandbox isolation running an agent&#x27;s code and external tools inside a locked virtual box with strict limits on files, network access, and secrets. one mistaken command or hostile external tool can wipe local files or steal private keys if it runs directly on the host machine. agent harnesses hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Agent Harnesses</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #40</p>
+          <h2 class="term-card__title">Sandbox Isolation</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Running an agent&#x27;s code and external tools inside a locked virtual box with strict limits on files, network access, and secrets.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>One mistaken command or hostile external tool can wipe local files or steal private keys if it runs directly on the host machine.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Agent Harnesses" data-wall="Slow Feedback" data-search="state machine harness a fixed step-by-step workflow graph that forces an agent to pass explicit checks before moving from planning to editing to testing. loose open-ended checklists let agents skip verification steps and declare victory on broken code. agent harnesses slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Agent Harnesses</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #41</p>
+          <h2 class="term-card__title">State Machine Harness</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A fixed step-by-step workflow graph that forces an agent to pass explicit checks before moving from planning to editing to testing.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Loose open-ended checklists let agents skip verification steps and declare victory on broken code.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="Agent Harnesses" data-wall="Missing Facts" data-search="file fingerprint check recording a short exact checksum of a file when an agent reads it and rejecting edits if the file changed in the meantime. without freshness checks, long-running agents overwrite newer teammate edits using stale memory. agent harnesses missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">Agent Harnesses</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #42</p>
+          <h2 class="term-card__title">File Fingerprint Check</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Recording a short exact checksum of a file when an agent reads it and rejecting edits if the file changed in the meantime.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without freshness checks, long-running agents overwrite newer teammate edits using stale memory.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Read Chapter (Ch. 07) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI for Biology" data-wall="Hard Physical Ceilings" data-search="co-folding predicting the 3d folded shape of a protein and its bound drug or partner molecule together in one joint step. a protein often shifts shape when a drug docks into it, so predicting them separately misses real binding geometry. ai for biology hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI for Biology</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #43</p>
+          <h2 class="term-card__title">Co-Folding</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Predicting the 3D folded shape of a protein and its bound drug or partner molecule together in one joint step.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>A protein often shifts shape when a drug docks into it, so predicting them separately misses real binding geometry.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI for Biology" data-wall="Narrow Samples" data-search="virtual cell a computer model trained on single-cell measurements to predict how a living cell&#x27;s genes and proteins react to a new drug or edit. models trained on narrow lab lines break when tested on unseen human cell types or unfamiliar chemical combinations. ai for biology narrow samples">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI for Biology</span>
+            <span class="badge badge--wall">Narrow Samples</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #44</p>
+          <h2 class="term-card__title">Virtual Cell</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A computer model trained on single-cell measurements to predict how a living cell&#x27;s genes and proteins react to a new drug or edit.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Models trained on narrow lab lines break when tested on unseen human cell types or unfamiliar chemical combinations.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI for Biology" data-wall="Slow Feedback" data-search="wet-lab loop physically synthesizing top model-designed molecules, testing them in real liquid assays, and feeding those measured results back into training. pure computer scores drift away from real water-and-cell chemistry unless physical lab data corrects them every round. ai for biology slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI for Biology</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #45</p>
+          <h2 class="term-card__title">Wet-Lab Loop</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Physically synthesizing top model-designed molecules, testing them in real liquid assays, and feeding those measured results back into training.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Pure computer scores drift away from real water-and-cell chemistry unless physical lab data corrects them every round.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html#sec-10" target="_blank" rel="noopener">Read Chapter (Ch. 10) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI for Biology" data-wall="Narrow Samples" data-search="cryptic binding pocket a hidden groove on a protein surface that stays closed in frozen crystal snapshots and only opens as the living molecule flexes. relying only on static crystal structures hides valid drug targets that only appear when natural motion is modeled. ai for biology narrow samples">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI for Biology</span>
+            <span class="badge badge--wall">Narrow Samples</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #46</p>
+          <h2 class="term-card__title">Cryptic Binding Pocket</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A hidden groove on a protein surface that stays closed in frozen crystal snapshots and only opens as the living molecule flexes.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Relying only on static crystal structures hides valid drug targets that only appear when natural motion is modeled.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI for Biology" data-wall="Missing Facts" data-search="perturb-seq knockout turning off specific genes one by one inside living cells and reading out how every other gene shifts in response. passive observation cannot tell whether a gene causes a disease or merely moves alongside it. ai for biology missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI for Biology</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #47</p>
+          <h2 class="term-card__title">Perturb-seq Knockout</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Turning off specific genes one by one inside living cells and reading out how every other gene shifts in response.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Passive observation cannot tell whether a gene causes a disease or merely moves alongside it.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="AI for Biology" data-wall="Hard Physical Ceilings" data-search="water-mediated binding the energy cost or gain of pushing trapped water molecules out of a protein pocket when a drug molecule slips inside. ignoring trapped water makes a drug look tight on a dry screen while failing to bind inside real wet cells. ai for biology hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">AI for Biology</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #48</p>
+          <h2 class="term-card__title">Water-Mediated Binding</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>The energy cost or gain of pushing trapped water molecules out of a protein pocket when a drug molecule slips inside.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Ignoring trapped water makes a drug look tight on a dry screen while failing to bind inside real wet cells.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="World Models" data-wall="Missing Facts" data-search="3d gaussian splatting representing a real 3d room as millions of tiny oriented colored clouds that render crisp new camera views in real time. without persistent 3d spatial anchors, video models forget what was behind the camera as soon as the view turns full circle. world models missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">World Models</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #49</p>
+          <h2 class="term-card__title">3D Gaussian Splatting</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Representing a real 3D room as millions of tiny oriented colored clouds that render crisp new camera views in real time.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without persistent 3D spatial anchors, video models forget what was behind the camera as soon as the view turns full circle.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Read Chapter (Ch. 04) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="World Models" data-wall="Slow Feedback" data-search="autoregressive drift small prediction flaws piling up step after step when a video or motion model feeds its own generated frames back in as the next input. a scene that looks crisp for two seconds melts into warped geometry and impossible physics after ten seconds. world models slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">World Models</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #50</p>
+          <h2 class="term-card__title">Autoregressive Drift</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Small prediction flaws piling up step after step when a video or motion model feeds its own generated frames back in as the next input.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>A scene that looks crisp for two seconds melts into warped geometry and impossible physics after ten seconds.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="World Models" data-wall="Slow Feedback" data-search="action-conditioned video model a predictor that takes a robot&#x27;s planned motor command and imagines the next camera frames showing how objects will move. imagining full high-resolution video frames for every step is often too slow for live robot control when direct action decoding is needed. world models slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">World Models</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #51</p>
+          <h2 class="term-card__title">Action-Conditioned Video Model</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A predictor that takes a robot&#x27;s planned motor command and imagines the next camera frames showing how objects will move.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Imagining full high-resolution video frames for every step is often too slow for live robot control when direct action decoding is needed.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Read Chapter (Ch. 05) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="World Models" data-wall="Hard Physical Ceilings" data-search="sim-to-real gap the mismatch between friction, lighting, contact force, and sensor noise inside a computer simulator versus the messy physical world. a robot policy that scores perfectly in a clean simulator drops objects or stalls the moment it meets real tabletops. world models hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">World Models</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #52</p>
+          <h2 class="term-card__title">Sim-to-Real Gap</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>The mismatch between friction, lighting, contact force, and sensor noise inside a computer simulator versus the messy physical world.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>A robot policy that scores perfectly in a clean simulator drops objects or stalls the moment it meets real tabletops.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="World Models" data-wall="Weak Proxy Scores" data-search="compact state prediction forecasting only the key positions, velocities, and object contacts needed for control instead of painting every background pixel. spending model capacity on swaying leaves and wall textures wastes compute while missing exact contact forces. world models weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">World Models</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #53</p>
+          <h2 class="term-card__title">Compact State Prediction</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Forecasting only the key positions, velocities, and object contacts needed for control instead of painting every background pixel.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Spending model capacity on swaying leaves and wall textures wastes compute while missing exact contact forces.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="World Models" data-wall="Weak Proxy Scores" data-search="fréchet video distance (fvd) a visual similarity score that grades how realistic generated video clips look compared to real footage. beauty scores can reward smooth, pretty videos that violate gravity or miss solid collisions, picking the wrong model for real robots. world models weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">World Models</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #54</p>
+          <h2 class="term-card__title">Fréchet Video Distance (FVD)</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A visual similarity score that grades how realistic generated video clips look compared to real footage.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Beauty scores can reward smooth, pretty videos that violate gravity or miss solid collisions, picking the wrong model for real robots.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html#sec-09" target="_blank" rel="noopener">Read Chapter (Ch. 09) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="40 Science Startups" data-wall="Missing Facts" data-search="negative-result registry a shared structured log of failed experiments, dead-end synthesis paths, and broken hypotheses so automated research agents stop repeating them. published papers hide failed trials, so science agents burn lab budgets re-testing dead ends over and over. 40 science startups missing facts">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">40 Science Startups</span>
+            <span class="badge badge--wall">Missing Facts</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #55</p>
+          <h2 class="term-card__title">Negative-Result Registry</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A shared structured log of failed experiments, dead-end synthesis paths, and broken hypotheses so automated research agents stop repeating them.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Published papers hide failed trials, so science agents burn lab budgets re-testing dead ends over and over.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html#sec-02" target="_blank" rel="noopener">Read Chapter (Ch. 02) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="40 Science Startups" data-wall="Slow Feedback" data-search="autonomous cloud lab a robotic laboratory facility that receives digital experiment scripts over the web, mixes real reagents, and sends back raw instrument readings. ai design tools outpace manual pipetting by orders of magnitude, leaving physical lab execution as the true bottleneck. 40 science startups slow feedback">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">40 Science Startups</span>
+            <span class="badge badge--wall">Slow Feedback</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #56</p>
+          <h2 class="term-card__title">Autonomous Cloud Lab</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A robotic laboratory facility that receives digital experiment scripts over the web, mixes real reagents, and sends back raw instrument readings.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>AI design tools outpace manual pipetting by orders of magnitude, leaving physical lab execution as the true bottleneck.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html#sec-06" target="_blank" rel="noopener">Read Chapter (Ch. 06) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="40 Science Startups" data-wall="Hard Physical Ceilings" data-search="physics surrogate solver a fast neural predictor trained on exact airflow, heat, or stress equations so engineers can test thousands of 3d shapes in seconds. fast approximations can miss sharp edge failures unless exact physical solvers check the final chosen design. 40 science startups hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">40 Science Startups</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #57</p>
+          <h2 class="term-card__title">Physics Surrogate Solver</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A fast neural predictor trained on exact airflow, heat, or stress equations so engineers can test thousands of 3D shapes in seconds.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Fast approximations can miss sharp edge failures unless exact physical solvers check the final chosen design.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html#sec-08" target="_blank" rel="noopener">Read Chapter (Ch. 08) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="40 Science Startups" data-wall="Weak Proxy Scores" data-search="formal proof assistant software that checks every single logical step of a mathematical proof or chip rule with zero guesswork before marking it valid. plausible-sounding reasoning chains still hide subtle flaws that only a strict mechanical proof checker can rule out. 40 science startups weak proxy scores">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">40 Science Startups</span>
+            <span class="badge badge--wall">Weak Proxy Scores</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #58</p>
+          <h2 class="term-card__title">Formal Proof Assistant</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Software that checks every single logical step of a mathematical proof or chip rule with zero guesswork before marking it valid.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Plausible-sounding reasoning chains still hide subtle flaws that only a strict mechanical proof checker can rule out.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html#sec-09" target="_blank" rel="noopener">Read Chapter (Ch. 09) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="40 Science Startups" data-wall="Hard Physical Ceilings" data-search="certified digital twin a live physics model of a real factory, grid, or aircraft tied continuously to field sensors and verified against strict safety bounds. an uncalibrated model drifts away from real wear and heat, turning predictions into false confidence during emergencies. 40 science startups hard physical ceilings">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">40 Science Startups</span>
+            <span class="badge badge--wall">Hard Physical Ceilings</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #59</p>
+          <h2 class="term-card__title">Certified Digital Twin</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>A live physics model of a real factory, grid, or aircraft tied continuously to field sensors and verified against strict safety bounds.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>An uncalibrated model drifts away from real wear and heat, turning predictions into false confidence during emergencies.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html#sec-09" target="_blank" rel="noopener">Read Chapter (Ch. 09) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      <article class="term-card" data-domain="40 Science Startups" data-wall="Narrow Samples" data-search="assay calibration gate testing a small batch of computer-designed proteins or materials on real bench instruments to align model scores with physical reality. without early bench calibration, a startup can rank thousands of candidates using a broken score that fails in real water. 40 science startups narrow samples">
+        <div class="term-card__top">
+          <div class="term-card__meta">
+            <span class="badge badge--domain">40 Science Startups</span>
+            <span class="badge badge--wall">Narrow Samples</span>
+          </div>
+          <p class="term-card__kicker">Paper / Pitch Term · #60</p>
+          <h2 class="term-card__title">Assay Calibration Gate</h2>
+        </div>
+
+        <div class="term-card__body">
+          <div class="trans-box">
+            <span class="trans-box__lbl">Plain-English Meaning</span>
+            <p>Testing a small batch of computer-designed proteins or materials on real bench instruments to align model scores with physical reality.</p>
+          </div>
+          <div class="trans-box trans-box--break">
+            <span class="trans-box__lbl">What Breaks If You Ignore It</span>
+            <p>Without early bench calibration, a startup can rank thousands of candidates using a broken score that fails in real water.</p>
+          </div>
+        </div>
+
+        <div class="term-card__foot">
+          <a class="card-btn card-btn--primary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html#sec-03" target="_blank" rel="noopener">Read Chapter (Ch. 03) &rarr;</a>
+          <a class="card-btn card-btn--secondary" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Open Lab &rarr;</a>
+        </div>
+      </article>
+      </div>
+
+      <div id="emptyState" class="empty-state" role="status">
+        <h3>No matching terms found</h3>
+        <p>Try a shorter keyword or reset the active domain and root-wall filters.</p>
+        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 60 Terms</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Source: 60 first-principles definitions mapped to 10 Sense-to-Silicon repositories · Quiet Source Tracking</span>
+    <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
+  </footer>
+
+  <script>
+  (function () {
+    var searchInput = document.getElementById('glossarySearch');
+    var clearSearchBtn = document.getElementById('clearSearchBtn');
+    var resetBtn = document.getElementById('resetFiltersBtn');
+    var emptyResetBtn = document.getElementById('emptyResetBtn');
+    var resultCount = document.getElementById('resultCount');
+    var emptyState = document.getElementById('emptyState');
+
+    var domainPills = Array.prototype.slice.call(document.querySelectorAll('[data-filter-domain]'));
+    var wallPills = Array.prototype.slice.call(document.querySelectorAll('[data-filter-wall]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#cardsGrid .term-card'));
+
+    var activeDomain = 'ALL';
+    var activeWall = 'ALL';
+    var query = '';
+
+    function updateView() {
+      var q = query.trim().toLowerCase();
+      var visible = 0;
+
+      if (q.length > 0) {
+        clearSearchBtn.classList.add('is-visible');
+      } else {
+        clearSearchBtn.classList.remove('is-visible');
+      }
+
+      domainPills.forEach(function (btn) {
+        var match = btn.getAttribute('data-filter-domain') === activeDomain;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      wallPills.forEach(function (btn) {
+        var match = btn.getAttribute('data-filter-wall') === activeWall;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      cards.forEach(function (card) {
+        var d = card.getAttribute('data-domain');
+        var w = card.getAttribute('data-wall');
+        var hay = card.getAttribute('data-search') || '';
+        var okDomain = (activeDomain === 'ALL') || (d === activeDomain);
+        var okWall = (activeWall === 'ALL') || (w === activeWall);
+        var okSearch = (!q) || (hay.indexOf(q) !== -1);
+        var show = okDomain && okWall && okSearch;
+        card.classList.toggle('is-hidden', !show);
+        if (show) visible++;
+      });
+
+      var parts = ['Showing ' + visible + ' of ' + cards.length + ' terms'];
+      if (activeDomain !== 'ALL') parts.push(activeDomain);
+      if (activeWall !== 'ALL') parts.push(activeWall);
+      resultCount.textContent = parts.join(' · ');
+
+      emptyState.classList.toggle('is-visible', visible === 0);
+    }
+
+    function resetAll() {
+      activeDomain = 'ALL';
+      activeWall = 'ALL';
+      query = '';
+      searchInput.value = '';
+      updateView();
+    }
+
+    searchInput.addEventListener('input', function () {
+      query = searchInput.value;
+      updateView();
+    });
+
+    clearSearchBtn.addEventListener('click', function () {
+      query = '';
+      searchInput.value = '';
+      searchInput.focus();
+      updateView();
+    });
+
+    domainPills.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-filter-domain');
+        activeDomain = (activeDomain === val && val !== 'ALL') ? 'ALL' : val;
+        updateView();
+      });
+    });
+
+    wallPills.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-filter-wall');
+        activeWall = (activeWall === val && val !== 'ALL') ? 'ALL' : val;
+        updateView();
+      });
+    });
+
+    resetBtn.addEventListener('click', resetAll);
+    emptyResetBtn.addEventListener('click', resetAll);
+
+    updateView();
+  })();
+  </script>
+  <script src="s2s/kit/s2s-jump.js" defer></script>
+</body>
+</html>
