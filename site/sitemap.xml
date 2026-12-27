@@ -25,13 +25,13 @@
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://mehtama1234.github.io/frontier-signal-atlas/patents-explorer.html</loc>
+    <loc>https://mehtama1234.github.io/frontier-signal-atlas/compare.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://mehtama1234.github.io/frontier-signal-atlas/conference-kit.html</loc>
+    <loc>https://mehtama1234.github.io/frontier-signal-atlas/glossary.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -43,7 +43,13 @@
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://mehtama1234.github.io/frontier-signal-atlas/glossary.html</loc>
+    <loc>https://mehtama1234.github.io/frontier-signal-atlas/patents-explorer.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://mehtama1234.github.io/frontier-signal-atlas/conference-kit.html</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>

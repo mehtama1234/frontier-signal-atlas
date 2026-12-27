@@ -13,6 +13,7 @@
     { group: "Hub Tools", title: "5 Guided Tracks", desc: "Step-by-step reading orders by role and goal", url: "paths.html", keys: "tracks paths learning guide reading order 5" },
     { group: "Hub Tools", title: "113-Chapter Explorer", desc: "Browse and filter all 113 chapters across all 10 sites", url: "constellation.html", keys: "explorer 113 chapters constellation browse search" },
     { group: "Hub Tools", title: "Wall Map", desc: "Shared physical bottlenecks across chips, software, and science", url: "wall-map.html", keys: "wall map bottlenecks cross domain limits 6" },
+    { group: "Hub Tools", title: "Compare", desc: "Side-by-side comparison of any two fields, shared root walls, and chapters", url: "compare.html", keys: "compare side by side domain comparator fields walls presets" },
     { group: "Hub Tools", title: "24 Patent Drafts", desc: "Open invention drafts and prior-art breakdowns (Waiting on Patent Counsel)", url: "patents-explorer.html", keys: "patents drafts inventions prior art 24 counsel" },
     { group: "Hub Tools", title: "40 Startups", desc: "Plain-English directory of 40 science AI companies ($23.14B)", url: GH + "ai-for-rd-40-startups/directory.html", keys: "startups companies directory 40 science market funding" },
     { group: "Hub Tools", title: "Print Kit", desc: "All 20 printable whitepapers, keynote decks, and executive briefs", url: "conference-kit.html", keys: "pdf print kit conference handouts download 20" },

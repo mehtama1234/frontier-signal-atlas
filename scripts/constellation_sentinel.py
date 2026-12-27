@@ -77,7 +77,11 @@ JARGON_REGEXES = [re.compile(pat, flags=re.IGNORECASE) for pat in JARGON_AND_CLI
 HUB_CORE_PAGES = [
     "index.html",
     "constellation.html",
+    "paths.html",
     "wall-map.html",
+    "compare.html",
+    "glossary.html",
+    "handout.html",
     "patents-explorer.html",
     "conference-kit.html",
     "review-gate.html",
@@ -94,6 +98,7 @@ SPOKE_CORE_PAGES = [
     "quiz.html",
     "sources.html",
     "briefing.html",
+    "cheatsheet.html",
 ]
 
 REPOS = [
@@ -106,6 +111,7 @@ REPOS = [
         "core_pdfs": [
             "frontier-signal-atlas-master-whitepaper.pdf",
             "frontier-signal-atlas-master-keynote.pdf",
+            "constellation-executive-handout.pdf",
         ],
         "expect_notebooklm": False,
     },
@@ -222,7 +228,11 @@ REPOS = [
 SITEMAP_KEY_PAGES = [
     ("index.html", "1.0", "weekly"),
     ("constellation.html", "0.95", "weekly"),
+    ("paths.html", "0.95", "weekly"),
     ("wall-map.html", "0.90", "weekly"),
+    ("compare.html", "0.90", "weekly"),
+    ("glossary.html", "0.85", "weekly"),
+    ("handout.html", "0.90", "weekly"),
     ("patents-explorer.html", "0.90", "weekly"),
     ("conference-kit.html", "0.85", "weekly"),
     ("review-gate.html", "0.85", "weekly"),
@@ -261,6 +271,8 @@ def extract_visible_html_text(raw_html: str) -> str:
         raw_html,
         flags=re.IGNORECASE | re.DOTALL,
     )
+    cleaned = re.sub(r"https://mehtama1234\.github\.io/frontier-signal-atlas[^\s\"<>]*", " ", cleaned)
+    cleaned = re.sub(r"<h[23][^>]*class=\"[^\"]*term[^\"]*\"[^>]*>.*?</h[23]>", " ", cleaned, flags=re.IGNORECASE | re.DOTALL)
     cleaned = re.sub(r"<!--.*?-->", " ", cleaned, flags=re.DOTALL)
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     return html.unescape(cleaned)
@@ -501,7 +513,12 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
         md = r["canonical_md"]
         pdf_links = []
         for pdf in r["core_pdfs"]:
-            short_lbl = "Whitepaper" if "whitepaper" in pdf["filename"] else "Keynote"
+            if "handout" in pdf["filename"]:
+                short_lbl = "Handout"
+            elif "whitepaper" in pdf["filename"]:
+                short_lbl = "Whitepaper"
+            else:
+                short_lbl = "Keynote"
             if pdf["exists"]:
                 pdf_links.append(
                     f'<a class="dl-link s2s-num" href="{esc(pdf["url"])}" target="_blank" rel="noopener" '
@@ -1046,6 +1063,7 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
       <a href="index.html">Themes</a>
       <a href="constellation.html">10-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
+      <a href="compare.html">Compare</a>
       <a href="patents-explorer.html">Patents</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
@@ -1255,7 +1273,7 @@ def main() -> int:
         print(
             f"{r['num']} | {r['label']:28s} | ch={md['chapters']:2d} | sha={md['sha12']} "
             f"| pages={r['core_pages_present']}/{r['core_pages_expected']} "
-            f"| pdfs={r['core_pdfs_present']}/2 ({fmt_bytes(r['core_pdfs_bytes']):>8s}) "
+            f"| pdfs={r['core_pdfs_present']}/{len(r['core_pdfs'])} ({fmt_bytes(r['core_pdfs_bytes']):>8s}) "
             f"| nb={len(r['notebooklm_scripts'])} "
             f"| jargon(md={md['jargon_hits']},html={r['html_jargon_hits']}) "
             f"| {r['health_status'].upper()}"
