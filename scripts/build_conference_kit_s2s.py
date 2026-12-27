@@ -597,6 +597,7 @@ def build_html(sites_meta: list[dict]) -> str:
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
       <a href="conference-kit.html" class="active">Print Kit</a>
+      <a href="review-gate.html">Review Gate</a>
       <a href="fleet.html">Course Hub</a>
     </nav>
   </header>

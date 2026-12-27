@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human Meaning-Review &amp; Source-Verification Gate · Sense-to-Silicon Research Atlas</title>
+  <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
+  <style>
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    :root {
+      --page:#f4ede1;
+      --paper:#fbf8f2;
+      --sand:#ece4d5;
+      --line:#dccfba;
+      --ink:#211a16;
+      --muted:#54493f;
+      --espresso:#3a2e26;
+      --rust:#9b4019;
+      --crema:#e3b98f;
+      --rust-tint:rgba(155,64,25,0.10);
+    }
+
+    * { box-sizing:border-box; }
+    html, body {
+      margin:0;
+      padding:0;
+      background:var(--page);
+      color:var(--ink);
+      font-family:'Inter Tight',system-ui,sans-serif;
+      line-height:1.56;
+      overflow-x:hidden;
+    }
+
+    /* Top bar */
+    .topbar {
+      background:var(--espresso);
+      color:var(--page);
+      min-height:52px;
+      padding:10px 20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px 18px;
+    }
+    .topbar__brand {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.05rem;
+      color:var(--paper);
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .topbar nav {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 16px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.78rem;
+    }
+    .topbar nav a {
+      color:var(--crema);
+      text-decoration:none;
+      padding:2px 0;
+    }
+    .topbar nav a:hover {
+      color:var(--paper);
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+    .topbar nav a.active {
+      color:var(--paper);
+      border-bottom:2px solid var(--rust);
+    }
+
+    /* Main container */
+    .wrap {
+      max-width:1180px;
+      margin:0 auto;
+      padding:24px 20px 64px;
+    }
+
+    /* Gate Status Banner */
+    .gate-banner {
+      background:var(--espresso);
+      color:var(--paper);
+      border-radius:8px;
+      border-left:5px solid var(--rust);
+      padding:18px 22px;
+      margin-bottom:20px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .gate-banner__top {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px 18px;
+    }
+    .gate-flags {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    .flag-pill {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.75rem;
+      padding:4px 10px;
+      border-radius:4px;
+      background:rgba(251,248,242,0.10);
+      border:1px solid rgba(227,185,143,0.45);
+      color:var(--crema);
+    }
+    .flag-pill--rust {
+      background:var(--rust);
+      border-color:var(--rust);
+      color:var(--paper);
+      font-weight:500;
+    }
+    .gate-progress {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px 18px;
+    }
+    .gate-progress__text {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.12rem;
+      color:var(--paper);
+      margin:0;
+    }
+    .gate-progress__text strong {
+      color:var(--crema);
+    }
+    .gate-bar {
+      width:100%;
+      height:10px;
+      background:rgba(251,248,242,0.14);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .gate-bar__fill {
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, var(--rust), var(--crema));
+      transition:width 220ms ease;
+    }
+    .gate-actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* Hero */
+    .hero {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-top:5px solid var(--rust);
+      border-radius:8px;
+      padding:24px 26px;
+      margin-bottom:24px;
+    }
+    .eyebrow {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.74rem;
+      letter-spacing:0.09em;
+      text-transform:uppercase;
+      color:var(--rust);
+      font-weight:600;
+      margin:0 0 8px;
+    }
+    h1 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:clamp(1.6rem,3.1vw,2.3rem);
+      line-height:1.16;
+      margin:0 0 10px;
+      color:var(--ink);
+    }
+    .hero__lede {
+      font-size:1rem;
+      color:var(--muted);
+      max-width:76ch;
+      margin:0 0 18px;
+    }
+    .stat-strip {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:12px;
+    }
+    .stat-box {
+      background:var(--sand);
+      border:1px solid var(--line);
+      border-radius:6px;
+      padding:11px 14px;
+    }
+    .stat-box__val {
+      font-family:'Fraunces',Georgia,serif;
+      font-size:1.55rem;
+      line-height:1.1;
+      color:var(--ink);
+    }
+    .stat-box__lbl {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      text-transform:uppercase;
+      letter-spacing:0.06em;
+      color:var(--muted);
+      margin-top:4px;
+    }
+
+    /* Section Head */
+    .sec-head {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:8px 16px;
+      margin:0 0 14px;
+    }
+    .sec-head h2 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:1.42rem;
+      margin:0;
+      color:var(--ink);
+    }
+    .sec-head__note {
+      font-size:0.88rem;
+      color:var(--muted);
+      margin:0;
+    }
+
+    /* 10-Repo Grid */
+    .repo-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:16px;
+    }
+    .repo-card {
+      background:var(--paper);
+      border:1.5px solid var(--line);
+      border-radius:8px;
+      padding:18px 20px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      transition:border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .repo-card.is-signed {
+      border-color:var(--rust);
+      border-left:5px solid var(--rust);
+      box-shadow:0 3px 12px rgba(58,46,38,0.08);
+    }
+    .repo-card__head {
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .repo-card__title-wrap {
+      display:flex;
+      align-items:baseline;
+      gap:9px;
+      min-width:0;
+    }
+    .repo-card__num {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.78rem;
+      font-weight:600;
+      color:var(--rust);
+      flex-shrink:0;
+    }
+    .repo-card h3 {
+      font-family:'Fraunces',Georgia,serif;
+      font-weight:400;
+      font-size:1.15rem;
+      line-height:1.22;
+      margin:0;
+      color:var(--ink);
+    }
+    .status-pill {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.71rem;
+      padding:3px 9px;
+      border-radius:999px;
+      background:var(--sand);
+      border:1px solid var(--line);
+      color:var(--espresso);
+      white-space:nowrap;
+      flex-shrink:0;
+    }
+    .repo-card.is-signed .status-pill {
+      background:var(--rust);
+      border-color:var(--rust);
+      color:var(--paper);
+    }
+
+    /* Meta & Artifact Pills */
+    .meta-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      align-items:center;
+    }
+    .sha-chip {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.72rem;
+      padding:3px 8px;
+      border-radius:4px;
+      background:var(--espresso);
+      color:var(--crema);
+      cursor:help;
+    }
+    .meta-chip {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.72rem;
+      padding:3px 8px;
+      border-radius:4px;
+      background:var(--sand);
+      border:1px solid var(--line);
+      color:var(--ink);
+    }
+    .art-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:5px;
+    }
+    .art-pill {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.69rem;
+      padding:2px 7px;
+      border-radius:4px;
+    }
+    .art-pill--ok {
+      background:var(--page);
+      border:1px solid var(--line);
+      color:var(--espresso);
+    }
+    .art-pill--miss {
+      background:transparent;
+      border:1px dashed var(--line);
+      color:var(--muted);
+    }
+
+    /* Links & Buttons */
+    .links-block {
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .block-lbl {
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.69rem;
+      text-transform:uppercase;
+      letter-spacing:0.07em;
+      color:var(--muted);
+      padding:0;
+      margin:0;
+    }
+    .btn-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:32px;
+      padding:4px 10px;
+      border-radius:5px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.73rem;
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:var(--page);
+      color:var(--ink);
+      cursor:pointer;
+      transition:border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .btn:hover {
+      border-color:var(--rust);
+      color:var(--rust);
+    }
+    .btn--missing {
+      background:transparent;
+      border-style:dashed;
+      color:var(--muted);
+      cursor:default;
+    }
+    .btn--missing:hover {
+      border-color:var(--line);
+      color:var(--muted);
+    }
+    .btn--crema {
+      background:var(--crema);
+      border-color:var(--crema);
+      color:var(--ink);
+      font-weight:600;
+      min-height:38px;
+      padding:6px 14px;
+    }
+    .btn--crema:hover {
+      background:var(--paper);
+      border-color:var(--paper);
+      color:var(--ink);
+    }
+    .btn--ghost-light {
+      background:transparent;
+      border-color:rgba(227,185,143,0.55);
+      color:var(--paper);
+      min-height:38px;
+      padding:6px 14px;
+    }
+    .btn--ghost-light:hover {
+      background:rgba(251,248,242,0.12);
+      border-color:var(--paper);
+      color:var(--paper);
+    }
+
+    /* Checkboxes */
+    .checks-block {
+      border:1px solid var(--line);
+      border-radius:6px;
+      background:var(--page);
+      padding:10px 12px;
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .chk-row {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      font-size:0.9rem;
+      color:var(--ink);
+      cursor:pointer;
+      user-select:none;
+    }
+    .chk-row input[type="checkbox"] {
+      width:18px;
+      height:18px;
+      margin:0;
+      accent-color:var(--rust);
+      cursor:pointer;
+      flex-shrink:0;
+    }
+
+    /* Reviewer Note */
+    .note-block {
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+    }
+    .note-input {
+      width:100%;
+      padding:8px 10px;
+      border:1.5px solid var(--line);
+      border-radius:5px;
+      background:var(--page);
+      color:var(--ink);
+      font-family:'Inter Tight',system-ui,sans-serif;
+      font-size:0.88rem;
+    }
+    .note-input:focus {
+      outline:2px solid var(--rust);
+      outline-offset:1px;
+      border-color:var(--rust);
+    }
+
+    /* Footer */
+    .site-footer {
+      background:var(--espresso);
+      color:var(--crema);
+      padding:18px 24px;
+      font-family:'JetBrains Mono',ui-monospace,monospace;
+      font-size:0.76rem;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px 16px;
+    }
+    .site-footer a {
+      color:var(--paper);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    @media (max-width:820px) {
+      .repo-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .wrap { padding:16px 12px 48px; }
+      .gate-banner { padding:15px 14px; }
+      .hero { padding:18px 16px; }
+      .repo-card { padding:15px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__brand" href="index.html">Sense-to-Silicon · Human Review Gate</a>
+    <nav aria-label="Primary">
+      <a href="index.html">Themes</a>
+      <a href="constellation.html">10-Site Explorer</a>
+      <a href="master-whitepaper.html">Whitepaper</a>
+      <a href="master-keynote.html">Keynote Deck</a>
+      <a href="conference-kit.html">Print Kit</a>
+      <a href="review-gate.html" class="active">Review Gate</a>
+      <a href="fleet.html">Course Hub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="gate-banner" aria-label="Release gate status and controls">
+      <div class="gate-banner__top">
+        <div class="gate-flags">
+          <span class="flag-pill flag-pill--rust">review_status: "draft_awaiting_meaning_review"</span>
+          <span class="flag-pill">claims_allowed: false</span>
+          <span class="flag-pill s2s-num">Scanned: 2026-12-27 00:21 UTC</span>
+        </div>
+        <div class="gate-actions">
+          <button type="button" class="btn btn--crema" id="btn-export">Export Meaning-Review Ledger (JSON)</button>
+          <button type="button" class="btn btn--ghost-light" id="btn-reset">Reset Local Checks</button>
+        </div>
+      </div>
+      <div class="gate-progress">
+        <p class="gate-progress__text"><strong id="signed-count" class="s2s-num">0</strong> of 10 Repositories Signed Off Locally</p>
+        <span class="flag-pill s2s-num" id="checks-total">0 / 30 individual checks complete</span>
+      </div>
+      <div class="gate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="gate-bar">
+        <div class="gate-bar__fill" id="gate-bar-fill"></div>
+      </div>
+    </section>
+
+    <section class="hero" aria-labelledby="gate-title">
+      <p class="eyebrow">Sense-to-Silicon Source &amp; Meaning Verification · Pure Static · Saved Locally</p>
+      <h1 id="gate-title">Human Meaning-Review &amp; Source-Verification Dashboard</h1>
+      <p class="hero__lede">Every file fingerprint, chapter count, pinned source tally, and page check below is computed directly from the 10 repositories on disk. Open each live site, verify the plain-English meaning and underlying numbers, record your sign-off locally in this browser, and export a timestamped JSON ledger when ready.</p>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__lbl">Repositories Scanned</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">113</div>
+          <div class="stat-box__lbl">Verified Chapters</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">815</div>
+          <div class="stat-box__lbl">Pinned Source Files</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box__val s2s-num">23</div>
+          <div class="stat-box__lbl">Print Copies Found</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="repos-title">
+      <div class="sec-head">
+        <h2 id="repos-title">10 Repositories — File Fingerprints &amp; Human Sign-Off</h2>
+        <p class="sec-head__note">Hover any SHA-256 badge to inspect the full 64-character hash of its main Markdown source file.</p>
+      </div>
+      <div class="repo-grid" id="repo-grid">
+      <article class="repo-card" data-repo="frontier-signal-atlas">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">01</span>
+            <h3>Research Atlas Hub</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: ac9be4910c6425db6e02dd221ddaa0955e4256c372bc745783dd82f708f0fc9f">SHA-256 ac9be4910c6425db</span>
+          <span class="meta-chip s2s-num">20 chapters</span>
+          <span class="meta-chip s2s-num">82 pinned sources (sources)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/master-whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/master-keynote.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/labs.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/learn.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/papers.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="frontier-signal-atlas-master-keynote.pdf, frontier-signal-atlas-master-whitepaper.pdf, startup-landscape-2026-2030-deck.pdf, startup-landscape-2026-2030-handout.pdf, startup-landscape-2026-2030-whitepaper.pdf">&#10003; 5 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/frontier-signal-atlas/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/frontier-signal-atlas/master-keynote.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/frontier-signal-atlas/labs.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/frontier-signal-atlas/learn.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/frontier-signal-atlas/papers.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="frontier-signal-atlas" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="frontier-signal-atlas" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="frontier-signal-atlas" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-01">Reviewer Note (Optional)</label>
+          <input id="note-01" class="note-input" type="text" data-repo="frontier-signal-atlas" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="ai-for-systems-unified-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">02</span>
+            <h3>AI for Systems</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: 8e254189a5f92d05af2b12019e42c0ef7fd8e8ea525d1b8dd3a64515f5a4e0fa">SHA-256 8e254189a5f92d05</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">158 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="ai-for-systems-unified-keynote.pdf, ai-for-systems-unified-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-systems-unified-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-systems-unified-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-systems-unified-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-02">Reviewer Note (Optional)</label>
+          <input id="note-02" class="note-input" type="text" data-repo="ai-for-systems-unified-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="oxford-aics-ai-cognition-society-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">03</span>
+            <h3>AI, Cognition &amp; Society</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: a3b8bf6958f75c69dbf8aae2eda2839e2585200cb2c8b71175ddc10821770596">SHA-256 a3b8bf6958f75c69</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">30 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="oxford-aics-ai-cognition-society-keynote.pdf, oxford-aics-ai-cognition-society-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="oxford-aics-ai-cognition-society-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="oxford-aics-ai-cognition-society-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="oxford-aics-ai-cognition-society-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-03">Reviewer Note (Optional)</label>
+          <input id="note-03" class="note-input" type="text" data-repo="oxford-aics-ai-cognition-society-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="rl-first-principles">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">04</span>
+            <h3>Reinforcement Learning</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: 547a9f75258a0d727aacfe8d084054c68be18e0018d3840dd16c623bb4816779">SHA-256 547a9f75258a0d72</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">4 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="rl-first-principles-keynote.pdf, rl-first-principles-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/rl-first-principles/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/rl-first-principles/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/rl-first-principles/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/rl-first-principles/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/rl-first-principles/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/rl-first-principles/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="rl-first-principles" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="rl-first-principles" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="rl-first-principles" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-04">Reviewer Note (Optional)</label>
+          <input id="note-04" class="note-input" type="text" data-repo="rl-first-principles" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="llm-architecture-and-reasoning-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">05</span>
+            <h3>Language Models &amp; Reasoning</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: 1c55518dcd3e1d7b45be152574c3b0715254db273d75d61673bc75cd0036fbdf">SHA-256 1c55518dcd3e1d7b</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">70 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="llm-architecture-reasoning-keynote.pdf, llm-architecture-reasoning-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="llm-architecture-and-reasoning-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="llm-architecture-and-reasoning-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="llm-architecture-and-reasoning-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-05">Reviewer Note (Optional)</label>
+          <input id="note-05" class="note-input" type="text" data-repo="llm-architecture-and-reasoning-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="mit-65940-efficient-ai-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">06</span>
+            <h3>Efficient AI &amp; Chips</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: 1a16d890cc325b22b06c6da35d482fd21a6a7f00c91fff1c022210394db62cea">SHA-256 1a16d890cc325b22</span>
+          <span class="meta-chip s2s-num">13 chapters</span>
+          <span class="meta-chip s2s-num">143 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="mit-65940-efficient-ai-keynote.pdf, mit-65940-efficient-ai-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="mit-65940-efficient-ai-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="mit-65940-efficient-ai-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="mit-65940-efficient-ai-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-06">Reviewer Note (Optional)</label>
+          <input id="note-06" class="note-input" type="text" data-repo="mit-65940-efficient-ai-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="agentic-engineering-and-harness-verification-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">07</span>
+            <h3>Agent Harnesses &amp; Safety</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: 599630b9f74260015627720d17ea1f6c0d463a9bb053a316dcd01c2f156560d9">SHA-256 599630b9f7426001</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">103 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="agentic-engineering-harnesses-keynote.pdf, agentic-engineering-harnesses-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="agentic-engineering-and-harness-verification-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="agentic-engineering-and-harness-verification-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="agentic-engineering-and-harness-verification-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-07">Reviewer Note (Optional)</label>
+          <input id="note-07" class="note-input" type="text" data-repo="agentic-engineering-and-harness-verification-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">08</span>
+            <h3>AI for Biology &amp; Drugs</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: 6970d0070569a0af5f16f52e58a092dbe5791fa6be7bf01d3dc0c4f238679d18">SHA-256 6970d0070569a0af</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">107 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="ai-for-biology-virtual-cells-keynote.pdf, ai-for-biology-virtual-cells-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-08">Reviewer Note (Optional)</label>
+          <input id="note-08" class="note-input" type="text" data-repo="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="upenn-cis6280-world-models-concepts-research">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">09</span>
+            <h3>World Models &amp; Video</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: bdd37399095141e73d782632ae556de0cd8a9c578339949b264141aaa998a74a">SHA-256 bdd37399095141e7</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">78 pinned sources (raw-material)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="upenn-cis6280-world-models-keynote.pdf, upenn-cis6280-world-models-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="upenn-cis6280-world-models-concepts-research" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="upenn-cis6280-world-models-concepts-research" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="upenn-cis6280-world-models-concepts-research" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-09">Reviewer Note (Optional)</label>
+          <input id="note-09" class="note-input" type="text" data-repo="upenn-cis6280-world-models-concepts-research" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      <article class="repo-card" data-repo="ai-for-rd-40-startups">
+        <div class="repo-card__head">
+          <div class="repo-card__title-wrap">
+            <span class="repo-card__num s2s-num">10</span>
+            <h3>40 Science AI Startups</h3>
+          </div>
+          <span class="status-pill s2s-num" data-status-pill>0 / 3 checks</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="sha-chip s2s-num" title="Full SHA-256 of content/first-principles-canonical.md: f38064eafc17b48d3142beb41bfbf35cbab1a29a05ea1722389e19d7abda202a">SHA-256 f38064eafc17b48d</span>
+          <span class="meta-chip s2s-num">10 chapters</span>
+          <span class="meta-chip s2s-num">40 pinned sources (startups)</span>
+        </div>
+
+        <div class="art-row" aria-label="Verified files on disk">
+          <span class="art-pill art-pill--ok" title="Verified on disk: site/index.html">&#10003; index</span><span class="art-pill art-pill--ok" title="Verified on disk: site/whitepaper.html">&#10003; whitepaper</span><span class="art-pill art-pill--ok" title="Verified on disk: site/deck.html">&#10003; deck</span><span class="art-pill art-pill--ok" title="Verified on disk: site/playground.html">&#10003; lab</span><span class="art-pill art-pill--ok" title="Verified on disk: site/quiz.html">&#10003; quiz</span><span class="art-pill art-pill--ok" title="Verified on disk: site/sources.html">&#10003; sources</span><span class="art-pill art-pill--ok s2s-num" title="ai-for-rd-40-startups-keynote.pdf, ai-for-rd-40-startups-whitepaper.pdf">&#10003; 2 print files</span>
+        </div>
+
+        <div class="links-block">
+          <span class="block-lbl">Live Pages to Inspect</span>
+          <div class="btn-row">
+            <a class="btn" href="https://mehtama1234.github.io/ai-for-rd-40-startups/" target="_blank" rel="noopener">Overview</a><a class="btn" href="https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html" target="_blank" rel="noopener">Whitepaper</a><a class="btn" href="https://mehtama1234.github.io/ai-for-rd-40-startups/deck.html" target="_blank" rel="noopener">Keynote Deck</a><a class="btn" href="https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html" target="_blank" rel="noopener">Interactive Lab</a><a class="btn" href="https://mehtama1234.github.io/ai-for-rd-40-startups/quiz.html" target="_blank" rel="noopener">Mastery Check</a><a class="btn" href="https://mehtama1234.github.io/ai-for-rd-40-startups/sources.html" target="_blank" rel="noopener">Sources</a>
+          </div>
+        </div>
+
+        <fieldset class="checks-block">
+          <legend class="block-lbl">Human Meaning-Review Sign-Off</legend>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-rd-40-startups" data-check="meaning">
+            <span>Plain-English Meaning Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-rd-40-startups" data-check="sources">
+            <span>Primary Sources &amp; Numbers Checked</span>
+          </label>
+          <label class="chk-row">
+            <input type="checkbox" data-repo="ai-for-rd-40-startups" data-check="claims">
+            <span>Approved for Public Claims</span>
+          </label>
+        </fieldset>
+
+        <div class="note-block">
+          <label class="block-lbl" for="note-10">Reviewer Note (Optional)</label>
+          <input id="note-10" class="note-input" type="text" data-repo="ai-for-rd-40-startups" data-note placeholder="Add a short note or correction needed (saved locally in this browser)...">
+        </div>
+      </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Sense-to-Silicon Research Atlas · Human Meaning-Review Gate</span>
+    <span><a href="index.html">Themes</a> · <a href="constellation.html">10-Site Explorer</a> · <a href="conference-kit.html">Print Kit</a></span>
+  </footer>
+
+  <script id="s2s-review-seed" type="application/json">[{"num": "01", "repo": "frontier-signal-atlas", "label": "Research Atlas Hub", "live_base": "https://mehtama1234.github.io/frontier-signal-atlas/", "canonical_md": "content/first-principles-canonical.md", "sha256": "ac9be4910c6425db6e02dd221ddaa0955e4256c372bc745783dd82f708f0fc9f", "chapters": 20, "source_dir": "sources", "source_count": 82, "standard_presence": {"index.html": true, "whitepaper.html": false, "deck.html": false, "playground.html": false, "quiz.html": false, "sources.html": false}, "pdf_count": 5, "pdf_files": ["frontier-signal-atlas-master-keynote.pdf", "frontier-signal-atlas-master-whitepaper.pdf", "startup-landscape-2026-2030-deck.pdf", "startup-landscape-2026-2030-handout.pdf", "startup-landscape-2026-2030-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/frontier-signal-atlas/"}, "whitepaper": {"file": "master-whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/frontier-signal-atlas/master-whitepaper.html"}, "deck": {"file": "master-keynote.html", "exists": true, "url": "https://mehtama1234.github.io/frontier-signal-atlas/master-keynote.html"}, "playground": {"file": "labs.html", "exists": true, "url": "https://mehtama1234.github.io/frontier-signal-atlas/labs.html"}, "quiz": {"file": "learn.html", "exists": true, "url": "https://mehtama1234.github.io/frontier-signal-atlas/learn.html"}, "sources": {"file": "papers.html", "exists": true, "url": "https://mehtama1234.github.io/frontier-signal-atlas/papers.html"}}}, {"num": "02", "repo": "ai-for-systems-unified-concepts-research", "label": "AI for Systems", "live_base": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "8e254189a5f92d05af2b12019e42c0ef7fd8e8ea525d1b8dd3a64515f5a4e0fa", "chapters": 10, "source_dir": "raw-material", "source_count": 158, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["ai-for-systems-unified-keynote.pdf", "ai-for-systems-unified-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-systems-unified-concepts-research/sources.html"}}}, {"num": "03", "repo": "oxford-aics-ai-cognition-society-concepts-research", "label": "AI, Cognition & Society", "live_base": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "a3b8bf6958f75c69dbf8aae2eda2839e2585200cb2c8b71175ddc10821770596", "chapters": 10, "source_dir": "raw-material", "source_count": 30, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["oxford-aics-ai-cognition-society-keynote.pdf", "oxford-aics-ai-cognition-society-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/oxford-aics-ai-cognition-society-concepts-research/sources.html"}}}, {"num": "04", "repo": "rl-first-principles", "label": "Reinforcement Learning", "live_base": "https://mehtama1234.github.io/rl-first-principles/", "canonical_md": "content/first-principles-canonical.md", "sha256": "547a9f75258a0d727aacfe8d084054c68be18e0018d3840dd16c623bb4816779", "chapters": 10, "source_dir": "raw-material", "source_count": 4, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["rl-first-principles-keynote.pdf", "rl-first-principles-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/rl-first-principles/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/rl-first-principles/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/rl-first-principles/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/rl-first-principles/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/rl-first-principles/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/rl-first-principles/sources.html"}}}, {"num": "05", "repo": "llm-architecture-and-reasoning-concepts-research", "label": "Language Models & Reasoning", "live_base": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "1c55518dcd3e1d7b45be152574c3b0715254db273d75d61673bc75cd0036fbdf", "chapters": 10, "source_dir": "raw-material", "source_count": 70, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["llm-architecture-reasoning-keynote.pdf", "llm-architecture-reasoning-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/llm-architecture-and-reasoning-concepts-research/sources.html"}}}, {"num": "06", "repo": "mit-65940-efficient-ai-concepts-research", "label": "Efficient AI & Chips", "live_base": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "1a16d890cc325b22b06c6da35d482fd21a6a7f00c91fff1c022210394db62cea", "chapters": 13, "source_dir": "raw-material", "source_count": 143, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["mit-65940-efficient-ai-keynote.pdf", "mit-65940-efficient-ai-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/mit-65940-efficient-ai-concepts-research/sources.html"}}}, {"num": "07", "repo": "agentic-engineering-and-harness-verification-concepts-research", "label": "Agent Harnesses & Safety", "live_base": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "599630b9f74260015627720d17ea1f6c0d463a9bb053a316dcd01c2f156560d9", "chapters": 10, "source_dir": "raw-material", "source_count": 103, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["agentic-engineering-harnesses-keynote.pdf", "agentic-engineering-harnesses-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/agentic-engineering-and-harness-verification-concepts-research/sources.html"}}}, {"num": "08", "repo": "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research", "label": "AI for Biology & Drugs", "live_base": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "6970d0070569a0af5f16f52e58a092dbe5791fa6be7bf01d3dc0c4f238679d18", "chapters": 10, "source_dir": "raw-material", "source_count": 107, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["ai-for-biology-virtual-cells-keynote.pdf", "ai-for-biology-virtual-cells-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/sources.html"}}}, {"num": "09", "repo": "upenn-cis6280-world-models-concepts-research", "label": "World Models & Video", "live_base": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/", "canonical_md": "content/first-principles-canonical.md", "sha256": "bdd37399095141e73d782632ae556de0cd8a9c578339949b264141aaa998a74a", "chapters": 10, "source_dir": "raw-material", "source_count": 78, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["upenn-cis6280-world-models-keynote.pdf", "upenn-cis6280-world-models-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/upenn-cis6280-world-models-concepts-research/sources.html"}}}, {"num": "10", "repo": "ai-for-rd-40-startups", "label": "40 Science AI Startups", "live_base": "https://mehtama1234.github.io/ai-for-rd-40-startups/", "canonical_md": "content/first-principles-canonical.md", "sha256": "f38064eafc17b48d3142beb41bfbf35cbab1a29a05ea1722389e19d7abda202a", "chapters": 10, "source_dir": "startups", "source_count": 40, "standard_presence": {"index.html": true, "whitepaper.html": true, "deck.html": true, "playground.html": true, "quiz.html": true, "sources.html": true}, "pdf_count": 2, "pdf_files": ["ai-for-rd-40-startups-keynote.pdf", "ai-for-rd-40-startups-whitepaper.pdf"], "links": {"overview": {"file": "index.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/"}, "whitepaper": {"file": "whitepaper.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/whitepaper.html"}, "deck": {"file": "deck.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/deck.html"}, "playground": {"file": "playground.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/playground.html"}, "quiz": {"file": "quiz.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/quiz.html"}, "sources": {"file": "sources.html", "exists": true, "url": "https://mehtama1234.github.io/ai-for-rd-40-startups/sources.html"}}}]</script>
+  <script>
+  (function () {
+    var STORAGE_KEY = 's2s_meaning_review_gate_v1';
+    var seedEl = document.getElementById('s2s-review-seed');
+    var repos = seedEl ? JSON.parse(seedEl.textContent) : [];
+
+    function loadState() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Storage unavailable; keep working in memory
+      }
+    }
+
+    var state = loadState();
+
+    function ensureRepoState(repo) {
+      if (!state[repo]) {
+        state[repo] = { meaning: false, sources: false, claims: false, note: '' };
+      }
+      return state[repo];
+    }
+
+    function renderAll() {
+      var signedRepos = 0;
+      var checkedTotal = 0;
+
+      repos.forEach(function (r) {
+        var rec = ensureRepoState(r.repo);
+        var card = document.querySelector('.repo-card[data-repo="' + r.repo + '"]');
+        if (!card) return;
+
+        var checks = ['meaning', 'sources', 'claims'];
+        var cardChecks = 0;
+        checks.forEach(function (k) {
+          var cb = card.querySelector('input[type="checkbox"][data-check="' + k + '"]');
+          if (cb) cb.checked = Boolean(rec[k]);
+          if (rec[k]) {
+            cardChecks += 1;
+            checkedTotal += 1;
+          }
+        });
+
+        var noteInput = card.querySelector('input[data-note]');
+        if (noteInput && noteInput.value !== (rec.note || '')) {
+          noteInput.value = rec.note || '';
+        }
+
+        var signed = cardChecks === 3;
+        if (signed) signedRepos += 1;
+        card.classList.toggle('is-signed', signed);
+
+        var pill = card.querySelector('[data-status-pill]');
+        if (pill) {
+          pill.textContent = signed ? 'Signed Off Locally' : (cardChecks + ' / 3 checks');
+        }
+      });
+
+      var countEl = document.getElementById('signed-count');
+      if (countEl) countEl.textContent = String(signedRepos);
+
+      var totalEl = document.getElementById('checks-total');
+      if (totalEl) totalEl.textContent = checkedTotal + ' / ' + (repos.length * 3) + ' individual checks complete';
+
+      var bar = document.getElementById('gate-bar');
+      var fill = document.getElementById('gate-bar-fill');
+      if (bar) bar.setAttribute('aria-valuenow', String(signedRepos));
+      if (fill) fill.style.width = ((signedRepos / Math.max(1, repos.length)) * 100).toFixed(1) + '%';
+    }
+
+    document.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t || !t.matches('input[type="checkbox"][data-repo][data-check]')) return;
+      var rec = ensureRepoState(t.getAttribute('data-repo'));
+      rec[t.getAttribute('data-check')] = Boolean(t.checked);
+      saveState(state);
+      renderAll();
+    });
+
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.matches('input[data-repo][data-note]')) return;
+      var rec = ensureRepoState(t.getAttribute('data-repo'));
+      rec.note = t.value;
+      saveState(state);
+    });
+
+    var btnExport = document.getElementById('btn-export');
+    if (btnExport) {
+      btnExport.addEventListener('click', function () {
+        var now = new Date();
+        var signedCount = 0;
+        var entries = repos.map(function (r) {
+          var rec = ensureRepoState(r.repo);
+          var signedOff = Boolean(rec.meaning && rec.sources && rec.claims);
+          if (signedOff) signedCount += 1;
+          return {
+            num: r.num,
+            repo: r.repo,
+            label: r.label,
+            live_base: r.live_base,
+            canonical_md: r.canonical_md,
+            sha256: r.sha256,
+            chapters: r.chapters,
+            source_dir: r.source_dir,
+            source_count: r.source_count,
+            standard_presence: r.standard_presence,
+            pdf_count: r.pdf_count,
+            checks: {
+              plain_english_meaning_checked: Boolean(rec.meaning),
+              primary_sources_and_numbers_checked: Boolean(rec.sources),
+              approved_for_public_claims: Boolean(rec.claims)
+            },
+            signed_off_locally: signedOff,
+            reviewer_note: rec.note || ''
+          };
+        });
+
+        var payload = {
+          exported_at: now.toISOString(),
+          review_status: signedCount === repos.length ? 'locally_signed_off_pending_commit' : 'draft_awaiting_meaning_review',
+          claims_allowed: false,
+          signed_off_repositories: signedCount,
+          total_repositories: repos.length,
+          repositories: entries
+        };
+
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'meaning-review-ledger.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    }
+
+    var btnReset = document.getElementById('btn-reset');
+    if (btnReset) {
+      btnReset.addEventListener('click', function () {
+        state = {};
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        renderAll();
+      });
+    }
+
+    renderAll();
+  })();
+  </script>
+</body>
+</html>
