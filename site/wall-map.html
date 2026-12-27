@@ -4,8 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cross-Domain Root-Wall Map · Sense-to-Silicon Research Atlas</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
     @font-face { font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
@@ -584,11 +582,9 @@
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
-      <a href="paths.html">Tracks</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="wall-map.html" class="active">Wall Map</a>
       <a href="compare.html">Compare</a>
-      <a href="patents-explorer.html">Patents</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
       <a href="conference-kit.html">Print Kit</a>
@@ -600,15 +596,15 @@
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Cross-Domain Root-Wall Connection Map · Pure Static SVG</p>
-      <h1>Ten Fields, Six Shared Walls Where Modern Systems Break</h1>
+      <h1>Eleven Fields, Six Shared Walls Where Modern Systems Break</h1>
       <p class="hero__lede">Every ribbon below links a research field on the left to the plain-English physical or logical wall its chapters hit on the right. Click any wall to see cross-domain parallels across chips, biology, robots, and human learning — or click any field to see which walls dominate it.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__val s2s-num">11</div>
           <div class="stat-box__lbl">Research Fields</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">113</div>
+          <div class="stat-box__val s2s-num">123</div>
           <div class="stat-box__lbl">Mapped Chapters</div>
         </div>
         <div class="stat-box">
@@ -616,7 +612,7 @@
           <div class="stat-box__lbl">Universal Root Walls</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">45</div>
+          <div class="stat-box__val s2s-num">50</div>
           <div class="stat-box__lbl">Active Field-to-Wall Links</div>
         </div>
       </div>
@@ -626,74 +622,79 @@
       <div class="map-bar">
         <h2 id="map-heading" class="map-bar__title">Interactive Field-to-Wall Bipartite Diagram</h2>
         <div class="map-bar__controls">
-          <span id="selectionStatus" class="status-pill s2s-num" aria-live="polite">All 113 chapters · 10 fields · 6 walls</span>
+          <span id="selectionStatus" class="status-pill s2s-num" aria-live="polite">All 123 chapters · 11 fields · 6 walls</span>
           <button type="button" id="resetMapBtn" class="reset-btn">Show All Connections</button>
         </div>
       </div>
 
       <div class="wm-svg-wrap">
-    <svg id="wallMapSvg" class="wm-svg" viewBox="0 0 960 520" role="img" aria-label="Interactive bipartite map connecting 10 research fields to 6 universal root walls">
+    <svg id="wallMapSvg" class="wm-svg" viewBox="0 0 960 564" role="img" aria-label="Interactive bipartite map connecting 11 research fields to 6 universal root walls">
       <title>Cross-Domain Root-Wall Connection Map</title>
       <!-- Subtle drafting plate background -->
-      <rect x="0" y="0" width="960" height="520" rx="8" fill="#f4ede1" />
+      <rect x="0" y="0" width="960" height="564" rx="8" fill="#f4ede1" />
       <line x1="20" y1="34" x2="296" y2="34" stroke="#dccfba" stroke-width="1" />
       <line x1="656" y1="34" x2="940" y2="34" stroke="#dccfba" stroke-width="1" />
 
       <!-- Column Headings -->
-      <text class="wm-col-head" x="22" y="24">10 RESEARCH FIELDS (CLICK TO INSPECT)</text>
+      <text class="wm-col-head" x="22" y="24">11 RESEARCH FIELDS (CLICK TO INSPECT)</text>
       <text class="wm-col-hint" x="476" y="24" text-anchor="middle">RIBBON WIDTH = SHARED CHAPTERS</text>
       <text class="wm-col-head" x="938" y="24" text-anchor="end">6 UNIVERSAL ROOT WALLS</text>
 
       <!-- Curved Bezier Connection Ribbons -->
       <g id="wmRibbons" class="wm-ribbons">
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Narrow Samples" data-count="1" d="M 296,63.0 C 446,63.0 506,309.0 656,309.0" stroke-width="3.25" fill="none"><title>Research Atlas Hub → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,109.0 C 446,109.0 506,465.0 656,465.0" stroke-width="3.25" fill="none"><title>AI for Systems → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,109.0 C 446,109.0 506,387.0 656,387.0" stroke-width="3.25" fill="none"><title>AI for Systems → Hard Physical Ceilings: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,109.0 C 446,109.0 506,231.0 656,231.0" stroke-width="3.25" fill="none"><title>AI for Systems → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,155.0 C 446,155.0 506,387.0 656,387.0" stroke-width="3.25" fill="none"><title>AI, Cognition &amp; Society → Hard Physical Ceilings: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Weak Proxy Scores" data-count="1" d="M 296,201.0 C 446,201.0 506,465.0 656,465.0" stroke-width="3.25" fill="none"><title>Reinforcement Learning → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,247.0 C 446,247.0 506,465.0 656,465.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,247.0 C 446,247.0 506,231.0 656,231.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,247.0 C 446,247.0 506,309.0 656,309.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,339.0 C 446,339.0 506,387.0 656,387.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Hard Physical Ceilings: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,339.0 C 446,339.0 506,465.0 656,465.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Missing Facts" data-count="1" d="M 296,385.0 C 446,385.0 506,153.0 656,153.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Missing Facts: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,385.0 C 446,385.0 506,465.0 656,465.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Narrow Samples" data-count="1" d="M 296,477.0 C 446,477.0 506,309.0 656,309.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Slow Feedback" data-count="1" d="M 296,477.0 C 446,477.0 506,231.0 656,231.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Weak Proxy Scores" data-count="1" d="M 296,477.0 C 446,477.0 506,465.0 656,465.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,155.0 C 446,155.0 506,231.0 656,231.0" stroke-width="4.7" fill="none"><title>AI, Cognition &amp; Society → Slow Feedback: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Narrow Samples" data-count="2" d="M 296,201.0 C 446,201.0 506,309.0 656,309.0" stroke-width="4.7" fill="none"><title>Reinforcement Learning → Narrow Samples: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,247.0 C 446,247.0 506,153.0 656,153.0" stroke-width="4.7" fill="none"><title>Language Models &amp; Reasoning → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,339.0 C 446,339.0 506,75.0 656,75.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Waiting or Data Movement: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,339.0 C 446,339.0 506,231.0 656,231.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Slow Feedback: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,385.0 C 446,385.0 506,387.0 656,387.0" stroke-width="4.7" fill="none"><title>AI for Biology &amp; Drugs → Hard Physical Ceilings: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,431.0 C 446,431.0 506,387.0 656,387.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Hard Physical Ceilings: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,431.0 C 446,431.0 506,153.0 656,153.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Weak Proxy Scores" data-count="2" d="M 296,431.0 C 446,431.0 506,465.0 656,465.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Weak Proxy Scores: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Missing Facts" data-count="2" d="M 296,477.0 C 446,477.0 506,153.0 656,153.0" stroke-width="4.7" fill="none"><title>40 Science AI Startups → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Waiting or Data Movement" data-count="3" d="M 296,63.0 C 446,63.0 506,75.0 656,75.0" stroke-width="6.15" fill="none"><title>Research Atlas Hub → Waiting or Data Movement: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Missing Facts" data-count="3" d="M 296,109.0 C 446,109.0 506,153.0 656,153.0" stroke-width="6.15" fill="none"><title>AI for Systems → Missing Facts: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Weak Proxy Scores" data-count="3" d="M 296,155.0 C 446,155.0 506,465.0 656,465.0" stroke-width="6.15" fill="none"><title>AI, Cognition &amp; Society → Weak Proxy Scores: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Slow Feedback" data-count="3" d="M 296,201.0 C 446,201.0 506,231.0 656,231.0" stroke-width="6.15" fill="none"><title>Reinforcement Learning → Slow Feedback: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Narrow Samples" data-count="3" d="M 296,385.0 C 446,385.0 506,309.0 656,309.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Narrow Samples: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Slow Feedback" data-count="3" d="M 296,385.0 C 446,385.0 506,231.0 656,231.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Slow Feedback: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Missing Facts" data-count="4" d="M 296,63.0 C 446,63.0 506,153.0 656,153.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Slow Feedback" data-count="4" d="M 296,63.0 C 446,63.0 506,231.0 656,231.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Slow Feedback: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Hard Physical Ceilings" data-count="4" d="M 296,63.0 C 446,63.0 506,387.0 656,387.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Hard Physical Ceilings: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Weak Proxy Scores" data-count="4" d="M 296,63.0 C 446,63.0 506,465.0 656,465.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Weak Proxy Scores: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Waiting or Data Movement" data-count="4" d="M 296,109.0 C 446,109.0 506,75.0 656,75.0" stroke-width="7.6" fill="none"><title>AI for Systems → Waiting or Data Movement: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,155.0 C 446,155.0 506,153.0 656,153.0" stroke-width="7.6" fill="none"><title>AI, Cognition &amp; Society → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Missing Facts" data-count="4" d="M 296,201.0 C 446,201.0 506,153.0 656,153.0" stroke-width="7.6" fill="none"><title>Reinforcement Learning → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,339.0 C 446,339.0 506,153.0 656,153.0" stroke-width="7.6" fill="none"><title>Agent Harnesses &amp; Safety → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Slow Feedback" data-count="4" d="M 296,431.0 C 446,431.0 506,231.0 656,231.0" stroke-width="7.6" fill="none"><title>World Models &amp; Video → Slow Feedback: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Waiting or Data Movement" data-count="5" d="M 296,247.0 C 446,247.0 506,75.0 656,75.0" stroke-width="9.05" fill="none"><title>Language Models &amp; Reasoning → Waiting or Data Movement: 5 chapters</title></path>
-      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Narrow Samples" data-count="5" d="M 296,293.0 C 446,293.0 506,309.0 656,309.0" stroke-width="9.05" fill="none"><title>Efficient AI &amp; Chips → Narrow Samples: 5 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Hard Physical Ceilings" data-count="5" d="M 296,477.0 C 446,477.0 506,387.0 656,387.0" stroke-width="9.05" fill="none"><title>40 Science AI Startups → Hard Physical Ceilings: 5 chapters</title></path>
-      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Waiting or Data Movement" data-count="8" d="M 296,293.0 C 446,293.0 506,75.0 656,75.0" stroke-width="13.4" fill="none"><title>Efficient AI &amp; Chips → Waiting or Data Movement: 8 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Narrow Samples" data-count="1" d="M 296,63.0 C 446,63.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Research Atlas Hub → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,109.0 C 446,109.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>AI for Systems → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,109.0 C 446,109.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>AI for Systems → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,109.0 C 446,109.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>AI for Systems → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,155.0 C 446,155.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>AI, Cognition &amp; Society → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Weak Proxy Scores" data-count="1" d="M 296,201.0 C 446,201.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Reinforcement Learning → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,247.0 C 446,247.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,247.0 C 446,247.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,247.0 C 446,247.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,339.0 C 446,339.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,339.0 C 446,339.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Missing Facts" data-count="1" d="M 296,385.0 C 446,385.0 506,164.0 656,164.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Missing Facts: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,385.0 C 446,385.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Narrow Samples" data-count="1" d="M 296,477.0 C 446,477.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Slow Feedback" data-count="1" d="M 296,477.0 C 446,477.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Weak Proxy Scores" data-count="1" d="M 296,477.0 C 446,477.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,523.0 C 446,523.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Robotics &amp; Sim-to-Real → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,155.0 C 446,155.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>AI, Cognition &amp; Society → Slow Feedback: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Narrow Samples" data-count="2" d="M 296,201.0 C 446,201.0 506,336.0 656,336.0" stroke-width="4.7" fill="none"><title>Reinforcement Learning → Narrow Samples: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,247.0 C 446,247.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>Language Models &amp; Reasoning → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,339.0 C 446,339.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Waiting or Data Movement: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,339.0 C 446,339.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Slow Feedback: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,385.0 C 446,385.0 506,422.0 656,422.0" stroke-width="4.7" fill="none"><title>AI for Biology &amp; Drugs → Hard Physical Ceilings: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,431.0 C 446,431.0 506,422.0 656,422.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Hard Physical Ceilings: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,431.0 C 446,431.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Weak Proxy Scores" data-count="2" d="M 296,431.0 C 446,431.0 506,508.0 656,508.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Weak Proxy Scores: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Missing Facts" data-count="2" d="M 296,477.0 C 446,477.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>40 Science AI Startups → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,523.0 C 446,523.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Slow Feedback: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,523.0 C 446,523.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,523.0 C 446,523.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Waiting or Data Movement: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Waiting or Data Movement" data-count="3" d="M 296,63.0 C 446,63.0 506,78.0 656,78.0" stroke-width="6.15" fill="none"><title>Research Atlas Hub → Waiting or Data Movement: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Missing Facts" data-count="3" d="M 296,109.0 C 446,109.0 506,164.0 656,164.0" stroke-width="6.15" fill="none"><title>AI for Systems → Missing Facts: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Weak Proxy Scores" data-count="3" d="M 296,155.0 C 446,155.0 506,508.0 656,508.0" stroke-width="6.15" fill="none"><title>AI, Cognition &amp; Society → Weak Proxy Scores: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Slow Feedback" data-count="3" d="M 296,201.0 C 446,201.0 506,250.0 656,250.0" stroke-width="6.15" fill="none"><title>Reinforcement Learning → Slow Feedback: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Narrow Samples" data-count="3" d="M 296,385.0 C 446,385.0 506,336.0 656,336.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Narrow Samples: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Slow Feedback" data-count="3" d="M 296,385.0 C 446,385.0 506,250.0 656,250.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Slow Feedback: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Hard Physical Ceilings" data-count="3" d="M 296,523.0 C 446,523.0 506,422.0 656,422.0" stroke-width="6.15" fill="none"><title>Robotics &amp; Sim-to-Real → Hard Physical Ceilings: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Missing Facts" data-count="4" d="M 296,63.0 C 446,63.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Slow Feedback" data-count="4" d="M 296,63.0 C 446,63.0 506,250.0 656,250.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Slow Feedback: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Hard Physical Ceilings" data-count="4" d="M 296,63.0 C 446,63.0 506,422.0 656,422.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Hard Physical Ceilings: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Weak Proxy Scores" data-count="4" d="M 296,63.0 C 446,63.0 506,508.0 656,508.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Weak Proxy Scores: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Waiting or Data Movement" data-count="4" d="M 296,109.0 C 446,109.0 506,78.0 656,78.0" stroke-width="7.6" fill="none"><title>AI for Systems → Waiting or Data Movement: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,155.0 C 446,155.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>AI, Cognition &amp; Society → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Missing Facts" data-count="4" d="M 296,201.0 C 446,201.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Reinforcement Learning → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,339.0 C 446,339.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Agent Harnesses &amp; Safety → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Slow Feedback" data-count="4" d="M 296,431.0 C 446,431.0 506,250.0 656,250.0" stroke-width="7.6" fill="none"><title>World Models &amp; Video → Slow Feedback: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Waiting or Data Movement" data-count="5" d="M 296,247.0 C 446,247.0 506,78.0 656,78.0" stroke-width="9.05" fill="none"><title>Language Models &amp; Reasoning → Waiting or Data Movement: 5 chapters</title></path>
+      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Narrow Samples" data-count="5" d="M 296,293.0 C 446,293.0 506,336.0 656,336.0" stroke-width="9.05" fill="none"><title>Efficient AI &amp; Chips → Narrow Samples: 5 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Hard Physical Ceilings" data-count="5" d="M 296,477.0 C 446,477.0 506,422.0 656,422.0" stroke-width="9.05" fill="none"><title>40 Science AI Startups → Hard Physical Ceilings: 5 chapters</title></path>
+      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Waiting or Data Movement" data-count="8" d="M 296,293.0 C 446,293.0 506,78.0 656,78.0" stroke-width="13.4" fill="none"><title>Efficient AI &amp; Chips → Waiting or Data Movement: 8 chapters</title></path>
       </g>
 
-      <!-- Left Column: 10 Research Fields -->
+      <!-- Left Column: 11 Research Fields -->
       <g id="wmDomains">
       <g class="wm-node wm-domain" data-domain="frontier-signal-atlas" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Research Atlas Hub, 20 chapters">
         <rect class="wm-domain__box" x="20" y="44.0" width="276" height="38" rx="7" />
@@ -765,58 +766,65 @@
         <text class="wm-domain__count s2s-num" x="284" y="481.0" text-anchor="end">10 ch.</text>
         <circle class="wm-anchor" cx="296" cy="477.0" r="3.5" />
       </g>
+      <g class="wm-node wm-domain" data-domain="robotics-manipulation-and-sim2real-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Robotics &amp; Sim-to-Real, 10 chapters">
+        <rect class="wm-domain__box" x="20" y="504.0" width="276" height="38" rx="7" />
+        <rect class="wm-domain__bar" x="24" y="510.0" width="3.5" height="26" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="527.5">Robotics &amp; Sim-to-Real</text>
+        <text class="wm-domain__count s2s-num" x="284" y="527.0" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="523.0" r="3.5" />
+      </g>
       </g>
 
       <!-- Right Column: 6 Universal Root Walls -->
       <g id="wmWalls">
-      <g class="wm-node wm-wall" data-wall="Waiting or Data Movement" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Waiting or Data Movement, 22 chapters across 5 fields">
-        <rect class="wm-wall__box" x="656" y="44.0" width="284" height="62" rx="8" />
-        <rect class="wm-wall__bar" x="661" y="52.0" width="4.5" height="46" rx="2.25" />
-        <text class="wm-wall__label" x="676" y="71.0">Waiting or Data Movement</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="91.0">22 chapters · 5 fields</text>
-        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="75.0" r="4" />
+      <g class="wm-node wm-wall" data-wall="Waiting or Data Movement" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Waiting or Data Movement, 24 chapters across 6 fields">
+        <rect class="wm-wall__box" x="656" y="44.0" width="284" height="68" rx="8" />
+        <rect class="wm-wall__bar" x="661" y="52.0" width="4.5" height="52" rx="2.25" />
+        <text class="wm-wall__label" x="676" y="73.0">Waiting or Data Movement</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="94.0">24 chapters · 6 fields</text>
+        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="78.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Missing Facts" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Missing Facts, 26 chapters across 9 fields">
-        <rect class="wm-wall__box" x="656" y="122.0" width="284" height="62" rx="8" />
-        <rect class="wm-wall__bar" x="661" y="130.0" width="4.5" height="46" rx="2.25" />
-        <text class="wm-wall__label" x="676" y="149.0">Missing Facts</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="169.0">26 chapters · 9 fields</text>
-        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="153.0" r="4" />
+      <g class="wm-node wm-wall" data-wall="Missing Facts" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Missing Facts, 28 chapters across 10 fields">
+        <rect class="wm-wall__box" x="656" y="130.0" width="284" height="68" rx="8" />
+        <rect class="wm-wall__bar" x="661" y="138.0" width="4.5" height="52" rx="2.25" />
+        <text class="wm-wall__label" x="676" y="159.0">Missing Facts</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="180.0">28 chapters · 10 fields</text>
+        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="164.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Slow Feedback" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Slow Feedback, 21 chapters across 9 fields">
-        <rect class="wm-wall__box" x="656" y="200.0" width="284" height="62" rx="8" />
-        <rect class="wm-wall__bar" x="661" y="208.0" width="4.5" height="46" rx="2.25" />
-        <text class="wm-wall__label" x="676" y="227.0">Slow Feedback</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="247.0">21 chapters · 9 fields</text>
-        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="231.0" r="4" />
+      <g class="wm-node wm-wall" data-wall="Slow Feedback" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Slow Feedback, 23 chapters across 10 fields">
+        <rect class="wm-wall__box" x="656" y="216.0" width="284" height="68" rx="8" />
+        <rect class="wm-wall__bar" x="661" y="224.0" width="4.5" height="52" rx="2.25" />
+        <text class="wm-wall__label" x="676" y="245.0">Slow Feedback</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="266.0">23 chapters · 10 fields</text>
+        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="250.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Narrow Samples" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Narrow Samples, 13 chapters across 6 fields">
-        <rect class="wm-wall__box" x="656" y="278.0" width="284" height="62" rx="8" />
-        <rect class="wm-wall__bar" x="661" y="286.0" width="4.5" height="46" rx="2.25" />
-        <text class="wm-wall__label" x="676" y="305.0">Narrow Samples</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="325.0">13 chapters · 6 fields</text>
-        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="309.0" r="4" />
+      <g class="wm-node wm-wall" data-wall="Narrow Samples" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Narrow Samples, 14 chapters across 7 fields">
+        <rect class="wm-wall__box" x="656" y="302.0" width="284" height="68" rx="8" />
+        <rect class="wm-wall__bar" x="661" y="310.0" width="4.5" height="52" rx="2.25" />
+        <text class="wm-wall__label" x="676" y="331.0">Narrow Samples</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="352.0">14 chapters · 7 fields</text>
+        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="336.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Hard Physical Ceilings" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Hard Physical Ceilings, 16 chapters across 7 fields">
-        <rect class="wm-wall__box" x="656" y="356.0" width="284" height="62" rx="8" />
-        <rect class="wm-wall__bar" x="661" y="364.0" width="4.5" height="46" rx="2.25" />
-        <text class="wm-wall__label" x="676" y="383.0">Hard Physical Ceilings</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="403.0">16 chapters · 7 fields</text>
-        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="387.0" r="4" />
+      <g class="wm-node wm-wall" data-wall="Hard Physical Ceilings" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Hard Physical Ceilings, 19 chapters across 8 fields">
+        <rect class="wm-wall__box" x="656" y="388.0" width="284" height="68" rx="8" />
+        <rect class="wm-wall__bar" x="661" y="396.0" width="4.5" height="52" rx="2.25" />
+        <text class="wm-wall__label" x="676" y="417.0">Hard Physical Ceilings</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="438.0">19 chapters · 8 fields</text>
+        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="422.0" r="4" />
       </g>
       <g class="wm-node wm-wall" data-wall="Weak Proxy Scores" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Weak Proxy Scores, 15 chapters across 9 fields">
-        <rect class="wm-wall__box" x="656" y="434.0" width="284" height="62" rx="8" />
-        <rect class="wm-wall__bar" x="661" y="442.0" width="4.5" height="46" rx="2.25" />
-        <text class="wm-wall__label" x="676" y="461.0">Weak Proxy Scores</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="481.0">15 chapters · 9 fields</text>
-        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="465.0" r="4" />
+        <rect class="wm-wall__box" x="656" y="474.0" width="284" height="68" rx="8" />
+        <rect class="wm-wall__bar" x="661" y="482.0" width="4.5" height="52" rx="2.25" />
+        <text class="wm-wall__label" x="676" y="503.0">Weak Proxy Scores</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="524.0">15 chapters · 9 fields</text>
+        <circle class="wm-anchor wm-anchor--wall" cx="656" cy="508.0" r="4" />
       </g>
       </g>
     </svg>
       </div>
 
       <div class="quick-strip" role="group" aria-label="Quick root wall filters">
-        <button type="button" class="quick-pill" data-quick-wall="Waiting or Data Movement" aria-pressed="false">Waiting or Data Movement (22)</button><button type="button" class="quick-pill" data-quick-wall="Missing Facts" aria-pressed="false">Missing Facts (26)</button><button type="button" class="quick-pill" data-quick-wall="Slow Feedback" aria-pressed="false">Slow Feedback (21)</button><button type="button" class="quick-pill" data-quick-wall="Narrow Samples" aria-pressed="false">Narrow Samples (13)</button><button type="button" class="quick-pill" data-quick-wall="Hard Physical Ceilings" aria-pressed="false">Hard Physical Ceilings (16)</button><button type="button" class="quick-pill" data-quick-wall="Weak Proxy Scores" aria-pressed="false">Weak Proxy Scores (15)</button>
+        <button type="button" class="quick-pill" data-quick-wall="Waiting or Data Movement" aria-pressed="false">Waiting or Data Movement (24)</button><button type="button" class="quick-pill" data-quick-wall="Missing Facts" aria-pressed="false">Missing Facts (28)</button><button type="button" class="quick-pill" data-quick-wall="Slow Feedback" aria-pressed="false">Slow Feedback (23)</button><button type="button" class="quick-pill" data-quick-wall="Narrow Samples" aria-pressed="false">Narrow Samples (14)</button><button type="button" class="quick-pill" data-quick-wall="Hard Physical Ceilings" aria-pressed="false">Hard Physical Ceilings (19)</button><button type="button" class="quick-pill" data-quick-wall="Weak Proxy Scores" aria-pressed="false">Weak Proxy Scores (15)</button>
       </div>
     </section>
 
@@ -824,7 +832,7 @@
       <div id="panelHead" class="panel-head">
         <div class="panel-head__top">
           <h2 id="parallels-title">Connected Chapters &amp; Cross-Domain Parallels</h2>
-          <span id="panelCount" class="panel-count s2s-num">Showing all 113 chapters</span>
+          <span id="panelCount" class="panel-count s2s-num">Showing all 123 chapters</span>
         </div>
         <p id="panelDesc" class="panel-desc">Click any Root Wall on the right of the diagram to compare how different fields hit the exact same limit, or click any Research Field on the left to inspect its dominant walls.</p>
         <div id="breakdownBar" class="breakdown-bar"></div>
@@ -3882,18 +3890,288 @@
           <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/ai-for-rd-40-startups/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
         </div>
       </article>
+      <article class="ch-card" data-idx="113" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Hard Physical Ceilings">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 01</span>
+          </div>
+          <span class="wall-tag">Hard Physical Ceilings</span>
+        </div>
+        <h3 class="ch-head">Five Plain Steps Explain Why Picking Up a Mug Is Harder Than Playing Chess</h3>
+        <p class="ch-sub">Moving a real hand through a cluttered room requires turning sight into safe angles, clean contact, steady motion, and hard safety stops.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Treating physical contact as a clean board game hides glare, slip, cable drag, and sudden collisions until hardware breaks.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Master safe geometry, contact physics, chunked actions, varied practice, and hardware cutoffs before chasing larger robot models.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-01" target="_blank" rel="noopener">Whitepaper Ch. 01 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="114" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Hard Physical Ceilings">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 02</span>
+          </div>
+          <span class="wall-tag">Hard Physical Ceilings</span>
+        </div>
+        <h3 class="ch-head">Turning a Target Grasp Into Safe Joint Angles Without Hitting the Table</h3>
+        <p class="ch-sub">Reaching a mug handle is only half the problem; every elbow and wrist joint must stay within reach limits and clear nearby surfaces.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Ignoring elbow clearance or joint limits sends the arm through tables or stalls motors near stretched straight-arm spots.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Never solve for finger placement alone; always check every arm link, cable limit, and surface buffer together.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Whitepaper Ch. 02 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="115" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Slow Feedback">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 03</span>
+          </div>
+          <span class="wall-tag">Slow Feedback</span>
+        </div>
+        <h3 class="ch-head">Why Hard Contact Physics Breaks Smooth Simulation Predictions</h3>
+        <p class="ch-sub">Touching a solid table flips forces from zero to huge in an instant, breaking smooth motion formulas unless physics engines model contact carefully.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Oversized time steps or crude spring walls let simulated parts tunnel through tables or vibrate violently during tight grasps.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Free-air motion is smooth, but real manipulation lives at sharp contact cliffs that demand accurate contact solvers and small time steps.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Whitepaper Ch. 03 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="116" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Missing Facts">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 04</span>
+          </div>
+          <span class="wall-tag">Missing Facts</span>
+        </div>
+        <h3 class="ch-head">Predicting Short Action Chunks Stops Small Errors From Snowballing</h3>
+        <p class="ch-sub">Choosing one tiny move at a time lets small mistakes pile up into unseen states, while predicting short overlapping chunks keeps motion steady.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Single-step rules react to every tiny pixel wobble, piling up small offsets until the robot enters views it never saw.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Predict short overlapping action chunks instead of isolated single frames so small errors cannot snowball into total drift.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Whitepaper Ch. 04 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="117" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Missing Facts">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 05</span>
+          </div>
+          <span class="wall-tag">Missing Facts</span>
+        </div>
+        <h3 class="ch-head">Choosing One Clean Path Around an Obstacle Beats Averaging Two Good Paths</h3>
+        <p class="ch-sub">When two valid routes pass left and right of a post, averaging both paths drives straight into the post; generative action models commit to one clean route.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Averaging two opposite valid paths produces a single invalid path that collides directly with the obstacle between them.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Whenever a task allows two valid routes, commit to one clean sampled path instead of averaging opposing demonstrations.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Whitepaper Ch. 05 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="118" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 06</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Wrist Cameras and Force Sensors Fix Errors That Fixed Overhead Views Miss</h3>
+        <p class="ch-sub">Overhead cameras lose sight of the grasp behind the robot arm itself, while wrist cameras and fingertip force sensors guide the final millimeters.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Relying solely on fixed overhead views leaves the fingers blind behind the forearm right when millimeter accuracy matters most.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Use overhead cameras for coarse approach, then hand off the final millimeters to wrist views and touch sensors.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Whitepaper Ch. 06 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="119" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Slow Feedback">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 07</span>
+          </div>
+          <span class="wall-tag">Slow Feedback</span>
+        </div>
+        <h3 class="ch-head">Why Simulated Robots Fail on Real Floors — Friction, Delay, and Stiffness</h3>
+        <p class="ch-sub">A controller tuned to one idealized simulator fails on real hardware because real rubber slips differently, signals arrive late, and cables add drag.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Overfitting a controller to one idealized virtual world hides delay and slip sensitivities until real motors shake or drop loads.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Treat simulation success as an early screening check; real transfer requires measuring friction, delay, gear slack, and stiffness directly.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Whitepaper Ch. 07 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="120" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Narrow Samples">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 08</span>
+          </div>
+          <span class="wall-tag">Narrow Samples</span>
+        </div>
+        <h3 class="ch-head">Varying Physics During Practice Builds Control Rules That Survive Real Wear</h3>
+        <p class="ch-sub">Randomizing mass, grip, lighting, and signal delay during virtual practice forces the controller to adapt online instead of memorizing one clean world.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Randomizing too narrowly leaves real hardware outside practice bounds, while randomizing too wildly forces overly timid, slow control.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Vary physical settings across realistic hardware bounds during training and infer hidden friction or weight from recent motion online.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-08" target="_blank" rel="noopener">Whitepaper Ch. 08 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="121" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 09</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Hard Motor Speed and Force Cutoffs Protect People Before Software Decides</h3>
+        <p class="ch-sub">Neural controllers can emit wild commands on strange camera frames; physical motor speed caps, force ceilings, and stop buttons enforce safety underneath.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Letting neural policies drive raw motor torque directly turns any single visual glitch into a fast, dangerous hardware strike.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Always place hard speed, force, workspace, and heartbeat cutoffs below learned software so no visual glitch can cause harm.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-09" target="_blank" rel="noopener">Whitepaper Ch. 09 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="122" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Hard Physical Ceilings">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Robotics &amp; Sim-to-Real</span>
+            <span class="ch-num s2s-num">Ch. 10</span>
+          </div>
+          <span class="wall-tag">Hard Physical Ceilings</span>
+        </div>
+        <h3 class="ch-head">[3-5 Year Outlook] Tactile Force Loops and Hardware Safety Gates Through 2031</h3>
+        <p class="ch-sub">Generalist vision-language-action models are expanding task breadth quickly, yet lasting real-world reliability through 2031 depends on dense touch sensing and verified safety layers.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Scaling language-action model size alone without better fingertip force sensing leaves robots clumsy on fragile, slippery, or hidden-contact tasks.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Through 2031, real robot reliability will come from pairing generalist task models with dense touch loops and hard physical safety gates.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/whitepaper.html#sec-10" target="_blank" rel="noopener">Whitepaper Ch. 10 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Source: 10 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
+    <span>Source: 11 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 
   <script>
   (function () {
-    var META = {"totalChapters": 113, "totalLinks": 45, "domains": {"frontier-signal-atlas": {"label": "Research Atlas Hub", "count": 20, "blurb": "Master cross-domain guide connecting chips, robots, biology, and human learning.", "walls": {"Missing Facts": 4, "Slow Feedback": 4, "Waiting or Data Movement": 3, "Hard Physical Ceilings": 4, "Weak Proxy Scores": 4, "Narrow Samples": 1}}, "ai-for-systems-unified-concepts-research": {"label": "AI for Systems", "count": 10, "blurb": "How machine learning works with compilers, chip memory, power racks, and networks.", "walls": {"Waiting or Data Movement": 4, "Missing Facts": 3, "Weak Proxy Scores": 1, "Hard Physical Ceilings": 1, "Slow Feedback": 1}}, "oxford-aics-ai-cognition-society-concepts-research": {"label": "AI, Cognition & Society", "count": 10, "blurb": "How human memory, judgment, education, and public trust respond to AI tools.", "walls": {"Missing Facts": 4, "Slow Feedback": 2, "Weak Proxy Scores": 3, "Hard Physical Ceilings": 1}}, "rl-first-principles": {"label": "Reinforcement Learning", "count": 10, "blurb": "Trial-and-error learning from delayed outcomes, safe step caps, and exact checkers.", "walls": {"Missing Facts": 4, "Slow Feedback": 3, "Weak Proxy Scores": 1, "Narrow Samples": 2}}, "llm-architecture-and-reasoning-concepts-research": {"label": "Language Models & Reasoning", "count": 10, "blurb": "Attention, memory caching, reasoning chains, and verified post-training.", "walls": {"Waiting or Data Movement": 5, "Missing Facts": 2, "Weak Proxy Scores": 1, "Slow Feedback": 1, "Narrow Samples": 1}}, "mit-65940-efficient-ai-concepts-research": {"label": "Efficient AI & Chips", "count": 13, "blurb": "Smaller weights, fast chip memory, pruning, and low-bit math on real hardware.", "walls": {"Waiting or Data Movement": 8, "Narrow Samples": 5}}, "agentic-engineering-and-harness-verification-concepts-research": {"label": "Agent Harnesses & Safety", "count": 10, "blurb": "Bounded workflows, isolated test boxes, tool permissions, and active safety probes.", "walls": {"Missing Facts": 4, "Waiting or Data Movement": 2, "Hard Physical Ceilings": 1, "Weak Proxy Scores": 1, "Slow Feedback": 2}}, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": {"label": "AI for Biology & Drugs", "count": 10, "blurb": "Protein shapes, water-binding physics, virtual cells, and real wet-lab proof.", "walls": {"Narrow Samples": 3, "Slow Feedback": 3, "Missing Facts": 1, "Hard Physical Ceilings": 2, "Weak Proxy Scores": 1}}, "upenn-cis6280-world-models-concepts-research": {"label": "World Models & Video", "count": 10, "blurb": "3D spatial geometry, video prediction, physical contact, and robot planning.", "walls": {"Hard Physical Ceilings": 2, "Missing Facts": 2, "Slow Feedback": 4, "Weak Proxy Scores": 2}}, "ai-for-rd-40-startups": {"label": "40 Science AI Startups", "count": 10, "blurb": "Market map of 40 scientific AI companies ($23.14B) and their missing proof gates.", "walls": {"Hard Physical Ceilings": 5, "Missing Facts": 2, "Narrow Samples": 1, "Slow Feedback": 1, "Weak Proxy Scores": 1}}}, "walls": {"Waiting or Data Movement": {"count": 22, "desc": "Fast math units sit idle while data crawls across wires, memory banks, queues, or network links.", "domains": {"frontier-signal-atlas": 3, "ai-for-systems-unified-concepts-research": 4, "llm-architecture-and-reasoning-concepts-research": 5, "mit-65940-efficient-ai-concepts-research": 8, "agentic-engineering-and-harness-verification-concepts-research": 2}}, "Missing Facts": {"count": 26, "desc": "Key measurements, hidden states, rules, or source records are missing, noisy, or never logged.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 3, "oxford-aics-ai-cognition-society-concepts-research": 4, "rl-first-principles": 4, "llm-architecture-and-reasoning-concepts-research": 2, "agentic-engineering-and-harness-verification-concepts-research": 4, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 2}}, "Slow Feedback": {"count": 21, "desc": "Answers arrive too late — after long delays, multi-step drift, or costly real-world retries.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 2, "rl-first-principles": 3, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 2, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "upenn-cis6280-world-models-concepts-research": 4, "ai-for-rd-40-startups": 1}}, "Narrow Samples": {"count": 13, "desc": "A system only saw a small slice of cases and fails when conditions shift to unseen situations.", "domains": {"frontier-signal-atlas": 1, "rl-first-principles": 2, "llm-architecture-and-reasoning-concepts-research": 1, "mit-65940-efficient-ai-concepts-research": 5, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "ai-for-rd-40-startups": 1}}, "Hard Physical Ceilings": {"count": 16, "desc": "Heat, power, force, contact, chemistry, or real lab limits stop software shortcuts cold.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 2, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 5}}, "Weak Proxy Scores": {"count": 15, "desc": "The easy score being chased stops matching the real goal, inviting shortcuts and false confidence.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 3, "rl-first-principles": 1, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 1}}}};
+    var META = {"totalChapters": 123, "totalLinks": 50, "domains": {"frontier-signal-atlas": {"label": "Research Atlas Hub", "count": 20, "blurb": "Master cross-domain guide connecting chips, robots, biology, and human learning.", "walls": {"Missing Facts": 4, "Slow Feedback": 4, "Waiting or Data Movement": 3, "Hard Physical Ceilings": 4, "Weak Proxy Scores": 4, "Narrow Samples": 1}}, "ai-for-systems-unified-concepts-research": {"label": "AI for Systems", "count": 10, "blurb": "How machine learning works with compilers, chip memory, power racks, and networks.", "walls": {"Waiting or Data Movement": 4, "Missing Facts": 3, "Weak Proxy Scores": 1, "Hard Physical Ceilings": 1, "Slow Feedback": 1}}, "oxford-aics-ai-cognition-society-concepts-research": {"label": "AI, Cognition & Society", "count": 10, "blurb": "How human memory, judgment, education, and public trust respond to AI tools.", "walls": {"Missing Facts": 4, "Slow Feedback": 2, "Weak Proxy Scores": 3, "Hard Physical Ceilings": 1}}, "rl-first-principles": {"label": "Reinforcement Learning", "count": 10, "blurb": "Trial-and-error learning from delayed outcomes, safe step caps, and exact checkers.", "walls": {"Missing Facts": 4, "Slow Feedback": 3, "Weak Proxy Scores": 1, "Narrow Samples": 2}}, "llm-architecture-and-reasoning-concepts-research": {"label": "Language Models & Reasoning", "count": 10, "blurb": "Attention, memory caching, reasoning chains, and verified post-training.", "walls": {"Waiting or Data Movement": 5, "Missing Facts": 2, "Weak Proxy Scores": 1, "Slow Feedback": 1, "Narrow Samples": 1}}, "mit-65940-efficient-ai-concepts-research": {"label": "Efficient AI & Chips", "count": 13, "blurb": "Smaller weights, fast chip memory, pruning, and low-bit math on real hardware.", "walls": {"Waiting or Data Movement": 8, "Narrow Samples": 5}}, "agentic-engineering-and-harness-verification-concepts-research": {"label": "Agent Harnesses & Safety", "count": 10, "blurb": "Bounded workflows, isolated test boxes, tool permissions, and active safety probes.", "walls": {"Missing Facts": 4, "Waiting or Data Movement": 2, "Hard Physical Ceilings": 1, "Weak Proxy Scores": 1, "Slow Feedback": 2}}, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": {"label": "AI for Biology & Drugs", "count": 10, "blurb": "Protein shapes, water-binding physics, virtual cells, and real wet-lab proof.", "walls": {"Narrow Samples": 3, "Slow Feedback": 3, "Missing Facts": 1, "Hard Physical Ceilings": 2, "Weak Proxy Scores": 1}}, "upenn-cis6280-world-models-concepts-research": {"label": "World Models & Video", "count": 10, "blurb": "3D spatial geometry, video prediction, physical contact, and robot planning.", "walls": {"Hard Physical Ceilings": 2, "Missing Facts": 2, "Slow Feedback": 4, "Weak Proxy Scores": 2}}, "ai-for-rd-40-startups": {"label": "40 Science AI Startups", "count": 10, "blurb": "Market map of 40 scientific AI companies ($23.14B) and their missing proof gates.", "walls": {"Hard Physical Ceilings": 5, "Missing Facts": 2, "Narrow Samples": 1, "Slow Feedback": 1, "Weak Proxy Scores": 1}}, "robotics-manipulation-and-sim2real-concepts-research": {"label": "Robotics & Sim-to-Real", "count": 10, "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.", "walls": {"Hard Physical Ceilings": 3, "Slow Feedback": 2, "Missing Facts": 2, "Waiting or Data Movement": 2, "Narrow Samples": 1}}}, "walls": {"Waiting or Data Movement": {"count": 24, "desc": "Fast math units sit idle while data crawls across wires, memory banks, queues, or network links.", "domains": {"frontier-signal-atlas": 3, "ai-for-systems-unified-concepts-research": 4, "llm-architecture-and-reasoning-concepts-research": 5, "mit-65940-efficient-ai-concepts-research": 8, "agentic-engineering-and-harness-verification-concepts-research": 2, "robotics-manipulation-and-sim2real-concepts-research": 2}}, "Missing Facts": {"count": 28, "desc": "Key measurements, hidden states, rules, or source records are missing, noisy, or never logged.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 3, "oxford-aics-ai-cognition-society-concepts-research": 4, "rl-first-principles": 4, "llm-architecture-and-reasoning-concepts-research": 2, "agentic-engineering-and-harness-verification-concepts-research": 4, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 2, "robotics-manipulation-and-sim2real-concepts-research": 2}}, "Slow Feedback": {"count": 23, "desc": "Answers arrive too late — after long delays, multi-step drift, or costly real-world retries.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 2, "rl-first-principles": 3, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 2, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "upenn-cis6280-world-models-concepts-research": 4, "ai-for-rd-40-startups": 1, "robotics-manipulation-and-sim2real-concepts-research": 2}}, "Narrow Samples": {"count": 14, "desc": "A system only saw a small slice of cases and fails when conditions shift to unseen situations.", "domains": {"frontier-signal-atlas": 1, "rl-first-principles": 2, "llm-architecture-and-reasoning-concepts-research": 1, "mit-65940-efficient-ai-concepts-research": 5, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "ai-for-rd-40-startups": 1, "robotics-manipulation-and-sim2real-concepts-research": 1}}, "Hard Physical Ceilings": {"count": 19, "desc": "Heat, power, force, contact, chemistry, or real lab limits stop software shortcuts cold.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 2, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 5, "robotics-manipulation-and-sim2real-concepts-research": 3}}, "Weak Proxy Scores": {"count": 15, "desc": "The easy score being chased stops matching the real goal, inviting shortcuts and false confidence.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 3, "rl-first-principles": 1, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 1}}}};
     var ribbons = Array.prototype.slice.call(document.querySelectorAll('#wmRibbons .wm-ribbon'));
     var domainNodes = Array.prototype.slice.call(document.querySelectorAll('#wmDomains .wm-domain'));
     var wallNodes = Array.prototype.slice.call(document.querySelectorAll('#wmWalls .wm-wall'));
@@ -3984,7 +4262,7 @@
       panelHead.classList.remove('is-wall-focus');
 
       if (!activeType) {
-        statusPill.textContent = 'All ' + META.totalChapters + ' chapters · 10 fields · 6 walls';
+        statusPill.textContent = 'All ' + META.totalChapters + ' chapters · ' + Object.keys(META.domains).length + ' fields · 6 walls';
         panelTitle.textContent = 'Connected Chapters & Cross-Domain Parallels';
         panelCount.textContent = 'Showing all ' + visible + ' chapters';
         panelDesc.textContent = 'Click any Root Wall on the right of the diagram to compare how different fields hit the exact same limit, or click any Research Field on the left to inspect its dominant walls.';
@@ -4059,6 +4337,5 @@
     render();
   })();
   </script>
-  <script src="s2s/kit/s2s-jump.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-"""Build the Sense-to-Silicon 10-Site Interactive First-Principles Concept Explorer.
+"""Build the Sense-to-Silicon 11-Site Interactive First-Principles Concept Explorer.
 
-Parses content/first-principles-canonical.md across all 10 live repositories
+Parses content/first-principles-canonical.md across all 11 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ and writes a pure-static,
 zero-backend HTML explorer to:
     frontier-signal-atlas/site/constellation.html
@@ -96,6 +96,14 @@ SITES = [
         "wp": "whitepaper.html",
         "deck": "deck.html",
         "blurb": "Market map of 40 scientific AI companies ($23.14B) and their missing proof gates.",
+    },
+    {
+        "repo": "robotics-manipulation-and-sim2real-concepts-research",
+        "label": "Robotics & Sim-to-Real",
+        "live_base": "https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.",
     },
 ]
 
@@ -300,7 +308,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 
     # Site filter pills
     site_pills = [
-        f'          <button type="button" class="pill" data-site="all" aria-pressed="true">All 10 Sites <span class="pill-n s2s-num">{total_chapters}</span></button>'
+        f'          <button type="button" class="pill" data-site="all" aria-pressed="true">All {len(sites_meta)} Sites <span class="pill-n s2s-num">{total_chapters}</span></button>'
     ]
     for s in sites_meta:
         site_pills.append(
@@ -389,7 +397,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>10-Site Concept Explorer · Sense-to-Silicon Research Atlas</title>
+  <title>11-Site Concept Explorer · Sense-to-Silicon Research Atlas</title>
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
     @font-face {{ font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }}
@@ -938,10 +946,10 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 </head>
 <body>
   <header class="topbar">
-    <a class="topbar__brand" href="index.html">Sense-to-Silicon · 10-Site Concept Explorer</a>
+    <a class="topbar__brand" href="index.html">Sense-to-Silicon · 11-Site Concept Explorer</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html" class="active">10-Site Explorer</a>
+      <a href="constellation.html" class="active">11-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
@@ -952,12 +960,12 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Ten-Site First-Principles Index · Pure Static · Zero Backend</p>
-      <h1>Every First-Principles Chapter Across All 10 Live Research Sites</h1>
-      <p class="hero__lede">Search, filter, and compare all {total_chapters} chapters spanning chips, computer systems, trial-and-error learning, language models, agent safety, living biology, world models, human cognition, and 40 scientific AI startups — grouped by the exact physical or logical wall where each system breaks.</p>
+      <p class="eyebrow">Eleven-Site First-Principles Index · Pure Static · Zero Backend</p>
+      <h1>Every First-Principles Chapter Across All 11 Live Research Sites</h1>
+      <p class="hero__lede">Search, filter, and compare all {total_chapters} chapters spanning chips, computer systems, trial-and-error learning, language models, agent safety, living biology, world models, robotics and sim-to-real transfer, human cognition, and 40 scientific AI startups — grouped by the exact physical or logical wall where each system breaks.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__val s2s-num">{len(sites_meta)}</div>
           <div class="stat-box__lbl">Live Research Sites</div>
         </div>
         <div class="stat-box">
@@ -977,7 +985,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 
     <section class="dir-section" aria-labelledby="dir-title">
       <div class="sec-head">
-        <h2 id="dir-title">10 Live Sites Directory</h2>
+        <h2 id="dir-title">11 Live Sites Directory</h2>
         <p class="sec-head__note">Jump directly into any live site's overview, full whitepaper, or keynote deck.</p>
       </div>
       <div class="dir-grid">
@@ -1025,7 +1033,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
   </main>
 
   <footer class="site-footer">
-    <span>Source: 10 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
+    <span>Source: {len(sites_meta)} canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 

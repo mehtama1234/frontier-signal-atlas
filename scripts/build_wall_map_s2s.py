@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Cross-Domain Root-Wall Connection Map.
 
-Parses content/first-principles-canonical.md across all 10 live repositories
+Parses content/first-principles-canonical.md across all 11 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ and generates a pure-SVG,
 zero-backend interactive bipartite map at:
     frontier-signal-atlas/site/wall-map.html
@@ -96,6 +96,14 @@ SITES = [
         "wp": "whitepaper.html",
         "deck": "deck.html",
         "blurb": "Market map of 40 scientific AI companies ($23.14B) and their missing proof gates.",
+    },
+    {
+        "repo": "robotics-manipulation-and-sim2real-concepts-research",
+        "label": "Robotics & Sim-to-Real",
+        "live_base": "https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.",
     },
 ]
 
@@ -287,8 +295,8 @@ def build_svg(
     wall_counts: Counter,
     wall_domains: dict[str, set[str]],
 ) -> str:
-    """Construct the pure-SVG interactive bipartite map inside viewBox 0 0 960 520."""
-    # Left column: 10 domains (x=20..296, h=38, gap=8 -> y=44..496)
+    """Construct the pure-SVG interactive bipartite map inside viewBox 0 0 960 564."""
+    # Left column: 11 domains (x=20..296, h=38, gap=8 -> y=44..542)
     left_x = 20
     left_w = 276
     left_h = 38
@@ -296,11 +304,11 @@ def build_svg(
     left_y0 = 44
     left_anchor_x = left_x + left_w  # 296
 
-    # Right column: 6 root walls (x=656..940, h=62, gap=16 -> y=44..496)
+    # Right column: 6 root walls (x=656..940, h=68, gap=18 -> y=44..542)
     right_x = 656
     right_w = 284
-    right_h = 62
-    right_gap = 16
+    right_h = 68
+    right_gap = 18
     right_y0 = 44
     right_anchor_x = right_x  # 656
 
@@ -366,21 +374,22 @@ def build_svg(
             f'aria-label="Filter by {esc(w)}, {wc} chapters across {field_n} {field_word}">\n'
             f'        <rect class="wm-wall__box" x="{right_x}" y="{y:.1f}" width="{right_w}" height="{right_h}" rx="8" />\n'
             f'        <rect class="wm-wall__bar" x="{right_x + 5}" y="{y + 8:.1f}" width="4.5" height="{right_h - 16}" rx="2.25" />\n'
-            f'        <text class="wm-wall__label" x="{right_x + 20}" y="{y + 27:.1f}">{esc(w)}</text>\n'
-            f'        <text class="wm-wall__meta s2s-num" x="{right_x + 20}" y="{y + 47:.1f}">{wc} chapters \u00b7 {field_n} {field_word}</text>\n'
+            f'        <text class="wm-wall__label" x="{right_x + 20}" y="{y + 29:.1f}">{esc(w)}</text>\n'
+            f'        <text class="wm-wall__meta s2s-num" x="{right_x + 20}" y="{y + 50:.1f}">{wc} chapters \u00b7 {field_n} {field_word}</text>\n'
             f'        <circle class="wm-anchor wm-anchor--wall" cx="{right_anchor_x}" cy="{cy:.1f}" r="4" />\n'
             f'      </g>'
         )
 
-    return f"""    <svg id="wallMapSvg" class="wm-svg" viewBox="0 0 960 520" role="img" aria-label="Interactive bipartite map connecting 10 research fields to 6 universal root walls">
+    n_fields = len(sites_meta)
+    return f"""    <svg id="wallMapSvg" class="wm-svg" viewBox="0 0 960 564" role="img" aria-label="Interactive bipartite map connecting {n_fields} research fields to 6 universal root walls">
       <title>Cross-Domain Root-Wall Connection Map</title>
       <!-- Subtle drafting plate background -->
-      <rect x="0" y="0" width="960" height="520" rx="8" fill="#f4ede1" />
+      <rect x="0" y="0" width="960" height="564" rx="8" fill="#f4ede1" />
       <line x1="20" y1="34" x2="296" y2="34" stroke="#dccfba" stroke-width="1" />
       <line x1="656" y1="34" x2="940" y2="34" stroke="#dccfba" stroke-width="1" />
 
       <!-- Column Headings -->
-      <text class="wm-col-head" x="22" y="24">10 RESEARCH FIELDS (CLICK TO INSPECT)</text>
+      <text class="wm-col-head" x="22" y="24">{n_fields} RESEARCH FIELDS (CLICK TO INSPECT)</text>
       <text class="wm-col-hint" x="476" y="24" text-anchor="middle">RIBBON WIDTH = SHARED CHAPTERS</text>
       <text class="wm-col-head" x="938" y="24" text-anchor="end">6 UNIVERSAL ROOT WALLS</text>
 
@@ -389,7 +398,7 @@ def build_svg(
 {chr(10).join(ribbon_els)}
       </g>
 
-      <!-- Left Column: 10 Research Fields -->
+      <!-- Left Column: {n_fields} Research Fields -->
       <g id="wmDomains">
 {chr(10).join(domain_els)}
       </g>
@@ -1067,7 +1076,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="wall-map.html" class="active">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="master-whitepaper.html">Whitepaper</a>
@@ -1081,11 +1090,11 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Cross-Domain Root-Wall Connection Map · Pure Static SVG</p>
-      <h1>Ten Fields, Six Shared Walls Where Modern Systems Break</h1>
+      <h1>Eleven Fields, Six Shared Walls Where Modern Systems Break</h1>
       <p class="hero__lede">Every ribbon below links a research field on the left to the plain-English physical or logical wall its chapters hit on the right. Click any wall to see cross-domain parallels across chips, biology, robots, and human learning — or click any field to see which walls dominate it.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__val s2s-num">{len(sites_meta)}</div>
           <div class="stat-box__lbl">Research Fields</div>
         </div>
         <div class="stat-box">
@@ -1107,7 +1116,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
       <div class="map-bar">
         <h2 id="map-heading" class="map-bar__title">Interactive Field-to-Wall Bipartite Diagram</h2>
         <div class="map-bar__controls">
-          <span id="selectionStatus" class="status-pill s2s-num" aria-live="polite">All {total_chapters} chapters · 10 fields · 6 walls</span>
+          <span id="selectionStatus" class="status-pill s2s-num" aria-live="polite">All {total_chapters} chapters · {len(sites_meta)} fields · 6 walls</span>
           <button type="button" id="resetMapBtn" class="reset-btn">Show All Connections</button>
         </div>
       </div>
@@ -1138,7 +1147,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
   </main>
 
   <footer class="site-footer">
-    <span>Source: 10 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
+    <span>Source: {len(sites_meta)} canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 
@@ -1235,7 +1244,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
       panelHead.classList.remove('is-wall-focus');
 
       if (!activeType) {{
-        statusPill.textContent = 'All ' + META.totalChapters + ' chapters · 10 fields · 6 walls';
+        statusPill.textContent = 'All ' + META.totalChapters + ' chapters · ' + Object.keys(META.domains).length + ' fields · 6 walls';
         panelTitle.textContent = 'Connected Chapters & Cross-Domain Parallels';
         panelCount.textContent = 'Showing all ' + visible + ' chapters';
         panelDesc.textContent = 'Click any Root Wall on the right of the diagram to compare how different fields hit the exact same limit, or click any Research Field on the left to inspect its dominant walls.';

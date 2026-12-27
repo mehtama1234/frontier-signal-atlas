@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Master Human Meaning-Review & Source-Verification Dashboard.
 
-Scans all 10 Sense-to-Silicon repositories on disk, computes real SHA-256 hashes,
+Scans all 11 Sense-to-Silicon repositories on disk, computes real SHA-256 hashes,
 chapter counts, pinned source file counts, and verified artifact presence, and writes
 a pure-static, zero-CDN interactive dashboard to:
     frontier-signal-atlas/site/review-gate.html
@@ -150,6 +150,20 @@ SITES = [
         "repo": "ai-for-rd-40-startups",
         "label": "40 Science AI Startups",
         "source_dir": "startups",
+        "links": {
+            "overview": "index.html",
+            "whitepaper": "whitepaper.html",
+            "deck": "deck.html",
+            "playground": "playground.html",
+            "quiz": "quiz.html",
+            "sources": "sources.html",
+        },
+    },
+    {
+        "num": "11",
+        "repo": "robotics-manipulation-and-sim2real-concepts-research",
+        "label": "Robotics & Sim-to-Real",
+        "source_dir": "raw-material",
         "links": {
             "overview": "index.html",
             "whitepaper": "whitepaper.html",
@@ -881,7 +895,7 @@ def build_html(records: list[dict], scanned_at: str) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Human Review Gate</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="patents-explorer.html">Patents</a>
       <a href="master-whitepaper.html">Whitepaper</a>
@@ -907,10 +921,10 @@ def build_html(records: list[dict], scanned_at: str) -> str:
         </div>
       </div>
       <div class="gate-progress">
-        <p class="gate-progress__text"><strong id="signed-count" class="s2s-num">0</strong> of 10 Repositories Signed Off Locally</p>
-        <span class="flag-pill s2s-num" id="checks-total">0 / 30 individual checks complete</span>
+        <p class="gate-progress__text"><strong id="signed-count" class="s2s-num">0</strong> of {len(records)} Repositories Signed Off Locally</p>
+        <span class="flag-pill s2s-num" id="checks-total">0 / {len(records) * 3} individual checks complete</span>
       </div>
-      <div class="gate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="gate-bar">
+      <div class="gate-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{len(records)}" aria-valuenow="0" id="gate-bar">
         <div class="gate-bar__fill" id="gate-bar-fill"></div>
       </div>
     </section>
@@ -918,10 +932,10 @@ def build_html(records: list[dict], scanned_at: str) -> str:
     <section class="hero" aria-labelledby="gate-title">
       <p class="eyebrow">Sense-to-Silicon Source &amp; Meaning Verification · Pure Static · Saved Locally</p>
       <h1 id="gate-title">Human Meaning-Review &amp; Source-Verification Dashboard</h1>
-      <p class="hero__lede">Every file fingerprint, chapter count, pinned source tally, and page check below is computed directly from the 10 repositories on disk. Open each live site, verify the plain-English meaning and underlying numbers, record your sign-off locally in this browser, and export a timestamped JSON ledger when ready.</p>
+      <p class="hero__lede">Every file fingerprint, chapter count, pinned source tally, and page check below is computed directly from the {len(records)} repositories on disk. Open each live site, verify the plain-English meaning and underlying numbers, record your sign-off locally in this browser, and export a timestamped JSON ledger when ready.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__val s2s-num">{len(records)}</div>
           <div class="stat-box__lbl">Repositories Scanned</div>
         </div>
         <div class="stat-box">
@@ -941,7 +955,7 @@ def build_html(records: list[dict], scanned_at: str) -> str:
 
     <section aria-labelledby="repos-title">
       <div class="sec-head">
-        <h2 id="repos-title">10 Repositories — File Fingerprints &amp; Human Sign-Off</h2>
+        <h2 id="repos-title">{len(records)} Repositories — File Fingerprints &amp; Human Sign-Off</h2>
         <p class="sec-head__note">Hover any SHA-256 badge to inspect the full 64-character hash of its main Markdown source file.</p>
       </div>
       <div class="repo-grid" id="repo-grid">
@@ -952,7 +966,7 @@ def build_html(records: list[dict], scanned_at: str) -> str:
 
   <footer class="site-footer">
     <span>Sense-to-Silicon Research Atlas · Human Meaning-Review Gate</span>
-    <span><a href="index.html">Themes</a> · <a href="constellation.html">10-Site Explorer</a> · <a href="patents-explorer.html">Patents</a> · <a href="conference-kit.html">Print Kit</a> · <a href="status.html">Status</a></span>
+    <span><a href="index.html">Themes</a> · <a href="constellation.html">11-Site Explorer</a> · <a href="patents-explorer.html">Patents</a> · <a href="conference-kit.html">Print Kit</a> · <a href="status.html">Status</a></span>
   </footer>
 
   <script id="s2s-review-seed" type="application/json">{export_json}</script>

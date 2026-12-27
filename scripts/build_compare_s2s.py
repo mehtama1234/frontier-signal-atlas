@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Interactive Side-by-Side Domain Comparator.
 
-Parses content/first-principles-canonical.md across all 10 live repositories
+Parses content/first-principles-canonical.md across all 11 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ using the exact 6 plain-English
 root walls from build_wall_map_s2s.py and generates a pure static, zero-backend
 comparator at:
@@ -53,6 +53,12 @@ PRESETS = [
         "label": "Systems vs. Human Cognition",
         "a": "ai-for-systems-unified-concepts-research",
         "b": "oxford-aics-ai-cognition-society-concepts-research",
+    },
+    {
+        "id": "robotics-vs-world-models",
+        "label": "Robotics vs. World Models",
+        "a": "robotics-manipulation-and-sim2real-concepts-research",
+        "b": "upenn-cis6280-world-models-concepts-research",
     },
 ]
 
@@ -782,7 +788,7 @@ def build_html(payload: dict) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Domain Comparator</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="paths.html">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="compare.html" class="active">Compare</a>
@@ -796,9 +802,9 @@ def build_html(payload: dict) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Side-by-Side Domain Comparator · 10 Fields · 6 Shared Root Walls</p>
+      <p class="eyebrow">Side-by-Side Domain Comparator · {payload["totalFields"]} Fields · 6 Shared Root Walls</p>
       <h1>Compare Any Two Fields Side by Side</h1>
-      <p class="hero__lede">Pick any two of the 10 Sense-to-Silicon research guides below to see which of the 6 plain-English root walls both fields hit, where their limits differ, and how their core chapters line up mechanism by mechanism.</p>
+      <p class="hero__lede">Pick any two of the {payload["totalFields"]} Sense-to-Silicon research guides below to see which of the 6 plain-English root walls both fields hit, where their limits differ, and how their core chapters line up mechanism by mechanism.</p>
     </section>
 
     <section class="controls-card" aria-label="Field comparison controls">
@@ -856,7 +862,7 @@ def build_html(payload: dict) -> str:
   </main>
 
   <footer class="site-footer">
-    <span>Quiet Source Tracking · 10 canonical first-principles markdown files ({payload["totalChapters"]} chapters) · <a href="wall-map.html">Wall Map</a> · <a href="status.html">Status</a></span>
+    <span>Quiet Source Tracking · {payload["totalFields"]} canonical first-principles markdown files ({payload["totalChapters"]} chapters) · <a href="wall-map.html">Wall Map</a> · <a href="status.html">Status</a></span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 

@@ -1,9 +1,10 @@
-"""Build the Sense-to-Silicon 113-Card First-Principles Flashcard Trainer & Anki CSV.
+"""Build the Sense-to-Silicon 123-Card First-Principles Flashcard Trainer & Anki CSV.
 
-Parses content/first-principles-canonical.md across all 10 live repositories
+Parses content/first-principles-canonical.md across all 11 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ (reusing the exact 6
 plain-English root walls from build_wall_map_s2s.py) and generates:
-  - frontier-signal-atlas/site/downloads/constellation-113-flashcards.csv
+  - frontier-signal-atlas/site/downloads/constellation-113-flashcards.csv (compat alias)
+  - frontier-signal-atlas/site/downloads/constellation-123-flashcards.csv
   - frontier-signal-atlas/site/flashcards.html
 """
 from __future__ import annotations
@@ -29,7 +30,8 @@ from build_wall_map_s2s import (  # noqa: E402
 
 SITE_DIR = ROOT / "frontier-signal-atlas" / "site"
 HTML_OUT = SITE_DIR / "flashcards.html"
-CSV_OUT = SITE_DIR / "downloads" / "constellation-113-flashcards.csv"
+CSV_OUT_COMPAT = SITE_DIR / "downloads" / "constellation-113-flashcards.csv"
+CSV_OUT = SITE_DIR / "downloads" / "constellation-123-flashcards.csv"
 
 
 def esc(value: str) -> str:
@@ -120,7 +122,7 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>113-Card First-Principles Flashcard Trainer · Sense-to-Silicon Research Atlas</title>
+  <title>{total}-Card First-Principles Flashcard Trainer · Sense-to-Silicon Research Atlas</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
@@ -795,7 +797,7 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="flashcards.html" class="active">Flashcards</a>
@@ -810,12 +812,12 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
     <section class="hero">
       <div class="hero__top">
         <div>
-          <p class="eyebrow">Active Recall Trainer · All 10 Fields · 6 Shared Root Walls</p>
-          <h1>113-Card First-Principles Flashcard Trainer</h1>
-          <p class="hero__lede">Test your grasp of every chapter across all ten guides. Read the why-question on the front, flip to check what happens, why it breaks, and how to prove it wrong, then mark each card as Got It or Needs Review.</p>
+          <p class="eyebrow">Active Recall Trainer · All {len(sites_meta)} Fields · 6 Shared Root Walls</p>
+          <h1>{total}-Card First-Principles Flashcard Trainer</h1>
+          <p class="hero__lede">Test your grasp of every chapter across all eleven guides. Read the why-question on the front, flip to check what happens, why it breaks, and how to prove it wrong, then mark each card as Got It or Needs Review.</p>
         </div>
         <div class="hero__actions">
-          <a class="btn btn--crema" href="downloads/constellation-113-flashcards.csv" download="constellation-113-flashcards.csv">Download Anki CSV ({total} Cards)</a>
+          <a class="btn btn--crema" href="downloads/constellation-123-flashcards.csv" download="constellation-123-flashcards.csv">Download Anki CSV ({total} Cards)</a>
           <button type="button" id="resetProgressBtn" class="btn btn--sand">Reset Progress</button>
         </div>
       </div>
@@ -839,7 +841,7 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
       <div class="field-group">
         <label class="field-label" for="domainFilter">Field (Domain)</label>
         <select id="domainFilter" class="select-input">
-          <option value="all">All 10 Fields ({total})</option>
+          <option value="all">All {len(sites_meta)} Fields ({total})</option>
 {domain_options}
         </select>
       </div>
@@ -964,7 +966,7 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
   </main>
 
   <footer class="site-footer">
-    <span>Source: 10 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
+    <span>Source: {len(sites_meta)} canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 
@@ -1276,9 +1278,10 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
 def main() -> None:
     sites_meta, cards = collect_cards()
     csv_rows = write_anki_csv(cards, CSV_OUT)
+    write_anki_csv(cards, CSV_OUT_COMPAT)
     html_out = build_html(sites_meta, cards)
     HTML_OUT.write_text(html_out, encoding="utf-8")
-    print(f"Wrote {CSV_OUT} ({csv_rows} card rows + 1 header row)")
+    print(f"Wrote {CSV_OUT} and {CSV_OUT_COMPAT} ({csv_rows} card rows + 1 header row)")
     print(f"Wrote {HTML_OUT} ({len(html_out):,} bytes, {len(cards)} cards across {len(sites_meta)} fields)")
 
 

@@ -1,9 +1,9 @@
-"""Constellation Sentinel for the 10-site Sense-to-Silicon Research Atlas.
+"""Constellation Sentinel for the 11-site Sense-to-Silicon Research Atlas.
 
-Scans all 10 repositories on disk under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\,
+Scans all 11 repositories on disk under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\,
 verifies canonical Markdown files, SHA-256 hashes, chapter counts, plain-English
-zero-jargon compliance (Markdown + rendered HTML), core HTML pages, all 20 core
-PDFs and 9 NotebookLM audio-brief scripts, and writes:
+zero-jargon compliance (Markdown + rendered HTML), core HTML pages, all 22 core
+PDFs and 10 NotebookLM audio-brief scripts, and writes:
   - frontier-signal-atlas/site/status.html
   - frontier-signal-atlas/site/downloads/constellation-manifest.json
   - frontier-signal-atlas/site/sitemap.xml
@@ -221,6 +221,18 @@ REPOS = [
         "core_pdfs": [
             "ai-for-rd-40-startups-whitepaper.pdf",
             "ai-for-rd-40-startups-keynote.pdf",
+        ],
+        "expect_notebooklm": True,
+    },
+    {
+        "num": "11",
+        "repo": "robotics-manipulation-and-sim2real-concepts-research",
+        "label": "Robotics & Sim-to-Real",
+        "role": "spoke",
+        "core_pages": SPOKE_CORE_PAGES,
+        "core_pdfs": [
+            "robotics-manipulation-sim2real-whitepaper.pdf",
+            "robotics-manipulation-sim2real-keynote.pdf",
         ],
         "expect_notebooklm": True,
     },
@@ -1065,7 +1077,7 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · System Status</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="patents-explorer.html">Patents</a>
@@ -1094,7 +1106,7 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
     <section class="hero" aria-labelledby="status-title">
       <p class="eyebrow">Sense-to-Silicon Live Coverage Ledger · Verified Directly From Disk</p>
       <h1 id="status-title">System Health &amp; Coverage Ledger</h1>
-      <p class="hero__lede">Every file fingerprint, chapter count, core page check, print copy size, audio brief script, and plain-English wording audit below is measured directly across all 10 Sense-to-Silicon repositories on disk.</p>
+      <p class="hero__lede">Every file fingerprint, chapter count, core page check, print copy size, audio brief script, and plain-English wording audit below is measured directly across all {summary["repositories"]} Sense-to-Silicon repositories on disk.</p>
       <div class="kpi-grid" role="list" aria-label="Constellation coverage totals">
         <div class="kpi-card" role="listitem">
           <div class="kpi-card__val s2s-num">{summary["repositories"]}</div>
@@ -1137,10 +1149,10 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
 
     <section class="ledger-card" aria-labelledby="matrix-title">
       <div class="sec-head">
-        <h2 id="matrix-title">10-Repository Health Matrix</h2>
+        <h2 id="matrix-title">{summary["repositories"]}-Repository Health Matrix</h2>
         <p class="sec-head__note s2s-num">{summary["core_pages_present"]} / {summary["core_pages_expected"]} core pages · {summary["core_pdfs"]} core PDFs ({total_mb}) · {summary["audio_briefs"]} audio scripts ({nb_kb})</p>
       </div>
-      <div class="table-wrap" role="region" aria-label="10-repository health matrix" tabindex="0">
+      <div class="table-wrap" role="region" aria-label="{summary["repositories"]}-repository health matrix" tabindex="0">
         <table class="health-table">
           <thead>
             <tr>
@@ -1170,7 +1182,7 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
       <div class="endpoints-grid">
         <article class="ep-card">
           <h3>Constellation Manifest (JSON)</h3>
-          <p>Complete catalog of all 10 sites, live page addresses, SHA-256 fingerprints, chapter tallies, PDF byte sizes, and audio brief download links.</p>
+          <p>Complete catalog of all {summary["repositories"]} sites, live page addresses, SHA-256 fingerprints, chapter tallies, PDF byte sizes, and audio brief download links.</p>
           <a class="btn" href="downloads/constellation-manifest.json" download>Download JSON Manifest</a>
         </article>
         <article class="ep-card">
