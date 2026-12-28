@@ -8,7 +8,7 @@
     "stale_trend_count": 3,
     "single_signal_bottlenecks": 13,
     "bet_watch_alerts": 1,
-    "candidate_signal_count": 0
+    "candidate_signal_count": 8
   },
   "bet_watch_alerts": [
     {
@@ -123,5 +123,78 @@
       "signal_count": 0
     }
   ],
-  "candidate_signals": []
+  "candidate_signals": [
+    {
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "title": "MedTrace: Step-Verifiable Data and Reinforcement Learning for Medical Image Reasoning",
+      "url": "http://arxiv.org/abs/2612.36561v1",
+      "published": "2026-12-22",
+      "feed_sha256": "3f41484c88a9abc9f6eb46bfd9bab9614646e00924b31aea24571ea49876de1b",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "rlvr-verifiable-reasoning",
+      "title": "VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces",
+      "url": "http://arxiv.org/abs/2611.29147v1",
+      "published": "2026-11-22",
+      "feed_sha256": "3f41484c88a9abc9f6eb46bfd9bab9614646e00924b31aea24571ea49876de1b",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "flow-matching-ot-speedup",
+      "title": "Correcting Stochastic Sampling in Coupled Flow Matching",
+      "url": "http://arxiv.org/abs/2612.40989v1",
+      "published": "2026-12-24",
+      "feed_sha256": "4726dbc704fa116f003df469579f6fe6e8c760f0b585d498fa25c8800bd3d198",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "flow-matching-ot-speedup",
+      "title": "RhythmFlow: Adaptive and Uncertainty-Aware Remote Photoplethysmography with Flow Matching",
+      "url": "http://arxiv.org/abs/2612.38131v1",
+      "published": "2026-12-23",
+      "feed_sha256": "4726dbc704fa116f003df469579f6fe6e8c760f0b585d498fa25c8800bd3d198",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "mechanistic-interp-circuits",
+      "title": "From Observation to Explanation: Mechanistic Interpretability of LLM-Generated Code for Principled Repair",
+      "url": "http://arxiv.org/abs/2611.28153v1",
+      "published": "2026-11-19",
+      "feed_sha256": "f0b71dda15d8a979a08dca6b20ff3a305e7836f04fa3cddae80975cef912fa93",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "mechanistic-interp-circuits",
+      "title": "Can Mechanistic Interpretability Help Explain LLM Agent Failures? A Case Study on Web Element Hallucination",
+      "url": "http://arxiv.org/abs/2611.18514v1",
+      "published": "2026-11-13",
+      "feed_sha256": "f0b71dda15d8a979a08dca6b20ff3a305e7836f04fa3cddae80975cef912fa93",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "disaggregated-kv-serving",
+      "title": "PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving",
+      "url": "http://arxiv.org/abs/2612.26609v1",
+      "published": "2026-12-16",
+      "feed_sha256": "5d73b1037cbe65372143013b7e85c503242ee6da7739f28df50cccf2db9587ec",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    },
+    {
+      "trend_slug": "disaggregated-kv-serving",
+      "title": "Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving",
+      "url": "http://arxiv.org/abs/2612.14893v1",
+      "published": "2026-12-09",
+      "feed_sha256": "5d73b1037cbe65372143013b7e85c503242ee6da7739f28df50cccf2db9587ec",
+      "review_status": "candidate_unverified",
+      "claims_allowed": false
+    }
+  ]
 }
