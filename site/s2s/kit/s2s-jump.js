@@ -8,32 +8,33 @@
 
   var ITEMS = [
     /* Hub Tools */
-    { group: "Hub Tools", title: "Glossary", desc: "Plain-English definitions for 60 key terms across all ten guides", url: "glossary.html", keys: "glossary terms definitions plain english dictionary 60" },
+    { group: "Hub Tools", title: "Glossary", desc: "Plain-English definitions for 66 key terms across all 12 guides", url: "glossary.html", keys: "glossary terms definitions plain english dictionary 66" },
     { group: "Hub Tools", title: "Executive Handout", desc: "Two-page printable brief of root walls, numbers, and live sites", url: "handout.html", keys: "handout executive brief 2-page two page print pdf summary" },
     { group: "Hub Tools", title: "5 Guided Tracks", desc: "Step-by-step reading orders by role and goal", url: "paths.html", keys: "tracks paths learning guide reading order 5" },
-    { group: "Hub Tools", title: "123-Chapter Explorer", desc: "Browse and filter all 123 chapters across all 11 sites", url: "constellation.html", keys: "explorer 123 chapters constellation browse search" },
+    { group: "Hub Tools", title: "133-Chapter Explorer", desc: "Browse and filter all 133 chapters across all 12 sites", url: "constellation.html", keys: "explorer 133 chapters constellation browse search" },
     { group: "Hub Tools", title: "Wall Map", desc: "Shared physical bottlenecks across chips, software, and science", url: "wall-map.html", keys: "wall map bottlenecks cross domain limits 6" },
     { group: "Hub Tools", title: "Compare", desc: "Side-by-side comparison of any two fields, shared root walls, and chapters", url: "compare.html", keys: "compare side by side domain comparator fields walls presets" },
-    { group: "Hub Tools", title: "Flashcards", desc: "123 first-principles study cards with Anki CSV export and mastery tracker", url: "flashcards.html", keys: "flashcards study cards trainer anki csv review memory 123" },
+    { group: "Hub Tools", title: "Flashcards", desc: "133 first-principles study cards with Anki CSV export and mastery tracker", url: "flashcards.html", keys: "flashcards study cards trainer anki csv review memory 133" },
     { group: "Hub Tools", title: "24 Patent Drafts", desc: "Open invention drafts and prior-art breakdowns (Waiting on Patent Counsel)", url: "patents-explorer.html", keys: "patents drafts inventions prior art 24 counsel" },
     { group: "Hub Tools", title: "40 Startups", desc: "Plain-English directory of 40 science AI companies ($23.14B)", url: GH + "ai-for-rd-40-startups/directory.html", keys: "startups companies directory 40 science market funding" },
-    { group: "Hub Tools", title: "Print Kit", desc: "All 22 printable whitepapers, keynote decks, and executive briefs", url: "conference-kit.html", keys: "pdf print kit conference handouts download 22" },
+    { group: "Hub Tools", title: "Print Kit", desc: "All 25 printable whitepapers, keynote decks, and executive briefs", url: "conference-kit.html", keys: "pdf print kit conference handouts download 25" },
     { group: "Hub Tools", title: "Review Gate", desc: "Editorial checks, claim boundaries, and human review status", url: "review-gate.html", keys: "review gate human editorial audit claims" },
     { group: "Hub Tools", title: "Status", desc: "Live build checks, coverage ledger, and page availability", url: "status.html", keys: "status health uptime checks coverage" },
     { group: "Hub Tools", title: "Master Whitepaper", desc: "Unified cross-site synthesis in one plain-English document", url: "master-whitepaper.html", keys: "master whitepaper unified synthesis read" },
 
-    /* All 11 Live Sites */
-    { group: "All 11 Live Sites", title: "Research Atlas Hub", desc: "Central hub linking all 11 research sites, print kits, and tools", url: "index.html", keys: "atlas hub home signal desk constellation" },
-    { group: "All 11 Live Sites", title: "AI for Systems", desc: "Computer systems, memory walls, power racks, and hardware co-design", url: GH + "ai-for-systems-unified-concepts-research/", keys: "systems hardware chips memory power co-design" },
-    { group: "All 11 Live Sites", title: "AI, Cognition & Society", desc: "Human memory, judgment, classrooms, and public trust beside AI", url: GH + "oxford-aics-ai-cognition-society-concepts-research/", keys: "oxford cognition society minds ethics governance" },
-    { group: "All 11 Live Sites", title: "Reinforcement Learning", desc: "Trial-and-error learning from delayed wins and exact pass-fail checks", url: GH + "rl-first-principles/", keys: "rl reinforcement learning reward credit policy" },
-    { group: "All 11 Live Sites", title: "Language Models & Reasoning", desc: "How language models attend, cache memory, reason, and check work", url: GH + "llm-architecture-and-reasoning-concepts-research/", keys: "llm language models architecture reasoning attention" },
-    { group: "All 11 Live Sites", title: "Efficient AI & Chips", desc: "Smaller model weights, pruning, low-bit math, and fast chip memory", url: GH + "mit-65940-efficient-ai-concepts-research/", keys: "mit 65940 efficient computing pruning power chips" },
-    { group: "All 11 Live Sites", title: "Agent Harnesses & Safety", desc: "Bounded work loops, isolated test boxes, and active safety probes", url: GH + "agentic-engineering-and-harness-verification-concepts-research/", keys: "agents harness verification testing sandbox safety" },
-    { group: "All 11 Live Sites", title: "AI for Biology & Drugs", desc: "Protein shapes, water-binding physics, virtual cells, and wet-lab proof", url: GH + "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/", keys: "biology virtual cells drugs proteins medicine" },
-    { group: "All 11 Live Sites", title: "World Models & Video", desc: "3D spatial geometry, video prediction, contact forces, and robot control", url: GH + "upenn-cis6280-world-models-concepts-research/", keys: "world models physical ai robotics 3d video upenn" },
-    { group: "All 11 Live Sites", title: "40 Science AI Startups", desc: "Plain-English market map of 40 science AI companies ($23.14B)", url: GH + "ai-for-rd-40-startups/", keys: "startups market guide funding companies science" },
-    { group: "All 11 Live Sites", title: "Robotics & Sim-to-Real", desc: "Joint-angle geometry, sharp contact physics, chunked action models, and hardware safety stops", url: GH + "robotics-manipulation-and-sim2real-concepts-research/", keys: "robotics manipulation sim2real sim-to-real mujoco diffusion policy openvla mit 6.4210" }
+    /* All 12 Live Sites */
+    { group: "All 12 Live Sites", title: "Research Atlas Hub", desc: "Central hub linking all 12 research sites, print kits, and tools", url: "index.html", keys: "atlas hub home signal desk constellation" },
+    { group: "All 12 Live Sites", title: "AI for Systems", desc: "Computer systems, memory walls, power racks, and hardware co-design", url: GH + "ai-for-systems-unified-concepts-research/", keys: "systems hardware chips memory power co-design" },
+    { group: "All 12 Live Sites", title: "AI, Cognition & Society", desc: "Human memory, judgment, classrooms, and public trust beside AI", url: GH + "oxford-aics-ai-cognition-society-concepts-research/", keys: "oxford cognition society minds ethics governance" },
+    { group: "All 12 Live Sites", title: "Reinforcement Learning", desc: "Trial-and-error learning from delayed wins and exact pass-fail checks", url: GH + "rl-first-principles/", keys: "rl reinforcement learning reward credit policy" },
+    { group: "All 12 Live Sites", title: "Language Models & Reasoning", desc: "How language models attend, cache memory, reason, and check work", url: GH + "llm-architecture-and-reasoning-concepts-research/", keys: "llm language models architecture reasoning attention" },
+    { group: "All 12 Live Sites", title: "Efficient AI & Chips", desc: "Smaller model weights, pruning, low-bit math, and fast chip memory", url: GH + "mit-65940-efficient-ai-concepts-research/", keys: "mit 65940 efficient computing pruning power chips" },
+    { group: "All 12 Live Sites", title: "Agent Harnesses & Safety", desc: "Bounded work loops, isolated test boxes, and active safety probes", url: GH + "agentic-engineering-and-harness-verification-concepts-research/", keys: "agents harness verification testing sandbox safety" },
+    { group: "All 12 Live Sites", title: "AI for Biology & Drugs", desc: "Protein shapes, water-binding physics, virtual cells, and wet-lab proof", url: GH + "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research/", keys: "biology virtual cells drugs proteins medicine" },
+    { group: "All 12 Live Sites", title: "World Models & Video", desc: "3D spatial geometry, video prediction, contact forces, and robot control", url: GH + "upenn-cis6280-world-models-concepts-research/", keys: "world models physical ai robotics 3d video upenn" },
+    { group: "All 12 Live Sites", title: "40 Science AI Startups", desc: "Plain-English market map of 40 science AI companies ($23.14B)", url: GH + "ai-for-rd-40-startups/", keys: "startups market guide funding companies science" },
+    { group: "All 12 Live Sites", title: "Robotics & Sim-to-Real", desc: "Joint-angle geometry, sharp contact physics, chunked action models, and hardware safety stops", url: GH + "robotics-manipulation-and-sim2real-concepts-research/", keys: "robotics manipulation sim2real sim-to-real mujoco diffusion policy openvla mit 6.4210" },
+    { group: "All 12 Live Sites", title: "AI Energy, Cooling & Grid", desc: "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, and water accounting", url: GH + "ai-energy-cooling-and-grid-physics-concepts-research/", keys: "energy power cooling grid liquid cold plate 800v transformer water data center" }
   ];
 
   var CSS = [

@@ -1,6 +1,6 @@
-"""Build the Sense-to-Silicon 11-Site Interactive First-Principles Concept Explorer.
+"""Build the Sense-to-Silicon 12-Site Interactive First-Principles Concept Explorer.
 
-Parses content/first-principles-canonical.md across all 11 live repositories
+Parses content/first-principles-canonical.md across all 12 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ and writes a pure-static,
 zero-backend HTML explorer to:
     frontier-signal-atlas/site/constellation.html
@@ -104,6 +104,14 @@ SITES = [
         "wp": "whitepaper.html",
         "deck": "deck.html",
         "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.",
+    },
+    {
+        "repo": "ai-energy-cooling-and-grid-physics-concepts-research",
+        "label": "AI Energy, Cooling & Grid",
+        "live_base": "https://mehtama1234.github.io/ai-energy-cooling-and-grid-physics-concepts-research/",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, transformer lead times, and water accounting.",
     },
 ]
 
@@ -397,7 +405,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>11-Site Concept Explorer · Sense-to-Silicon Research Atlas</title>
+  <title>12-Site Concept Explorer · Sense-to-Silicon Research Atlas</title>
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
     @font-face {{ font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }}
@@ -946,10 +954,10 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 </head>
 <body>
   <header class="topbar">
-    <a class="topbar__brand" href="index.html">Sense-to-Silicon · 11-Site Concept Explorer</a>
+    <a class="topbar__brand" href="index.html">Sense-to-Silicon · 12-Site Concept Explorer</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html" class="active">11-Site Explorer</a>
+      <a href="constellation.html" class="active">12-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
@@ -960,9 +968,9 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Eleven-Site First-Principles Index · Pure Static · Zero Backend</p>
-      <h1>Every First-Principles Chapter Across All 11 Live Research Sites</h1>
-      <p class="hero__lede">Search, filter, and compare all {total_chapters} chapters spanning chips, computer systems, trial-and-error learning, language models, agent safety, living biology, world models, robotics and sim-to-real transfer, human cognition, and 40 scientific AI startups — grouped by the exact physical or logical wall where each system breaks.</p>
+      <p class="eyebrow">Twelve-Site First-Principles Index · Pure Static · Zero Backend</p>
+      <h1>Every First-Principles Chapter Across All 12 Live Research Sites</h1>
+      <p class="hero__lede">Search, filter, and compare all {total_chapters} chapters spanning chips, computer systems, AI data center power and cooling, trial-and-error learning, language models, agent safety, living biology, world models, robotics and sim-to-real transfer, human cognition, and 40 scientific AI startups — grouped by the exact physical or logical wall where each system breaks.</p>
       <div class="stat-strip">
         <div class="stat-box">
           <div class="stat-box__val s2s-num">{len(sites_meta)}</div>
@@ -985,7 +993,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
 
     <section class="dir-section" aria-labelledby="dir-title">
       <div class="sec-head">
-        <h2 id="dir-title">11 Live Sites Directory</h2>
+        <h2 id="dir-title">12 Live Sites Directory</h2>
         <p class="sec-head__note">Jump directly into any live site's overview, full whitepaper, or keynote deck.</p>
       </div>
       <div class="dir-grid">

@@ -144,6 +144,14 @@ DOMAINS = [
         "lab": "playground.html",
         "lab_label": "Open Lab",
     },
+    {
+        "slug": "robotics-manipulation-and-sim2real-concepts-research",
+        "name": "Robotics & Sim-to-Real",
+        "base": "https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research",
+        "wp": "whitepaper.html",
+        "lab": "playground.html",
+        "lab_label": "Open Lab",
+    },
 ]
 
 DOMAIN_MAP = {d["name"]: d for d in DOMAINS}
@@ -658,11 +666,61 @@ TERMS = [
         "root_wall": "Narrow Samples",
         "sec": "sec-03",
     },
+
+    # --- 11. Robotics & Sim-to-Real (6) ---
+    {
+        "term": "Inverse Kinematics",
+        "plain_translation": "Computing the exact angle every shoulder, elbow, and wrist motor must turn so the robot fingers reach a target spot while every link clears nearby tables.",
+        "why_it_matters": "Solving for finger position alone ignores elbow clearance and joint limits, sending the forearm straight into the tabletop or locking up mid-reach.",
+        "domain": "Robotics & Sim-to-Real",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-02",
+    },
+    {
+        "term": "Sim-to-Real Gap",
+        "plain_translation": "The physical mismatch between clean computer physics and real hardware where rubber wears down, gears have slack, cables drag, and camera frames arrive late.",
+        "why_it_matters": "A robot controller tuned to one idealized virtual world shakes, slips, or drops heavy loads the moment it meets real floors and signal delay.",
+        "domain": "Robotics & Sim-to-Real",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-07",
+    },
+    {
+        "term": "Domain Randomization",
+        "plain_translation": "Deliberately varying object weight, surface grip, lighting, and signal delay across every virtual practice run so the controller learns to adapt on the fly.",
+        "why_it_matters": "Training inside one fixed virtual setup invites brittle memorization that collapses as soon as real dust, glare, or heavier parts appear.",
+        "domain": "Robotics & Sim-to-Real",
+        "root_wall": "Narrow Samples",
+        "sec": "sec-08",
+    },
+    {
+        "term": "Action Chunking",
+        "plain_translation": "Predicting a short overlapping sequence of upcoming motor steps at once instead of reacting to every single camera frame one step at a time.",
+        "why_it_matters": "Single-step controllers react to every tiny visual wobble, causing small errors to pile up until the arm drifts into unseen poses and stalls.",
+        "domain": "Robotics & Sim-to-Real",
+        "root_wall": "Slow Feedback",
+        "sec": "sec-04",
+    },
+    {
+        "term": "Diffusion Policy",
+        "plain_translation": "Starting from random noise and refining it into one complete, coherent path around an obstacle rather than averaging conflicting human examples together.",
+        "why_it_matters": "When half of human demos pass left of a post and half pass right, simple error-averaging drives the robot arm straight into the center of the post.",
+        "domain": "Robotics & Sim-to-Real",
+        "root_wall": "Weak Proxy Scores",
+        "sec": "sec-05",
+    },
+    {
+        "term": "Tactile Force Control",
+        "plain_translation": "Using fingertip pressure and wrist force readings to feel slip, adjust grip strength, and guide tight insertions during the final millimeters of contact.",
+        "why_it_matters": "Overhead cameras go blind behind the robot wrist right at contact, leaving vision-only hands unable to tell when a fragile mug slips or a peg jams.",
+        "domain": "Robotics & Sim-to-Real",
+        "root_wall": "Missing Facts",
+        "sec": "sec-06",
+    },
 ]
 
 
 def enrich_and_audit_terms() -> list[dict]:
-    assert len(TERMS) == 60, f"Expected 60 terms, got {len(TERMS)}"
+    assert len(TERMS) == 66, f"Expected 66 terms, got {len(TERMS)}"
     domain_counts = {d["name"]: 0 for d in DOMAINS}
     wall_counts = {w: 0 for w in ROOT_WALLS}
     jargon_pats = JARGON_AND_CLICHES
@@ -715,7 +773,7 @@ def enrich_and_audit_terms() -> list[dict]:
             print("  -", e)
         sys.exit(1)
 
-    print("PLAIN-ENGLISH AUDIT PASSED: 0 jargon/cliche hits, 0 unexplained acronyms across all 60 terms (120 fields).")
+    print("PLAIN-ENGLISH AUDIT PASSED: 0 jargon/cliche hits, 0 unexplained acronyms across all 66 terms (132 fields).")
     print("Root Wall distribution:", wall_counts)
     return enriched
 
@@ -726,7 +784,7 @@ def render_html(items: list[dict]) -> str:
 
     domain_pills = [
         '<button type="button" class="filter-pill is-active" data-filter-domain="ALL" aria-pressed="true">'
-        'All 10 Fields <span class="pill-count s2s-num">60</span></button>'
+        'All 11 Fields <span class="pill-count s2s-num">66</span></button>'
     ]
     for d in DOMAINS:
         dn = html.escape(d["name"])
@@ -737,7 +795,7 @@ def render_html(items: list[dict]) -> str:
 
     wall_pills = [
         '<button type="button" class="filter-pill filter-pill--wall is-active" data-filter-wall="ALL" aria-pressed="true">'
-        'All 6 Walls <span class="pill-count s2s-num">60</span></button>'
+        'All 6 Walls <span class="pill-count s2s-num">66</span></button>'
     ]
     for w in ROOT_WALLS:
         wn = html.escape(w)
@@ -794,7 +852,8 @@ def render_html(items: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plain-English Technical Translator &amp; 60-Term Glossary · Sense-to-Silicon Research Atlas</title>
+  <title>Plain-English Technical Translator &amp; 66-Term Glossary · Sense-to-Silicon Research Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
     @font-face {{ font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }}
@@ -1288,7 +1347,7 @@ def render_html(items: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">11-Site Explorer</a>
       <a href="paths.html">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="glossary.html" class="active">Glossary</a>
@@ -1303,16 +1362,16 @@ def render_html(items: list[dict]) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Plain-English Technical Translator · 60 First-Principles Terms</p>
+      <p class="eyebrow">Plain-English Technical Translator · 66 First-Principles Terms</p>
       <h1>Look Up Any Paper Buzzword, Get the Exact Plain Mechanism</h1>
       <p class="hero__lede">Papers, posts, and startup pitches pack dense acronyms into every paragraph. Search any term below or filter by research field and shared root wall to read what it physically does, what breaks when you ignore it, and jump straight to the matching chapter or interactive lab.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">60</div>
+          <div class="stat-box__val s2s-num">66</div>
           <div class="stat-box__lbl">Translated Terms</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__val s2s-num">11</div>
           <div class="stat-box__lbl">Research Domains</div>
         </div>
         <div class="stat-box">
@@ -1341,13 +1400,13 @@ def render_html(items: list[dict]) -> str:
           <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search">&times;</button>
         </div>
         <div class="result-bar">
-          <span id="resultCount" class="status-pill s2s-num">Showing 60 of 60 terms</span>
+          <span id="resultCount" class="status-pill s2s-num">Showing 66 of 66 terms</span>
           <button id="resetFiltersBtn" class="reset-btn" type="button">Reset All</button>
         </div>
       </div>
 
       <div class="filter-group">
-        <p class="filter-group__label">Filter by Research Domain (10 Sites)</p>
+        <p class="filter-group__label">Filter by Research Domain (11 Sites)</p>
         <div class="pill-row" id="domainPills">
           {" ".join(domain_pills)}
         </div>
@@ -1369,13 +1428,13 @@ def render_html(items: list[dict]) -> str:
       <div id="emptyState" class="empty-state" role="status">
         <h3>No matching terms found</h3>
         <p>Try a shorter keyword or reset the active domain and root-wall filters.</p>
-        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 60 Terms</button>
+        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 66 Terms</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Source: 60 first-principles definitions mapped to 10 Sense-to-Silicon repositories · Quiet Source Tracking</span>
+    <span>Source: 66 first-principles definitions mapped to 11 Sense-to-Silicon repositories · Quiet Source Tracking</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 
@@ -1480,6 +1539,7 @@ def render_html(items: list[dict]) -> str:
     updateView();
   }})();
   </script>
+  <script src="s2s/kit/s2s-jump.js" defer></script>
 </body>
 </html>
 '''

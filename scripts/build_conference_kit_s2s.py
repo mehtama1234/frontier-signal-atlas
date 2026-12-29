@@ -116,6 +116,15 @@ SITES = [
         "deck": "deck.html",
         "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.",
     },
+    {
+        "num": "12",
+        "repo": "ai-energy-cooling-and-grid-physics-concepts-research",
+        "slug": "ai-energy-cooling-grid",
+        "label": "AI Energy, Cooling & Grid",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, transformer lead times, and water accounting.",
+    },
 ]
 
 GITHUB_PAGES_BASE = "https://mehtama1234.github.io"
@@ -602,7 +611,7 @@ def build_html(sites_meta: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Conference &amp; Investor Kit</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">11-Site Explorer</a>
+      <a href="constellation.html">12-Site Explorer</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
       <a href="conference-kit.html" class="active">Print Kit</a>
@@ -613,17 +622,17 @@ def build_html(sites_meta: list[dict]) -> str:
 
   <main class="wrap">
     <section class="hero" aria-labelledby="kit-title">
-      <p class="eyebrow">Sense-to-Silicon Print &amp; Briefing Room · {len(sites_meta)} Live Sites · {len(sites_meta) * 2} Print Copies</p>
+      <p class="eyebrow">Sense-to-Silicon Print &amp; Briefing Room · {len(sites_meta)} Live Sites · {len(sites_meta) * 2 + 1} Print PDFs</p>
       <h1 id="kit-title">Conference &amp; Investor Print Pack — All {len(sites_meta)} Whitepapers &amp; {len(sites_meta)} Keynote Decks</h1>
-      <p class="hero__lede">Every whitepaper and keynote deck across all eleven Sense-to-Silicon research sites is formatted for instant reading in your browser or clean printing for board meetings, conferences, and technical diligence. Each print file is built directly from the same plain-English source pages, with no paywalls and no missing slides.</p>
+      <p class="hero__lede">Every whitepaper and keynote deck across all twelve Sense-to-Silicon research sites is formatted for instant reading in your browser or clean printing for board meetings, conferences, and technical diligence. Each print file is built directly from the same plain-English source pages, with no paywalls and no missing slides.</p>
       <div class="stat-strip">
         <div class="stat-box">
           <div class="stat-box__val s2s-num">{len(sites_meta)}</div>
           <div class="stat-box__lbl">Live Research Sites</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">{len(sites_meta) * 2}</div>
-          <div class="stat-box__lbl">Downloadable Print Copies</div>
+          <div class="stat-box__val s2s-num">{len(sites_meta) * 2 + 1}</div>
+          <div class="stat-box__lbl">Downloadable Print PDFs</div>
         </div>
         <div class="stat-box">
           <div class="stat-box__val s2s-num">{total_chapters}</div>
@@ -639,7 +648,7 @@ def build_html(sites_meta: list[dict]) -> str:
     <section class="master-band" aria-labelledby="master-pack-title">
       <p class="master-band__eyebrow">Start Here · Flagship Executive Pack</p>
       <h2 id="master-pack-title">Master Briefing Pack — Read Online or Download Print Editions</h2>
-      <p class="master-band__sub">Open the unified master whitepaper, the 20-slide executive keynote, or the full interactive chapter index across all eleven sites in one click.</p>
+      <p class="master-band__sub">Open the unified master whitepaper, the 20-slide executive keynote, or the full interactive chapter index across all twelve sites in one click.</p>
       <div class="master-grid">
         <article class="master-tile">
           <div>
@@ -669,7 +678,7 @@ def build_html(sites_meta: list[dict]) -> str:
           <div>
             <p class="master-tile__kicker">Cross-Site Search &amp; Filter</p>
             <h3>{total_chapters}-Chapter Interactive Explorer</h3>
-            <p>Search and filter every single chapter across all eleven research sites by topic, root physical wall, or keyword.</p>
+            <p>Search and filter every single chapter across all twelve research sites by topic, root physical wall, or keyword.</p>
           </div>
           <div class="master-actions">
             <a class="btn btn--ghost-light" href="constellation.html">Open {total_chapters}-Chapter Explorer</a>
@@ -680,7 +689,7 @@ def build_html(sites_meta: list[dict]) -> str:
 
     <section aria-labelledby="all-sites-title">
       <div class="sec-head">
-        <h2 id="all-sites-title">All {len(sites_meta)} Live Sites &amp; {len(sites_meta) * 2} Downloadable Print Copies</h2>
+        <h2 id="all-sites-title">All {len(sites_meta)} Live Sites &amp; {len(sites_meta) * 2 + 1} Downloadable Print PDFs</h2>
         <p class="sec-head__note">Every site below links directly to its live web pages and its print-ready whitepaper and keynote deck.</p>
       </div>
       <div class="kit-grid">

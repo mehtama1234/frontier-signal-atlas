@@ -1,9 +1,9 @@
-"""Constellation Sentinel for the 11-site Sense-to-Silicon Research Atlas.
+"""Constellation Sentinel for the 12-site Sense-to-Silicon Research Atlas.
 
-Scans all 11 repositories on disk under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\,
+Scans all 12 repositories on disk under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\,
 verifies canonical Markdown files, SHA-256 hashes, chapter counts, plain-English
-zero-jargon compliance (Markdown + rendered HTML), core HTML pages, all 22 core
-PDFs and 10 NotebookLM audio-brief scripts, and writes:
+zero-jargon compliance (Markdown + rendered HTML), core HTML pages, all 25 core
+PDFs and 11 NotebookLM audio-brief scripts, and writes:
   - frontier-signal-atlas/site/status.html
   - frontier-signal-atlas/site/downloads/constellation-manifest.json
   - frontier-signal-atlas/site/sitemap.xml
@@ -233,6 +233,18 @@ REPOS = [
         "core_pdfs": [
             "robotics-manipulation-sim2real-whitepaper.pdf",
             "robotics-manipulation-sim2real-keynote.pdf",
+        ],
+        "expect_notebooklm": True,
+    },
+    {
+        "num": "12",
+        "repo": "ai-energy-cooling-and-grid-physics-concepts-research",
+        "label": "AI Energy, Cooling & Grid",
+        "role": "spoke",
+        "core_pages": SPOKE_CORE_PAGES,
+        "core_pdfs": [
+            "ai-energy-cooling-grid-whitepaper.pdf",
+            "ai-energy-cooling-grid-keynote.pdf",
         ],
         "expect_notebooklm": True,
     },
@@ -1077,7 +1089,7 @@ def build_status_html(records: list[dict], summary: dict, scanned_display: str) 
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · System Status</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">11-Site Explorer</a>
+      <a href="constellation.html">12-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="patents-explorer.html">Patents</a>
