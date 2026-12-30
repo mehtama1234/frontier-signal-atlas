@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Interactive Side-by-Side Domain Comparator.
 
-Parses content/first-principles-canonical.md across all 13 live repositories
+Parses content/first-principles-canonical.md across all 14 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ using the exact 6 plain-English
 root walls from build_wall_map_s2s.py and generates a pure static, zero-backend
 comparator at:
@@ -72,6 +72,12 @@ PRESETS = [
         "a": "silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
         "b": "ai-energy-cooling-and-grid-physics-concepts-research",
     },
+    {
+        "id": "quantum-vs-chips",
+        "label": "Quantum vs. Chips",
+        "a": "quantum-error-correction-and-fault-tolerant-computing-concepts-research",
+        "b": "mit-65940-efficient-ai-concepts-research",
+    },
 ]
 
 DEFAULT_A = "rl-first-principles"
@@ -110,7 +116,7 @@ def build_site_links(site: dict) -> dict[str, str]:
 
 
 def collect_data() -> dict:
-    """Parse all 13 repositories' canonical markdown files and build comparator payload."""
+    """Parse all 14 repositories' canonical markdown files and build comparator payload."""
     fields: list[dict] = []
     total_chapters = 0
 
@@ -800,7 +806,7 @@ def build_html(payload: dict) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Domain Comparator</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">13-Site Explorer</a>
+      <a href="constellation.html">14-Site Explorer</a>
       <a href="paths.html">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="compare.html" class="active">Compare</a>

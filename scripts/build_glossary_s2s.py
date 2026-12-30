@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the Sense-to-Silicon Plain-English Technical Translator & 78-Term Glossary.
+"""Build the Sense-to-Silicon Plain-English Technical Translator & 84-Term Glossary.
 
 Generates:
   frontier-signal-atlas/site/glossary.html
 
 Features:
-  - 78 real technical terms & acronyms across all 13 Sense-to-Silicon repositories (6 per domain).
+  - 84 real technical terms & acronyms across all 14 Sense-to-Silicon repositories (6 per domain).
   - Pure-static, zero-backend, zero-CDN HTML/CSS/JS using s2s/kit/s2s-tokens.css and s2s/fonts/*.woff2.
   - Exact Sense-to-Silicon warm espresso/cream/rust palette (ZERO green anywhere).
   - Instant search + Domain filter pills + Root Wall filter pills + 2-column translator cards.
@@ -164,6 +164,14 @@ DOMAINS = [
         "slug": "silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
         "name": "Silicon Photonics & Chiplets",
         "base": "https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
+        "wp": "whitepaper.html",
+        "lab": "playground.html",
+        "lab_label": "Open Lab",
+    },
+    {
+        "slug": "quantum-error-correction-and-fault-tolerant-computing-concepts-research",
+        "name": "Quantum Error Correction",
+        "base": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research",
         "wp": "whitepaper.html",
         "lab": "playground.html",
         "lab_label": "Open Lab",
@@ -832,11 +840,61 @@ TERMS = [
         "root_wall": "Hard Physical Ceilings",
         "sec": "sec-09",
     },
+
+    # --- 14. Quantum Error Correction (6) ---
+    {
+        "term": "No-Cloning Limit",
+        "plain_translation": "A basic rule of quantum physics stating that no machine can make an exact duplicate of an unknown quantum state, forcing repair schemes to check neighbor parity instead.",
+        "why_it_matters": "Classical majority-vote backups fail immediately on quantum chips, so any design that tries to copy or directly read live data bits destroys the calculation.",
+        "domain": "Quantum Error Correction",
+        "root_wall": "Missing Facts",
+        "sec": "sec-02",
+    },
+    {
+        "term": "Error Threshold",
+        "plain_translation": "The strict hardware noise cutoff below which making a protective quantum grid wider cuts logical failures exponentially instead of adding more noise.",
+        "why_it_matters": "Scaling up a chip whose raw gate errors sit above this cutoff makes the machine less reliable with every extra physical bit added.",
+        "domain": "Quantum Error Correction",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-03",
+    },
+    {
+        "term": "Surface Code",
+        "plain_translation": "A flat two-dimensional checkerboard of alternating data bits and helper bits that only needs nearest-neighbor wiring to guard one protected logical bit.",
+        "why_it_matters": "Although nearest-neighbor wiring keeps chip layout practical and tolerates high noise, guarding one logical bit to deep accuracy still consumes hundreds of physical bits.",
+        "domain": "Quantum Error Correction",
+        "root_wall": "Waiting or Data Movement",
+        "sec": "sec-04",
+    },
+    {
+        "term": "Real-Time Syndrome Decoder",
+        "plain_translation": "A fast classical chip and matching algorithm that reads every microsecond snapshot of parity mismatches and pinpoints which data bits flipped before the next cycle arrives.",
+        "why_it_matters": "If the classical decoder falls behind the hardware cycle rate, unread error clues pile up in an exponential backlog that freezes branching quantum gates.",
+        "domain": "Quantum Error Correction",
+        "root_wall": "Slow Feedback",
+        "sec": "sec-05",
+    },
+    {
+        "term": "Magic-State Distillation",
+        "plain_translation": "A dedicated factory zone on a quantum chip that combines and checks many noisy special helper states to purify clean states required for universal quantum math.",
+        "why_it_matters": "Easy protected gates alone can be copied on an ordinary laptop, so skipping or undercounting these factory zones hides half or more of a real machine's hardware cost.",
+        "domain": "Quantum Error Correction",
+        "root_wall": "Weak Proxy Scores",
+        "sec": "sec-08",
+    },
+    {
+        "term": "Cryostat Heat Budget",
+        "plain_translation": "The tiny microwatt cooling capacity available at the coldest plate of a dilution refrigerator, which caps how many room-temperature metal control cables can reach the chip.",
+        "why_it_matters": "Running one coaxial wire per physical bit from room temperature into a single fridge overwhelms cooling headroom long before reaching one million bits.",
+        "domain": "Quantum Error Correction",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-07",
+    },
 ]
 
 
 def enrich_and_audit_terms() -> list[dict]:
-    assert len(TERMS) == 78, f"Expected 78 terms, got {len(TERMS)}"
+    assert len(TERMS) == 84, f"Expected 84 terms, got {len(TERMS)}"
     domain_counts = {d["name"]: 0 for d in DOMAINS}
     wall_counts = {w: 0 for w in ROOT_WALLS}
     jargon_pats = JARGON_AND_CLICHES
@@ -889,7 +947,7 @@ def enrich_and_audit_terms() -> list[dict]:
             print("  -", e)
         sys.exit(1)
 
-    print("PLAIN-ENGLISH AUDIT PASSED: 0 jargon/cliche hits, 0 unexplained acronyms across all 78 terms (156 fields).")
+    print("PLAIN-ENGLISH AUDIT PASSED: 0 jargon/cliche hits, 0 unexplained acronyms across all 84 terms (168 fields).")
     print("Root Wall distribution:", wall_counts)
     return enriched
 
@@ -900,7 +958,7 @@ def render_html(items: list[dict]) -> str:
 
     domain_pills = [
         '<button type="button" class="filter-pill is-active" data-filter-domain="ALL" aria-pressed="true">'
-        'All 13 Fields <span class="pill-count s2s-num">78</span></button>'
+        'All 14 Fields <span class="pill-count s2s-num">84</span></button>'
     ]
     for d in DOMAINS:
         dn = html.escape(d["name"])
@@ -911,7 +969,7 @@ def render_html(items: list[dict]) -> str:
 
     wall_pills = [
         '<button type="button" class="filter-pill filter-pill--wall is-active" data-filter-wall="ALL" aria-pressed="true">'
-        'All 6 Walls <span class="pill-count s2s-num">78</span></button>'
+        'All 6 Walls <span class="pill-count s2s-num">84</span></button>'
     ]
     for w in ROOT_WALLS:
         wn = html.escape(w)
@@ -968,7 +1026,7 @@ def render_html(items: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plain-English Technical Translator &amp; 78-Term Glossary · Sense-to-Silicon Research Atlas</title>
+  <title>Plain-English Technical Translator &amp; 84-Term Glossary · Sense-to-Silicon Research Atlas</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
@@ -1463,7 +1521,7 @@ def render_html(items: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">13-Site Explorer</a>
+      <a href="constellation.html">14-Site Explorer</a>
       <a href="paths.html">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="glossary.html" class="active">Glossary</a>
@@ -1478,16 +1536,16 @@ def render_html(items: list[dict]) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Plain-English Technical Translator · 78 First-Principles Terms</p>
+      <p class="eyebrow">Plain-English Technical Translator · 84 First-Principles Terms</p>
       <h1>Look Up Any Paper Buzzword, Get the Exact Plain Mechanism</h1>
       <p class="hero__lede">Papers, posts, and startup pitches pack dense acronyms into every paragraph. Search any term below or filter by research field and shared root wall to read what it physically does, what breaks when you ignore it, and jump straight to the matching chapter or interactive lab.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">78</div>
+          <div class="stat-box__val s2s-num">84</div>
           <div class="stat-box__lbl">Translated Terms</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">13</div>
+          <div class="stat-box__val s2s-num">14</div>
           <div class="stat-box__lbl">Research Domains</div>
         </div>
         <div class="stat-box">
@@ -1516,13 +1574,13 @@ def render_html(items: list[dict]) -> str:
           <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search">&times;</button>
         </div>
         <div class="result-bar">
-          <span id="resultCount" class="status-pill s2s-num">Showing 78 of 78 terms</span>
+          <span id="resultCount" class="status-pill s2s-num">Showing 84 of 84 terms</span>
           <button id="resetFiltersBtn" class="reset-btn" type="button">Reset All</button>
         </div>
       </div>
 
       <div class="filter-group">
-        <p class="filter-group__label">Filter by Research Domain (13 Sites)</p>
+        <p class="filter-group__label">Filter by Research Domain (14 Sites)</p>
         <div class="pill-row" id="domainPills">
           {" ".join(domain_pills)}
         </div>
@@ -1544,13 +1602,13 @@ def render_html(items: list[dict]) -> str:
       <div id="emptyState" class="empty-state" role="status">
         <h3>No matching terms found</h3>
         <p>Try a shorter keyword or reset the active domain and root-wall filters.</p>
-        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 78 Terms</button>
+        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 84 Terms</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Source: 78 first-principles definitions mapped to 13 Sense-to-Silicon repositories · Quiet Source Tracking</span>
+    <span>Source: 84 first-principles definitions mapped to 14 Sense-to-Silicon repositories · Quiet Source Tracking</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 

@@ -2,25 +2,25 @@
   "name": "Sense-to-Silicon Research Atlas",
   "review_status": "draft_awaiting_meaning_review",
   "claims_allowed": false,
-  "generated_at": "2026-12-30T00:16:06Z",
+  "generated_at": "2026-12-30T07:41:30Z",
   "hub_url": "https://mehtama1234.github.io/frontier-signal-atlas/",
   "status_url": "https://mehtama1234.github.io/frontier-signal-atlas/status.html",
   "sitemap_url": "https://mehtama1234.github.io/frontier-signal-atlas/sitemap.xml",
   "summary": {
-    "repositories": 13,
-    "repositories_passing": 13,
-    "chapters": 143,
-    "core_pdfs": 27,
+    "repositories": 14,
+    "repositories_passing": 14,
+    "chapters": 153,
+    "core_pdfs": 29,
     "extra_pdfs": 3,
-    "core_pdfs_bytes": 37368089,
-    "interactive_labs": 12,
-    "mastery_checks": 12,
-    "audio_briefs": 12,
-    "audio_briefs_bytes": 111982,
+    "core_pdfs_bytes": 38277579,
+    "interactive_labs": 13,
+    "mastery_checks": 13,
+    "audio_briefs": 13,
+    "audio_briefs_bytes": 121678,
     "startups_cataloged": 40,
     "patent_drafts_indexed": 24,
-    "core_pages_present": 111,
-    "core_pages_expected": 111,
+    "core_pages_present": 119,
+    "core_pages_expected": 119,
     "markdown_jargon_hits": 0,
     "html_jargon_hits": 0,
     "total_jargon_hits": 0
@@ -54,7 +54,7 @@
           "file": "constellation.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/constellation.html",
           "exists": true,
-          "bytes": 579630,
+          "bytes": 620977,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -70,7 +70,7 @@
           "file": "wall-map.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/wall-map.html",
           "exists": true,
-          "bytes": 361666,
+          "bytes": 386533,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -78,7 +78,7 @@
           "file": "compare.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/compare.html",
           "exists": true,
-          "bytes": 162701,
+          "bytes": 173359,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -86,7 +86,7 @@
           "file": "flashcards.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/flashcards.html",
           "exists": true,
-          "bytes": 234402,
+          "bytes": 249736,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -94,7 +94,7 @@
           "file": "glossary.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/glossary.html",
           "exists": true,
-          "bytes": 176417,
+          "bytes": 189427,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -102,7 +102,7 @@
           "file": "handout.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/handout.html",
           "exists": true,
-          "bytes": 37846,
+          "bytes": 38478,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -118,7 +118,7 @@
           "file": "conference-kit.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/conference-kit.html",
           "exists": true,
-          "bytes": 40752,
+          "bytes": 42802,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -126,7 +126,7 @@
           "file": "review-gate.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/review-gate.html",
           "exists": true,
-          "bytes": 95551,
+          "bytes": 101592,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -134,7 +134,7 @@
           "file": "status.html",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/status.html",
           "exists": true,
-          "bytes": 41072,
+          "bytes": 42810,
           "html_jargon_hits": 0,
           "jargon_samples": []
         },
@@ -176,11 +176,11 @@
           "filename": "constellation-executive-handout.pdf",
           "url": "https://mehtama1234.github.io/frontier-signal-atlas/downloads/constellation-executive-handout.pdf",
           "exists": true,
-          "bytes": 90642
+          "bytes": 92445
         }
       ],
       "core_pdfs_present": 3,
-      "core_pdfs_bytes": 7714864,
+      "core_pdfs_bytes": 7716667,
       "extra_pdfs": [
         {
           "filename": "startup-landscape-2026-2030-deck.pdf",
@@ -1564,6 +1564,119 @@
           "url": "https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/downloads/silicon-photonics-chiplets-notebooklm-brief.txt",
           "exists": true,
           "bytes": 9287
+        }
+      ],
+      "notebooklm_expected": true,
+      "health_status": "pass"
+    },
+    {
+      "num": "14",
+      "repo": "quantum-error-correction-and-fault-tolerant-computing-concepts-research",
+      "label": "Quantum Error Correction",
+      "role": "spoke",
+      "live_url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/",
+      "canonical_md": {
+        "path": "content/first-principles-canonical.md",
+        "exists": true,
+        "chapters": 10,
+        "sha256": "52e310d2aa4fdabedffc24825cdfcafafa740cfc70ae52430bb7014c050f667f",
+        "sha12": "52e310d2aa4f",
+        "jargon_hits": 0,
+        "jargon_samples": []
+      },
+      "core_pages": [
+        {
+          "file": "index.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/",
+          "exists": true,
+          "bytes": 33026,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "whitepaper.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/whitepaper.html",
+          "exists": true,
+          "bytes": 52646,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "deck.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/deck.html",
+          "exists": true,
+          "bytes": 47206,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "playground.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/playground.html",
+          "exists": true,
+          "bytes": 29498,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "quiz.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/quiz.html",
+          "exists": true,
+          "bytes": 33311,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "sources.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/sources.html",
+          "exists": true,
+          "bytes": 30915,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "briefing.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/briefing.html",
+          "exists": true,
+          "bytes": 62356,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        },
+        {
+          "file": "cheatsheet.html",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/cheatsheet.html",
+          "exists": true,
+          "bytes": 22015,
+          "html_jargon_hits": 0,
+          "jargon_samples": []
+        }
+      ],
+      "core_pages_present": 8,
+      "core_pages_expected": 8,
+      "missing_pages": [],
+      "html_jargon_hits": 0,
+      "core_pdfs": [
+        {
+          "filename": "quantum-error-correction-whitepaper.pdf",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/downloads/quantum-error-correction-whitepaper.pdf",
+          "exists": true,
+          "bytes": 526346
+        },
+        {
+          "filename": "quantum-error-correction-keynote.pdf",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/downloads/quantum-error-correction-keynote.pdf",
+          "exists": true,
+          "bytes": 381341
+        }
+      ],
+      "core_pdfs_present": 2,
+      "core_pdfs_bytes": 907687,
+      "extra_pdfs": [],
+      "notebooklm_scripts": [
+        {
+          "filename": "quantum-error-correction-notebooklm-brief.txt",
+          "url": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/downloads/quantum-error-correction-notebooklm-brief.txt",
+          "exists": true,
+          "bytes": 9696
         }
       ],
       "notebooklm_expected": true,

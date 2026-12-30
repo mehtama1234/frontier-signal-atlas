@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Master Human Meaning-Review & Source-Verification Dashboard.
 
-Scans all 13 Sense-to-Silicon repositories on disk, computes real SHA-256 hashes,
+Scans all 14 Sense-to-Silicon repositories on disk, computes real SHA-256 hashes,
 chapter counts, pinned source file counts, and verified artifact presence, and writes
 a pure-static, zero-CDN interactive dashboard to:
     frontier-signal-atlas/site/review-gate.html
@@ -191,6 +191,20 @@ SITES = [
         "num": "13",
         "repo": "silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
         "label": "Silicon Photonics & Chiplets",
+        "source_dir": "raw-material",
+        "links": {
+            "overview": "index.html",
+            "whitepaper": "whitepaper.html",
+            "deck": "deck.html",
+            "playground": "playground.html",
+            "quiz": "quiz.html",
+            "sources": "sources.html",
+        },
+    },
+    {
+        "num": "14",
+        "repo": "quantum-error-correction-and-fault-tolerant-computing-concepts-research",
+        "label": "Quantum Error Correction",
         "source_dir": "raw-material",
         "links": {
             "overview": "index.html",
@@ -923,7 +937,7 @@ def build_html(records: list[dict], scanned_at: str) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Human Review Gate</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">13-Site Explorer</a>
+      <a href="constellation.html">14-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="patents-explorer.html">Patents</a>
       <a href="master-whitepaper.html">Whitepaper</a>
@@ -994,7 +1008,7 @@ def build_html(records: list[dict], scanned_at: str) -> str:
 
   <footer class="site-footer">
     <span>Sense-to-Silicon Research Atlas · Human Meaning-Review Gate</span>
-    <span><a href="index.html">Themes</a> · <a href="constellation.html">13-Site Explorer</a> · <a href="patents-explorer.html">Patents</a> · <a href="conference-kit.html">Print Kit</a> · <a href="status.html">Status</a></span>
+    <span><a href="index.html">Themes</a> · <a href="constellation.html">14-Site Explorer</a> · <a href="patents-explorer.html">Patents</a> · <a href="conference-kit.html">Print Kit</a> · <a href="status.html">Status</a></span>
   </footer>
 
   <script id="s2s-review-seed" type="application/json">{export_json}</script>

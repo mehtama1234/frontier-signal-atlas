@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Cross-Domain Root-Wall Connection Map.
 
-Parses content/first-principles-canonical.md across all 13 live repositories
+Parses content/first-principles-canonical.md across all 14 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ and generates a pure-SVG,
 zero-backend interactive bipartite map at:
     frontier-signal-atlas/site/wall-map.html
@@ -120,6 +120,14 @@ SITES = [
         "wp": "whitepaper.html",
         "deck": "deck.html",
         "blurb": "Reticle yield limits, chiplet silicon bridges, copper skin attenuation, co-packaged optics, multi-color fiber, and optical circuit switches.",
+    },
+    {
+        "repo": "quantum-error-correction-and-fault-tolerant-computing-concepts-research",
+        "label": "Quantum Error Correction",
+        "live_base": "https://mehtama1234.github.io/quantum-error-correction-and-fault-tolerant-computing-concepts-research/",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "Indirect parity checks, error thresholds, checkerboard surface codes, real-time decoders, movable atoms, magic-state factories, and cryostat heat budgets.",
     },
 ]
 
@@ -312,11 +320,11 @@ def build_svg(
     wall_domains: dict[str, set[str]],
 ) -> str:
     """Construct the pure-SVG interactive bipartite map inside viewBox 0 0 960 564."""
-    # Left column: 13 domains (x=20..296, h=34, gap=4.5 -> y=44..540)
+    # Left column: 14 domains (x=20..296, h=32, gap=4.0 -> y=44..544)
     left_x = 20
     left_w = 276
-    left_h = 34
-    left_gap = 4.5
+    left_h = 32
+    left_gap = 4.0
     left_y0 = 44
     left_anchor_x = left_x + left_w  # 296
 
@@ -1092,7 +1100,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">13-Site Explorer</a>
+      <a href="constellation.html">14-Site Explorer</a>
       <a href="wall-map.html" class="active">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="master-whitepaper.html">Whitepaper</a>
@@ -1106,7 +1114,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Cross-Domain Root-Wall Connection Map · Pure Static SVG</p>
-      <h1>Thirteen Fields, Six Shared Walls Where Modern Systems Break</h1>
+      <h1>Fourteen Fields, Six Shared Walls Where Modern Systems Break</h1>
       <p class="hero__lede">Every ribbon below links a research field on the left to the plain-English physical or logical wall its chapters hit on the right. Click any wall to see cross-domain parallels across chips, biology, robots, and human learning — or click any field to see which walls dominate it.</p>
       <div class="stat-strip">
         <div class="stat-box">

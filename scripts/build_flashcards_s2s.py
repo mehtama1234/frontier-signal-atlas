@@ -1,12 +1,13 @@
-"""Build the Sense-to-Silicon 143-Card First-Principles Flashcard Trainer & Anki CSV.
+"""Build the Sense-to-Silicon 153-Card First-Principles Flashcard Trainer & Anki CSV.
 
-Parses content/first-principles-canonical.md across all 13 live repositories
+Parses content/first-principles-canonical.md across all 14 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ (reusing the exact 6
 plain-English root walls from build_wall_map_s2s.py) and generates:
   - frontier-signal-atlas/site/downloads/constellation-113-flashcards.csv (compat alias)
   - frontier-signal-atlas/site/downloads/constellation-123-flashcards.csv (compat alias)
   - frontier-signal-atlas/site/downloads/constellation-133-flashcards.csv (compat alias)
-  - frontier-signal-atlas/site/downloads/constellation-143-flashcards.csv
+  - frontier-signal-atlas/site/downloads/constellation-143-flashcards.csv (compat alias)
+  - frontier-signal-atlas/site/downloads/constellation-153-flashcards.csv
   - frontier-signal-atlas/site/flashcards.html
 """
 from __future__ import annotations
@@ -35,7 +36,8 @@ HTML_OUT = SITE_DIR / "flashcards.html"
 CSV_OUT_COMPAT_113 = SITE_DIR / "downloads" / "constellation-113-flashcards.csv"
 CSV_OUT_COMPAT_123 = SITE_DIR / "downloads" / "constellation-123-flashcards.csv"
 CSV_OUT_COMPAT_133 = SITE_DIR / "downloads" / "constellation-133-flashcards.csv"
-CSV_OUT = SITE_DIR / "downloads" / "constellation-143-flashcards.csv"
+CSV_OUT_COMPAT_143 = SITE_DIR / "downloads" / "constellation-143-flashcards.csv"
+CSV_OUT = SITE_DIR / "downloads" / "constellation-153-flashcards.csv"
 
 
 def esc(value: str) -> str:
@@ -801,7 +803,7 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">13-Site Explorer</a>
+      <a href="constellation.html">14-Site Explorer</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="flashcards.html" class="active">Flashcards</a>
@@ -818,10 +820,10 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
         <div>
           <p class="eyebrow">Active Recall Trainer · All {len(sites_meta)} Fields · 6 Shared Root Walls</p>
           <h1>{total}-Card First-Principles Flashcard Trainer</h1>
-          <p class="hero__lede">Test your grasp of every chapter across all thirteen guides. Read the why-question on the front, flip to check what happens, why it breaks, and how to prove it wrong, then mark each card as Got It or Needs Review.</p>
+          <p class="hero__lede">Test your grasp of every chapter across all fourteen guides. Read the why-question on the front, flip to check what happens, why it breaks, and how to prove it wrong, then mark each card as Got It or Needs Review.</p>
         </div>
         <div class="hero__actions">
-          <a class="btn btn--crema" href="downloads/constellation-143-flashcards.csv" download="constellation-143-flashcards.csv">Download Anki CSV ({total} Cards)</a>
+          <a class="btn btn--crema" href="downloads/constellation-153-flashcards.csv" download="constellation-153-flashcards.csv">Download Anki CSV ({total} Cards)</a>
           <button type="button" id="resetProgressBtn" class="btn btn--sand">Reset Progress</button>
         </div>
       </div>
@@ -1282,12 +1284,13 @@ def build_html(sites_meta: list[dict], cards: list[dict]) -> str:
 def main() -> None:
     sites_meta, cards = collect_cards()
     csv_rows = write_anki_csv(cards, CSV_OUT)
+    write_anki_csv(cards, CSV_OUT_COMPAT_143)
     write_anki_csv(cards, CSV_OUT_COMPAT_133)
     write_anki_csv(cards, CSV_OUT_COMPAT_123)
     write_anki_csv(cards, CSV_OUT_COMPAT_113)
     html_out = build_html(sites_meta, cards)
     HTML_OUT.write_text(html_out, encoding="utf-8")
-    print(f"Wrote {CSV_OUT}, {CSV_OUT_COMPAT_133}, {CSV_OUT_COMPAT_123}, and {CSV_OUT_COMPAT_113} ({csv_rows} card rows + 1 header row)")
+    print(f"Wrote {CSV_OUT}, {CSV_OUT_COMPAT_143}, {CSV_OUT_COMPAT_133}, {CSV_OUT_COMPAT_123}, and {CSV_OUT_COMPAT_113} ({csv_rows} card rows + 1 header row)")
     print(f"Wrote {HTML_OUT} ({len(html_out):,} bytes, {len(cards)} cards across {len(sites_meta)} fields)")
 
 
