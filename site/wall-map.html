@@ -582,7 +582,7 @@
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">12-Site Explorer</a>
+      <a href="constellation.html">13-Site Explorer</a>
       <a href="wall-map.html" class="active">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="master-whitepaper.html">Whitepaper</a>
@@ -596,15 +596,15 @@
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Cross-Domain Root-Wall Connection Map · Pure Static SVG</p>
-      <h1>Twelve Fields, Six Shared Walls Where Modern Systems Break</h1>
+      <h1>Thirteen Fields, Six Shared Walls Where Modern Systems Break</h1>
       <p class="hero__lede">Every ribbon below links a research field on the left to the plain-English physical or logical wall its chapters hit on the right. Click any wall to see cross-domain parallels across chips, biology, robots, and human learning — or click any field to see which walls dominate it.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">12</div>
+          <div class="stat-box__val s2s-num">13</div>
           <div class="stat-box__lbl">Research Fields</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">133</div>
+          <div class="stat-box__val s2s-num">143</div>
           <div class="stat-box__lbl">Mapped Chapters</div>
         </div>
         <div class="stat-box">
@@ -612,7 +612,7 @@
           <div class="stat-box__lbl">Universal Root Walls</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">53</div>
+          <div class="stat-box__val s2s-num">57</div>
           <div class="stat-box__lbl">Active Field-to-Wall Links</div>
         </div>
       </div>
@@ -622,13 +622,13 @@
       <div class="map-bar">
         <h2 id="map-heading" class="map-bar__title">Interactive Field-to-Wall Bipartite Diagram</h2>
         <div class="map-bar__controls">
-          <span id="selectionStatus" class="status-pill s2s-num" aria-live="polite">All 133 chapters · 12 fields · 6 walls</span>
+          <span id="selectionStatus" class="status-pill s2s-num" aria-live="polite">All 143 chapters · 13 fields · 6 walls</span>
           <button type="button" id="resetMapBtn" class="reset-btn">Show All Connections</button>
         </div>
       </div>
 
       <div class="wm-svg-wrap">
-    <svg id="wallMapSvg" class="wm-svg" viewBox="0 0 960 564" role="img" aria-label="Interactive bipartite map connecting 12 research fields to 6 universal root walls">
+    <svg id="wallMapSvg" class="wm-svg" viewBox="0 0 960 564" role="img" aria-label="Interactive bipartite map connecting 13 research fields to 6 universal root walls">
       <title>Cross-Domain Root-Wall Connection Map</title>
       <!-- Subtle drafting plate background -->
       <rect x="0" y="0" width="960" height="564" rx="8" fill="#f4ede1" />
@@ -636,169 +636,180 @@
       <line x1="656" y1="34" x2="940" y2="34" stroke="#dccfba" stroke-width="1" />
 
       <!-- Column Headings -->
-      <text class="wm-col-head" x="22" y="24">12 RESEARCH FIELDS (CLICK TO INSPECT)</text>
+      <text class="wm-col-head" x="22" y="24">13 RESEARCH FIELDS (CLICK TO INSPECT)</text>
       <text class="wm-col-hint" x="476" y="24" text-anchor="middle">RIBBON WIDTH = SHARED CHAPTERS</text>
       <text class="wm-col-head" x="938" y="24" text-anchor="end">6 UNIVERSAL ROOT WALLS</text>
 
       <!-- Curved Bezier Connection Ribbons -->
       <g id="wmRibbons" class="wm-ribbons">
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Narrow Samples" data-count="1" d="M 296,62.0 C 446,62.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Research Atlas Hub → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,104.0 C 446,104.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>AI for Systems → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,104.0 C 446,104.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>AI for Systems → Hard Physical Ceilings: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,104.0 C 446,104.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>AI for Systems → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,146.0 C 446,146.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>AI, Cognition &amp; Society → Hard Physical Ceilings: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Weak Proxy Scores" data-count="1" d="M 296,188.0 C 446,188.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Reinforcement Learning → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,230.0 C 446,230.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,230.0 C 446,230.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,230.0 C 446,230.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,314.0 C 446,314.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Hard Physical Ceilings: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,314.0 C 446,314.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Missing Facts" data-count="1" d="M 296,356.0 C 446,356.0 506,164.0 656,164.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Missing Facts: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,356.0 C 446,356.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Narrow Samples" data-count="1" d="M 296,440.0 C 446,440.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Slow Feedback" data-count="1" d="M 296,440.0 C 446,440.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Weak Proxy Scores" data-count="1" d="M 296,440.0 C 446,440.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Weak Proxy Scores: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,482.0 C 446,482.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Robotics &amp; Sim-to-Real → Narrow Samples: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,524.0 C 446,524.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>AI Energy, Cooling &amp; Grid → Slow Feedback: 1 chapter</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,146.0 C 446,146.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>AI, Cognition &amp; Society → Slow Feedback: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Narrow Samples" data-count="2" d="M 296,188.0 C 446,188.0 506,336.0 656,336.0" stroke-width="4.7" fill="none"><title>Reinforcement Learning → Narrow Samples: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,230.0 C 446,230.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>Language Models &amp; Reasoning → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,314.0 C 446,314.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Waiting or Data Movement: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,314.0 C 446,314.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Slow Feedback: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,356.0 C 446,356.0 506,422.0 656,422.0" stroke-width="4.7" fill="none"><title>AI for Biology &amp; Drugs → Hard Physical Ceilings: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,398.0 C 446,398.0 506,422.0 656,422.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Hard Physical Ceilings: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,398.0 C 446,398.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Weak Proxy Scores" data-count="2" d="M 296,398.0 C 446,398.0 506,508.0 656,508.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Weak Proxy Scores: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Missing Facts" data-count="2" d="M 296,440.0 C 446,440.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>40 Science AI Startups → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,482.0 C 446,482.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Slow Feedback: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,482.0 C 446,482.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Missing Facts: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,482.0 C 446,482.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Waiting or Data Movement: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,524.0 C 446,524.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>AI Energy, Cooling &amp; Grid → Waiting or Data Movement: 2 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Waiting or Data Movement" data-count="3" d="M 296,62.0 C 446,62.0 506,78.0 656,78.0" stroke-width="6.15" fill="none"><title>Research Atlas Hub → Waiting or Data Movement: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Missing Facts" data-count="3" d="M 296,104.0 C 446,104.0 506,164.0 656,164.0" stroke-width="6.15" fill="none"><title>AI for Systems → Missing Facts: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Weak Proxy Scores" data-count="3" d="M 296,146.0 C 446,146.0 506,508.0 656,508.0" stroke-width="6.15" fill="none"><title>AI, Cognition &amp; Society → Weak Proxy Scores: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Slow Feedback" data-count="3" d="M 296,188.0 C 446,188.0 506,250.0 656,250.0" stroke-width="6.15" fill="none"><title>Reinforcement Learning → Slow Feedback: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Narrow Samples" data-count="3" d="M 296,356.0 C 446,356.0 506,336.0 656,336.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Narrow Samples: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Slow Feedback" data-count="3" d="M 296,356.0 C 446,356.0 506,250.0 656,250.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Slow Feedback: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Hard Physical Ceilings" data-count="3" d="M 296,482.0 C 446,482.0 506,422.0 656,422.0" stroke-width="6.15" fill="none"><title>Robotics &amp; Sim-to-Real → Hard Physical Ceilings: 3 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Missing Facts" data-count="4" d="M 296,62.0 C 446,62.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Slow Feedback" data-count="4" d="M 296,62.0 C 446,62.0 506,250.0 656,250.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Slow Feedback: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Hard Physical Ceilings" data-count="4" d="M 296,62.0 C 446,62.0 506,422.0 656,422.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Hard Physical Ceilings: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Weak Proxy Scores" data-count="4" d="M 296,62.0 C 446,62.0 506,508.0 656,508.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Weak Proxy Scores: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Waiting or Data Movement" data-count="4" d="M 296,104.0 C 446,104.0 506,78.0 656,78.0" stroke-width="7.6" fill="none"><title>AI for Systems → Waiting or Data Movement: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,146.0 C 446,146.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>AI, Cognition &amp; Society → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Missing Facts" data-count="4" d="M 296,188.0 C 446,188.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Reinforcement Learning → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,314.0 C 446,314.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Agent Harnesses &amp; Safety → Missing Facts: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Slow Feedback" data-count="4" d="M 296,398.0 C 446,398.0 506,250.0 656,250.0" stroke-width="7.6" fill="none"><title>World Models &amp; Video → Slow Feedback: 4 chapters</title></path>
-      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Waiting or Data Movement" data-count="5" d="M 296,230.0 C 446,230.0 506,78.0 656,78.0" stroke-width="9.05" fill="none"><title>Language Models &amp; Reasoning → Waiting or Data Movement: 5 chapters</title></path>
-      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Narrow Samples" data-count="5" d="M 296,272.0 C 446,272.0 506,336.0 656,336.0" stroke-width="9.05" fill="none"><title>Efficient AI &amp; Chips → Narrow Samples: 5 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Hard Physical Ceilings" data-count="5" d="M 296,440.0 C 446,440.0 506,422.0 656,422.0" stroke-width="9.05" fill="none"><title>40 Science AI Startups → Hard Physical Ceilings: 5 chapters</title></path>
-      <path class="wm-ribbon" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" data-wall="Hard Physical Ceilings" data-count="7" d="M 296,524.0 C 446,524.0 506,422.0 656,422.0" stroke-width="11.95" fill="none"><title>AI Energy, Cooling &amp; Grid → Hard Physical Ceilings: 7 chapters</title></path>
-      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Waiting or Data Movement" data-count="8" d="M 296,272.0 C 446,272.0 506,78.0 656,78.0" stroke-width="13.4" fill="none"><title>Efficient AI &amp; Chips → Waiting or Data Movement: 8 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Narrow Samples" data-count="1" d="M 296,61.0 C 446,61.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Research Atlas Hub → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,99.5 C 446,99.5 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>AI for Systems → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,99.5 C 446,99.5 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>AI for Systems → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,99.5 C 446,99.5 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>AI for Systems → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,138.0 C 446,138.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>AI, Cognition &amp; Society → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Weak Proxy Scores" data-count="1" d="M 296,176.5 C 446,176.5 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Reinforcement Learning → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,215.0 C 446,215.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,215.0 C 446,215.0 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,215.0 C 446,215.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Language Models &amp; Reasoning → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,292.0 C 446,292.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,292.0 C 446,292.0 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>Agent Harnesses &amp; Safety → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Missing Facts" data-count="1" d="M 296,330.5 C 446,330.5 506,164.0 656,164.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Missing Facts: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Weak Proxy Scores" data-count="1" d="M 296,330.5 C 446,330.5 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>AI for Biology &amp; Drugs → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Narrow Samples" data-count="1" d="M 296,407.5 C 446,407.5 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Slow Feedback" data-count="1" d="M 296,407.5 C 446,407.5 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Weak Proxy Scores" data-count="1" d="M 296,407.5 C 446,407.5 506,508.0 656,508.0" stroke-width="3.25" fill="none"><title>40 Science AI Startups → Weak Proxy Scores: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,446.0 C 446,446.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Robotics &amp; Sim-to-Real → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" data-wall="Slow Feedback" data-count="1" d="M 296,484.5 C 446,484.5 506,250.0 656,250.0" stroke-width="3.25" fill="none"><title>AI Energy, Cooling &amp; Grid → Slow Feedback: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Narrow Samples" data-count="1" d="M 296,523.0 C 446,523.0 506,336.0 656,336.0" stroke-width="3.25" fill="none"><title>Silicon Photonics &amp; Chiplets → Narrow Samples: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Hard Physical Ceilings" data-count="1" d="M 296,523.0 C 446,523.0 506,422.0 656,422.0" stroke-width="3.25" fill="none"><title>Silicon Photonics &amp; Chiplets → Hard Physical Ceilings: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Missing Facts" data-count="1" d="M 296,523.0 C 446,523.0 506,164.0 656,164.0" stroke-width="3.25" fill="none"><title>Silicon Photonics &amp; Chiplets → Missing Facts: 1 chapter</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,138.0 C 446,138.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>AI, Cognition &amp; Society → Slow Feedback: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Narrow Samples" data-count="2" d="M 296,176.5 C 446,176.5 506,336.0 656,336.0" stroke-width="4.7" fill="none"><title>Reinforcement Learning → Narrow Samples: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,215.0 C 446,215.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>Language Models &amp; Reasoning → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,292.0 C 446,292.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Waiting or Data Movement: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,292.0 C 446,292.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>Agent Harnesses &amp; Safety → Slow Feedback: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,330.5 C 446,330.5 506,422.0 656,422.0" stroke-width="4.7" fill="none"><title>AI for Biology &amp; Drugs → Hard Physical Ceilings: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Hard Physical Ceilings" data-count="2" d="M 296,369.0 C 446,369.0 506,422.0 656,422.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Hard Physical Ceilings: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,369.0 C 446,369.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Weak Proxy Scores" data-count="2" d="M 296,369.0 C 446,369.0 506,508.0 656,508.0" stroke-width="4.7" fill="none"><title>World Models &amp; Video → Weak Proxy Scores: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Missing Facts" data-count="2" d="M 296,407.5 C 446,407.5 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>40 Science AI Startups → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Slow Feedback" data-count="2" d="M 296,446.0 C 446,446.0 506,250.0 656,250.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Slow Feedback: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Missing Facts" data-count="2" d="M 296,446.0 C 446,446.0 506,164.0 656,164.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Missing Facts: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,446.0 C 446,446.0 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>Robotics &amp; Sim-to-Real → Waiting or Data Movement: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" data-wall="Waiting or Data Movement" data-count="2" d="M 296,484.5 C 446,484.5 506,78.0 656,78.0" stroke-width="4.7" fill="none"><title>AI Energy, Cooling &amp; Grid → Waiting or Data Movement: 2 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Waiting or Data Movement" data-count="3" d="M 296,61.0 C 446,61.0 506,78.0 656,78.0" stroke-width="6.15" fill="none"><title>Research Atlas Hub → Waiting or Data Movement: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Missing Facts" data-count="3" d="M 296,99.5 C 446,99.5 506,164.0 656,164.0" stroke-width="6.15" fill="none"><title>AI for Systems → Missing Facts: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Weak Proxy Scores" data-count="3" d="M 296,138.0 C 446,138.0 506,508.0 656,508.0" stroke-width="6.15" fill="none"><title>AI, Cognition &amp; Society → Weak Proxy Scores: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Slow Feedback" data-count="3" d="M 296,176.5 C 446,176.5 506,250.0 656,250.0" stroke-width="6.15" fill="none"><title>Reinforcement Learning → Slow Feedback: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Narrow Samples" data-count="3" d="M 296,330.5 C 446,330.5 506,336.0 656,336.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Narrow Samples: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" data-wall="Slow Feedback" data-count="3" d="M 296,330.5 C 446,330.5 506,250.0 656,250.0" stroke-width="6.15" fill="none"><title>AI for Biology &amp; Drugs → Slow Feedback: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="robotics-manipulation-and-sim2real-concepts-research" data-wall="Hard Physical Ceilings" data-count="3" d="M 296,446.0 C 446,446.0 506,422.0 656,422.0" stroke-width="6.15" fill="none"><title>Robotics &amp; Sim-to-Real → Hard Physical Ceilings: 3 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Missing Facts" data-count="4" d="M 296,61.0 C 446,61.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Slow Feedback" data-count="4" d="M 296,61.0 C 446,61.0 506,250.0 656,250.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Slow Feedback: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Hard Physical Ceilings" data-count="4" d="M 296,61.0 C 446,61.0 506,422.0 656,422.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Hard Physical Ceilings: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="frontier-signal-atlas" data-wall="Weak Proxy Scores" data-count="4" d="M 296,61.0 C 446,61.0 506,508.0 656,508.0" stroke-width="7.6" fill="none"><title>Research Atlas Hub → Weak Proxy Scores: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-systems-unified-concepts-research" data-wall="Waiting or Data Movement" data-count="4" d="M 296,99.5 C 446,99.5 506,78.0 656,78.0" stroke-width="7.6" fill="none"><title>AI for Systems → Waiting or Data Movement: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="oxford-aics-ai-cognition-society-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,138.0 C 446,138.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>AI, Cognition &amp; Society → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="rl-first-principles" data-wall="Missing Facts" data-count="4" d="M 296,176.5 C 446,176.5 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Reinforcement Learning → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="agentic-engineering-and-harness-verification-concepts-research" data-wall="Missing Facts" data-count="4" d="M 296,292.0 C 446,292.0 506,164.0 656,164.0" stroke-width="7.6" fill="none"><title>Agent Harnesses &amp; Safety → Missing Facts: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="upenn-cis6280-world-models-concepts-research" data-wall="Slow Feedback" data-count="4" d="M 296,369.0 C 446,369.0 506,250.0 656,250.0" stroke-width="7.6" fill="none"><title>World Models &amp; Video → Slow Feedback: 4 chapters</title></path>
+      <path class="wm-ribbon" data-domain="llm-architecture-and-reasoning-concepts-research" data-wall="Waiting or Data Movement" data-count="5" d="M 296,215.0 C 446,215.0 506,78.0 656,78.0" stroke-width="9.05" fill="none"><title>Language Models &amp; Reasoning → Waiting or Data Movement: 5 chapters</title></path>
+      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Narrow Samples" data-count="5" d="M 296,253.5 C 446,253.5 506,336.0 656,336.0" stroke-width="9.05" fill="none"><title>Efficient AI &amp; Chips → Narrow Samples: 5 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-for-rd-40-startups" data-wall="Hard Physical Ceilings" data-count="5" d="M 296,407.5 C 446,407.5 506,422.0 656,422.0" stroke-width="9.05" fill="none"><title>40 Science AI Startups → Hard Physical Ceilings: 5 chapters</title></path>
+      <path class="wm-ribbon" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" data-wall="Hard Physical Ceilings" data-count="7" d="M 296,484.5 C 446,484.5 506,422.0 656,422.0" stroke-width="11.95" fill="none"><title>AI Energy, Cooling &amp; Grid → Hard Physical Ceilings: 7 chapters</title></path>
+      <path class="wm-ribbon" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement" data-count="7" d="M 296,523.0 C 446,523.0 506,78.0 656,78.0" stroke-width="11.95" fill="none"><title>Silicon Photonics &amp; Chiplets → Waiting or Data Movement: 7 chapters</title></path>
+      <path class="wm-ribbon" data-domain="mit-65940-efficient-ai-concepts-research" data-wall="Waiting or Data Movement" data-count="8" d="M 296,253.5 C 446,253.5 506,78.0 656,78.0" stroke-width="13.4" fill="none"><title>Efficient AI &amp; Chips → Waiting or Data Movement: 8 chapters</title></path>
       </g>
 
-      <!-- Left Column: 12 Research Fields -->
+      <!-- Left Column: 13 Research Fields -->
       <g id="wmDomains">
       <g class="wm-node wm-domain" data-domain="frontier-signal-atlas" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Research Atlas Hub, 20 chapters">
-        <rect class="wm-domain__box" x="20" y="44.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="50.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="66.5">Research Atlas Hub</text>
-        <text class="wm-domain__count s2s-num" x="284" y="66.0" text-anchor="end">20 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="62.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="44.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="49.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="65.0">Research Atlas Hub</text>
+        <text class="wm-domain__count s2s-num" x="284" y="64.5" text-anchor="end">20 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="61.0" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="ai-for-systems-unified-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by AI for Systems, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="86.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="92.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="108.5">AI for Systems</text>
-        <text class="wm-domain__count s2s-num" x="284" y="108.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="104.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="82.5" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="87.5" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="103.5">AI for Systems</text>
+        <text class="wm-domain__count s2s-num" x="284" y="103.0" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="99.5" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="oxford-aics-ai-cognition-society-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by AI, Cognition &amp; Society, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="128.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="134.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="150.5">AI, Cognition &amp; Society</text>
-        <text class="wm-domain__count s2s-num" x="284" y="150.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="146.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="121.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="126.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="142.0">AI, Cognition &amp; Society</text>
+        <text class="wm-domain__count s2s-num" x="284" y="141.5" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="138.0" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="rl-first-principles" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Reinforcement Learning, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="170.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="176.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="192.5">Reinforcement Learning</text>
-        <text class="wm-domain__count s2s-num" x="284" y="192.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="188.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="159.5" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="164.5" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="180.5">Reinforcement Learning</text>
+        <text class="wm-domain__count s2s-num" x="284" y="180.0" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="176.5" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="llm-architecture-and-reasoning-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Language Models &amp; Reasoning, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="212.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="218.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="234.5">Language Models &amp; Reasoning</text>
-        <text class="wm-domain__count s2s-num" x="284" y="234.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="230.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="198.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="203.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="219.0">Language Models &amp; Reasoning</text>
+        <text class="wm-domain__count s2s-num" x="284" y="218.5" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="215.0" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="mit-65940-efficient-ai-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Efficient AI &amp; Chips, 13 chapters">
-        <rect class="wm-domain__box" x="20" y="254.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="260.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="276.5">Efficient AI &amp; Chips</text>
-        <text class="wm-domain__count s2s-num" x="284" y="276.0" text-anchor="end">13 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="272.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="236.5" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="241.5" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="257.5">Efficient AI &amp; Chips</text>
+        <text class="wm-domain__count s2s-num" x="284" y="257.0" text-anchor="end">13 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="253.5" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="agentic-engineering-and-harness-verification-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Agent Harnesses &amp; Safety, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="296.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="302.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="318.5">Agent Harnesses &amp; Safety</text>
-        <text class="wm-domain__count s2s-num" x="284" y="318.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="314.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="275.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="280.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="296.0">Agent Harnesses &amp; Safety</text>
+        <text class="wm-domain__count s2s-num" x="284" y="295.5" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="292.0" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="ai-for-biology-virtual-cells-and-drug-discovery-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by AI for Biology &amp; Drugs, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="338.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="344.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="360.5">AI for Biology &amp; Drugs</text>
-        <text class="wm-domain__count s2s-num" x="284" y="360.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="356.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="313.5" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="318.5" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="334.5">AI for Biology &amp; Drugs</text>
+        <text class="wm-domain__count s2s-num" x="284" y="334.0" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="330.5" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="upenn-cis6280-world-models-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by World Models &amp; Video, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="380.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="386.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="402.5">World Models &amp; Video</text>
-        <text class="wm-domain__count s2s-num" x="284" y="402.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="398.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="352.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="357.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="373.0">World Models &amp; Video</text>
+        <text class="wm-domain__count s2s-num" x="284" y="372.5" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="369.0" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="ai-for-rd-40-startups" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by 40 Science AI Startups, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="422.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="428.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="444.5">40 Science AI Startups</text>
-        <text class="wm-domain__count s2s-num" x="284" y="444.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="440.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="390.5" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="395.5" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="411.5">40 Science AI Startups</text>
+        <text class="wm-domain__count s2s-num" x="284" y="411.0" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="407.5" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="robotics-manipulation-and-sim2real-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Robotics &amp; Sim-to-Real, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="464.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="470.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="486.5">Robotics &amp; Sim-to-Real</text>
-        <text class="wm-domain__count s2s-num" x="284" y="486.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="482.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="429.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="434.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="450.0">Robotics &amp; Sim-to-Real</text>
+        <text class="wm-domain__count s2s-num" x="284" y="449.5" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="446.0" r="3.5" />
       </g>
       <g class="wm-node wm-domain" data-domain="ai-energy-cooling-and-grid-physics-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by AI Energy, Cooling &amp; Grid, 10 chapters">
-        <rect class="wm-domain__box" x="20" y="506.0" width="276" height="36" rx="7" />
-        <rect class="wm-domain__bar" x="24" y="512.0" width="3.5" height="24" rx="1.75" />
-        <text class="wm-domain__label" x="36" y="528.5">AI Energy, Cooling &amp; Grid</text>
-        <text class="wm-domain__count s2s-num" x="284" y="528.0" text-anchor="end">10 ch.</text>
-        <circle class="wm-anchor" cx="296" cy="524.0" r="3.5" />
+        <rect class="wm-domain__box" x="20" y="467.5" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="472.5" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="488.5">AI Energy, Cooling &amp; Grid</text>
+        <text class="wm-domain__count s2s-num" x="284" y="488.0" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="484.5" r="3.5" />
+      </g>
+      <g class="wm-node wm-domain" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Silicon Photonics &amp; Chiplets, 10 chapters">
+        <rect class="wm-domain__box" x="20" y="506.0" width="276" height="34" rx="6" />
+        <rect class="wm-domain__bar" x="24" y="511.0" width="3.5" height="24" rx="1.75" />
+        <text class="wm-domain__label" x="36" y="527.0">Silicon Photonics &amp; Chiplets</text>
+        <text class="wm-domain__count s2s-num" x="284" y="526.5" text-anchor="end">10 ch.</text>
+        <circle class="wm-anchor" cx="296" cy="523.0" r="3.5" />
       </g>
       </g>
 
       <!-- Right Column: 6 Universal Root Walls -->
       <g id="wmWalls">
-      <g class="wm-node wm-wall" data-wall="Waiting or Data Movement" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Waiting or Data Movement, 26 chapters across 7 fields">
+      <g class="wm-node wm-wall" data-wall="Waiting or Data Movement" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Waiting or Data Movement, 33 chapters across 8 fields">
         <rect class="wm-wall__box" x="656" y="44.0" width="284" height="68" rx="8" />
         <rect class="wm-wall__bar" x="661" y="52.0" width="4.5" height="52" rx="2.25" />
         <text class="wm-wall__label" x="676" y="73.0">Waiting or Data Movement</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="94.0">26 chapters · 7 fields</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="94.0">33 chapters · 8 fields</text>
         <circle class="wm-anchor wm-anchor--wall" cx="656" cy="78.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Missing Facts" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Missing Facts, 28 chapters across 10 fields">
+      <g class="wm-node wm-wall" data-wall="Missing Facts" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Missing Facts, 29 chapters across 11 fields">
         <rect class="wm-wall__box" x="656" y="130.0" width="284" height="68" rx="8" />
         <rect class="wm-wall__bar" x="661" y="138.0" width="4.5" height="52" rx="2.25" />
         <text class="wm-wall__label" x="676" y="159.0">Missing Facts</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="180.0">28 chapters · 10 fields</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="180.0">29 chapters · 11 fields</text>
         <circle class="wm-anchor wm-anchor--wall" cx="656" cy="164.0" r="4" />
       </g>
       <g class="wm-node wm-wall" data-wall="Slow Feedback" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Slow Feedback, 24 chapters across 11 fields">
@@ -808,18 +819,18 @@
         <text class="wm-wall__meta s2s-num" x="676" y="266.0">24 chapters · 11 fields</text>
         <circle class="wm-anchor wm-anchor--wall" cx="656" cy="250.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Narrow Samples" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Narrow Samples, 14 chapters across 7 fields">
+      <g class="wm-node wm-wall" data-wall="Narrow Samples" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Narrow Samples, 15 chapters across 8 fields">
         <rect class="wm-wall__box" x="656" y="302.0" width="284" height="68" rx="8" />
         <rect class="wm-wall__bar" x="661" y="310.0" width="4.5" height="52" rx="2.25" />
         <text class="wm-wall__label" x="676" y="331.0">Narrow Samples</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="352.0">14 chapters · 7 fields</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="352.0">15 chapters · 8 fields</text>
         <circle class="wm-anchor wm-anchor--wall" cx="656" cy="336.0" r="4" />
       </g>
-      <g class="wm-node wm-wall" data-wall="Hard Physical Ceilings" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Hard Physical Ceilings, 26 chapters across 9 fields">
+      <g class="wm-node wm-wall" data-wall="Hard Physical Ceilings" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Hard Physical Ceilings, 27 chapters across 10 fields">
         <rect class="wm-wall__box" x="656" y="388.0" width="284" height="68" rx="8" />
         <rect class="wm-wall__bar" x="661" y="396.0" width="4.5" height="52" rx="2.25" />
         <text class="wm-wall__label" x="676" y="417.0">Hard Physical Ceilings</text>
-        <text class="wm-wall__meta s2s-num" x="676" y="438.0">26 chapters · 9 fields</text>
+        <text class="wm-wall__meta s2s-num" x="676" y="438.0">27 chapters · 10 fields</text>
         <circle class="wm-anchor wm-anchor--wall" cx="656" cy="422.0" r="4" />
       </g>
       <g class="wm-node wm-wall" data-wall="Weak Proxy Scores" tabindex="0" role="button" aria-pressed="false" aria-label="Filter by Weak Proxy Scores, 15 chapters across 9 fields">
@@ -834,7 +845,7 @@
       </div>
 
       <div class="quick-strip" role="group" aria-label="Quick root wall filters">
-        <button type="button" class="quick-pill" data-quick-wall="Waiting or Data Movement" aria-pressed="false">Waiting or Data Movement (26)</button><button type="button" class="quick-pill" data-quick-wall="Missing Facts" aria-pressed="false">Missing Facts (28)</button><button type="button" class="quick-pill" data-quick-wall="Slow Feedback" aria-pressed="false">Slow Feedback (24)</button><button type="button" class="quick-pill" data-quick-wall="Narrow Samples" aria-pressed="false">Narrow Samples (14)</button><button type="button" class="quick-pill" data-quick-wall="Hard Physical Ceilings" aria-pressed="false">Hard Physical Ceilings (26)</button><button type="button" class="quick-pill" data-quick-wall="Weak Proxy Scores" aria-pressed="false">Weak Proxy Scores (15)</button>
+        <button type="button" class="quick-pill" data-quick-wall="Waiting or Data Movement" aria-pressed="false">Waiting or Data Movement (33)</button><button type="button" class="quick-pill" data-quick-wall="Missing Facts" aria-pressed="false">Missing Facts (29)</button><button type="button" class="quick-pill" data-quick-wall="Slow Feedback" aria-pressed="false">Slow Feedback (24)</button><button type="button" class="quick-pill" data-quick-wall="Narrow Samples" aria-pressed="false">Narrow Samples (15)</button><button type="button" class="quick-pill" data-quick-wall="Hard Physical Ceilings" aria-pressed="false">Hard Physical Ceilings (27)</button><button type="button" class="quick-pill" data-quick-wall="Weak Proxy Scores" aria-pressed="false">Weak Proxy Scores (15)</button>
       </div>
     </section>
 
@@ -842,7 +853,7 @@
       <div id="panelHead" class="panel-head">
         <div class="panel-head__top">
           <h2 id="parallels-title">Connected Chapters &amp; Cross-Domain Parallels</h2>
-          <span id="panelCount" class="panel-count s2s-num">Showing all 133 chapters</span>
+          <span id="panelCount" class="panel-count s2s-num">Showing all 143 chapters</span>
         </div>
         <p id="panelDesc" class="panel-desc">Click any Root Wall on the right of the diagram to compare how different fields hit the exact same limit, or click any Research Field on the left to inspect its dominant walls.</p>
         <div id="breakdownBar" class="breakdown-bar"></div>
@@ -4440,18 +4451,288 @@
           <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/ai-energy-cooling-and-grid-physics-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
         </div>
       </article>
+      <article class="ch-card" data-idx="133" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 01</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Five Plain Steps Explain Why Moving Bits Across Wires Now Costs More Than Math</h3>
+        <p class="ch-sub">Modern AI chips spend far more electricity pushing data between chips and racks than doing the actual arithmetic inside silicon.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Building faster math cores while ignoring wire energy leaves expensive silicon idle waiting for data to arrive.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Moving bits across metal wires now sets the real power and speed limit of modern AI systems.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-01" target="_blank" rel="noopener">Whitepaper Ch. 01 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="134" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 02</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Why Giant Single Silicon Chips Hit a Hard Size and Yield Ceiling</h3>
+        <p class="ch-sub">Lithography scanners cannot print a single chip larger than one mask field, and tiny dust defects ruin giant dies much faster.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Pushing monolithic dies right up to the scanner limit drives steep wafer waste and leaves no room for extra memory.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Scanner optics and wafer defect math force modern AI hardware to grow beyond single-piece silicon chips.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-02" target="_blank" rel="noopener">Whitepaper Ch. 02 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="135" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 03</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Splitting One Giant Chip Into Small Chiplets Linked Over a Silicon Bridge</h3>
+        <p class="ch-sub">Placing smaller compute and memory chiplets side by side on a shared silicon bridge restores giant-chip speed at much higher factory yield.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Package warping, uneven heat spread across mismatched tiles, and tight bump spacing make multi-chiplet assembly delicate and costly.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Chiplets linked over fine silicon bridges break past the single-chip size wall while keeping factory yield high.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-03" target="_blank" rel="noopener">Whitepaper Ch. 03 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="136" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 04</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Why Copper Wires Fade Fast as Signal Speeds Climb Above Two Hundred Gigabits</h3>
+        <p class="ch-sub">High-frequency electrical pulses crowd onto the thin outer skin of copper wires, turning fast signals into heat within a meter.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Stretching high-speed copper cables beyond two meters forces thick heavy bundles, hot cleanup chips, and rising bit errors.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Copper works well over short inches inside a rack, but skin-effect loss forces longer high-speed links to move to light.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-04" target="_blank" rel="noopener">Whitepaper Ch. 04 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="137" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 05</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Turning Electrical Bits Into Laser Light Inside Silicon Waveguides</h3>
+        <p class="ch-sub">Tiny silicon channels guide infrared laser light on a chip, switching brightness billions of times per second to encode digital bits.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Microscopic dust, rough waveguide walls, or tiny alignment slips between chip and glass fiber leak light and weaken the link.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Silicon waveguides and fast modulators turn electrical bits into infrared light that crosses entire buildings without fading.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-05" target="_blank" rel="noopener">Whitepaper Ch. 05 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="138" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 06</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Why Placing Light Engines Next to the Compute Chip Slashes Wattage Per Bit</h3>
+        <p class="ch-sub">Moving optical conversion from the rack front panel right onto the chip package eliminates inches of lossy copper and cuts link power sharply.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Putting optical engines directly inside the main chip package makes field replacement harder if one optical lane fails.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Bringing optical engines right beside the compute die removes lossy board copper and slashes interconnect energy per bit.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-06" target="_blank" rel="noopener">Whitepaper Ch. 06 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="139" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Narrow Samples">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 07</span>
+          </div>
+          <span class="wall-tag">Narrow Samples</span>
+        </div>
+        <h3 class="ch-head">Packing Dozens of Light Colors Into One Glass Fiber Without Cross-Talk</h3>
+        <p class="ch-sub">Different infrared wavelengths travel down the same hair-thin glass fiber simultaneously without colliding, multiplying data capacity per strand.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>If chip temperature drifts by even a few degrees, tuned silicon rings shift off their target color and drop bits.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Sending many non-interfering light colors through one fiber multiplies AI interconnect capacity without multiplying glass strands.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-07" target="_blank" rel="noopener">Whitepaper Ch. 07 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="140" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Hard Physical Ceilings">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 08</span>
+          </div>
+          <span class="wall-tag">Hard Physical Ceilings</span>
+        </div>
+        <h3 class="ch-head">Why Laser Heat Sensitivity Makes Optical Chips Tricky Inside Hot AI Racks</h3>
+        <p class="ch-sub">Semiconductor lasers lose efficiency and fail rapidly near ninety-degree chips, so practical systems keep lasers cool in replaceable front modules.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Mounting lasers directly beside hot AI dies causes rapid thermal wear, higher power draw, and painful whole-package replacements.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Keep optical modulators next to the hot compute chip, but keep heat-sensitive lasers cool and swappable outside the package.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-08" target="_blank" rel="noopener">Whitepaper Ch. 08 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="141" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Waiting or Data Movement">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 09</span>
+          </div>
+          <span class="wall-tag">Waiting or Data Movement</span>
+        </div>
+        <h3 class="ch-head">Optical Circuit Switches Rewire Entire AI Clusters Without Burning Switch Power</h3>
+        <p class="ch-sub">Tiny tilting mirrors or waveguides steer whole beams of light directly between racks, cutting out electrical switch chips and their heavy wattage.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Optical circuit switches rearrange whole links over milliseconds rather than routing single microsecond packets, so they cannot replace every packet switch.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Optical circuit switches steer raw light to reshape giant AI clusters cheaply, complementing fast electrical switches inside each rack.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-09" target="_blank" rel="noopener">Whitepaper Ch. 09 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
+      <article class="ch-card" data-idx="142" data-domain="silicon-photonics-chiplets-and-ai-interconnects-concepts-research" data-wall="Missing Facts">
+        <div class="ch-meta">
+          <div class="ch-meta__left">
+            <span class="site-tag">Silicon Photonics &amp; Chiplets</span>
+            <span class="ch-num s2s-num">Ch. 10</span>
+          </div>
+          <span class="wall-tag">Missing Facts</span>
+        </div>
+        <h3 class="ch-head">[3-5 Year Outlook] Co-Packaged Optics, Glass Substrates, and Optical Memory Fabrics Through 2031</h3>
+        <p class="ch-sub">Through 2031, flatter glass package substrates, co-packaged optical chiplets, and direct optical memory links will turn whole server rows into one chip.</p>
+        <div class="ch-grid">
+          <div class="ch-box ch-box--break">
+            <strong>Why it breaks</strong>
+            <p>Glass cracking during manufacturing, fiber assembly yield, and strict cleanroom connector handling remain hard engineering hurdles before mass volume.</p>
+          </div>
+          <div class="ch-box">
+            <strong>Takeaway</strong>
+            <p>Through 2031, glass substrates and co-packaged optical chiplets will stretch unified AI computing far beyond a single copper rack.</p>
+          </div>
+        </div>
+        <div class="ch-foot">
+          <a class="deep-link" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/whitepaper.html#sec-10" target="_blank" rel="noopener">Whitepaper Ch. 10 &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/playground.html" target="_blank" rel="noopener">Playground &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/quiz.html" target="_blank" rel="noopener">Quiz &rarr;</a>
+          <a class="deep-link deep-link--muted" href="https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/briefing.html" target="_blank" rel="noopener">Briefing &rarr;</a>
+        </div>
+      </article>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Source: 12 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
+    <span>Source: 13 canonical first-principles markdown files · Sense-to-Silicon Research Atlas</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 
   <script>
   (function () {
-    var META = {"totalChapters": 133, "totalLinks": 53, "domains": {"frontier-signal-atlas": {"label": "Research Atlas Hub", "count": 20, "blurb": "Master cross-domain guide connecting chips, robots, biology, and human learning.", "walls": {"Missing Facts": 4, "Slow Feedback": 4, "Waiting or Data Movement": 3, "Hard Physical Ceilings": 4, "Weak Proxy Scores": 4, "Narrow Samples": 1}}, "ai-for-systems-unified-concepts-research": {"label": "AI for Systems", "count": 10, "blurb": "How machine learning works with compilers, chip memory, power racks, and networks.", "walls": {"Waiting or Data Movement": 4, "Missing Facts": 3, "Weak Proxy Scores": 1, "Hard Physical Ceilings": 1, "Slow Feedback": 1}}, "oxford-aics-ai-cognition-society-concepts-research": {"label": "AI, Cognition & Society", "count": 10, "blurb": "How human memory, judgment, education, and public trust respond to AI tools.", "walls": {"Missing Facts": 4, "Slow Feedback": 2, "Weak Proxy Scores": 3, "Hard Physical Ceilings": 1}}, "rl-first-principles": {"label": "Reinforcement Learning", "count": 10, "blurb": "Trial-and-error learning from delayed outcomes, safe step caps, and exact checkers.", "walls": {"Missing Facts": 4, "Slow Feedback": 3, "Weak Proxy Scores": 1, "Narrow Samples": 2}}, "llm-architecture-and-reasoning-concepts-research": {"label": "Language Models & Reasoning", "count": 10, "blurb": "Attention, memory caching, reasoning chains, and verified post-training.", "walls": {"Waiting or Data Movement": 5, "Missing Facts": 2, "Weak Proxy Scores": 1, "Slow Feedback": 1, "Narrow Samples": 1}}, "mit-65940-efficient-ai-concepts-research": {"label": "Efficient AI & Chips", "count": 13, "blurb": "Smaller weights, fast chip memory, pruning, and low-bit math on real hardware.", "walls": {"Waiting or Data Movement": 8, "Narrow Samples": 5}}, "agentic-engineering-and-harness-verification-concepts-research": {"label": "Agent Harnesses & Safety", "count": 10, "blurb": "Bounded workflows, isolated test boxes, tool permissions, and active safety probes.", "walls": {"Missing Facts": 4, "Waiting or Data Movement": 2, "Hard Physical Ceilings": 1, "Weak Proxy Scores": 1, "Slow Feedback": 2}}, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": {"label": "AI for Biology & Drugs", "count": 10, "blurb": "Protein shapes, water-binding physics, virtual cells, and real wet-lab proof.", "walls": {"Narrow Samples": 3, "Slow Feedback": 3, "Missing Facts": 1, "Hard Physical Ceilings": 2, "Weak Proxy Scores": 1}}, "upenn-cis6280-world-models-concepts-research": {"label": "World Models & Video", "count": 10, "blurb": "3D spatial geometry, video prediction, physical contact, and robot planning.", "walls": {"Hard Physical Ceilings": 2, "Missing Facts": 2, "Slow Feedback": 4, "Weak Proxy Scores": 2}}, "ai-for-rd-40-startups": {"label": "40 Science AI Startups", "count": 10, "blurb": "Market map of 40 scientific AI companies ($23.14B) and their missing proof gates.", "walls": {"Hard Physical Ceilings": 5, "Missing Facts": 2, "Narrow Samples": 1, "Slow Feedback": 1, "Weak Proxy Scores": 1}}, "robotics-manipulation-and-sim2real-concepts-research": {"label": "Robotics & Sim-to-Real", "count": 10, "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.", "walls": {"Hard Physical Ceilings": 3, "Slow Feedback": 2, "Missing Facts": 2, "Waiting or Data Movement": 2, "Narrow Samples": 1}}, "ai-energy-cooling-and-grid-physics-concepts-research": {"label": "AI Energy, Cooling & Grid", "count": 10, "blurb": "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, transformer lead times, and water accounting.", "walls": {"Waiting or Data Movement": 2, "Hard Physical Ceilings": 7, "Slow Feedback": 1}}}, "walls": {"Waiting or Data Movement": {"count": 26, "desc": "Fast math units sit idle while data crawls across wires, memory banks, queues, or network links.", "domains": {"frontier-signal-atlas": 3, "ai-for-systems-unified-concepts-research": 4, "llm-architecture-and-reasoning-concepts-research": 5, "mit-65940-efficient-ai-concepts-research": 8, "agentic-engineering-and-harness-verification-concepts-research": 2, "robotics-manipulation-and-sim2real-concepts-research": 2, "ai-energy-cooling-and-grid-physics-concepts-research": 2}}, "Missing Facts": {"count": 28, "desc": "Key measurements, hidden states, rules, or source records are missing, noisy, or never logged.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 3, "oxford-aics-ai-cognition-society-concepts-research": 4, "rl-first-principles": 4, "llm-architecture-and-reasoning-concepts-research": 2, "agentic-engineering-and-harness-verification-concepts-research": 4, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 2, "robotics-manipulation-and-sim2real-concepts-research": 2}}, "Slow Feedback": {"count": 24, "desc": "Answers arrive too late — after long delays, multi-step drift, or costly real-world retries.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 2, "rl-first-principles": 3, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 2, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "upenn-cis6280-world-models-concepts-research": 4, "ai-for-rd-40-startups": 1, "robotics-manipulation-and-sim2real-concepts-research": 2, "ai-energy-cooling-and-grid-physics-concepts-research": 1}}, "Narrow Samples": {"count": 14, "desc": "A system only saw a small slice of cases and fails when conditions shift to unseen situations.", "domains": {"frontier-signal-atlas": 1, "rl-first-principles": 2, "llm-architecture-and-reasoning-concepts-research": 1, "mit-65940-efficient-ai-concepts-research": 5, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "ai-for-rd-40-startups": 1, "robotics-manipulation-and-sim2real-concepts-research": 1}}, "Hard Physical Ceilings": {"count": 26, "desc": "Heat, power, force, contact, chemistry, or real lab limits stop software shortcuts cold.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 2, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 5, "robotics-manipulation-and-sim2real-concepts-research": 3, "ai-energy-cooling-and-grid-physics-concepts-research": 7}}, "Weak Proxy Scores": {"count": 15, "desc": "The easy score being chased stops matching the real goal, inviting shortcuts and false confidence.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 3, "rl-first-principles": 1, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 1}}}};
+    var META = {"totalChapters": 143, "totalLinks": 57, "domains": {"frontier-signal-atlas": {"label": "Research Atlas Hub", "count": 20, "blurb": "Master cross-domain guide connecting chips, robots, biology, and human learning.", "walls": {"Missing Facts": 4, "Slow Feedback": 4, "Waiting or Data Movement": 3, "Hard Physical Ceilings": 4, "Weak Proxy Scores": 4, "Narrow Samples": 1}}, "ai-for-systems-unified-concepts-research": {"label": "AI for Systems", "count": 10, "blurb": "How machine learning works with compilers, chip memory, power racks, and networks.", "walls": {"Waiting or Data Movement": 4, "Missing Facts": 3, "Weak Proxy Scores": 1, "Hard Physical Ceilings": 1, "Slow Feedback": 1}}, "oxford-aics-ai-cognition-society-concepts-research": {"label": "AI, Cognition & Society", "count": 10, "blurb": "How human memory, judgment, education, and public trust respond to AI tools.", "walls": {"Missing Facts": 4, "Slow Feedback": 2, "Weak Proxy Scores": 3, "Hard Physical Ceilings": 1}}, "rl-first-principles": {"label": "Reinforcement Learning", "count": 10, "blurb": "Trial-and-error learning from delayed outcomes, safe step caps, and exact checkers.", "walls": {"Missing Facts": 4, "Slow Feedback": 3, "Weak Proxy Scores": 1, "Narrow Samples": 2}}, "llm-architecture-and-reasoning-concepts-research": {"label": "Language Models & Reasoning", "count": 10, "blurb": "Attention, memory caching, reasoning chains, and verified post-training.", "walls": {"Waiting or Data Movement": 5, "Missing Facts": 2, "Weak Proxy Scores": 1, "Slow Feedback": 1, "Narrow Samples": 1}}, "mit-65940-efficient-ai-concepts-research": {"label": "Efficient AI & Chips", "count": 13, "blurb": "Smaller weights, fast chip memory, pruning, and low-bit math on real hardware.", "walls": {"Waiting or Data Movement": 8, "Narrow Samples": 5}}, "agentic-engineering-and-harness-verification-concepts-research": {"label": "Agent Harnesses & Safety", "count": 10, "blurb": "Bounded workflows, isolated test boxes, tool permissions, and active safety probes.", "walls": {"Missing Facts": 4, "Waiting or Data Movement": 2, "Hard Physical Ceilings": 1, "Weak Proxy Scores": 1, "Slow Feedback": 2}}, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": {"label": "AI for Biology & Drugs", "count": 10, "blurb": "Protein shapes, water-binding physics, virtual cells, and real wet-lab proof.", "walls": {"Narrow Samples": 3, "Slow Feedback": 3, "Missing Facts": 1, "Hard Physical Ceilings": 2, "Weak Proxy Scores": 1}}, "upenn-cis6280-world-models-concepts-research": {"label": "World Models & Video", "count": 10, "blurb": "3D spatial geometry, video prediction, physical contact, and robot planning.", "walls": {"Hard Physical Ceilings": 2, "Missing Facts": 2, "Slow Feedback": 4, "Weak Proxy Scores": 2}}, "ai-for-rd-40-startups": {"label": "40 Science AI Startups", "count": 10, "blurb": "Market map of 40 scientific AI companies ($23.14B) and their missing proof gates.", "walls": {"Hard Physical Ceilings": 5, "Missing Facts": 2, "Narrow Samples": 1, "Slow Feedback": 1, "Weak Proxy Scores": 1}}, "robotics-manipulation-and-sim2real-concepts-research": {"label": "Robotics & Sim-to-Real", "count": 10, "blurb": "Joint-angle geometry, sharp contact physics, chunked action models, varied practice, and hardware safety stops.", "walls": {"Hard Physical Ceilings": 3, "Slow Feedback": 2, "Missing Facts": 2, "Waiting or Data Movement": 2, "Narrow Samples": 1}}, "ai-energy-cooling-and-grid-physics-concepts-research": {"label": "AI Energy, Cooling & Grid", "count": 10, "blurb": "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, transformer lead times, and water accounting.", "walls": {"Waiting or Data Movement": 2, "Hard Physical Ceilings": 7, "Slow Feedback": 1}}, "silicon-photonics-chiplets-and-ai-interconnects-concepts-research": {"label": "Silicon Photonics & Chiplets", "count": 10, "blurb": "Reticle yield limits, chiplet silicon bridges, copper skin attenuation, co-packaged optics, multi-color fiber, and optical circuit switches.", "walls": {"Waiting or Data Movement": 7, "Narrow Samples": 1, "Hard Physical Ceilings": 1, "Missing Facts": 1}}}, "walls": {"Waiting or Data Movement": {"count": 33, "desc": "Fast math units sit idle while data crawls across wires, memory banks, queues, or network links.", "domains": {"frontier-signal-atlas": 3, "ai-for-systems-unified-concepts-research": 4, "llm-architecture-and-reasoning-concepts-research": 5, "mit-65940-efficient-ai-concepts-research": 8, "agentic-engineering-and-harness-verification-concepts-research": 2, "robotics-manipulation-and-sim2real-concepts-research": 2, "ai-energy-cooling-and-grid-physics-concepts-research": 2, "silicon-photonics-chiplets-and-ai-interconnects-concepts-research": 7}}, "Missing Facts": {"count": 29, "desc": "Key measurements, hidden states, rules, or source records are missing, noisy, or never logged.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 3, "oxford-aics-ai-cognition-society-concepts-research": 4, "rl-first-principles": 4, "llm-architecture-and-reasoning-concepts-research": 2, "agentic-engineering-and-harness-verification-concepts-research": 4, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 2, "robotics-manipulation-and-sim2real-concepts-research": 2, "silicon-photonics-chiplets-and-ai-interconnects-concepts-research": 1}}, "Slow Feedback": {"count": 24, "desc": "Answers arrive too late — after long delays, multi-step drift, or costly real-world retries.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 2, "rl-first-principles": 3, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 2, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "upenn-cis6280-world-models-concepts-research": 4, "ai-for-rd-40-startups": 1, "robotics-manipulation-and-sim2real-concepts-research": 2, "ai-energy-cooling-and-grid-physics-concepts-research": 1}}, "Narrow Samples": {"count": 15, "desc": "A system only saw a small slice of cases and fails when conditions shift to unseen situations.", "domains": {"frontier-signal-atlas": 1, "rl-first-principles": 2, "llm-architecture-and-reasoning-concepts-research": 1, "mit-65940-efficient-ai-concepts-research": 5, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 3, "ai-for-rd-40-startups": 1, "robotics-manipulation-and-sim2real-concepts-research": 1, "silicon-photonics-chiplets-and-ai-interconnects-concepts-research": 1}}, "Hard Physical Ceilings": {"count": 27, "desc": "Heat, power, force, contact, chemistry, or real lab limits stop software shortcuts cold.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 2, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 5, "robotics-manipulation-and-sim2real-concepts-research": 3, "ai-energy-cooling-and-grid-physics-concepts-research": 7, "silicon-photonics-chiplets-and-ai-interconnects-concepts-research": 1}}, "Weak Proxy Scores": {"count": 15, "desc": "The easy score being chased stops matching the real goal, inviting shortcuts and false confidence.", "domains": {"frontier-signal-atlas": 4, "ai-for-systems-unified-concepts-research": 1, "oxford-aics-ai-cognition-society-concepts-research": 3, "rl-first-principles": 1, "llm-architecture-and-reasoning-concepts-research": 1, "agentic-engineering-and-harness-verification-concepts-research": 1, "ai-for-biology-virtual-cells-and-drug-discovery-concepts-research": 1, "upenn-cis6280-world-models-concepts-research": 2, "ai-for-rd-40-startups": 1}}}};
     var ribbons = Array.prototype.slice.call(document.querySelectorAll('#wmRibbons .wm-ribbon'));
     var domainNodes = Array.prototype.slice.call(document.querySelectorAll('#wmDomains .wm-domain'));
     var wallNodes = Array.prototype.slice.call(document.querySelectorAll('#wmWalls .wm-wall'));

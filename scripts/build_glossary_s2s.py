@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the Sense-to-Silicon Plain-English Technical Translator & 60-Term Glossary.
+"""Build the Sense-to-Silicon Plain-English Technical Translator & 78-Term Glossary.
 
 Generates:
   frontier-signal-atlas/site/glossary.html
 
 Features:
-  - 60 real technical terms & acronyms across all 10 Sense-to-Silicon repositories (6 per domain).
+  - 78 real technical terms & acronyms across all 13 Sense-to-Silicon repositories (6 per domain).
   - Pure-static, zero-backend, zero-CDN HTML/CSS/JS using s2s/kit/s2s-tokens.css and s2s/fonts/*.woff2.
   - Exact Sense-to-Silicon warm espresso/cream/rust palette (ZERO green anywhere).
   - Instant search + Domain filter pills + Root Wall filter pills + 2-column translator cards.
@@ -148,6 +148,22 @@ DOMAINS = [
         "slug": "robotics-manipulation-and-sim2real-concepts-research",
         "name": "Robotics & Sim-to-Real",
         "base": "https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research",
+        "wp": "whitepaper.html",
+        "lab": "playground.html",
+        "lab_label": "Open Lab",
+    },
+    {
+        "slug": "ai-energy-cooling-and-grid-physics-concepts-research",
+        "name": "AI Energy, Cooling & Grid",
+        "base": "https://mehtama1234.github.io/ai-energy-cooling-and-grid-physics-concepts-research",
+        "wp": "whitepaper.html",
+        "lab": "playground.html",
+        "lab_label": "Open Lab",
+    },
+    {
+        "slug": "silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
+        "name": "Silicon Photonics & Chiplets",
+        "base": "https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
         "wp": "whitepaper.html",
         "lab": "playground.html",
         "lab_label": "Open Lab",
@@ -716,11 +732,111 @@ TERMS = [
         "root_wall": "Missing Facts",
         "sec": "sec-06",
     },
+
+    # --- 12. AI Energy, Cooling & Grid (6) ---
+    {
+        "term": "800-Volt Rack Bus",
+        "plain_translation": "Delivering electricity down server cabinets at eight hundred volts of direct current instead of fifty-four volts so far less current travels through copper bars.",
+        "why_it_matters": "At low voltage, dense chip racks need massive copper busbars and waste large amounts of power as heat before electricity even reaches the silicon.",
+        "domain": "AI Energy, Cooling & Grid",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-03",
+    },
+    {
+        "term": "Direct-to-Chip Cold Plate",
+        "plain_translation": "A sealed metal block bolted directly onto a hot processor so circulating liquid carries heat out of the cabinet far faster than blowing air.",
+        "why_it_matters": "Modern chips pack so much heat into a postage-stamp area that room air cannot carry it away before the chip slows itself down or shuts off.",
+        "domain": "AI Energy, Cooling & Grid",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-05",
+    },
+    {
+        "term": "40-Kilowatt Air Wall",
+        "plain_translation": "The practical heat ceiling around forty kilowatts per server rack where fans must blow air so hard that fan power and duct space break down.",
+        "why_it_matters": "Pushing hundred-kilowatt AI racks onto air-cooled floors forces wide empty gaps between cabinets and overheats the top servers.",
+        "domain": "AI Energy, Cooling & Grid",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-04",
+    },
+    {
+        "term": "Megawatt Training Spike",
+        "plain_translation": "A sudden multi-megawatt jump or drop in building power draw when thousands of synchronized chips pause for a checkpoint or resume math together.",
+        "why_it_matters": "Sharp synchronized power swings hit utility lines faster than mechanical generators can adjust, risking voltage drops or protective disconnects.",
+        "domain": "AI Energy, Cooling & Grid",
+        "root_wall": "Slow Feedback",
+        "sec": "sec-06",
+    },
+    {
+        "term": "Grid Frequency Inertia",
+        "plain_translation": "The physical spinning weight of heavy steam and water turbines that keeps regional power lines steady near sixty cycles per second during sudden load shifts.",
+        "why_it_matters": "As grids rely less on heavy spinning turbines and more on fast switches, large sudden AI power drops can push line frequency outside safe bounds in seconds.",
+        "domain": "AI Energy, Cooling & Grid",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-06",
+    },
+    {
+        "term": "Power Usage Effectiveness",
+        "plain_translation": "The ratio of total data-center electricity divided by the electricity that actually reaches the computing servers, used to gauge cooling and conversion overhead.",
+        "why_it_matters": "Chasing a lower building score with heavy evaporative misting can hide millions of gallons of local water use while ignoring how much work the chips actually finish.",
+        "domain": "AI Energy, Cooling & Grid",
+        "root_wall": "Weak Proxy Scores",
+        "sec": "sec-09",
+    },
+
+    # --- 13. Silicon Photonics & Chiplets (6) ---
+    {
+        "term": "Reticle Yield Limit",
+        "plain_translation": "The maximum area a chip factory light scanner can print in one shot, paired with the sharp rise in ruined giant chips whenever random wafer dust lands.",
+        "why_it_matters": "Trying to print one oversized single chip wastes entire wafers and leaves no room for extra memory or fast links.",
+        "domain": "Silicon Photonics & Chiplets",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-02",
+    },
+    {
+        "term": "Chiplet Silicon Bridge",
+        "plain_translation": "A tiny sliver of silicon embedded in the chip package that packs thousands of microscopic copper wires between neighboring small chiplets.",
+        "why_it_matters": "Without short high-density bridges between chiplets, data slows to a crawl across coarse circuit-board traces and burns heavy power.",
+        "domain": "Silicon Photonics & Chiplets",
+        "root_wall": "Waiting or Data Movement",
+        "sec": "sec-03",
+    },
+    {
+        "term": "Copper Skin Attenuation",
+        "plain_translation": "The physical effect where ultra-fast electrical pulses crowd onto the thin outer surface of a copper wire and fade into heat within a meter or two.",
+        "why_it_matters": "Stretching high-speed copper cables across server rows forces thick heavy bundles, hot cleanup chips, and rising bit errors.",
+        "domain": "Silicon Photonics & Chiplets",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-04",
+    },
+    {
+        "term": "Co-Packaged Optics",
+        "plain_translation": "Mounting tiny optical engines right beside the main computing or switch die on one shared package so electrical bits turn into light within millimeters.",
+        "why_it_matters": "Sending fast electrical signals across ten or thirty centimeters of motherboard copper wastes hundreds of watts per rack on signal cleanup.",
+        "domain": "Silicon Photonics & Chiplets",
+        "root_wall": "Waiting or Data Movement",
+        "sec": "sec-06",
+    },
+    {
+        "term": "Wavelength Division Multiplexing",
+        "plain_translation": "Sending dozens of separate infrared light colors down one hair-thin glass fiber at the same instant without the streams scrambling each other.",
+        "why_it_matters": "Using only one light color per strand multiplies fiber counts and connector bulk, though heat drift can push tuned rings off their target color.",
+        "domain": "Silicon Photonics & Chiplets",
+        "root_wall": "Waiting or Data Movement",
+        "sec": "sec-07",
+    },
+    {
+        "term": "Optical Circuit Switch",
+        "plain_translation": "A rack-scale switch using microscopic tilting mirrors or light paths to steer whole laser beams directly between fibers without turning light back into electricity.",
+        "why_it_matters": "Converting every fiber link into electricity and back at each switch hop burns megawatts of cluster power, though optical mirrors switch whole links rather than single packets.",
+        "domain": "Silicon Photonics & Chiplets",
+        "root_wall": "Hard Physical Ceilings",
+        "sec": "sec-09",
+    },
 ]
 
 
 def enrich_and_audit_terms() -> list[dict]:
-    assert len(TERMS) == 66, f"Expected 66 terms, got {len(TERMS)}"
+    assert len(TERMS) == 78, f"Expected 78 terms, got {len(TERMS)}"
     domain_counts = {d["name"]: 0 for d in DOMAINS}
     wall_counts = {w: 0 for w in ROOT_WALLS}
     jargon_pats = JARGON_AND_CLICHES
@@ -773,7 +889,7 @@ def enrich_and_audit_terms() -> list[dict]:
             print("  -", e)
         sys.exit(1)
 
-    print("PLAIN-ENGLISH AUDIT PASSED: 0 jargon/cliche hits, 0 unexplained acronyms across all 66 terms (132 fields).")
+    print("PLAIN-ENGLISH AUDIT PASSED: 0 jargon/cliche hits, 0 unexplained acronyms across all 78 terms (156 fields).")
     print("Root Wall distribution:", wall_counts)
     return enriched
 
@@ -784,7 +900,7 @@ def render_html(items: list[dict]) -> str:
 
     domain_pills = [
         '<button type="button" class="filter-pill is-active" data-filter-domain="ALL" aria-pressed="true">'
-        'All 11 Fields <span class="pill-count s2s-num">66</span></button>'
+        'All 13 Fields <span class="pill-count s2s-num">78</span></button>'
     ]
     for d in DOMAINS:
         dn = html.escape(d["name"])
@@ -795,7 +911,7 @@ def render_html(items: list[dict]) -> str:
 
     wall_pills = [
         '<button type="button" class="filter-pill filter-pill--wall is-active" data-filter-wall="ALL" aria-pressed="true">'
-        'All 6 Walls <span class="pill-count s2s-num">66</span></button>'
+        'All 6 Walls <span class="pill-count s2s-num">78</span></button>'
     ]
     for w in ROOT_WALLS:
         wn = html.escape(w)
@@ -852,7 +968,7 @@ def render_html(items: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plain-English Technical Translator &amp; 66-Term Glossary · Sense-to-Silicon Research Atlas</title>
+  <title>Plain-English Technical Translator &amp; 78-Term Glossary · Sense-to-Silicon Research Atlas</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
@@ -1347,7 +1463,7 @@ def render_html(items: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">11-Site Explorer</a>
+      <a href="constellation.html">13-Site Explorer</a>
       <a href="paths.html">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="glossary.html" class="active">Glossary</a>
@@ -1362,16 +1478,16 @@ def render_html(items: list[dict]) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <p class="eyebrow">Plain-English Technical Translator · 66 First-Principles Terms</p>
+      <p class="eyebrow">Plain-English Technical Translator · 78 First-Principles Terms</p>
       <h1>Look Up Any Paper Buzzword, Get the Exact Plain Mechanism</h1>
       <p class="hero__lede">Papers, posts, and startup pitches pack dense acronyms into every paragraph. Search any term below or filter by research field and shared root wall to read what it physically does, what breaks when you ignore it, and jump straight to the matching chapter or interactive lab.</p>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">66</div>
+          <div class="stat-box__val s2s-num">78</div>
           <div class="stat-box__lbl">Translated Terms</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">11</div>
+          <div class="stat-box__val s2s-num">13</div>
           <div class="stat-box__lbl">Research Domains</div>
         </div>
         <div class="stat-box">
@@ -1400,13 +1516,13 @@ def render_html(items: list[dict]) -> str:
           <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search">&times;</button>
         </div>
         <div class="result-bar">
-          <span id="resultCount" class="status-pill s2s-num">Showing 66 of 66 terms</span>
+          <span id="resultCount" class="status-pill s2s-num">Showing 78 of 78 terms</span>
           <button id="resetFiltersBtn" class="reset-btn" type="button">Reset All</button>
         </div>
       </div>
 
       <div class="filter-group">
-        <p class="filter-group__label">Filter by Research Domain (11 Sites)</p>
+        <p class="filter-group__label">Filter by Research Domain (13 Sites)</p>
         <div class="pill-row" id="domainPills">
           {" ".join(domain_pills)}
         </div>
@@ -1428,13 +1544,13 @@ def render_html(items: list[dict]) -> str:
       <div id="emptyState" class="empty-state" role="status">
         <h3>No matching terms found</h3>
         <p>Try a shorter keyword or reset the active domain and root-wall filters.</p>
-        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 66 Terms</button>
+        <button id="emptyResetBtn" class="reset-btn" type="button">Show All 78 Terms</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>Source: 66 first-principles definitions mapped to 11 Sense-to-Silicon repositories · Quiet Source Tracking</span>
+    <span>Source: 78 first-principles definitions mapped to 13 Sense-to-Silicon repositories · Quiet Source Tracking</span>
     <span>review_status: "draft_awaiting_meaning_review" · claims_allowed: false</span>
   </footer>
 

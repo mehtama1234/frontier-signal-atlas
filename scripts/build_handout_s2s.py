@@ -88,11 +88,11 @@ ROOT_WALLS = [
 ]
 
 STATS = [
-    ("11", "Live Sites"),
-    ("123", "Chapters"),
-    ("23", "Print PDFs"),
-    ("10", "Interactive Labs"),
-    ("80", "Mastery Scenarios"),
+    ("13", "Live Sites"),
+    ("143", "Chapters"),
+    ("27", "Print PDFs"),
+    ("12", "Interactive Labs"),
+    ("96", "Mastery Scenarios"),
     ("40 / $23.14B", "Science Startups"),
     ("24", "Patent Drafts (Waiting on Patent Counsel)"),
 ]
@@ -163,6 +163,18 @@ TEN_SITES = [
         "Robotics & Sim-to-Real",
         "https://mehtama1234.github.io/robotics-manipulation-and-sim2real-concepts-research/",
         "Joint-angle geometry, sharp contact physics, chunked action models, varied physics practice, and hardware safety cutoffs.",
+    ),
+    (
+        "12",
+        "AI Energy, Cooling & Grid",
+        "https://mehtama1234.github.io/ai-energy-cooling-and-grid-physics-concepts-research/",
+        "High-voltage rack power, liquid cold-plate cooling, megawatt grid swing buffers, and honest water accounting.",
+    ),
+    (
+        "13",
+        "Silicon Photonics & Chiplets",
+        "https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/",
+        "Reticle yield limits, chiplet silicon bridges, copper skin loss, co-packaged optics, and optical circuit switches.",
     ),
 ]
 
@@ -872,9 +884,9 @@ def build_html() -> str:
       .kpi-box {{ padding:6px 6px; }}
       .kpi-box__val {{ font-size:0.9rem; }}
       .kpi-box__lbl {{ font-size:0.55rem; }}
-      table.dir-table {{ font-size:0.70rem; line-height:1.24; }}
-      table.dir-table thead th {{ padding:4.5px 7px; font-size:0.61rem; }}
-      table.dir-table tbody td {{ padding:3.8px 7px; }}
+      table.dir-table {{ font-size:0.67rem; line-height:1.18; }}
+      table.dir-table thead th {{ padding:3.5px 7px; font-size:0.59rem; }}
+      table.dir-table tbody td {{ padding:2.6px 7px; }}
       .col-name {{ width:132px; }}
       .col-url {{ font-size:0.6rem; width:245px; }}
       .outlook-grid {{ grid-template-columns:1.05fr 1.45fr !important; gap:9px; }}
@@ -894,7 +906,7 @@ def build_html() -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Executive Brief</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">11-Site Explorer</a>
+      <a href="constellation.html">13-Site Explorer</a>
       <a href="paths.html">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="patents-explorer.html">Patents</a>
@@ -912,7 +924,7 @@ def build_html() -> str:
       <div class="sheet-head">
         <div class="sheet-head__main">
           <p class="eyebrow">Sense-to-Silicon Research Atlas · Page 1 of 2 · Conference &amp; Boardroom Brief</p>
-          <h1 id="brief-title">Where Modern AI Works — and Where It Breaks: 11-Site Executive Brief</h1>
+          <h1 id="brief-title">Where Modern AI Works — and Where It Breaks: 13-Site Executive Brief</h1>
           <p class="lede">Writing drafts is getting cheap fast. Lasting value now comes from putting an independent physical or logical checker between fast AI proposals and real hardware, labs, and people.</p>
         </div>
         <div class="sheet-actions no-print">
@@ -934,7 +946,7 @@ def build_html() -> str:
       <div class="block">
         <div class="sec-bar">
           <h2>The 6 Universal Root Walls</h2>
-          <span class="sec-bar__tag">Every Mapped Failure Across 11 Sites</span>
+          <span class="sec-bar__tag">Every Mapped Failure Across 13 Sites</span>
         </div>
         <div class="walls-grid">
 {walls_html}
@@ -943,7 +955,7 @@ def build_html() -> str:
 
       <div class="block">
         <div class="kpi-band">
-          <p class="kpi-band__title">By the Numbers · Verified 11-Site Constellation Totals</p>
+          <p class="kpi-band__title">By the Numbers · Verified 13-Site Constellation Totals</p>
           <div class="kpi-grid">
 {stats_html}
           </div>
@@ -956,7 +968,7 @@ def build_html() -> str:
       <div class="sheet-head">
         <div class="sheet-head__main">
           <p class="eyebrow">Sense-to-Silicon Research Atlas · Page 2 of 2 · Live Directory &amp; 2027–2031 Outlook</p>
-          <h2 id="dir-title" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.38rem;line-height:1.18;margin:0 0 4px;color:var(--ink);">All 11 Live Sites Directory</h2>
+          <h2 id="dir-title" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.38rem;line-height:1.18;margin:0 0 4px;color:var(--ink);">All 13 Live Sites Directory</h2>
           <p class="lede">Every guide below is open on the web with plain-English chapters, interactive labs, self-checks, and print-ready whitepaper and keynote editions.</p>
         </div>
       </div>

@@ -1,6 +1,6 @@
 """Build the Sense-to-Silicon Cross-Domain Root-Wall Connection Map.
 
-Parses content/first-principles-canonical.md across all 12 live repositories
+Parses content/first-principles-canonical.md across all 13 live repositories
 under C:\\Users\\mehta\\.gemini\\antigravity\\scratch\\ and generates a pure-SVG,
 zero-backend interactive bipartite map at:
     frontier-signal-atlas/site/wall-map.html
@@ -112,6 +112,14 @@ SITES = [
         "wp": "whitepaper.html",
         "deck": "deck.html",
         "blurb": "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, transformer lead times, and water accounting.",
+    },
+    {
+        "repo": "silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
+        "label": "Silicon Photonics & Chiplets",
+        "live_base": "https://mehtama1234.github.io/silicon-photonics-chiplets-and-ai-interconnects-concepts-research/",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "Reticle yield limits, chiplet silicon bridges, copper skin attenuation, co-packaged optics, multi-color fiber, and optical circuit switches.",
     },
 ]
 
@@ -304,11 +312,11 @@ def build_svg(
     wall_domains: dict[str, set[str]],
 ) -> str:
     """Construct the pure-SVG interactive bipartite map inside viewBox 0 0 960 564."""
-    # Left column: 12 domains (x=20..296, h=36, gap=6 -> y=44..542)
+    # Left column: 13 domains (x=20..296, h=34, gap=4.5 -> y=44..540)
     left_x = 20
     left_w = 276
-    left_h = 36
-    left_gap = 6
+    left_h = 34
+    left_gap = 4.5
     left_y0 = 44
     left_anchor_x = left_x + left_w  # 296
 
@@ -361,10 +369,10 @@ def build_svg(
             f'      <g class="wm-node wm-domain" data-domain="{esc(repo)}" '
             f'tabindex="0" role="button" aria-pressed="false" '
             f'aria-label="Filter by {esc(s["label"])}, {ch_count} chapters">\n'
-            f'        <rect class="wm-domain__box" x="{left_x}" y="{y:.1f}" width="{left_w}" height="{left_h}" rx="7" />\n'
-            f'        <rect class="wm-domain__bar" x="{left_x + 4}" y="{y + 6:.1f}" width="3.5" height="{left_h - 12}" rx="1.75" />\n'
-            f'        <text class="wm-domain__label" x="{left_x + 16}" y="{cy + 4.5:.1f}">{esc(s["label"])}</text>\n'
-            f'        <text class="wm-domain__count s2s-num" x="{left_anchor_x - 12}" y="{cy + 4:.1f}" text-anchor="end">{ch_count} ch.</text>\n'
+            f'        <rect class="wm-domain__box" x="{left_x}" y="{y:.1f}" width="{left_w}" height="{left_h}" rx="6" />\n'
+            f'        <rect class="wm-domain__bar" x="{left_x + 4}" y="{y + 5:.1f}" width="3.5" height="{left_h - 10}" rx="1.75" />\n'
+            f'        <text class="wm-domain__label" x="{left_x + 16}" y="{cy + 4:.1f}">{esc(s["label"])}</text>\n'
+            f'        <text class="wm-domain__count s2s-num" x="{left_anchor_x - 12}" y="{cy + 3.5:.1f}" text-anchor="end">{ch_count} ch.</text>\n'
             f'        <circle class="wm-anchor" cx="{left_anchor_x}" cy="{cy:.1f}" r="3.5" />\n'
             f'      </g>'
         )
@@ -1084,7 +1092,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Research Atlas</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">12-Site Explorer</a>
+      <a href="constellation.html">13-Site Explorer</a>
       <a href="wall-map.html" class="active">Wall Map</a>
       <a href="compare.html">Compare</a>
       <a href="master-whitepaper.html">Whitepaper</a>
@@ -1098,7 +1106,7 @@ def build_html(sites_meta: list[dict], chapters: list[dict]) -> str:
   <main class="wrap">
     <section class="hero">
       <p class="eyebrow">Cross-Domain Root-Wall Connection Map · Pure Static SVG</p>
-      <h1>Twelve Fields, Six Shared Walls Where Modern Systems Break</h1>
+      <h1>Thirteen Fields, Six Shared Walls Where Modern Systems Break</h1>
       <p class="hero__lede">Every ribbon below links a research field on the left to the plain-English physical or logical wall its chapters hit on the right. Click any wall to see cross-domain parallels across chips, biology, robots, and human learning — or click any field to see which walls dominate it.</p>
       <div class="stat-strip">
         <div class="stat-box">

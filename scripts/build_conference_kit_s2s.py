@@ -125,6 +125,15 @@ SITES = [
         "deck": "deck.html",
         "blurb": "High-voltage rack power, liquid cold-plate cooling, grid swing buffers, transformer lead times, and water accounting.",
     },
+    {
+        "num": "13",
+        "repo": "silicon-photonics-chiplets-and-ai-interconnects-concepts-research",
+        "slug": "silicon-photonics-chiplets",
+        "label": "Silicon Photonics & Chiplets",
+        "wp": "whitepaper.html",
+        "deck": "deck.html",
+        "blurb": "Reticle yield limits, chiplet silicon bridges, copper skin attenuation, co-packaged optics, multi-color fiber, and optical circuit switches.",
+    },
 ]
 
 GITHUB_PAGES_BASE = "https://mehtama1234.github.io"
@@ -611,7 +620,7 @@ def build_html(sites_meta: list[dict]) -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Conference &amp; Investor Kit</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">12-Site Explorer</a>
+      <a href="constellation.html">13-Site Explorer</a>
       <a href="master-whitepaper.html">Whitepaper</a>
       <a href="master-keynote.html">Keynote Deck</a>
       <a href="conference-kit.html" class="active">Print Kit</a>
@@ -624,7 +633,7 @@ def build_html(sites_meta: list[dict]) -> str:
     <section class="hero" aria-labelledby="kit-title">
       <p class="eyebrow">Sense-to-Silicon Print &amp; Briefing Room · {len(sites_meta)} Live Sites · {len(sites_meta) * 2 + 1} Print PDFs</p>
       <h1 id="kit-title">Conference &amp; Investor Print Pack — All {len(sites_meta)} Whitepapers &amp; {len(sites_meta)} Keynote Decks</h1>
-      <p class="hero__lede">Every whitepaper and keynote deck across all twelve Sense-to-Silicon research sites is formatted for instant reading in your browser or clean printing for board meetings, conferences, and technical diligence. Each print file is built directly from the same plain-English source pages, with no paywalls and no missing slides.</p>
+      <p class="hero__lede">Every whitepaper and keynote deck across all thirteen Sense-to-Silicon research sites is formatted for instant reading in your browser or clean printing for board meetings, conferences, and technical diligence. Each print file is built directly from the same plain-English source pages, with no paywalls and no missing slides.</p>
       <div class="stat-strip">
         <div class="stat-box">
           <div class="stat-box__val s2s-num">{len(sites_meta)}</div>
@@ -648,7 +657,7 @@ def build_html(sites_meta: list[dict]) -> str:
     <section class="master-band" aria-labelledby="master-pack-title">
       <p class="master-band__eyebrow">Start Here · Flagship Executive Pack</p>
       <h2 id="master-pack-title">Master Briefing Pack — Read Online or Download Print Editions</h2>
-      <p class="master-band__sub">Open the unified master whitepaper, the 20-slide executive keynote, or the full interactive chapter index across all twelve sites in one click.</p>
+      <p class="master-band__sub">Open the unified master whitepaper, the 20-slide executive keynote, or the full interactive chapter index across all thirteen sites in one click.</p>
       <div class="master-grid">
         <article class="master-tile">
           <div>
@@ -678,7 +687,7 @@ def build_html(sites_meta: list[dict]) -> str:
           <div>
             <p class="master-tile__kicker">Cross-Site Search &amp; Filter</p>
             <h3>{total_chapters}-Chapter Interactive Explorer</h3>
-            <p>Search and filter every single chapter across all twelve research sites by topic, root physical wall, or keyword.</p>
+            <p>Search and filter every single chapter across all thirteen research sites by topic, root physical wall, or keyword.</p>
           </div>
           <div class="master-actions">
             <a class="btn btn--ghost-light" href="constellation.html">Open {total_chapters}-Chapter Explorer</a>

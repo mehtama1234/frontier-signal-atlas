@@ -61,6 +61,14 @@ REPO_META = {
         "dir": "ai-for-rd-40-startups",
         "label": "40 Science Startups",
     },
+    "robotics-sim2real": {
+        "dir": "robotics-manipulation-and-sim2real-concepts-research",
+        "label": "Robotics & Sim-to-Real",
+    },
+    "ai-energy-grid": {
+        "dir": "ai-energy-cooling-and-grid-physics-concepts-research",
+        "label": "AI Energy & Grid",
+    },
 }
 
 
@@ -108,7 +116,7 @@ TRACK_SPECS = [
                 "page": "master-whitepaper.html",
                 "kind": "Master Whitepaper",
                 "minutes": "8 min",
-                "why": "Sets the core mental model for the entire ten-site atlas in five everyday steps.",
+                "why": "Sets the core mental model for the entire twelve-site atlas in five everyday steps.",
             },
             {
                 "id": "t1-s2",
@@ -173,8 +181,8 @@ TRACK_SPECS = [
         "title": "Chips, Memory & Efficient AI Engineer",
         "audience": "Systems & hardware builders · 75 min",
         "summary": (
-            "Follow data from off-chip memory traffic to 4-bit weight scaling and multi-user "
-            "serving limits, then test the math live in two interactive playgrounds and a mastery check."
+            "Follow data from off-chip memory traffic to 4-bit weight scaling, liquid rack cooling, "
+            "and multi-user serving limits, then test the math live in two interactive playgrounds and a mastery check."
         ),
         "steps": [
             {
@@ -224,12 +232,12 @@ TRACK_SPECS = [
             },
             {
                 "id": "t2-s6",
-                "repo": "llm-architecture",
+                "repo": "ai-energy-grid",
                 "chapter": "05",
                 "page": "playground.html",
                 "kind": "Interactive Playground",
                 "minutes": "12 min",
-                "why": "Compare time-to-first-word against total reply time under different batch sizes.",
+                "why": "Test rack voltage, liquid cold plates, and megawatt grid buffers as chip racks cross the 40-kilowatt air wall.",
             },
             {
                 "id": "t2-s7",
@@ -325,7 +333,7 @@ TRACK_SPECS = [
         "title": "Science, Biology & Physical AI Builder",
         "audience": "Bio & robotics builders · 80 min",
         "summary": (
-            "Bridge wet-lab calibration, 3D geometry anchoring, closed-loop robot sensing, "
+            "Bridge wet-lab calibration, 3D geometry anchoring, sim-to-real robot physics, "
             "interactive world-model tests, and the 40-startup science field directory."
         ),
         "steps": [
@@ -367,12 +375,12 @@ TRACK_SPECS = [
             },
             {
                 "id": "t4-s5",
-                "repo": "upenn-cis6280",
-                "chapter": "06",
-                "page": "whitepaper.html#sec-06",
+                "repo": "robotics-sim2real",
+                "chapter": "07",
+                "page": "whitepaper.html#sec-07",
                 "kind": "Chapter",
                 "minutes": "11 min",
-                "why": "Shows why closed-loop sensor filtering beats both raw noisy sensors and open-loop simulators.",
+                "why": "Explains why simulated robot arms fail on real floors when friction, cable drag, and signal delay appear.",
             },
             {
                 "id": "t4-s6",
@@ -590,6 +598,7 @@ def build_html() -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guided Learning Tracks &amp; Role Curricula · Sense-to-Silicon Research Atlas</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="s2s/kit/s2s-tokens.css">
   <style>
     @font-face {{ font-family:'Fraunces'; src:url('s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }}
@@ -1206,7 +1215,7 @@ def build_html() -> str:
     <a class="topbar__brand" href="index.html">Sense-to-Silicon · Guided Tracks</a>
     <nav aria-label="Primary">
       <a href="index.html">Themes</a>
-      <a href="constellation.html">10-Site Explorer</a>
+      <a href="constellation.html">12-Site Explorer</a>
       <a href="paths.html" class="active">Tracks</a>
       <a href="wall-map.html">Wall Map</a>
       <a href="patents-explorer.html">Patents</a>
@@ -1236,7 +1245,7 @@ def build_html() -> str:
     <section class="hero">
       <p class="eyebrow">Sense-to-Silicon · Role Curricula</p>
       <h1>Guided Learning Tracks &amp; Role Curricula</h1>
-      <p class="hero__lede">Pick your role below and follow seven concrete steps across our ten research sites. Every chapter title comes directly from each site&apos;s canonical guide, paired with live playgrounds, mastery checks, and primary directories.</p>
+      <p class="hero__lede">Pick your role below and follow seven concrete steps across our twelve research sites. Every chapter title comes directly from each site&apos;s canonical guide, paired with live playgrounds, mastery checks, and primary directories.</p>
       <div class="stat-strip">
         <div class="stat-box">
           <div class="stat-box__val s2s-num">5</div>
@@ -1247,7 +1256,7 @@ def build_html() -> str:
           <div class="stat-box__lbl">Curated Steps</div>
         </div>
         <div class="stat-box">
-          <div class="stat-box__val s2s-num">10</div>
+          <div class="stat-box__val s2s-num">12</div>
           <div class="stat-box__lbl">Live Research Sites</div>
         </div>
         <div class="stat-box">
@@ -1270,8 +1279,8 @@ def build_html() -> str:
   </main>
 
   <footer class="site-footer">
-    <span>Quiet Source Tracking · review_status: &quot;draft_awaiting_meaning_review&quot; · claims_allowed: false · Built from 10 canonical chapter files</span>
-    <span><a href="index.html">Themes</a> · <a href="constellation.html">10-Site Explorer</a> · <a href="wall-map.html">Wall Map</a> · <a href="review-gate.html">Review Gate</a> · <a href="status.html">Status</a></span>
+    <span>Quiet Source Tracking · review_status: &quot;draft_awaiting_meaning_review&quot; · claims_allowed: false · Built from 12 canonical chapter files</span>
+    <span><a href="index.html">Themes</a> · <a href="constellation.html">12-Site Explorer</a> · <a href="wall-map.html">Wall Map</a> · <a href="review-gate.html">Review Gate</a> · <a href="status.html">Status</a></span>
   </footer>
 
   <script>
@@ -1405,6 +1414,7 @@ def build_html() -> str:
     applyFilter(activeFilter);
   }})();
   </script>
+  <script src="s2s/kit/s2s-jump.js" defer></script>
 </body>
 </html>
 """
