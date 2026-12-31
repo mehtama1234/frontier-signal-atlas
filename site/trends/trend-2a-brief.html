@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 2A · High-Voltage Racks, Liquid Cooling, and Grid-Aware Data Centers · Executive Brief</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 9px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls a.primary { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .hero { max-width:960px; margin:24px auto 16px; padding:24px 28px; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); }
+    .hero h1 { margin:6px 0 8px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.15; }
+    .hero p { margin:0 0 12px; color:var(--s2s-muted); font-size:1rem; line-height:1.45; }
+    .gate-pill { display:inline-block; font-family:var(--s2s-mono); font-size:0.74rem; background:var(--s2s-sand); color:var(--s2s-rust); padding:4px 10px; border-radius:4px; border:1px dashed var(--s2s-rust); }
+    .layout { max-width:960px; margin:0 auto 48px; padding:0 16px; }
+    .toc { background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-radius:var(--s2s-radius); padding:16px 20px; margin-bottom:20px; }
+    .s2s-eyebrow { text-transform:none; }
+    .toc-title { font-family:var(--s2s-mono); font-size:0.78rem; color:var(--s2s-rust); letter-spacing:0.06em; margin:0 0 10px; }
+    .toc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:6px 16px; }
+    .toc-grid a { color:var(--s2s-ink); text-decoration:none; font-size:0.86rem; padding:4px 0; border-bottom:1px solid var(--s2s-sand); display:block; }
+    .toc-grid a:hover { color:var(--s2s-rust); }
+    .toc-grid a span { font-family:var(--s2s-mono); color:var(--s2s-rust); margin-right:6px; font-size:0.78rem; }
+    .brief-sec { background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-radius:var(--s2s-radius); padding:22px 26px; margin-bottom:20px; }
+    .b-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--s2s-muted); margin-bottom:6px; }
+    .slide-jump { font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-rust); text-decoration:none; }
+    .slide-jump:hover { text-decoration:underline; }
+    .brief-sec h2 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:1.45rem; line-height:1.2; }
+    .b-subhead { margin:0 0 12px; font-family:var(--s2s-serif); font-style:italic; color:var(--s2s-muted); font-size:0.98rem; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.9rem; margin-bottom:14px; }
+    .b-figure { max-width:680px; margin:14px auto; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .b-prose p { font-size:0.96rem; line-height:1.6; margin:0 0 12px; }
+    .b-facts { margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .b-facts li { background:var(--s2s-page); border:1px solid var(--s2s-line); border-radius:4px; padding:8px 12px; font-size:0.88rem; line-height:1.45; }
+    .b-facts li.takeaway-row { background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); }
+    @media (max-width:640px) { .hero, .brief-sec { padding:16px; } }
+    @media print { .topbar { display:none; } .brief-sec { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 2A Executive Brief</a>
+    <nav class="ctrls" aria-label="Brief navigation">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a class="primary" href="trend-2a-deck.html">Open 12-Slide Deck</a>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="s2s-eyebrow" style="color:var(--s2s-rust);">Research Dossier · Trend 2A</div>
+    <h1>High-Voltage Racks, Liquid Cooling, and Grid-Aware Data Centers</h1>
+    <p>How 800-volt direct-current racks, closed-loop warm-water cold plates, and grid-flexible compute pacing break the copper, thermal, and utility walls gating modern AI.</p>
+    <span class="gate-pill">Draft awaiting human meaning review · Claims gated</span>
+  </section>
+  <main class="layout">
+    <nav class="toc" aria-label="Sections">
+      <div class="toc-title">Twelve Plain-English Sections</div>
+      <div class="toc-grid"><a href="#sec-01"><span>01</span> Modern Server Cabinets Outgrew 48-Volt Copper Bars and Forced Room Air</a><a href="#sec-02"><span>02</span> Resistive Heat, Water Limits, and Slow Grid Timelines Collide All at Once</a><a href="#sec-03"><span>03</span> 800-Volt Direct-Current Rack Power Cuts Current Over Sixteenfold</a><a href="#sec-04"><span>04</span> Direct-to-Chip Cold Plates and Closed-Loop Warm Water Beat the Air Wall</a><a href="#sec-05"><span>05</span> Grid-Flexible Compute Scheduling and On-Site Buffers Calm Power Swings</a><a href="#sec-06"><span>06</span> Microfluidic Clogging, Leak Service, Grid Trips, and Transformer Waits Still Break</a><a href="#sec-07"><span>07</span> Incumbents and Startups Split Across Cooling, Power Delivery, and Grid Flexibility</a><a href="#sec-08"><span>08</span> Generic Rack Metal Is Crowded While Heat-Coupled Control Software Stays Open</a><a href="#sec-09"><span>09</span> Patent Boundaries Live in Heat-Driven Shifting and Water-Saving Control Seams</a><a href="#sec-10"><span>10</span> What We Built and Verified Across Course 12 and Its Interactive Simulators</a><a href="#sec-11"><span>11</span> [3-5 Year Outlook] Megawatt Cabinets, Chip-Embedded Cooling, and Utility-Grade Sites</a><a href="#sec-12"><span>12</span> How Any Skeptical Buyer Can Audit a Cooling or Power Pitch in One Hour</a></div>
+    </nav>
+    <article class="brief-sec" id="sec-01">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 01 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-1">Open Slide 01 &rarr;</a>
+      </div>
+      <h2>Modern Server Cabinets Outgrew 48-Volt Copper Bars and Forced Room Air</h2>
+      <p class="b-subhead">Packing over one hundred kilowatts into one cabinet turns low-voltage bars into heaters and overwhelms room fans.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do modern AI clusters stall on copper bars, water pipes, and substation feeders even when chip factories ship faster silicon?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Cabinet Power vs. Copper &amp; Air" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · The Problem</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Cabinet Power vs. Copper &amp; Air</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="298" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Power Inside One Same-Size Cabinet</text><polygon points="48,222 55.8,217.0 109.8,217.0 102,222" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="102,222 109.8,217.0 109.8,241.0 102,246" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="48" y="222" width="54" height="24" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="75" y="214" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5">10</text><text x="75" y="262" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">2015 Rack</text><polygon points="136,152 143.8,147.0 197.8,147.0 190,152" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="190,152 197.8,147.0 197.8,241.0 190,246" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="136" y="152" width="54" height="94" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="163" y="142" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">120</text><text x="163" y="262" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10">Today AI</text><polygon points="224,114 231.8,109.0 285.8,109.0 278,114" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="278,114 285.8,109.0 285.8,241.0 278,246" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="114" width="54" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="251" y="102" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">250–1,000</text><text x="251" y="262" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Next Wave</text><text x="172" y="274" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="8.5">(kilowatts per steel cabinet)</text><text x="346" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Two Walls Hit Together</text><polygon points="352,94 362.4,87.3 586.4,87.3 576,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,94 586.4,87.3 586.4,165.3 576,172" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="352" y="94" width="224" height="78" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="464" y="122" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">48-Volt Copper Bars</text><text x="464" y="141" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Huge current heats thick slabs</text><text x="464" y="158" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Wastes megawatts in metal</text><polygon points="352,192 362.4,185.3 586.4,185.3 576,192" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,192 586.4,185.3 586.4,263.3 576,270" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="352" y="192" width="224" height="78" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="464" y="220" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Forced Room Air Fans</text><text x="464" y="239" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Cannot carry heat past 50 kilowatts</text><text x="464" y="256" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Hot spots slow down chips</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Same floor footprint, over ten times the power: 48-volt bars glow warm and fans hit a wall.</text>
+</svg></div>
+      <div class="b-prose"><p>Every calculation inside an AI graphics chip turns electricity straight into heat. Ten years ago, a normal server cabinet drew roughly ten kilowatts. Today, dense AI cabinets draw over one hundred twenty kilowatts in the same floor footprint. Next designs push toward two hundred fifty kilowatts and one megawatt.</p><p>Older server rooms fed cabinets with 48-volt direct-current copper bars and cooled them with room air. At ten kilowatts, that setup stayed cool, dry, and simple to service. Above one hundred kilowatts, low-voltage current swells and heats thick copper feeders. Room fans must push a hurricane of cold air across tiny metal fins just to keep chips running.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Dense AI cabinets multiply power draw tenfold inside the same frame, overwhelming 48-volt copper bars and room air.</li><li><strong>Why it works at low power:</strong> Below forty kilowatts per cabinet, air carries heat cleanly and low-voltage copper wastes little power.</li><li><strong>Where it breaks:</strong> Above one hundred kilowatts, copper busbars grow heavy and hot while loud fans still leave silicon hot spots.</li><li class="takeaway-row"><strong>Takeaway:</strong> Getting power to silicon and pulling heat out now paces AI growth as tightly as chip design.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-02">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 02 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-2">Open Slide 02 &rarr;</a>
+      </div>
+      <h2>Resistive Heat, Water Limits, and Slow Grid Timelines Collide All at Once</h2>
+      <p class="b-subhead">Doubling current quadruples wire heat, cooling towers drain dry watersheds, and grids need five to seven years to expand.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why cannot builders simply buy thicker cables, bigger water chillers, and faster hookups to match six-month chip cycles?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Three Colliding Physical Limits" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Why It Is Hard</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Three Colliding Physical Limits</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="268" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="38" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Wire Heat Grows With Current Squared</text><line x1="56" y1="238" x2="270" y2="238" stroke="#8f7d69" stroke-width="1.2"/><line x1="56" y1="98" x2="56" y2="238" stroke="#8f7d69" stroke-width="1.2"/><text x="163" y="260" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Electrical current in copper bar</text><path d="M62,232 Q155,222 262,108" fill="none" stroke="#9b4019" stroke-width="3"/><circle cx="152" cy="204" r="4.5" fill="#3a2e26"/><text x="112" y="196" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9">1x current</text><circle cx="246" cy="126" r="5" fill="#9b4019"/><text x="168" y="122" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">2x current = 4x heat</text><text x="316" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Six-Month Chips vs. Seven-Year Grids</text><polygon points="318,94 325.8,89.0 421.8,89.0 414,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="414,94 421.8,89.0 421.8,125.0 414,130" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="94" width="96" height="36" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="366" y="116" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">New Chips</text><text x="430" y="116" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5">6 to 18 months</text><polygon points="318,146 325.8,141.0 477.8,141.0 470,146" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="470,146 477.8,141.0 477.8,177.0 470,182" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="146" width="152" height="36" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="394" y="168" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Server Hall Shell</text><text x="486" y="168" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">18 months</text><polygon points="318,198 325.8,193.0 583.8,193.0 576,198" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,198 583.8,193.0 583.8,233.0 576,238" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="198" width="258" height="40" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="447" y="217" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Transformers &amp; Power Lines</text><text x="447" y="232" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">5 to 7 years + local water caps</text><rect x="318" y="252" width="272" height="26" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="454" y="269" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Grid hardware sets the true campus calendar</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Squared-current copper loss, local water caps, and five-to-seven-year grid waits collide.</text>
+</svg></div>
+      <div class="b-prose"><p>Three hard physical clocks collide inside every large AI campus. First, heat lost in copper grows with resistance times electrical current squared. Doubling current through a copper bar creates four times as much wasted heat. Reports from Lawrence Berkeley National Laboratory in 2024 and International Energy Agency forecasts show US data center power climbing steeply.</p><p>Second, cooling electricity trades off against local drinking water. Spraying fresh water into evaporative towers lowers electric bills, yet drains millions of gallons in dry regions. Third, chip makers release new silicon every six to eighteen months. Custom substation transformers and high-voltage lines take five to seven years to permit and build.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Squared-current wire heating, watershed water caps, and five-to-seven-year utility queues clamp down on six-month chip cycles.</li><li><strong>Why it works to map all three:</strong> Measuring copper loss, water draw, and transformer wait times exposes the real bottleneck before concrete pours.</li><li><strong>Where it breaks:</strong> Ordering servers before securing substation gear and cooling water leaves finished halls dark or throttled in summer heat.</li><li class="takeaway-row"><strong>Takeaway:</strong> Heavy transformers, copper physics, and local water caps—not chip factories—set the real calendar for large AI campuses.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-03">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 03 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-3">Open Slide 03 &rarr;</a>
+      </div>
+      <h2>800-Volt Direct-Current Rack Power Cuts Current Over Sixteenfold</h2>
+      <p class="b-subhead">Raising rack power from 48 volts to 800 volts direct current cuts current over sixteenfold and slashes wasted copper heat.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How does the Open Compute Project shift to 800-volt direct current make 250-kilowatt to 1-megawatt cabinets physically buildable?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="800-Volt Direct-Current Rack Shift" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Approach 1</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">800-Volt Direct-Current Rack Shift</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Same Megawatt Load: 48 Volts vs. 800 Volts Direct Current</text><polygon points="28,86 35.8,81.0 169.8,81.0 162,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="162,86 169.8,81.0 169.8,145.0 162,150" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="86" width="134" height="64" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="95" y="112" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">48-Volt Path</text><text x="95" y="130" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">High current</text><rect x="174" y="102" width="236" height="32" rx="4" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2"/><text x="292" y="122" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Massive Copper Slab · Heavy Heat Loss</text><line x1="414" y1="118" x2="442" y2="118" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><polygon points="448,86 455.8,81.0 593.8,81.0 586,86" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,86 593.8,81.0 593.8,145.0 586,150" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="448" y="86" width="138" height="64" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="517" y="112" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Overheated Rack</text><text x="517" y="130" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Multi-stage losses</text><polygon points="28,184 35.8,179.0 169.8,179.0 162,184" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="162,184 169.8,179.0 169.8,247.0 162,252" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="184" width="134" height="68" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="95" y="210" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">800-Volt Direct</text><text x="95" y="228" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">16x+ less current</text><rect x="174" y="211" width="236" height="12" rx="3" fill="#3a2e26"/><text x="292" y="202" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Lean High-Voltage Rail · Minimal Copper Heat</text><line x1="414" y1="217" x2="442" y2="217" stroke="#3a2e26" stroke-width="2.4" marker-end="url(#arr-dark)"/><polygon points="448,184 455.8,179.0 593.8,179.0 586,184" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,184 593.8,179.0 593.8,247.0 586,252" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="448" y="184" width="138" height="68" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="517" y="210" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Chip-Side Step</text><text x="517" y="228" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">250 to 1,000 k-watts</text><text x="310" y="274" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Needs arc-safe breakers and stricter insulation for technician safety</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Raising voltage from 48 to 800 volts cuts current over sixteenfold and shrinks copper bars.</text>
+</svg></div>
+      <div class="b-prose"><p>Electrical power equals voltage multiplied by current. Delivering the same power at 800 volts instead of 48 volts cuts electrical current more than sixteen times. Because resistive heat loss rises with current squared, cutting current over sixteenfold slashes wasted wire heat sharply.</p><p>Under the Open Compute Project 800-volt direct-current rack push, high-voltage power runs straight down the cabinet row. Step-down converters sit right beside the graphics chips. This removes bulky alternating-to-direct conversion stages inside the server hall. Copper busbars shrink from heavy slabs to lean rails, freeing space inside megawatt-class racks.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Power steps to 800 volts direct current, runs down the row, and converts down right beside the compute tray.</li><li><strong>Why it works:</strong> Sixteenfold lower current slashes resistive heat, trims copper weight, and cuts conversion losses across the hall.</li><li><strong>Where it breaks:</strong> High direct-current voltage needs stricter insulation, arc-safe breakers, and trained crews because arcs do not self-extinguish easily.</li><li class="takeaway-row"><strong>Takeaway:</strong> Above 250 kilowatts per cabinet, 800-volt direct current is the cleanest physical escape from thick hot copper bars.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-04">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 04 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-4">Open Slide 04 &rarr;</a>
+      </div>
+      <h2>Direct-to-Chip Cold Plates and Closed-Loop Warm Water Beat the Air Wall</h2>
+      <p class="b-subhead">Water carries over three thousand times more heat per liter than air, cooling dense racks with zero water evaporation.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do direct-to-chip cold plates, two-phase cooling, and closed warm-water loops beat the 40-to-50-kilowatt air ceiling?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Cold Plates &amp; Zero-Evaporation Loops" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Approach 2</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Cold Plates &amp; Zero-Evaporation Loops</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="248" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="38" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12">Air Wall at 40–50 Kilowatts</text><line x1="50" y1="236" x2="252" y2="236" stroke="#8f7d69" stroke-width="1.2"/><line x1="50" y1="100" x2="50" y2="236" stroke="#8f7d69" stroke-width="1.2"/><line x1="142" y1="100" x2="142" y2="236" stroke="#9b4019" stroke-width="1.4" stroke-dasharray="4 3"/><text x="148" y="114" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="8.8">Air wall</text><path d="M56,228 C110,224 148,196 240,108" fill="none" stroke="#9b4019" stroke-width="2.8"/><text x="152" y="256" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Rack heat (2x airflow = 8x fan power)</text><text x="296" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Closed-Loop Warm-Water Path</text><polygon points="298,94 307.1,88.1 437.1,88.1 428,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="428,94 437.1,88.1 437.1,156.1 428,162" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="298" y="94" width="130" height="68" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="363" y="122" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Chip Cold Plate</text><text x="363" y="140" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="8.8">Direct or boiling</text><line x1="440" y1="128" x2="466" y2="128" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="472,94 481.1,88.1 601.1,88.1 592,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="592,94 601.1,88.1 601.1,156.1 592,162" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="472" y="94" width="120" height="68" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="532" y="122" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Dry Cooler</text><text x="532" y="140" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">45 to 60 deg C</text><path d="M532,166 L532,202 L363,202 L363,168" fill="none" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><rect x="298" y="216" width="298" height="54" rx="6" fill="#ece4d5" stroke="#dccfba"/><text x="447" y="238" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Zero Evaporative Water Loss</text><text x="447" y="256" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Water holds 3,000x+ more heat per liter than air</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Warm-water cold plates cool 120-kilowatt racks quietly and reject heat without spray towers.</text>
+</svg></div>
+      <div class="b-prose"><p>Air is mostly empty space and hits a steep thermal wall near forty to fifty kilowatts per cabinet. Fan power grows with the cube of air speed. Doubling airflow burns eight times more fan electricity. Direct-to-chip liquid cooling replaces room wind by bolting thin metal cold plates straight onto every hot graphics chip.</p><p>Tiny channels inside each plate carry treated water across the silicon, removing over one hundred twenty kilowatts quietly. Two-phase immersion and boiling cold plates let a safe fluid vaporize directly on hot surfaces at steady temperatures. Outgoing liquid stays warm at forty-five to sixty degrees Celsius. Outdoor dry coolers then reject that heat into outside air with zero water evaporation.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Sealed pumps push liquid through chip cold plates or boiling loops and reject warm heat via closed dry coolers.</li><li><strong>Why it works:</strong> Liquid removes intense silicon heat with tiny pump power and eliminates open spray towers that waste drinking water.</li><li><strong>Where it breaks:</strong> Trapped air bubbles, poor coolant chemistry, or dripping couplings can starve a plate and overheat chips in seconds.</li><li class="takeaway-row"><strong>Takeaway:</strong> Above fifty kilowatts per cabinet, closed-loop liquid cold plates save both chiller electricity and local watershed water.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-05">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 05 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-5">Open Slide 05 &rarr;</a>
+      </div>
+      <h2>Grid-Flexible Compute Scheduling and On-Site Buffers Calm Power Swings</h2>
+      <p class="b-subhead">Layering rack capacitors, campus batteries, and flexible training schedules turns erratic AI swings into a steady grid partner.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can an AI data center absorb violent millisecond power drops and shave peak utility demand cleanly?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Three-Timescale Grid Buffering" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Approach 3</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Three-Timescale Grid Buffering</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Matching Each Power Swing to the Right Physical Buffer</text><polygon points="28,94 37.1,88.1 205.1,88.1 196,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,94 205.1,88.1 205.1,216.1 196,222" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="94" width="168" height="128" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="118" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Milliseconds</text><text x="112" y="140" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Rack Capacitors</text><text x="112" y="164" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Absorb synchronized</text><text x="112" y="180" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">training step spikes</text><text x="112" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Inside server hall</text><line x1="206" y1="158" x2="222" y2="158" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="226,94 235.1,88.1 403.1,88.1 394,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="394,94 403.1,88.1 403.1,216.1 394,222" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="94" width="168" height="128" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="310" y="118" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Minutes</text><text x="310" y="140" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Campus Batteries</text><text x="310" y="164" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Bridge multi-minute</text><text x="310" y="180" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">dips and generator starts</text><text x="310" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">At substation fence</text><line x1="404" y1="158" x2="420" y2="158" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="424,94 433.1,88.1 601.1,88.1 592,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="592,94 601.1,88.1 601.1,216.1 592,222" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="94" width="168" height="128" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="508" y="118" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Peak Hours</text><text x="508" y="140" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Flexible Pacing</text><text x="508" y="164" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Trim non-urgent</text><text x="508" y="180" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">training by 25%+</text><text x="508" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Years faster hookup</text><rect x="28" y="242" width="564" height="34" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="310" y="263" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Electric Power Research Institute &amp; Emerald AI trials proved 25%+ live peak load reduction</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Capacitors catch milliseconds, batteries cover minutes, and flexible pacing trims summer peaks.</text>
+</svg></div>
+      <div class="b-prose"><p>Electric grids must balance supply and demand every single second. Large AI training runs synchronize thousands of graphics chips at shared communication barriers. When a step pauses, writes a checkpoint, or hits a fault, power can plunge by tens of megawatts in milliseconds. On-site capacitors absorb millisecond jolts, while campus batteries bridge multi-minute swings cleanly.</p><p>Software pacing adds a third flexible layer during rare summer heat waves. Field trials by Emerald AI and the Electric Power Research Institute tested live grid signals on real clusters. Clusters smoothly trimmed power draw by twenty-five percent or more during peak alerts. Pausing non-urgent training for a few peak hours lets utilities connect campuses years sooner.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Capacitors catch millisecond spikes, batteries cover minute gaps, and schedulers trim non-urgent training during regional peak hours.</li><li><strong>Why it works:</strong> Matching each power timescale to the right buffer protects grid frequency and opens up spare utility capacity immediately.</li><li><strong>Where it breaks:</strong> Live customer chat traffic cannot pause easily, so operators must separate flexible training jobs from urgent serving traffic.</li><li class="takeaway-row"><strong>Takeaway:</strong> Milliseconds belong to capacitors, minutes belong to batteries, and rare peak hours belong to flexible software pacing.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-06">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 06 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-6">Open Slide 06 &rarr;</a>
+      </div>
+      <h2>Microfluidic Clogging, Leak Service, Grid Trips, and Transformer Waits Still Break</h2>
+      <p class="b-subhead">Even top 800-volt liquid racks fail when micro-channels clog, fittings drip during swaps, grids trip, or transformers lag.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where do today&#x27;s liquid-cooled, high-voltage, grid-connected AI campuses still fail during twenty-four-hour field operation?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Where Current Systems Still Break" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Failure Modes</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Where Current Systems Still Break</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Four Real Failure Modes That Break Production Campuses</text><polygon points="28,86 35.8,81.0 303.8,81.0 296,86" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="296,86 303.8,81.0 303.8,163.0 296,168" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="86" width="268" height="82" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="46" y="110" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Failure 1 · Inside Silicon</text><text x="46" y="130" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Microfluidic Channel Clogging</text><text x="46" y="150" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Tiny particles block narrow channels and overheat chips</text><polygon points="318,86 325.8,81.0 593.8,81.0 586,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,86 593.8,81.0 593.8,163.0 586,168" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="86" width="268" height="82" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="336" y="110" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Failure 2 · Rack Maintenance</text><text x="336" y="130" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Coolant Leaks &amp; Tray Swaps</text><text x="336" y="150" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Worn quick-disconnects drip and slow field repairs</text><polygon points="28,188 35.8,183.0 303.8,183.0 296,188" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="296,188 303.8,183.0 303.8,265.0 296,270" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="188" width="268" height="82" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="46" y="212" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Failure 3 · Regional Grid</text><text x="46" y="232" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Voltage-Dip Load Trips</text><text x="46" y="252" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Abrupt megawatt drops shake nearby utility feeders</text><polygon points="318,188 325.8,183.0 593.8,183.0 586,188" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,188 593.8,183.0 593.8,265.0 586,270" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="188" width="268" height="82" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="336" y="212" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Failure 4 · Supply Chain</text><text x="336" y="232" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">3-to-5-Year Transformer Waits</text><text x="336" y="252" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Scarce electrical steel leaves finished halls dark</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Real deployments fail at clogs, drips, voltage-dip trips, and transformer backlogs.</text>
+</svg></div>
+      <div class="b-prose"><p>Bringing liquid millimeters from silicon creates harsh new failure modes. Ultra-fine microfluidic channels carry huge heat loads, yet tiny particles or chemical buildup can clog passages and cook a chip fast. Technicians swapping failed trays also face worn quick-disconnect couplings, coolant drips, and slow refill purges.</p><p>Regional grid risks remain just as sharp outside the server hall. The North American Electric Reliability Corporation warns that large data centers can disconnect abruptly during minor grid voltage dips. Weak voltage-ride-through controls can worsen local blackouts. Meanwhile, custom substation transformers still face three-to-five-year factory waits due to scarce electrical steel.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Clogged micro-channels, leaky couplings, abrupt voltage-dip trips, and multi-year transformer backlogs stall real deployments.</li><li><strong>Why it works to audit early:</strong> Testing coolant filters, blind-mate couplings, and voltage ride-through relays before rollout prevents costly dark halls.</li><li><strong>Where it breaks:</strong> Treating cooling piping, electrical breakers, and server software as separate vendor silos hides fault cascades until clusters trip.</li><li class="takeaway-row"><strong>Takeaway:</strong> Trade-show demos look spotless; winning teams solve clogging, drip-free service, voltage ride-through, and transformer lead times.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-07">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 07 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-7">Open Slide 07 &rarr;</a>
+      </div>
+      <h2>Incumbents and Startups Split Across Cooling, Power Delivery, and Grid Flexibility</h2>
+      <p class="b-subhead">Electrical giants anchor rack power and chillers, while focused startups build microfluidic cooling, modular storage, and flexible sites.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which incumbents and startups are building real hardware and software across 800-volt power, liquid cooling, and grid-aware campuses?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Industry &amp; Startup Landscape" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Market Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Industry &amp; Startup Landscape</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Physical Layers Across Incumbents and Startups</text><polygon points="28,90 37.1,84.1 211.1,84.1 202,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="202,90 211.1,84.1 211.1,262.1 202,268" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="90" width="174" height="178" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="115" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Layer 1 · Cooling</text><text x="115" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Chip to Rack</text><line x1="46" y1="145" x2="184" y2="145" stroke="#e3b98f" stroke-opacity="0.5"/><text x="115" y="167" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Vertiv</text><text x="115" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">800V power &amp; chillers</text><text x="115" y="205" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">LiquidStack &amp; JetCool</text><text x="115" y="220" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">Two-phase &amp; micro-jets</text><text x="115" y="243" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Corintis</text><text x="115" y="257" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">Silicon microfluidics</text><polygon points="222,90 231.1,84.1 405.1,84.1 396,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="396,90 405.1,84.1 405.1,262.1 396,268" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="222" y="90" width="174" height="178" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Layer 2 · Sites</text><text x="309" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Flexible Campuses</text><line x1="240" y1="145" x2="378" y2="145" stroke="#e3b98f" stroke-opacity="0.4"/><text x="309" y="167" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Crusoe</text><text x="309" y="182" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">Stranded &amp; clean power</text><text x="309" y="205" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Verrus</text><text x="309" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">Grid-flexible campuses</text><text x="309" y="243" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Emerald AI</text><text x="309" y="257" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">Grid-aware job pacing</text><polygon points="416,90 425.1,84.1 599.1,84.1 590,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,90 599.1,84.1 599.1,262.1 590,268" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="416" y="90" width="174" height="178" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Layer 3 · Buffers</text><text x="503" y="134" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">On-Site Storage</text><line x1="434" y1="145" x2="572" y2="145" stroke="#dccfba"/><text x="503" y="176" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Exowatt</text><text x="503" y="192" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Modular thermal power</text><text x="503" y="224" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Redwood Materials</text><text x="503" y="240" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Grid battery buffers</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Winners combine physical heat or power breakthroughs with bankable field service.</text>
+</svg></div>
+      <div class="b-prose"><p>The physical AI infrastructure market splits into three clear groups. First, cooling specialists attack heat right at the chip. Vertiv supplies rack power, coolant distribution units, and dry coolers worldwide. LiquidStack builds two-phase immersion and high-density liquid systems. JetCool sprays targeted micro-jets on chip lids, while Corintis etches microfluidic channels directly into silicon layers.</p><p>Second, site-power and flexible-campus builders tackle the grid wait. Crusoe pairs compute directly with stranded and clean energy. Verrus designs grid-flexible campuses with on-site batteries to connect faster. Emerald AI builds grid-aware job pacing software. Third, Exowatt (modular thermal power) and Redwood Materials (repurposed battery buffers) supply steady on-site energy storage.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Incumbents scale 800-volt power and coolant racks while startups build chip microfluidics, thermal storage, and flexible schedulers.</li><li><strong>Why it works:</strong> Each company attacks a real physical wall—chip temperature, copper heat loss, or multi-year utility connection queues.</li><li><strong>Where it breaks:</strong> Hardware startups with single-chip demos struggle to win large orders without bankable leak warranties and field service crews.</li><li class="takeaway-row"><strong>Takeaway:</strong> Watch who pairs verified physical gains with bankable field service across cooling, 800-volt power, and grid-flexible control.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-08">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 08 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-8">Open Slide 08 &rarr;</a>
+      </div>
+      <h2>Generic Rack Metal Is Crowded While Heat-Coupled Control Software Stays Open</h2>
+      <p class="b-subhead">Capital crowds into standard cabinets, coolant pipes, and basic cold plates, leaving heat-coupled power and job control wide open.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where are hardware margins shrinking across data centers, and where do open software-hardware control gaps hold pricing power?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Crowded Metal vs. Open Control Seam" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Capital vs. Gaps</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Crowded Metal vs. Open Control Seam</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="572" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="42" y="80" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Margin Shift: Commodity Rack Hardware vs. Coupled Control Software</text><line x1="66" y1="242" x2="564" y2="242" stroke="#8f7d69" stroke-width="1.2"/><line x1="66" y1="100" x2="66" y2="242" stroke="#8f7d69" stroke-width="1.2"/><text x="315" y="264" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Standardization &amp; campus density over time (2025 to 2030)</text><path d="M74,118 C185,128 320,184 554,224" fill="none" stroke="#8f7d69" stroke-width="2.6" stroke-dasharray="6 4"/><circle cx="554" cy="224" r="4.5" fill="#8f7d69"/><text x="320" y="218" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.2">Generic racks, coolant pipes &amp; basic cold plates (crowded)</text><path d="M74,218 C190,196 340,146 554,108" fill="none" stroke="#9b4019" stroke-width="3.2"/><circle cx="554" cy="108" r="5" fill="#9b4019"/><text x="292" y="114" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.8" font-weight="500">Heat-coupled power, cooling &amp; job control (open gap)</text><circle cx="244" cy="164" r="6" fill="#3a2e26"/><line x1="244" y1="170" x2="244" y2="242" stroke="#3a2e26" stroke-width="1" stroke-dasharray="3 3"/><text x="256" y="160" text-anchor="start" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">Value crossover</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Standard sheet metal commoditizes fast; real-time power-cooling-job control stays wide open.</text>
+</svg></div>
+      <div class="b-prose"><p>Standard sheet-metal racks, basic copper cold plates, and generic coolant pipes are filling fast with competing suppliers. Once open rack dimensions and 800-volt plugs settle, buyers bid multiple vendors against each other every year. Pure metal fabrication and basic power shelves face steady margin pressure as large builders standardize parts.</p><p>The wide-open market gap sits in live control software linking electrical power, coolant flow, and compute job scheduling. Today, utility meters, cooling pumps, battery inverters, and cluster schedulers rarely coordinate millisecond by millisecond. Software that shifts load off hot trays, paces pumps, and shaves grid peaks earns recurring value.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Generic rack hardware faces shrinking margins while unified software linking power, cooling, and job pacing stays underbuilt.</li><li><strong>Why it works:</strong> Closed-loop control cuts peak power fees, lowers pump energy, protects hot chips, and speeds utility approvals without replacing steel.</li><li><strong>Where it breaks:</strong> Passive dashboards that only draw charts without safe automated control loops fail to deliver real megawatt savings.</li><li class="takeaway-row"><strong>Takeaway:</strong> Avoid crowded sheet metal; build the live control layer coupling rack power, liquid flow, batteries, and flexible compute.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-09">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 09 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-9">Open Slide 09 &rarr;</a>
+      </div>
+      <h2>Patent Boundaries Live in Heat-Driven Shifting and Water-Saving Control Seams</h2>
+      <p class="b-subhead">Standard 800-volt bars and cold plates are public art; defensible room sits in heat-driven shifting and zero-evaporation control seams.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can engineering teams document defensible inventions when basic liquid cooling and high-voltage power rules are already public?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Defensible Cross-Layer Control Seams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Room</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Defensible Cross-Layer Control Seams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Hardware Prior Art vs. Cross-Layer Control Seams</text><rect x="382" y="54" width="212" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/><text x="488" y="70" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Waiting on Patent Counsel</text><polygon points="34,102 43.1,96.1 299.1,96.1 290,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="290,102 299.1,96.1 299.1,186.1 290,192" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="102" width="256" height="90" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="162" y="128" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Control Seam 1</text><text x="162" y="149" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Heat-Driven Power Shifting</text><text x="162" y="170" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Shift memory &amp; compute off hot trays</text><polygon points="314,102 323.1,96.1 579.1,96.1 570,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,102 579.1,96.1 579.1,186.1 570,192" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="314" y="102" width="256" height="90" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="442" y="128" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Control Seam 2</text><text x="442" y="149" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Zero-Evaporation Water Loop</text><text x="442" y="170" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Co-tune dry coolers, flow &amp; batteries</text><polygon points="34,214 43.1,208.1 579.1,208.1 570,214" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,214 579.1,208.1 579.1,258.1 570,264" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="214" width="536" height="50" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Public Prior Art · 800-Volt Busbars &amp; Standard Cold Plates</text><text x="302" y="253" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Openly published in Open Compute Project specs · Not defensible broadly</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering notes only (Waiting on Patent Counsel): protect concrete sensor-to-scheduler seams.</text>
+</svg></div>
+      <div class="b-prose"><p>Every patent boundary below stays strictly marked <strong>Waiting on Patent Counsel</strong> and serves as technical notes, not legal advice. Resistive-loss math, 800-volt direct-current busbars, and standard bolted cold plates are public prior art in Open Compute Project specs. Broad claims on using liquid to cool AI chips will fail prior-art review immediately.</p><p>Defensible room sits in concrete cross-layer control seams. One seam links live silicon temperature sensors and coolant flow meters straight to memory and power shifting across nearby chips before throttling starts. A second seam co-tunes outdoor dry-cooler fans, warm-water return heat, and battery discharge to keep water evaporation at zero during summer peaks.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Teams document concrete control seams linking chip heat sensors, power shifting, and zero-evaporation cooling rather than basic pipes.</li><li><strong>Why it works:</strong> Tight sensor-to-scheduler rules across power, thermal, and compute layers create auditable technical steps that are hard to copy.</li><li><strong>Where it breaks:</strong> Vague drafts claiming AI-managed cooling without exact sensor loops, safety cutoffs, and physical bounds do not hold up.</li><li class="takeaway-row"><strong>Takeaway:</strong> Focus invention disclosures on heat-driven shifting and closed-loop water-saving seams, keeping every claim <strong>Waiting on Patent Counsel</strong>.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-10">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 10 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-10">Open Slide 10 &rarr;</a>
+      </div>
+      <h2>What We Built and Verified Across Course 12 and Its Interactive Simulators</h2>
+      <p class="b-subhead">We built Course 12 on energy, cooling, and grid physics with interactive rack simulators, mastery checks, and cryptographic file fingerprints.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete open-source tools, simulators, and verified source ledgers did we build to test these physical limits first-hand?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="What We Built and Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Built Proof</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">What We Built and Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Course 12: Open First-Principles Guide, Simulator &amp; Source Ledger</text><polygon points="30,94 40.4,87.3 296.4,87.3 286,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="286,94 296.4,87.3 296.4,201.3 286,208" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="30" y="94" width="256" height="114" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 12 Curriculum</text><text x="158" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">10 Plain-English Chapters</text><text x="158" y="164" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">800-volt racks · Liquid cooling</text><text x="158" y="182" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Grid swings · Mastery check</text><polygon points="322,94 332.4,87.3 588.4,87.3 578,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,94 588.4,87.3 588.4,201.3 578,208" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="322" y="94" width="256" height="114" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="450" y="120" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Interactive &amp; Verified</text><text x="450" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Rack &amp; Thermal Lab</text><text x="450" y="164" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Live copper-loss &amp; fan sliders</text><text x="450" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Cryptographic file fingerprints</text><rect x="30" y="228" width="558" height="44" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/><text x="309" y="248" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Strict separation: Published national lab reports vs. local browser checks</text><text x="309" y="264" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.3">Honest engineering ledger · Zero synthetic or invented benchmark scores</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 12 pairs ten plain-English chapters with live rack calculators and pinned sources.</text>
+</svg></div>
+      <div class="b-prose"><p>Instead of repeating vendor hype or inventing scores, we built a ten-chapter plain-English course on AI power, cooling, and grid physics. The repository covers squared-current copper loss, the 54-volt to 800-volt shift, and the 40-kilowatt air wall. It also covers direct-to-chip cooling, synchronized grid swings, transformer queues, and full-chain water accounting.</p><p>We also built an interactive browser rack-power and thermal simulator alongside the whitepaper and keynote deck. Readers adjust rack kilowatts, voltage, and cooling mode to watch copper loss and fan power respond live. A mastery check tests core physical intuition, and our ledger pins local sources with exact cryptographic file fingerprints. Zero synthetic benchmarks are claimed.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Readers study ten plain-English chapters, run live rack-power and cooling simulators, pass a mastery check, and verify source fingerprints.</li><li><strong>Why it works:</strong> Separating published national lab reports from local browser checks and forward outlooks keeps every number honest and auditable.</li><li><strong>Where it breaks:</strong> Browser calculators teach physical scaling clearly, yet live campuses still need certified electrical studies and bench tests.</li><li class="takeaway-row"><strong>Takeaway:</strong> Honest calculators and verified national-lab sources expose copper, thermal, and grid limits with zero invented benchmark numbers.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-11">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 11 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-11">Open Slide 11 &rarr;</a>
+      </div>
+      <h2>[3-5 Year Outlook] Megawatt Cabinets, Chip-Embedded Cooling, and Utility-Grade Sites</h2>
+      <p class="b-subhead">Through 2031, flagship sites will pair one-megawatt 800-volt racks and chip-embedded cooling with co-located clean power and flexible grids.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What engineering walls must fall over the next three to five years to run gigawatt AI campuses reliably through 2031?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Infrastructure Wave" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Infrastructure Wave</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three-to-Five-Year Infrastructure Roadmap (2027–2031)</text><polygon points="28,174 38.4,167.3 204.4,167.3 194,174" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,174 204.4,167.3 204.4,259.3 194,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="174" width="166" height="92" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="198" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Today · 120 k-watts</text><text x="111" y="220" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Bolted Plates</text><text x="111" y="242" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Warm-water cold plates</text><line x1="206" y1="200" x2="224" y2="178" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="224,132 234.4,125.3 400.4,125.3 390,132" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,132 400.4,125.3 400.4,259.3 390,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="132" width="166" height="134" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="156" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2027–2029 · 600 k-watts</text><text x="307" y="178" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">800-Volt Rows</text><text x="307" y="202" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">High-voltage direct rails</text><text x="307" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Two-phase &amp; dry coolers</text><text x="307" y="242" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">Campus battery yards</text><line x1="402" y1="158" x2="420" y2="136" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="420,90 430.4,83.3 596.4,83.3 586,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,90 596.4,83.3 596.4,259.3 586,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="90" width="166" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2029–2031 · 1 Megawatt</text><text x="503" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Unified Machine</text><text x="503" y="162" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Chip-embedded liquid</text><text x="503" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Co-located firm power</text><text x="503" y="202" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Utility-grade flexibility</text><text x="503" y="240" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Zero-evaporation sites</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Megawatt cabinets, chip-embedded cooling, and co-located clean power merge by 2031.</text>
+</svg></div>
+      <div class="b-prose"><p>Over the next three to five years, single cabinets will climb from 120 kilowatts toward 600 kilowatts and 1 megawatt. Bolted metal cold plates will hit rising thermal resistance through glue and chip lids. Chip makers and cooling teams must etch microfluidic channels directly into chip packages while proving multi-year clog resistance.</p><p>At the campus fence, distant utility lines and slow diesel backups will stall gigawatt builds. Winning sites through 2031 will unite 800-volt racks, warm-water closed loops, battery yards, co-located clean power, and utility-grade flexible scheduling. Campuses that ride through grid voltage dips cleanly and shed peak load on demand will win permits first.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Megawatt 800-volt cabinets, chip-embedded liquid channels, co-located power plants, and flexible scheduling merge into one baseline design.</li><li><strong>Why it works:</strong> Solving heat inside the chip package and power at the campus fence breaks both thermal and transmission walls.</li><li><strong>Where it breaks:</strong> Chip-embedded liquid channels risk microscopic clogging and hard repairs, while utility tariffs lag behind flexible load value.</li><li class="takeaway-row"><strong>Takeaway:</strong> Through 2031, winners will co-design silicon cooling, 800-volt power, and grid-flexible energy as one unified physical machine.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-12">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 12 of 12</span>
+        <a class="slide-jump" href="trend-2a-deck.html#slide-12">Open Slide 12 &rarr;</a>
+      </div>
+      <h2>How Any Skeptical Buyer Can Audit a Cooling or Power Pitch in One Hour</h2>
+      <p class="b-subhead">Never trust one headline efficiency score; audit full-chain water, copper loss, grid ride-through, and live tray swaps in one hour.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can an executive or infrastructure buyer verify in one hour whether a power or cooling pitch holds up physically?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="One-Hour Buyer Audit" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">One-Hour Buyer Audit</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">One-Hour Buyer Audit: Four Physical Gates</text><polygon points="24,96 31.8,91.0 161.8,91.0 154,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="154,96 161.8,91.0 161.8,219.0 154,224" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="24" y="96" width="130" height="128" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="89" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Gate 1</text><text x="89" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">Water + Power</text><text x="89" y="166" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">Full-chain water</text><text x="89" y="182" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">plus site power</text><text x="89" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">No hidden spray</text><polygon points="168,96 175.8,91.0 305.8,91.0 298,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="298,96 305.8,91.0 305.8,219.0 298,224" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="168" y="96" width="130" height="128" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="233" y="120" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Gate 2</text><text x="233" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">Full-Load Loss</text><text x="233" y="166" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">Measured copper</text><text x="233" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">and arc safety</text><text x="233" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">At 250+ k-watts</text><polygon points="312,96 319.8,91.0 449.8,91.0 442,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="442,96 449.8,91.0 449.8,219.0 442,224" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="312" y="96" width="130" height="128" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="377" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Gate 3</text><text x="377" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">Live Tray Swap</text><text x="377" y="166" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">Watch real swap</text><text x="377" y="182" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">with couplings</text><text x="377" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">Zero drips</text><polygon points="456,96 463.8,91.0 593.8,91.0 586,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,96 593.8,91.0 593.8,219.0 586,224" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="456" y="96" width="130" height="128" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="521" y="120" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Gate 4</text><text x="521" y="142" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Grid Ride-Thru</text><text x="521" y="166" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Sub-second dip</text><text x="521" y="182" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">buffer logs</text><text x="521" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="8.8">Pass all 4 = Buy</text><rect x="24" y="244" width="568" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="308" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Power, cooling, water, and grid timing form one chain; audit all four before signing.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Audit full-chain water, full-load copper loss, drip-free swaps, and grid ride-through logs.</text>
+</svg></div>
+      <div class="b-prose"><p>You do not need a physics degree to test a power or cooling vendor in one hour. First, demand total site electricity and total watershed water side by side. Include both spray towers and summer dry-cooler modes. Any vendor quoting a low power efficiency ratio while hiding summer water draw fails immediately.</p><p>Second, ask for measured copper loss and arc-safety fault tests at full 250-kilowatt or 800-volt cabinet load. Reject low-power lab estimates. Third, watch a live quick-disconnect tray swap and inspect millisecond grid voltage-dip ride-through logs. If one swap drips coolant or a minor voltage dip trips the cluster offline, walk away.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Buyers audit four concrete facts in one hour: full-chain water, full-load copper loss, drip-free swaps, and voltage ride-through logs.</li><li><strong>Why it works:</strong> Checking electricity, water, serviceability, and grid stability together strips away cherry-picked ratios and glossy demos immediately.</li><li><strong>Where it breaks:</strong> Teams buying on one headline power ratio discover hidden water caps, leaky fittings, and grid delays only after delivery.</li><li class="takeaway-row"><strong>Takeaway:</strong> Power, cooling, water, and grid timing form one physical chain; audit all four links in one hour before signing.</li></ul>
+    </article>
+  </main>
+</body>
+</html>

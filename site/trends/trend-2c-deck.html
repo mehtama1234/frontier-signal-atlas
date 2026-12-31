@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 2C · Hardware-Aware Compact Models · Keynote Deck</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .ctrls select { background:var(--s2s-espresso); max-width:190px; }
+    .prog-track { height:3px; background:#473d35; width:100%; }
+    .prog-fill { height:3px; background:var(--s2s-rust); width:8.3%; transition:width 0.2s var(--s2s-ease); }
+    .stage { max-width:1180px; margin:18px auto; padding:0 16px 40px; }
+    .slide { display:none; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); padding:22px 26px; min-height:600px; box-shadow:0 10px 26px -12px var(--s2s-plate-shadow); }
+    .slide.active { display:flex; flex-direction:column; justify-content:space-between; }
+    .stage.grid-mode { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1360px; }
+    .stage.grid-mode .slide { display:flex; flex-direction:column; min-height:auto; cursor:pointer; }
+    .stage.grid-mode .slide-grid { grid-template-columns:1fr; }
+    .s2s-eyebrow { text-transform:none; }
+    .s-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--s2s-muted); }
+    .s-tag { font-family:var(--s2s-mono); font-size:0.72rem; background:var(--s2s-sand); color:var(--s2s-ink); padding:2px 9px; border-radius:999px; }
+    .double-rule { border:none; border-top:1px solid var(--s2s-line); border-bottom:1px solid var(--s2s-line); height:3px; margin:7px 0 11px; }
+    h1 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.32rem,2.3vw,1.88rem); color:var(--s2s-ink); line-height:1.18; }
+    .subhead { margin:0 0 10px; font-family:var(--s2s-serif); font-style:italic; font-size:0.98rem; color:var(--s2s-muted); line-height:1.4; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.88rem; margin-bottom:14px; color:var(--s2s-ink); }
+    .slide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px; align-items:start; flex:1; }
+    .slide-copy { font-size:0.9rem; line-height:1.5; }
+    .lead-p { margin:0 0 10px; color:var(--s2s-ink); }
+    .fact-list { margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:0.86rem; color:var(--s2s-ink); }
+    .slide-visual { width:100%; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .exec-strip { margin-top:14px; padding:9px 13px; background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); border-radius:4px; font-size:0.88rem; color:var(--s2s-ink); }
+    .notes { display:none; margin-top:10px; padding:10px 12px; background:var(--s2s-page); border:1px dashed var(--s2s-line); border-radius:var(--s2s-radius); font-size:0.82rem; color:var(--s2s-muted); }
+    body.show-notes .notes { display:block; }
+    .foot-note { max-width:1180px; margin:0 auto 24px; padding:0 16px; font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } .slide { padding:16px; min-height:auto; } }
+    @media print { .topbar, .prog-track, .foot-note { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 2C Keynote</a>
+    <nav class="ctrls" aria-label="Deck controls">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a href="trend-2c-brief.html">Full Brief</a>
+      <select id="jumpSel" aria-label="Jump to slide">
+        <option value="0">01 · Buying Twice the Chip Math Speed Barely Spee</option><option value="1">02 · Rare Giant Outlier Numbers and Growing Conve</option><option value="2">03 · Tiling Math Inside Fast On-Chip Scratchpad M</option><option value="3">04 · Outlier-Safe Four-Bit Number Shrinking Cuts </option><option value="4">05 · Sparse Specialist Routing and Draft-Then-Ver</option><option value="5">06 · Long-Document Bloat, Sub-Four-Bit Cliffs, an</option><option value="6">07 · Custom Silicon Challengers and Open Serving </option><option value="7">08 · Generic Model Hosting Crowds In While Verifi</option><option value="8">09 · Patent Boundaries Live at Memory-Pressure Ro</option><option value="9">10 · What We Built and Verified Across Efficient </option><option value="10">11 · Native Low-Bit Training and Private On-Devic</option><option value="11">12 · Measure Whether Your Serving Bill Pays for M</option>
+      </select>
+      <button id="prevBtn" type="button" aria-label="Previous slide">&larr;</button>
+      <button id="nextBtn" type="button" aria-label="Next slide">&rarr;</button>
+      <button id="notesBtn" type="button">Notes</button>
+      <button id="gridBtn" type="button">Grid</button>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <main class="stage" id="stage">
+    <section class="slide active" data-idx="0">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 01 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Buying Twice the Chip Math Speed Barely Speeds Up Word-by-Word Answers</h1>
+      <p class="subhead">Reading model weights from off-chip memory one word at a time leaves over ninety percent of chip math units sitting idle.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why does buying a chip with twice the raw math speed leave live word-by-word replies almost unchanged?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Modern AI chips run trillions of multiplications each second. Yet their off-chip memory wires move data far more slowly. When a model writes one word, the chip must haul every weight across those narrow wires. The math circuits finish in an instant. Then they sit idle waiting for the next load of weights.</p>
+          <p class="lead-p">Engineers call this mismatch the memory wall. During single-user text generation, over ninety percent of chip math units sit waiting on memory traffic. Paying extra for faster math circuits without shrinking bytes moved per word buys speed you cannot use.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Writing one word forces a full pass through off-chip model weights for very little math.</li><li><strong>Why it works for prompts:</strong> Reading a long prompt reuses each loaded weight across hundreds of words, keeping math units busy.</li><li><strong>Where it breaks:</strong> Word-by-word replies hit the off-chip memory wire ceiling at once, leaving raw math speed stranded.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="The Memory Wall in Live Replies" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · The Problem</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">The Memory Wall in Live Replies</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Word-by-Word Replies Starve Chip Math</text><polygon points="26,102 37.7,94.4 171.7,94.4 160,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="160,102 171.7,94.4 171.7,240.4 160,248" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="102" width="134" height="146" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="93" y="138" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Off-Chip Pool</text><text x="93" y="160" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Model Weights</text><text x="93" y="184" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Full table read</text><text x="93" y="200" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">for every single</text><text x="93" y="216" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">word written</text><rect x="178" y="166" width="112" height="18" rx="4" fill="#9b4019"/><line x1="172" y1="175" x2="296" y2="175" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><text x="234" y="156" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Memory Wire</text><text x="234" y="200" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Traffic choke point</text><polygon points="308,86 319.7,78.4 595.7,78.4 584,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,86 595.7,78.4 595.7,256.4 584,264" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="308" y="86" width="276" height="178" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="446" y="110" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Chip Math Circuits</text><rect x="326" y="124" width="240" height="26" rx="4" fill="#9b4019"/><text x="446" y="141" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="10">Under 10% Busy Doing Math</text><rect x="326" y="158" width="240" height="88" rx="4" fill="#f4ede1" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="5 3"/><text x="446" y="196" text-anchor="middle" fill="#3a2e26" font-family="Fraunces,Georgia,serif" font-size="14">Over 90% Sitting Idle</text><text x="446" y="218" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Waiting for weights to cross wires</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Doubling raw math speed barely speeds up word-by-word replies when memory wires stay full.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Count bytes moved across memory wires first; real serving speed comes from memory-first design, not raw math headlines.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Open with the fact that surprises buyers most: twice the math power rarely doubles live answer speed.</aside>
+    </section>
+    <section class="slide" data-idx="1">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 02 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Rare Giant Outlier Numbers and Growing Conversation Memory Break Naive Compression</h1>
+      <p class="subhead">A tiny slice of giant spike numbers ruins simple rounding, while saved conversation history swells with every extra page read.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why can you not just round every model weight down to four bits and call the memory problem solved?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Shrinking sixteen-bit weights to four-bit numbers looks easy on paper. It cuts off-chip memory traffic by four times. In practice, large language models push rare giant spikes into a few activation channels on every word. Those spikes can sit a hundred times larger than normal neighboring numbers.</p>
+          <p class="lead-p">Four-bit whole numbers offer only sixteen discrete steps. Stretching sixteen steps across normal weights and one giant spike crushes normal values into the same rough bucket. Accuracy drops off a cliff at once. Meanwhile, every new page of a long chat adds fresh saved word history. Even a compact model runs out of memory when dozens of users send long documents together.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Naive four-bit rounding clips rare spikes or crushes normal weights, while long chats swell saved conversation memory.</li><li><strong>Why it works in tiny tests:</strong> Short prompts with gentle numbers hide both spike damage and long-document memory overflow.</li><li><strong>Where it breaks:</strong> Multi-step reasoning and long documents expose rounding cliffs and memory exhaustion at the exact same moment.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Spikes and Growing Chat Memory" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Why It Is Hard</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Spikes and Growing Chat Memory</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="22" y="56" width="286" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="36" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">One Spike Crushes 16 Steps</text><line x1="42" y1="234" x2="290" y2="234" stroke="#8f7d69" stroke-width="1.2"/><rect x="52" y="218" width="16" height="16" rx="2" fill="#8f7d69"/><rect x="76" y="212" width="16" height="22" rx="2" fill="#8f7d69"/><rect x="100" y="220" width="16" height="14" rx="2" fill="#8f7d69"/><rect x="124" y="215" width="16" height="19" rx="2" fill="#8f7d69"/><rect x="148" y="219" width="16" height="15" rx="2" fill="#8f7d69"/><rect x="172" y="214" width="16" height="20" rx="2" fill="#8f7d69"/><rect x="224" y="96" width="22" height="138" rx="2" fill="#9b4019"/><text x="235" y="90" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">100x Spike</text><rect x="48" y="242" width="144" height="24" rx="4" fill="#ece4d5"/><text x="120" y="258" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="9.8">Normal weights crushed flat</text><rect x="322" y="56" width="276" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="336" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Long Chats Swell Memory</text><polygon points="344,198 351.8,193.0 405.8,193.0 398,198" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="398,198 405.8,193.0 405.8,239.0 398,244" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="344" y="198" width="54" height="46" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="371" y="262" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Short</text><polygon points="426,152 433.8,147.0 487.8,147.0 480,152" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="480,152 487.8,147.0 487.8,239.0 480,244" fill="#8f7d69" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="426" y="152" width="54" height="92" fill="#c99b6d" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="453" y="262" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Medium</text><polygon points="508,102 515.8,97.0 569.8,97.0 562,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="562,102 569.8,97.0 569.8,239.0 562,244" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="508" y="102" width="54" height="142" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="535" y="262" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9" font-weight="500">Long Doc</text><text x="535" y="168" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="9.5">Fills</text><text x="535" y="182" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="9.5">Chip</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Naive four-bit rounding fails on giant outliers while long documents flood saved history.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Memory-first design must solve two walls together: protecting rare giant outliers and keeping conversation memory compact.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Explain the twin trap clearly: spikes ruin naive rounding, and long chats fill whatever memory remains.</aside>
+    </section>
+    <section class="slide" data-idx="2">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 03 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Tiling Math Inside Fast On-Chip Scratchpad Memory Eliminates Slow Round Trips</h1>
+      <p class="subhead">Hardware-aware memory tiling keeps small working blocks inside fast on-chip scratchpad memory instead of bouncing huge tables off-chip.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How did FlashAttention speed up real chips sharply without removing a single math step or changing the final answer?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Standard word-matching attention wastes huge memory traffic on temporary score tables. First, standard code computes a giant grid of scores for every word pair. Next, it writes that whole grid out to slow off-chip memory. Moments later, it reads the entire grid straight back in. As documents grow longer, those slow round trips dominate total wait time.</p>
+          <p class="lead-p">Tri Dao and collaborators solved this with FlashAttention by matching math order to chip memory layers. Tiled attention breaks inputs into small blocks that fit completely inside fast on-chip scratchpad memory. Each block updates running totals right on the chip. Only the final finished answer writes back to off-chip memory.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Inputs split into small tiles that stay inside fast on-chip scratchpad memory until each block finishes.</li><li><strong>Why it works:</strong> Eliminating slow off-chip reads and writes cuts total memory traffic sharply while keeping the numerical answer exact.</li><li><strong>Where it breaks:</strong> If tile sizes exceed the tiny on-chip scratchpad ceiling, temporary data spills off-chip and erases the gain.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Tiled On-Chip Scratchpad Attention" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Approach 1</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Tiled On-Chip Scratchpad Attention</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="22" y="54" width="576" height="96" rx="6" fill="#ece4d5" stroke="#dccfba" stroke-width="1.2"/><text x="36" y="74" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Standard Attention · Slow Off-Chip Round Trips</text><polygon points="38,88 44.5,83.8 178.5,83.8 172,88" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="172,88 178.5,83.8 178.5,127.8 172,132" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="38" y="88" width="134" height="44" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="105" y="114" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Off-Chip Memory</text><line x1="184" y1="102" x2="262" y2="102" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><line x1="262" y1="120" x2="184" y2="120" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><rect x="272" y="86" width="166" height="48" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.4" stroke-dasharray="4 3"/><text x="355" y="107" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Giant Temp Score Grid</text><text x="355" y="123" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Written &amp; re-read</text><text x="518" y="114" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10" font-weight="500">Wire Bottleneck</text><rect x="22" y="164" width="576" height="114" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.5"/><text x="36" y="184" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">FlashAttention · Tiled Inside Fast On-Chip Scratchpad</text><polygon points="38,202 44.5,197.8 162.5,197.8 156,202" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="156,202 162.5,197.8 162.5,253.8 156,258" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="38" y="202" width="118" height="56" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="97" y="226" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Small Tiles</text><text x="97" y="242" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Read once</text><line x1="168" y1="230" x2="210" y2="230" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="218,196 227.1,190.1 421.1,190.1 412,196" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="412,196 421.1,190.1 421.1,256.1 412,262" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="218" y="196" width="194" height="66" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="315" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">On-Chip Scratchpad</text><text x="315" y="242" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Update running totals locally</text><line x1="426" y1="230" x2="466" y2="230" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="474,202 480.5,197.8 584.5,197.8 578,202" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,202 584.5,197.8 584.5,253.8 578,258" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="474" y="202" width="104" height="56" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="526" y="226" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Final Output</text><text x="526" y="242" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Exact math</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Keeping small working blocks inside fast on-chip memory eliminates slow off-chip round trips.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Reordering math around fast on-chip scratchpad memory delivers major real-world speedups with zero accuracy loss.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Emphasize the pure systems win: exact same math, exact same answer, far fewer trips across slow wires.</aside>
+    </section>
+    <section class="slide" data-idx="3">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 04 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Outlier-Safe Four-Bit Number Shrinking Cuts Memory Traffic Fourfold</h1>
+      <p class="subhead">Protecting the tiny fraction of giant outlier weights while shrinking the rest to four-bit numbers cuts memory traffic four times.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do SmoothQuant and Activation-Aware Weight Compression shrink language models fourfold without wrecking reasoning quality?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Song Han&#x27;s research lab showed that not all weights matter equally during four-bit shrinking. In Activation-Aware Weight Compression, engineers measure which input channels carry the largest live signals. A gentle scaling step protects just the top one percent of sensitive weights. The remaining ninety-nine percent shrink cleanly to four-bit numbers with reasoning accuracy intact.</p>
+          <p class="lead-p">SmoothQuant tackles spiky activations with simple mathematical balance. It divides spiky activation channels down by a chosen factor. Then it multiplies matching weight columns up by that exact same factor. The final product stays identical, yet both sides round cleanly into eight-bit or four-bit floating-point formats. Pairing small-group scales with outlier guards makes four-bit models reliable in daily production.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Engineers balance spiky channels mathematically and scale tiny weight groups before shrinking to four-bit or eight-bit formats.</li><li><strong>Why it works:</strong> Local small-group scales stop one rare giant number from crushing thousands of normal weights into coarse buckets.</li><li><strong>Where it breaks:</strong> Pushing uniform rounding below four bits without careful outlier guards causes sudden factual errors and broken code.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Outlier-Safe Four-Bit Shrinking" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Approach 2</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Outlier-Safe Four-Bit Shrinking</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="22" y="56" width="276" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="36" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Smooth Balance Before Rounding</text><text x="36" y="102" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Spiky Input / s   x   Weights * s</text><rect x="38" y="118" width="108" height="72" rx="4" fill="#ece4d5"/><text x="92" y="135" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Before Balance</text><rect x="52" y="170" width="14" height="12" fill="#8f7d69"/><rect x="74" y="142" width="14" height="40" fill="#9b4019"/><rect x="96" y="172" width="14" height="10" fill="#8f7d69"/><rect x="118" y="168" width="14" height="14" fill="#8f7d69"/><line x1="150" y1="154" x2="174" y2="154" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><rect x="178" y="118" width="106" height="72" rx="4" fill="#f4ede1" stroke="#3a2e26" stroke-width="1"/><text x="231" y="135" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="9.5" font-weight="500">After Balance</text><rect x="192" y="160" width="14" height="22" fill="#3a2e26"/><rect x="214" y="154" width="14" height="28" fill="#3a2e26"/><rect x="236" y="162" width="14" height="20" fill="#3a2e26"/><rect x="258" y="158" width="14" height="24" fill="#3a2e26"/><rect x="38" y="206" width="246" height="54" rx="4" fill="#ece4d5"/><text x="161" y="228" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Exact Same Math Product</text><text x="161" y="246" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Both sides round cleanly to 4 or 8 bits</text><text x="322" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Guard 1% · Shrink 99% Fourfold</text><polygon points="326,98 335.1,92.1 587.1,92.1 578,98" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,98 587.1,92.1 587.1,138.1 578,144" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="326" y="98" width="252" height="46" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="119" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Top 1% Sensitive Channels</text><text x="452" y="135" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Protected with gentle scaling</text><polygon points="326,162 335.1,156.1 587.1,156.1 578,162" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,162 587.1,156.1 587.1,210.1 578,216" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="326" y="162" width="252" height="54" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="186" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">99% Small-Group 4-Bit Weights</text><text x="452" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Local group scales wall off spikes</text><rect x="326" y="232" width="260" height="40" rx="5" fill="#ece4d5" stroke="#9b4019" stroke-width="1.2"/><text x="456" y="256" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">Result: Up to 4x Less Memory Traffic</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Protecting the critical one percent of spike channels lets ninety-nine percent shrink fourfold.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Protect the critical one percent of spike-sensitive channels and shrink the rest fourfold to break the memory wall.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Highlight the one-percent rule: guarding a tiny slice of weights saves the whole model&#x27;s four-bit accuracy.</aside>
+    </section>
+    <section class="slide" data-idx="4">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 05 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Sparse Specialist Routing and Draft-Then-Verify Decoding Multiply Words Per Read</h1>
+      <p class="subhead">Activating a small slice of specialists per word and verifying five drafted words in one read slash serving cost.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a massive model answer faster without reading every weight or generating strictly one word per memory pass?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Three memory-first methods stack cleanly on top of four-bit weights. First, sparse specialist routing divides a giant model into many smaller specialist blocks. Each word wakes up only two or three blocks. The model keeps vast knowledge while reading a small slice of weights per step.</p>
+          <p class="lead-p">Second, conversation memory compression pages small history blocks on demand and keeps full history only on lookup heads. Third, draft-then-verify fast decoding breaks the one-word-per-read rule. A tiny draft model guesses five next words in a flash. The big model then checks all five words together in one memory read. Wrong guesses trim cleanly, matching the big model&#x27;s exact answers.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Sparse routing reads fewer weights, paged compression shrinks history, and draft-then-verify checks five guessed words in one pass.</li><li><strong>Why it works:</strong> Checking five guessed words uses almost the same memory read as one word, turning idle math into free speed.</li><li><strong>Where it breaks:</strong> On unpredictable topics, the tiny draft model guesses poorly and extra checking brings little speedup.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Sparse Routing and Fast Drafting" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Approach 3</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Sparse Routing and Fast Drafting</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="22" y="54" width="576" height="104" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="36" y="74" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12">1. Sparse Specialist Routing · Wake Only 2 of 6 Blocks</text><polygon points="36,94 41.2,90.6 113.2,90.6 108,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="108,94 113.2,90.6 113.2,136.6 108,140" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="36" y="94" width="72" height="46" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="72" y="121" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Idle 1</text><polygon points="126,94 131.2,90.6 203.2,90.6 198,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="198,94 203.2,90.6 203.2,136.6 198,140" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="126" y="94" width="72" height="46" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="162" y="121" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.2" font-weight="500">Active 2</text><polygon points="216,94 221.2,90.6 293.2,90.6 288,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="288,94 293.2,90.6 293.2,136.6 288,140" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="216" y="94" width="72" height="46" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="252" y="121" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Idle 3</text><polygon points="306,94 311.2,90.6 383.2,90.6 378,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="378,94 383.2,90.6 383.2,136.6 378,140" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="306" y="94" width="72" height="46" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="342" y="121" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Idle 4</text><polygon points="396,94 401.2,90.6 473.2,90.6 468,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="468,94 473.2,90.6 473.2,136.6 468,140" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="396" y="94" width="72" height="46" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="432" y="121" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.2" font-weight="500">Active 5</text><polygon points="486,94 491.2,90.6 563.2,90.6 558,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="558,94 563.2,90.6 563.2,136.6 558,140" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="486" y="94" width="72" height="46" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="522" y="121" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Idle 6</text><rect x="22" y="168" width="576" height="112" rx="6" fill="#ece4d5" stroke="#dccfba" stroke-width="1.2"/><text x="36" y="188" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12">2. Draft-Then-Verify · Check 5 Guessed Words in 1 Memory Read</text><polygon points="36,206 42.5,201.8 156.5,201.8 150,206" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="150,206 156.5,201.8 156.5,255.8 150,260" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="36" y="206" width="114" height="54" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="93" y="229" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Tiny Draft</text><text x="93" y="245" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Guesses 5 words</text><line x1="160" y1="233" x2="196" y2="233" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><rect x="204" y="216" width="32" height="34" rx="4" fill="#fbf8f2" stroke="#3a2e26"/><text x="220" y="237" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">W1</text><rect x="240" y="216" width="32" height="34" rx="4" fill="#fbf8f2" stroke="#3a2e26"/><text x="256" y="237" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">W2</text><rect x="276" y="216" width="32" height="34" rx="4" fill="#fbf8f2" stroke="#3a2e26"/><text x="292" y="237" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">W3</text><rect x="312" y="216" width="32" height="34" rx="4" fill="#fbf8f2" stroke="#3a2e26"/><text x="328" y="237" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.5">W4</text><rect x="348" y="216" width="32" height="34" rx="4" fill="#e3b98f" stroke="#9b4019"/><text x="364" y="237" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">W5</text><line x1="386" y1="233" x2="416" y2="233" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><polygon points="424,204 430.5,199.8 582.5,199.8 576,204" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,204 582.5,199.8 582.5,257.8 576,262" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="204" width="152" height="58" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="500" y="228" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Big Model Check</text><text x="500" y="246" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">1 read · Exact match</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Reading fewer specialist weights and checking five drafted words in one pass multiplies speed.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Stack sparse specialist routing, compact conversation history, and draft-then-verify decoding to multiply words per memory read.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Walk through the five-word check: one big memory read, five verified words out — pure memory-wall math.</aside>
+    </section>
+    <section class="slide" data-idx="5">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 06 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Long-Document Bloat, Sub-Four-Bit Cliffs, and Uneven Specialist Load Still Break Systems</h1>
+      <p class="subhead">Real deployments still hit walls when long documents flood memory, rounding drops below four bits, or traffic crowds two specialists.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where do today&#x27;s best memory-first models and compact serving engines still stall or lose accuracy in production?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Even strong compression recipes hit stubborn physical ceilings under real customer load. On million-word documents or long coding sessions, saved conversation history grows larger than the entire compressed model. Dropping old words carelessly breaks attention balance unless opening anchor words stay pinned and lookup heads remain protected.</p>
+          <p class="lead-p">Two more failure walls appear at scale. First, shrinking weights to two or three bits triggers sharp accuracy cliffs on tricky math, code syntax, and rare facts. Second, sparse specialist models suffer from uneven routing load. When most user words route to the same two popular specialists, those chips choke while neighboring chips sit idle.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Long-document history floods server memory, sub-four-bit rounding damages hard reasoning, and popular specialists create chip traffic jams.</li><li><strong>Why it works on short demos:</strong> Short single-user tests hide history bloat, rare edge-case rounding cliffs, and multi-chip routing jams.</li><li><strong>Where it breaks:</strong> Heavy multi-user production traffic with long prompts and strict accuracy rules exposes all three ceilings at once.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Where Compact Models Still Break" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Failure Walls</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Where Compact Models Still Break</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Production Ceilings That Still Break Compact Models</text><polygon points="26,94 35.1,88.1 203.1,88.1 194,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,94 203.1,88.1 203.1,256.1 194,262" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="94" width="168" height="168" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="110" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Wall 1 · Memory</text><text x="110" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Long-Doc Bloat</text><text x="110" y="172" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Saved word history</text><text x="110" y="190" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">grows larger than</text><text x="110" y="208" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">the whole model</text><text x="110" y="240" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Pin anchor words</text><polygon points="224,94 233.1,88.1 401.1,88.1 392,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,94 401.1,88.1 401.1,256.1 392,262" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="94" width="168" height="168" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="308" y="120" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Wall 2 · Precision</text><text x="308" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Sub-4-Bit Cliffs</text><text x="308" y="172" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">2-bit and 3-bit grids</text><text x="308" y="190" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">trigger sudden errors</text><text x="308" y="208" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">in hard math &amp; code</text><text x="308" y="240" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Hold 4-bit floor</text><polygon points="422,94 431.1,88.1 599.1,88.1 590,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,94 599.1,88.1 599.1,256.1 590,262" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="422" y="94" width="168" height="168" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="506" y="120" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Wall 3 · Traffic</text><text x="506" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Hot Specialists</text><text x="506" y="172" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Most words crowd</text><text x="506" y="190" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">two popular blocks</text><text x="506" y="208" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">while others sit idle</text><text x="506" y="240" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Balance routing</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Short demos hide long-document bloat, sub-four-bit cliffs, and uneven specialist traffic.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Never judge a compact model by short demos; stress-test long-document memory, hard math edges, and specialist balance.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Keep the critique honest: four-bit and sparse models win big, yet three real failure walls remain unsolved.</aside>
+    </section>
+    <section class="slide" data-idx="6">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 07 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Custom Silicon Challengers and Open Serving Engines Race to Beat the Memory Wall</h1>
+      <p class="subhead">Groq, Cerebras, Etched, d-Matrix, MatX, and SambaNova redesign memory physically, while Modular, vLLM, and SGLang squeeze existing servers.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How are custom inference chip startups and open serving engines attacking the memory wall from opposite ends?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">A wave of hardware startups is rebuilding AI silicon around memory wires rather than raw peak math. Groq and Cerebras pack huge pools of ultra-fast on-chip memory directly beside math circuits. That layout removes slow off-chip round trips during live word generation. SambaNova uses reconfigurable dataflow chips with tiered memory pools to keep giant models fed smoothly.</p>
+          <p class="lead-p">Other challengers specialize even further. Etched hard-wires transformer math straight into fixed silicon circuits for extreme speed. d-Matrix places small math units directly inside memory arrays so weights barely travel. MatX designs streamlined chips built specifically for large language serving. On the software side, Modular builds unified hardware compilers. Meanwhile, open serving engines like vLLM and SGLang bring paged memory and drafted decoding to standard server fleets.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Custom chipmakers move memory onto the die or fuse math into memory, while open engines cut software memory waste.</li><li><strong>Why it works:</strong> Shortening physical wire distance boosts speed per watt, while open serving engines deliver immediate savings on existing racks.</li><li><strong>Where it breaks:</strong> Hard-wired silicon risks rigidity if model designs shift, while software fixes cannot surpass fixed chip wire limits.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Custom Silicon and Open Engines" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Landscape</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Custom Silicon and Open Engines</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Hardware Challengers vs. Open Serving Engines</text><rect x="24" y="80" width="280" height="196" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="102" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Physical Silicon Redesign</text><polygon points="40,114 46.5,109.8 282.5,109.8 276,114" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="276,114 282.5,109.8 282.5,149.8 276,154" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="40" y="114" width="236" height="40" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="132" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Groq · Cerebras · SambaNova</text><text x="158" y="147" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="8.8">Huge on-chip memory &amp; dataflow</text><polygon points="40,166 46.5,161.8 282.5,161.8 276,166" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="276,166 282.5,161.8 282.5,201.8 276,206" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="40" y="166" width="236" height="40" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="184" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Etched · MatX</text><text x="158" y="199" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">Dedicated transformer silicon</text><polygon points="40,218 46.5,213.8 282.5,213.8 276,218" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="276,218 282.5,213.8 282.5,253.8 276,258" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="40" y="218" width="236" height="40" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="236" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">d-Matrix</text><text x="158" y="251" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="8.8">Math units built inside memory</text><rect x="318" y="80" width="278" height="196" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="334" y="102" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Compilers &amp; Serving Engines</text><polygon points="334,118 340.5,113.8 576.5,113.8 570,118" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,118 576.5,113.8 576.5,175.8 570,180" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="334" y="118" width="236" height="62" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Modular</text><text x="452" y="160" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.8">Unified compiler across chips</text><polygon points="334,196 340.5,191.8 576.5,191.8 570,196" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,196 576.5,191.8 576.5,253.8 570,258" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="334" y="196" width="236" height="62" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="220" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">vLLM &amp; SGLang</text><text x="452" y="238" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Paged history &amp; fast drafting</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Chip startups shorten physical wires while open engines eliminate software memory waste.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Chip challengers win by shortening physical wire distance; open serving engines win by wringing every spare byte from standard chips.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Contrast physical memory redesign on the left with paged open serving engines on the right.</aside>
+    </section>
+    <section class="slide" data-idx="7">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 08 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Generic Model Hosting Crowds In While Verified Low-Bit Compilers Remain Wide Open</h1>
+      <p class="subhead">Investors crowd into generic model hosting with shrinking margins, leaving open gaps in verified low-bit checks and tailored compilers.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where is capital overcrowded in compact AI serving, and which uncrowded technical layers build lasting pricing power?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Generic model hosting has turned into a sharp price war. Dozens of cloud providers serve the exact same open weights. Prices race down toward raw power and server rental costs every quarter. Without custom silicon or deep compiler control, plain hosting firms struggle to hold margins. Customers can switch endpoints in minutes.</p>
+          <p class="lead-p">Far less capital crowds into the trust and compiler layers underneath. Enterprise buyers want four-bit speed. Yet they refuse to ship compressed models without automated proof that rare medical, legal, or coding edge cases stayed intact. Hardware-tailored compilers that map outlier-safe four-bit formats and sparse routing cleanly across mixed chips remain a wide-open market.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Capital floods interchangeable model-hosting endpoints while verified low-bit accuracy auditors and cross-chip compilers stay underbuilt.</li><li><strong>Why it works:</strong> Buyers pay durable margins for proven four-bit accuracy and smooth deployment across mixed cloud and local chips.</li><li><strong>Where it breaks:</strong> Generic hosting providers with no compiler edge or verification layer get squeezed every time chip prices drop.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Crowded Hosting vs. Open Gaps" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Market Gaps</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Crowded Hosting vs. Open Gaps</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Where Capital Crowds vs. Open High-Margin Gaps</text><rect x="24" y="82" width="268" height="194" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="5 3"/><text x="40" y="106" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Crowded · Shrinking Margins</text><polygon points="42,124 48.5,119.8 266.5,119.8 260,124" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="260,124 266.5,119.8 266.5,173.8 260,178" fill="#c8b8a2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="124" width="218" height="54" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="151" y="147" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Generic Model Hosting</text><text x="151" y="164" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Same open weights, price war</text><polygon points="42,196 48.5,191.8 266.5,191.8 260,196" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="260,196 266.5,191.8 266.5,245.8 260,250" fill="#c8b8a2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="196" width="218" height="54" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="151" y="219" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Interchangeable Endpoints</text><text x="151" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Buyers swap providers in minutes</text><rect x="312" y="82" width="284" height="194" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.6"/><text x="328" y="106" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Open Gap · Lasting Value</text><polygon points="330,124 337.8,119.0 571.8,119.0 564,124" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="564,124 571.8,119.0 571.8,173.0 564,178" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="330" y="124" width="234" height="54" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="447" y="147" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Verified Low-Bit Auditors</text><text x="447" y="164" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">Prove edge cases survive 4-bit</text><polygon points="330,196 337.8,191.0 571.8,191.0 564,196" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="564,196 571.8,191.0 571.8,245.0 564,250" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="330" y="196" width="234" height="54" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="447" y="219" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Hardware-Tailored Compilers</text><text x="447" y="236" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">Port 4-bit &amp; sparse across chips</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Skip interchangeable hosting price wars; build verified low-bit checks and cross-chip compilers.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Skip crowded generic hosting; build verified low-bit accuracy gates and hardware-tailored compilers that travel cleanly across chips.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Contrast the crowded hosting price war with the wide-open gap in verified low-bit compilers and edge-case auditors.</aside>
+    </section>
+    <section class="slide" data-idx="8">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 09 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Patent Boundaries Live at Memory-Pressure Routing and Precision-Switching Seams</h1>
+      <p class="subhead">Standard four-bit rounding and tiled attention are public prior art; defensible room sits in live memory-pressure routing and precision switches.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can hardware-aware AI teams still file defensible inventions when core four-bit compression and memory tiling papers are public?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">All patent boundaries below remain marked <strong>Waiting on Patent Counsel</strong>. They are technical engineering notes, not legal advice. Broad ideas like four-bit weight shrinking, tiled attention, sparse routing, or draft-then-verify decoding are published public prior art. Vague claims on running smaller models faster will fail prior-art review immediately.</p>
+          <p class="lead-p">Real invention room sits at tight runtime seams linking live chip memory pressure to model behavior. One example is a live router that shifts specialist paths before on-chip memory fills. Another is an adaptive precision switch that promotes spike-heavy layers from four bits to eight bits on hard steps. Pairing hardware counter triggers with exact accuracy guards creates verifiable system inventions.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Teams document concrete runtime seams coupling live chip memory pressure to routing paths and adaptive precision switching.</li><li><strong>Why it works:</strong> Tight hardware-to-model control loops establish specific technical steps that generic software prior art does not cover.</li><li><strong>Where it breaks:</strong> Broad claims covering standard low-bit math or generic drafting loops collide straight into published academic papers.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Patent Boundaries at Runtime Seams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Seams</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Patent Boundaries at Runtime Seams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Prior Art vs. Hardware-Coupled Runtime Seams</text><rect x="24" y="82" width="184" height="192" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><text x="116" y="104" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Public Prior Art</text><rect x="38" y="118" width="156" height="32" rx="4" fill="#fbf8f2" stroke="#dccfba"/><text x="116" y="138" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Standard 4-Bit Math</text><rect x="38" y="160" width="156" height="32" rx="4" fill="#fbf8f2" stroke="#dccfba"/><text x="116" y="180" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Basic Tiled Attention</text><rect x="38" y="202" width="156" height="32" rx="4" fill="#fbf8f2" stroke="#dccfba"/><text x="116" y="222" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Generic Drafting Loop</text><text x="116" y="258" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Open · Not claimable</text><rect x="228" y="82" width="368" height="192" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.5"/><text x="244" y="104" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Defensible Cross-Layer Seams</text><polygon points="244,118 251.8,113.0 399.8,113.0 392,118" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,118 399.8,113.0 399.8,205.0 392,210" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="244" y="118" width="148" height="92" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="318" y="148" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Hardware Trigger</text><text x="318" y="168" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Live Memory</text><text x="318" y="184" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Pressure Gauge</text><line x1="404" y1="164" x2="430" y2="142" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><line x1="404" y1="164" x2="430" y2="188" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><polygon points="436,118 442.5,113.8 582.5,113.8 576,118" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,118 582.5,113.8 582.5,155.8 576,160" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="436" y="118" width="140" height="42" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="506" y="143" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Pressure Router</text><polygon points="436,170 442.5,165.8 582.5,165.8 576,170" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,170 582.5,165.8 582.5,207.8 576,212" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="436" y="170" width="140" height="42" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="506" y="195" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">4-to-8-Bit Switch</text><rect x="244" y="230" width="336" height="30" rx="4" fill="#ece4d5" stroke="#9b4019" stroke-dasharray="4 3"/><text x="412" y="249" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Status: Waiting on Patent Counsel</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Public compression math is open; concrete hardware-coupled routing and precision switches remain.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Focus invention disclosures on live memory-pressure routing and precision-switching seams, strictly marked <strong>Waiting on Patent Counsel</strong>.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Reinforce patent discipline: public compression math is open; real claims live in specific hardware-coupled runtime seams.</aside>
+    </section>
+    <section class="slide" data-idx="9">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 10 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>What We Built and Verified Across Efficient Computing and Systems Guides</h1>
+      <p class="subhead">We built Course 06 Efficient Computing, Course 02 Systems for AI, an interactive memory-wall simulator, mastery checks, and verified file hashes.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete open-source guides, interactive tools, and verification records did we build to ground these memory-first principles?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Every claim in this dossier rests on open, inspectable engineering guides rather than synthetic vanity scores. Our Course 06 Efficient AI Computing guide spans thirteen plain-English chapters. It covers memory-wire ceilings, fast local tiling, structured two-of-four zero blocks, small-group four-bit scaling, smooth spike balancing, and paged history.</p>
+          <p class="lead-p">Our Course 02 Systems for AI guide adds ten plain-English chapters on hardware choke points, memory co-design, sealed test boxes, and local safety switches. We also built an interactive browser simulator for testing memory-wall ceilings and four-bit spike error. Structured mastery checks and exact file fingerprints verify every source document. Zero synthetic or unverified scores are claimed anywhere.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Readers inspect both open plain-English courses, test the memory-wall and four-bit simulator live, and check verified file hashes.</li><li><strong>Why it works:</strong> Hands-on checks let any skeptical engineer see spike collapse and memory-wire stalls directly instead of trusting slide claims.</li><li><strong>Where it breaks:</strong> Browser simulators teach physical choke points cleanly, yet production teams still must profile real traffic on target silicon.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="What We Built and Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Verified Build</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">What We Built and Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Open Courses, Live Simulator, and Verified Fingerprints</text><polygon points="28,86 35.8,81.0 301.8,81.0 294,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,86 301.8,81.0 301.8,149.0 294,154" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="86" width="266" height="68" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="161" y="112" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 06 · 13 Plain Chapters</text><text x="161" y="132" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Efficient AI Computing</text><polygon points="316,86 323.8,81.0 589.8,81.0 582,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="582,86 589.8,81.0 589.8,149.0 582,154" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="86" width="266" height="68" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="112" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 02 · 10 Plain Chapters</text><text x="449" y="132" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Systems for AI</text><polygon points="28,172 35.8,167.0 301.8,167.0 294,172" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,172 301.8,167.0 301.8,235.0 294,240" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="172" width="266" height="68" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="161" y="198" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Interactive Browser Tool</text><text x="161" y="218" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Memory-Wall &amp; 4-Bit Lab</text><polygon points="316,172 323.8,167.0 589.8,167.0 582,172" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="582,172 589.8,167.0 589.8,235.0 582,240" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="172" width="266" height="68" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="198" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Verification Trail</text><text x="449" y="218" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Mastery Checks &amp; Hashes</text><rect x="28" y="252" width="562" height="28" rx="4" fill="#fbf8f2" stroke="#dccfba"/><text x="309" y="270" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">Strictly grounded · Zero synthetic vanity scores claimed anywhere</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Two open plain-English courses, an interactive simulator, mastery checks, and exact file hashes.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Ground every efficiency decision in inspectable guides, live memory-wall simulations, and exact file fingerprints—never vanity charts.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stay strictly honest here: point only to the real courses, interactive simulator, mastery checks, and verified file hashes we built.</aside>
+    </section>
+    <section class="slide" data-idx="10">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 11 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Native Low-Bit Training and Private On-Device Reasoning Define 2027–2031</h1>
+      <p class="subhead">[3-5 Year Outlook] Training models natively in four-bit formats from day one will move private reasoning straight onto personal devices.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why will native low-bit training from day one deliver faster private on-device reasoning than post-training compression?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Today&#x27;s compact models still carry an awkward compromise. Labs train giant models in sixteen-bit or eight-bit precision and squeeze them to four bits afterward. That late squeeze creates fragile outlier cliffs whenever compression pushes too hard. Between 2027 and 2031, new chip circuits and training recipes will train models natively in four-bit formats from step one.</p>
+          <p class="lead-p">When models learn inside four-bit grids from day one, weights adapt naturally without sudden post-training accuracy drops. Combined with sparse routing, compact conversation history, and fast scratchpad tiling, strong reasoning models will fit inside laptop and phone memory. Daily private work will run locally at zero per-word cloud cost, saving cloud racks for heavy training bursts.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Native low-bit training replaces after-the-fact compression, bringing strong multi-step reasoning onto private laptops and edge devices.</li><li><strong>Why it works:</strong> Learning directly inside four-bit grids removes post-training rounding shock and cuts both training power and serving memory.</li><li><strong>Where it breaks:</strong> Unstable training updates at tiny bit widths can stall learning runs unless outlier guards stay active throughout training.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Native Low-Bit Outlook" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Native Low-Bit Outlook</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three-to-Five Year Shift to Native 4-Bit Private Devices</text><polygon points="28,168 37.1,162.1 201.1,162.1 192,168" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="192,168 201.1,162.1 201.1,260.1 192,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="168" width="164" height="98" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="110" y="192" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">2026 · Today</text><text x="110" y="214" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Post-Train Squeeze</text><text x="110" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Train wide, shrink later</text><text x="110" y="252" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="9.5">Fragile below 4 bits</text><line x1="204" y1="206" x2="222" y2="184" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><polygon points="224,128 233.1,122.1 397.1,122.1 388,128" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="388,128 397.1,122.1 397.1,260.1 388,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="128" width="164" height="138" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="306" y="152" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">2027–2029</text><text x="306" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Native 4-Bit Train</text><text x="306" y="202" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Learn inside 4-bit</text><text x="306" y="218" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">grids from day one</text><text x="306" y="246" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">No squeeze shock</text><line x1="400" y1="168" x2="418" y2="146" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="420,88 430.4,81.3 596.4,81.3 586,88" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,88 596.4,81.3 596.4,259.3 586,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="88" width="166" height="178" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2029–2031</text><text x="503" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Private Devices</text><text x="503" y="166" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Laptops &amp; phones</text><text x="503" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Zero per-word fee</text><text x="503" y="206" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Private local data</text><text x="503" y="242" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Cloud only for bursts</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Training natively in four-bit formats moves private reasoning onto everyday local devices.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> [3-5 Year Outlook] Native low-bit training plus memory-first chips will turn private reasoning into a fast local device feature.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Bridge from today&#x27;s post-training four-bit shrinking to tomorrow&#x27;s native low-bit training and private on-device reasoning.</aside>
+    </section>
+    <section class="slide" data-idx="11">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 12 of 12 · Trend 2C</span>
+        <span class="s-tag">Hardware-Aware Compact Models</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Measure Whether Your Serving Bill Pays for Math or Idle Memory Waiting</h1>
+      <p class="subhead">Audit any serving bill in one afternoon by comparing words per second against chip memory wire speed and testing four-bit edge cases.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can an engineering lead prove in one afternoon whether their AI bill pays for real math or idle waiting?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">You do not need a custom chip lab to expose the memory wall in your own stack. Divide your chip&#x27;s published off-chip memory wire speed by the gigabytes of active model weights read per word. That simple division gives the physical ceiling on words per second for one user. If live speed sits near that wire ceiling while math gauges read under fifteen percent, you pay for idle math.</p>
+          <p class="lead-p">Next, run a strict three-part disproof test before adopting any compact model. Enable tiled on-chip attention, switch to outlier-safe four-bit weights, and test draft-then-verify decoding on twenty hard private prompts. Measure real clock speed, peak long-document memory, and exact pass rates on held-out tasks. Keep the speedup only if hard edge-case accuracy holds steady.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Teams compute their memory-wire word ceiling, check idle math gauges, and audit four-bit speedups on twenty private hard prompts.</li><li><strong>Why it works:</strong> One simple division exposes hidden memory bottlenecks immediately, while private hard prompts catch rounding cliffs before customers see them.</li><li><strong>Where it breaks:</strong> Teams that buy faster math chips without checking wire speed or testing long-document edges burn budget for little gain.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="One-Afternoon Serving Bill Audit" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">One-Afternoon Serving Bill Audit</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">One-Afternoon Serving Bill Audit: Three Concrete Gates</text><polygon points="28,96 37.1,90.1 203.1,90.1 194,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,96 203.1,90.1 203.1,222.1 194,228" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="166" height="132" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Gate 1 · Divide</text><text x="111" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Wire Ceiling</text><text x="111" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Divide memory speed</text><text x="111" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">by active weight bytes</text><text x="111" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Max words / sec</text><line x1="204" y1="162" x2="222" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="226,96 235.1,90.1 401.1,90.1 392,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,96 401.1,90.1 401.1,222.1 392,228" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="166" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Gate 2 · Gauge</text><text x="309" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Idle Check</text><text x="309" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Inspect live chip</text><text x="309" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">math usage gauge</text><text x="309" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Under 15% = Wall</text><line x1="402" y1="162" x2="420" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="424,96 433.1,90.1 599.1,90.1 590,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,96 599.1,90.1 599.1,222.1 590,228" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="166" height="132" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="507" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Gate 3 · Verify</text><text x="507" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">20 Hard Tests</text><text x="507" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Run tiled 4-bit plus</text><text x="507" y="186" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">drafting on private</text><text x="507" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Hold exact accuracy</text><rect x="28" y="244" width="562" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="309" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Stop buying idle math circuits; measure wire speed first and prove every four-bit speedup live.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Divide memory wire speed by active bytes, check idle gauges, and audit twenty private tasks.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Divide memory wire speed by active weight bytes first—stop paying for idle math and verify every four-bit speedup live.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Close with the one-afternoon audit: one division exposes idle math, and twenty private hard prompts verify safe four-bit speed.</aside>
+    </section>
+  </main>
+  <footer class="foot-note">
+    <span>Draft awaiting human meaning review · Claims gated</span>
+    <span>Keys: Left / Right arrows to move · N for speaker notes · G for grid</span>
+  </footer>
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var sel = document.getElementById('jumpSel');
+      var fill = document.getElementById('progFill');
+      var stage = document.getElementById('stage');
+      var notesBtn = document.getElementById('notesBtn');
+      var gridBtn = document.getElementById('gridBtn');
+      var cur = 0;
+
+      function show(idx) {
+        cur = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+        sel.value = String(cur);
+        fill.style.width = (((cur + 1) / slides.length) * 100).toFixed(1) + '%';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#slide-' + (cur + 1));
+        }
+      }
+
+      var m = (window.location.hash || '').match(/slide-(\d+)/);
+      if (m) show(parseInt(m[1], 10) - 1); else show(0);
+
+      document.getElementById('prevBtn').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { show(cur + 1); });
+      sel.addEventListener('change', function () { show(parseInt(sel.value, 10)); });
+      notesBtn.addEventListener('click', function () {
+        document.body.classList.toggle('show-notes');
+        notesBtn.classList.toggle('on', document.body.classList.contains('show-notes'));
+      });
+      gridBtn.addEventListener('click', function () {
+        stage.classList.toggle('grid-mode');
+        gridBtn.classList.toggle('on', stage.classList.contains('grid-mode'));
+      });
+      slides.forEach(function (s, i) {
+        s.addEventListener('click', function () {
+          if (stage.classList.contains('grid-mode')) {
+            stage.classList.remove('grid-mode');
+            gridBtn.classList.remove('on');
+            show(i);
+          }
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesBtn.click(); }
+        else if (e.key.toLowerCase() === 'g') { gridBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 2B · Moving Data With Light and Tightly Packed Chiplets · Keynote Deck</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .ctrls select { background:var(--s2s-espresso); max-width:190px; }
+    .prog-track { height:3px; background:#473d35; width:100%; }
+    .prog-fill { height:3px; background:var(--s2s-rust); width:8.3%; transition:width 0.2s var(--s2s-ease); }
+    .stage { max-width:1180px; margin:18px auto; padding:0 16px 40px; }
+    .slide { display:none; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); padding:22px 26px; min-height:600px; box-shadow:0 10px 26px -12px var(--s2s-plate-shadow); }
+    .slide.active { display:flex; flex-direction:column; justify-content:space-between; }
+    .stage.grid-mode { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1360px; }
+    .stage.grid-mode .slide { display:flex; flex-direction:column; min-height:auto; cursor:pointer; }
+    .stage.grid-mode .slide-grid { grid-template-columns:1fr; }
+    .s2s-eyebrow { text-transform:none; }
+    .s-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--s2s-muted); }
+    .s-tag { font-family:var(--s2s-mono); font-size:0.72rem; background:var(--s2s-sand); color:var(--s2s-ink); padding:2px 9px; border-radius:999px; }
+    .double-rule { border:none; border-top:1px solid var(--s2s-line); border-bottom:1px solid var(--s2s-line); height:3px; margin:7px 0 11px; }
+    h1 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.32rem,2.3vw,1.88rem); color:var(--s2s-ink); line-height:1.18; }
+    .subhead { margin:0 0 10px; font-family:var(--s2s-serif); font-style:italic; font-size:0.98rem; color:var(--s2s-muted); line-height:1.4; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.88rem; margin-bottom:14px; color:var(--s2s-ink); }
+    .slide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px; align-items:start; flex:1; }
+    .slide-copy { font-size:0.9rem; line-height:1.5; }
+    .lead-p { margin:0 0 10px; color:var(--s2s-ink); }
+    .fact-list { margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:0.86rem; color:var(--s2s-ink); }
+    .slide-visual { width:100%; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .exec-strip { margin-top:14px; padding:9px 13px; background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); border-radius:4px; font-size:0.88rem; color:var(--s2s-ink); }
+    .notes { display:none; margin-top:10px; padding:10px 12px; background:var(--s2s-page); border:1px dashed var(--s2s-line); border-radius:var(--s2s-radius); font-size:0.82rem; color:var(--s2s-muted); }
+    body.show-notes .notes { display:block; }
+    .foot-note { max-width:1180px; margin:0 auto 24px; padding:0 16px; font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } .slide { padding:16px; min-height:auto; } }
+    @media print { .topbar, .prog-track, .foot-note { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 2B Keynote</a>
+    <nav class="ctrls" aria-label="Deck controls">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a href="trend-2b-brief.html">Full Brief</a>
+      <select id="jumpSel" aria-label="Jump to slide">
+        <option value="0">01 · Moving Numbers Between Chips Now Burns More </option><option value="1">02 · Copper Signal Loss, Scanner Size Ceilings, a</option><option value="2">03 · Tightly Packed Chiplets on Silicon Bridges a</option><option value="3">04 · Co-Packaged Laser Engines Replace Power-Hung</option><option value="4">05 · Tiny Tilting Mirrors Route Raw Light Without</option><option value="5">06 · Laser Heat Wear, Fiber Alignment Yield, Warp</option><option value="6">07 · The Startup and Industry Landscape Splits In</option><option value="7">08 · Capital Crowds Standard Pluggable Modules Wh</option><option value="8">09 · Patent Boundaries Live at Thermal-Aware Opti</option><option value="9">10 · What We Built and Verified Across Course 13 </option><option value="10">11 · [3-5 Year Outlook] Direct Optical Memory Poo</option><option value="11">12 · How Any Engineer Can Tell in Ten Minutes If </option>
+      </select>
+      <button id="prevBtn" type="button" aria-label="Previous slide">&larr;</button>
+      <button id="nextBtn" type="button" aria-label="Next slide">&rarr;</button>
+      <button id="notesBtn" type="button">Notes</button>
+      <button id="gridBtn" type="button">Grid</button>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <main class="stage" id="stage">
+    <section class="slide active" data-idx="0">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 01 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Moving Numbers Between Chips Now Burns More Power Than Doing the Math</h1>
+      <p class="subhead">Shrinking transistors made silicon math almost free, while pushing bits across metal wires now dominates cluster power.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do AI supercomputers spend more power moving numbers across wires than multiplying them inside chips?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">For fifty years, chip factories shrank transistors aggressively. Multiplying two numbers inside silicon now costs a tiny fraction of a picojoule. Metal wires did not scale the same way. Pushing bits across a circuit board or rack cable burns hundreds of times more energy than the math itself.</p>
+          <p class="lead-p">Mark Horowitz documented this energy cliff in his landmark 2014 circuit conference keynote. Reading data from nearby memory or crossing a board dwarfs one multiply-and-add step. When thousands of AI chips train together, expensive math cores sit idle waiting for copper cables.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Processors finish local math in nanoseconds, then stall while electrical pulses cross pins, boards, and rack cables.</li><li><strong>Why it works to measure wire energy:</strong> Tracking picojoules per moved bit exposes the true power and speed ceiling of every cluster link.</li><li><strong>Where it breaks:</strong> Buying faster math chips without upgrading wires leaves extra computing power stranded and idle.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Horowitz Energy Cliff" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · Wire Energy</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Horowitz Energy Cliff</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="322" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Energy Per Operation vs. Wire Distance</text><text x="40" y="106" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Multiply Two Numbers in Silicon</text><rect x="40" y="114" width="248" height="16" rx="3" fill="#ece4d5"/><rect x="40" y="114" width="10" height="16" rx="3" fill="#3a2e26"/><text x="58" y="126" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">~0.1 picojoule</text><text x="40" y="152" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Short Silicon Bridge (millimeters)</text><rect x="40" y="160" width="248" height="16" rx="3" fill="#ece4d5"/><rect x="40" y="160" width="44" height="16" rx="3" fill="#8f7d69"/><text x="92" y="172" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5">~0.5 picojoule/bit</text><text x="40" y="198" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Copper Circuit Board (20 cm)</text><rect x="40" y="206" width="248" height="16" rx="3" fill="#ece4d5"/><rect x="40" y="206" width="132" height="16" rx="3" fill="#c99b6d"/><text x="180" y="218" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">~15 picojoules/bit</text><text x="40" y="244" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Rack Copper + Switch Hop</text><rect x="40" y="252" width="248" height="16" rx="3" fill="#ece4d5"/><rect x="40" y="252" width="244" height="16" rx="3" fill="#9b4019"/><text x="278" y="264" text-anchor="end" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.5">100x–1,000x math</text><text x="370" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Where Rack Watts Go</text><polygon points="378,96 388.4,89.3 586.4,89.3 576,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,96 586.4,89.3 586.4,131.3 576,138" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="378" y="96" width="198" height="42" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="477" y="115" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Math Core</text><text x="477" y="130" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Fast &amp; cheap</text><line x1="477" y1="142" x2="477" y2="164" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="378,170 388.4,163.3 586.4,163.3 576,170" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,170 586.4,163.3 586.4,203.3 576,210" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="378" y="170" width="198" height="40" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="477" y="194" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Copper Board Traces</text><line x1="477" y1="214" x2="477" y2="232" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="378,236 388.4,229.3 586.4,229.3 576,236" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="576,236 586.4,229.3 586.4,269.3 576,276" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="378" y="236" width="198" height="40" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="477" y="255" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Rack Cable Wait</text><text x="477" y="269" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Dominates energy</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Mark Horowitz (2014) showed moving data across wires costs orders of magnitude more than math.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Moving bits across metal wires now sets the real energy and speed limit of modern AI systems.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Start with Horowitz&#x27;s energy law: math inside silicon is nearly free, while wire movement burns the watts.</aside>
+    </section>
+    <section class="slide" data-idx="1">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 02 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Copper Signal Loss, Scanner Size Ceilings, and Laser Heat Squeeze Modern Clusters</h1>
+      <p class="subhead">Three hard walls hit at once: fast copper fades within two meters, scanners cap chip size, and lasers hate heat.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why cannot engineers print one giant AI chip and link racks with standard copper cables?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">David Miller&#x27;s optical interconnect physics explains why copper wires fail at high speed. At 224 gigabits per second per lane, current crowds onto the thin outer skin of each wire. Surrounding plastic insulation also absorbs high-frequency energy. Crisp pulses smear into heat within one or two meters.</p>
+          <p class="lead-p">Two other physical ceilings compound that wire limit. Lithography scanners cannot print a single chip larger than roughly 858 square millimeters. Random wafer dust also ruins huge dies quickly. Meanwhile, semiconductor lasers lose efficiency and wear out fast beside ninety-degree processors.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Fast copper links fade past two meters, single chips hit scanner limits, and hot packages degrade nearby lasers.</li><li><strong>Why it works to separate distance tiers:</strong> Matching short copper bridges inside packages with infrared light across racks respects each physical limit.</li><li><strong>Where it breaks:</strong> Stretching copper past two meters forces thick cables, hot cleanup circuits, and rising bit errors.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Three Hard Physical Walls" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Why It Is Hard</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Three Hard Physical Walls</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Simultaneous Physical Ceilings on AI Hardware</text><polygon points="26,88 35.1,82.1 209.1,82.1 200,88" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,88 209.1,82.1 209.1,266.1 200,272" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="88" width="174" height="184" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="113" y="110" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Wall 1 · Copper</text><text x="113" y="129" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">2-Meter Fade</text><line x1="44" y1="210" x2="180" y2="210" stroke="#8f7d69" stroke-width="1.2"/><path d="M46,152 C78,158 106,192 178,207" fill="none" stroke="#9b4019" stroke-width="2.6"/><text x="113" y="226" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">224 Gb/s per lane</text><text x="113" y="246" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="9.8">Skin effect turns fast</text><text x="113" y="260" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="9.8">pulses into heat</text><polygon points="222,88 231.1,82.1 405.1,82.1 396,88" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="396,88 405.1,82.1 405.1,266.1 396,272" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="222" y="88" width="174" height="184" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="110" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Wall 2 · Silicon</text><text x="309" y="129" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">858 sq mm Cap</text><rect x="262" y="144" width="94" height="62" rx="3" fill="#54493f" stroke="#e3b98f" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="322" cy="176" r="6" fill="#9b4019"/><text x="309" y="226" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">1 speck kills whole die</text><text x="309" y="246" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Scanner lens caps max</text><text x="309" y="260" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">single-chip area</text><polygon points="418,88 427.1,82.1 601.1,82.1 592,88" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="592,88 601.1,82.1 601.1,266.1 592,272" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="418" y="88" width="174" height="184" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="505" y="110" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Wall 3 · Thermal</text><text x="505" y="129" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">90 deg C Heat</text><rect x="444" y="150" width="54" height="46" rx="3" fill="#3a2e26"/><text x="471" y="177" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Hot Die</text><path d="M503,162 Q510,173 503,184" fill="none" stroke="#e3b98f" stroke-width="1.6"/><path d="M511,162 Q518,173 511,184" fill="none" stroke="#e3b98f" stroke-width="1.6"/><rect x="522" y="158" width="46" height="30" rx="3" fill="#fbf8f2"/><text x="545" y="177" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Laser</text><text x="505" y="226" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Lifespan drops fast</text><text x="505" y="246" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Semiconductor lasers</text><text x="505" y="260" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">fail near hot chips</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">David Miller physics, scanner area limits, and laser heat wear squeeze every cluster design.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Copper fade, scanner size ceilings, and laser heat wear force hardware to combine tight chiplets with light.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Frame all three walls together: copper dies past two meters, scanners cap die area, and lasers hate heat.</aside>
+    </section>
+    <section class="slide" data-idx="2">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 03 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Tightly Packed Chiplets on Silicon Bridges and Hybrid Copper Bonding</h1>
+      <p class="subhead">Splitting one giant processor into smaller tested tiles over silicon bridges and direct copper bonds beats the size ceiling.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do factories build processors larger than one scanner lens without losing half the wafer to dust?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Instead of printing one fragile giant die, teams split compute, memory, and outside links into smaller chiplets. Factories test every small tile before assembly. They discard only the few pieces hit by random wafer dust. Each chiplet also uses the exact factory process that fits its job.</p>
+          <p class="lead-p">To reconnect those tiles at full speed, packages mount them millimeters apart on silicon interposers or bridges. Direct hybrid copper bonding fuses tiny copper pads together without tall solder balls. This packs thousands of short wires per millimeter. The open Universal Chiplet Interconnect Express standard lets tiles trade data at tiny fractions of a picojoule per bit.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Small tested compute and memory chiplets sit side by side on silicon interposers, bridges, and hybrid copper bonds.</li><li><strong>Why it works:</strong> Short wires deliver high connection density and factory yield while breaking past the scanner size ceiling.</li><li><strong>Where it breaks:</strong> Wide chiplet packages warp under heat, trap hot spots, and demand costly precision assembly.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Chiplets &amp; Hybrid Copper Bonding" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Approach 1</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Chiplets &amp; Hybrid Copper Bonding</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Multi-Chiplet Package Cross-Section (Bridges + Hybrid Bonding)</text><polygon points="36,224 47.7,216.4 579.7,216.4 568,224" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,224 579.7,216.4 579.7,250.4 568,258" fill="#c8b8a2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="36" y="224" width="532" height="34" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="245" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Package Substrate (Power &amp; Mechanical Support)</text><polygon points="58,182 68.4,175.3 556.4,175.3 546,182" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="546,182 556.4,175.3 556.4,207.3 546,214" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="58" y="182" width="488" height="32" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="202" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="10">Fine Silicon Interposer &amp; Embedded Bridges (Universal Open Standard)</text><polygon points="68,102 75.8,97.0 179.8,97.0 172,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="172,102 179.8,97.0 179.8,159.0 172,164" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="68" y="102" width="104" height="62" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="120" y="130" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Stacked</text><text x="120" y="146" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Memory</text><polygon points="190,96 197.8,91.0 301.8,91.0 294,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,96 301.8,91.0 301.8,159.0 294,164" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="190" y="96" width="104" height="68" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="242" y="128" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Compute</text><text x="242" y="145" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Tile A</text><polygon points="312,96 319.8,91.0 423.8,91.0 416,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="416,96 423.8,91.0 423.8,159.0 416,164" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="312" y="96" width="104" height="68" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="364" y="128" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Compute</text><text x="364" y="145" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Tile B</text><polygon points="434,102 441.8,97.0 545.8,97.0 538,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="538,102 545.8,97.0 545.8,159.0 538,164" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="434" y="102" width="104" height="62" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="486" y="130" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Stacked</text><text x="486" y="146" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Memory</text><line x1="120" y1="164" x2="120" y2="182" stroke="#9b4019" stroke-width="2" stroke-dasharray="3 2"/><line x1="242" y1="164" x2="242" y2="182" stroke="#9b4019" stroke-width="2" stroke-dasharray="3 2"/><line x1="364" y1="164" x2="364" y2="182" stroke="#9b4019" stroke-width="2" stroke-dasharray="3 2"/><line x1="486" y1="164" x2="486" y2="182" stroke="#9b4019" stroke-width="2" stroke-dasharray="3 2"/><rect x="192" y="264" width="236" height="20" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1"/><text x="310" y="278" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Direct hybrid copper bonds · &lt;0.5 pJ/bit</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Pre-tested small tiles on silicon bridges beat the 858 sq mm scanner ceiling with high yield.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Tightly packed chiplets over silicon bridges and hybrid copper bonds restore giant-chip speed at higher yield.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Highlight the yield math: one speck of dust kills a giant chip, but only one tiny tile in a chiplet package.</aside>
+    </section>
+    <section class="slide" data-idx="3">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 04 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Co-Packaged Laser Engines Replace Power-Hungry Pluggable Rack Cables</h1>
+      <p class="subhead">Placing tiny optical engines beside switch and compute silicon removes lossy board copper and cuts link power sharply.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why does moving optical conversion ten centimeters closer to a chip save hundreds of watts per rack?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Standard racks mount pluggable optical modules along the front panel of every server and switch box. Electrical bits must cross ten to thirty centimeters of lossy copper board traces first. Driving 224-gigabit lanes across those inches forces power-hungry amplifiers and digital cleanup chips at both ends.</p>
+          <p class="lead-p">Co-packaged optical engines bolt silicon waveguides and light modulators straight onto the chip package. Because copper shrinks to a few millimeters, signals stay crisp without heavy cleanup circuits. Broadcom&#x27;s 51.2-terabit Bailly switch and Nvidia&#x27;s Spectrum-X and Quantum-X Photonics switches lead early rollouts. Ayar Labs, Lightmatter, Celestial AI, and Enosemi also place light beside silicon while keeping cool laser cartridges replaceable outside.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Tiny optical engines sit beside the main die, stamping bits onto infrared light piped from cool front lasers.</li><li><strong>Why it works:</strong> Removing inches of board copper drops heavy amplifiers and cuts energy per moved bit by more than half.</li><li><strong>Where it breaks:</strong> Sealing optical engines inside an expensive processor package makes field repair harder when one modulator fails.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Co-Packaged Laser Engines" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Approach 2</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Co-Packaged Laser Engines</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="54" width="572" height="96" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="38" y="74" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="12">Old Path: Pluggable Modules at Rack Front Panel (High Copper Loss)</text><polygon points="38,90 44.5,85.8 156.5,85.8 150,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="150,90 156.5,85.8 156.5,127.8 150,132" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="38" y="90" width="112" height="42" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="94" y="115" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Switch Die</text><line x1="158" y1="111" x2="346" y2="111" stroke="#8f7d69" stroke-width="3.5" stroke-dasharray="6 3"/><text x="252" y="103" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">25 cm lossy copper + amplifiers</text><polygon points="352,90 358.5,85.8 476.5,85.8 470,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="470,90 476.5,85.8 476.5,127.8 470,132" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="352" y="90" width="118" height="42" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="411" y="115" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Front Module</text><line x1="478" y1="111" x2="574" y2="111" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><text x="530" y="102" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Fiber</text><rect x="24" y="162" width="572" height="118" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.5"/><text x="38" y="182" fill="#9b4019" font-family="Fraunces,Georgia,serif" font-size="12">Co-Packaged Path: Optical Engine Right Beside Silicon (&gt;50% Power Cut)</text><polygon points="38,198 44.5,193.8 154.5,193.8 148,198" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="148,198 154.5,193.8 154.5,241.8 148,246" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="38" y="198" width="110" height="48" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="93" y="226" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Switch / AI Die</text><line x1="156" y1="222" x2="180" y2="222" stroke="#9b4019" stroke-width="3"/><text x="168" y="212" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="8.5">3 mm</text><polygon points="186,198 192.5,193.8 338.5,193.8 332,198" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="332,198 338.5,193.8 338.5,241.8 332,246" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="186" y="198" width="146" height="48" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="259" y="219" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Optical Engine</text><text x="259" y="235" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="8.8">Modulates light</text><line x1="340" y1="214" x2="574" y2="214" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><text x="458" y="206" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Data fiber out (no board copper)</text><polygon points="426,228 431.2,224.6 579.2,224.6 574,228" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="574,228 579.2,224.6 579.2,262.6 574,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="426" y="228" width="148" height="38" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="500" y="250" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Cool External Laser</text><line x1="422" y1="246" x2="342" y2="236" stroke="#3a2e26" stroke-width="1.6" stroke-dasharray="4 2" marker-end="url(#arr-dark)"/><text x="382" y="264" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="8.5">Steady light in</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Broadcom Bailly, Nvidia Photonics, and Ayar Labs move modulators beside the die and lasers outside.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Co-packaged laser engines keep fast electrical bits off long copper boards, slashing cluster link power dramatically.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Show the thermal split: modulators sit beside the hot chip, while replaceable laser sources stay cool at the front.</aside>
+    </section>
+    <section class="slide" data-idx="4">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 05 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Tiny Tilting Mirrors Route Raw Light Without Electrical Conversion</h1>
+      <p class="subhead">Optical circuit switches steer infrared beams directly between glass fibers, cutting out electrical switch chips across rows.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How does Google&#x27;s Jupiter network rewire thousands of links without turning light back into electricity?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Standard network switches convert incoming fiber light into electricity at every hop. Hot switch chips read packet addresses, then turn bits back into light. Across a giant AI cluster, thousands of transceivers and electrical spine switches burn megawatts and add forwarding delay.</p>
+          <p class="lead-p">Google&#x27;s Jupiter network pioneered large-scale optical circuit switching using arrays of microscopic tilting mirrors. Each tiny mirror bounces a raw infrared beam directly from one fiber to another. No electrical conversion occurs. One mirror array draws tiny power, survives future speed upgrades, and routes around failed racks in milliseconds.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Microscopic mirror arrays bounce raw infrared beams between glass fibers, reshaping cluster links without electrical switch chips.</li><li><strong>Why it works:</strong> Skipping light-to-electricity-to-light conversion removes thousands of transceivers and slashes whole-cluster networking power.</li><li><strong>Where it breaks:</strong> Mirrors switch whole fiber links in milliseconds, not single packets, so racks still need local electrical switches.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Optical Circuit Switching" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Approach 3</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Optical Circuit Switching</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Direct Light Routing Without Electrical Conversion (Google Jupiter)</text><polygon points="28,92 34.5,87.8 148.5,87.8 142,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="142,92 148.5,87.8 148.5,127.8 142,132" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="114" height="40" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="85" y="116" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Rack Row A</text><polygon points="28,152 34.5,147.8 148.5,147.8 142,152" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="142,152 148.5,147.8 148.5,187.8 142,192" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="152" width="114" height="40" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="85" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Rack Row B</text><polygon points="28,212 34.5,207.8 148.5,207.8 142,212" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="142,212 148.5,207.8 148.5,247.8 142,252" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="212" width="114" height="40" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="85" y="236" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Rack Row C</text><polygon points="208,92 218.4,85.3 416.4,85.3 406,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="406,92 416.4,85.3 416.4,245.3 406,252" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="208" y="92" width="198" height="160" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="114" text-anchor="middle" fill="#9b4019" font-family="Fraunces,Georgia,serif" font-size="12.5">Tilting Mirror Array</text><line x1="252" y1="138" x2="274" y2="124" stroke="#3a2e26" stroke-width="3.2"/><line x1="252" y1="184" x2="274" y2="170" stroke="#3a2e26" stroke-width="3.2"/><line x1="336" y1="146" x2="358" y2="160" stroke="#3a2e26" stroke-width="3.2"/><line x1="336" y1="210" x2="358" y2="224" stroke="#3a2e26" stroke-width="3.2"/><polyline points="148,112 263,131 347,217 466,232" fill="none" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><polyline points="148,172 263,177 347,153 466,112" fill="none" stroke="#c99b6d" stroke-width="2.4" marker-end="url(#arr-dark)"/><line x1="148" y1="232" x2="208" y2="232" stroke="#8f7d69" stroke-width="1.6" stroke-dasharray="4 3"/><text x="307" y="242" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="8.8">Zero electrical chips in path</text><polygon points="474,92 480.5,87.8 594.5,87.8 588,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,92 594.5,87.8 594.5,127.8 588,132" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="474" y="92" width="114" height="40" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="531" y="116" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Target Row 1</text><polygon points="474,152 480.5,147.8 594.5,147.8 588,152" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,152 594.5,147.8 594.5,187.8 588,192" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="474" y="152" width="114" height="40" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="531" y="176" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Spare Row 2</text><polygon points="474,212 480.5,207.8 594.5,207.8 588,212" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,212 594.5,207.8 594.5,247.8 588,252" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="474" y="212" width="114" height="40" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="531" y="236" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Target Row 3</text><text x="309" y="278" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.2">Speed-agnostic · Routes around failed racks in milliseconds</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Tilting mirrors steer raw light directly between fibers, slashing switch wattage and transceivers.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Tiny tilting mirrors reshape whole AI clusters cheaply in pure light, pairing with fast electrical switches inside racks.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Contrast the roles: electrical switches steer packets inside a rack, while mirrors steer whole racks across the hall.</aside>
+    </section>
+    <section class="slide" data-idx="5">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 06 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Laser Heat Wear, Fiber Alignment Yield, Warpage, and Optical Memory Delay Still Break</h1>
+      <p class="subhead">Moving light onto hot chip packages exposes four stubborn engineering gates that still limit mass factory volume.</p>
+      <div class="why-q"><strong>Why-Question:</strong> If light saves so much power, why do most AI compute chips still ship with copper pins today?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Four physical failure modes still slow down mass optical deployment. Semiconductor lasers age rapidly near ninety-degree compute silicon. Tuned silicon rings also drift off their target light color if temperature shifts by a few degrees. Meanwhile, aligning dozens of glass fibers to sub-micron waveguides without dust loss hurts factory yield.</p>
+          <p class="lead-p">Two more bottlenecks hit wide packages and shared memory. Organic plastic substrates warp under heat as chiplet arrays grow, snapping delicate solder and optical joints. Converting electrical memory requests into light also adds round-trip wait time. That extra delay still hurts tiny random memory lookups compared to local stacked memory.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Heat drift, micron fiber alignment slips, package warpage, and optical wait times cut yield and slow small reads.</li><li><strong>Why it works to inspect failure modes early:</strong> Naming all four bottlenecks shows where testing, flat materials, and thermal control must improve.</li><li><strong>Where it breaks:</strong> Ignoring assembly yield or thermal drift turns a working lab prototype into an unserviceable rack failure.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Where Current Research Breaks" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Failure Modes</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Where Current Research Breaks</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Four Stubborn Physics &amp; Factory Yield Gates</text><polygon points="28,86 35.8,81.0 303.8,81.0 296,86" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="296,86 303.8,81.0 303.8,165.0 296,170" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="86" width="268" height="84" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="44" y="108" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 1 · Thermal</text><text x="44" y="128" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Laser &amp; Ring Heat Drift</text><text x="44" y="148" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Small temperature swings shift tuned</text><text x="44" y="162" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">silicon rings off their light color.</text><polygon points="316,86 323.8,81.0 591.8,81.0 584,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,86 591.8,81.0 591.8,165.0 584,170" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="86" width="268" height="84" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="332" y="108" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 2 · Assembly</text><text x="332" y="128" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Sub-Micron Fiber Yield</text><text x="332" y="148" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Dust or tiny alignment slips leak light</text><text x="332" y="162" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">and cut factory assembly yield.</text><polygon points="28,190 35.8,185.0 303.8,185.0 296,190" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="296,190 303.8,185.0 303.8,269.0 296,274" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="190" width="268" height="84" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="44" y="212" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 3 · Mechanical</text><text x="44" y="232" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Organic Package Warpage</text><text x="44" y="252" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Wide plastic substrates bow under heat</text><text x="44" y="266" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">and crack fine solder and fiber joints.</text><polygon points="316,190 323.8,185.0 591.8,185.0 584,190" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,190 591.8,185.0 591.8,269.0 584,274" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="190" width="268" height="84" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="332" y="212" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 4 · Timing</text><text x="332" y="232" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Optical Memory Wait Time</text><text x="332" y="252" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Converting memory reads to light adds</text><text x="332" y="266" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">delay on tiny random lookups.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Heat drift, micron fiber alignment, warpage, and memory wait time gate mass volume.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Light wins on power and reach, yet heat control, fiber yield, flatness, and memory wait time remain hard gates.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stay candid: physics favors light, but assembly yield and thermal drift decide who ships in real volume.</aside>
+    </section>
+    <section class="slide" data-idx="6">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 07 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>The Startup and Industry Landscape Splits Into Optical Engines, Chiplet Links, and Foundry Packaging</h1>
+      <p class="subhead">Startups and chip giants divide into three distinct layers: optical engines, dense chiplet links, and foundry packaging lines.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which startups and chip leaders actually build the optical engines, chiplet links, and packaging lines behind AI clusters?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">The industry separates cleanly into three hardware layers. In optical engines, Ayar Labs builds multi-color optical chiplets and Lightmatter develops photonic interposers. Celestial AI builds photonic fabrics for memory and compute, while Enosemi designs custom silicon photonics engines. Broadcom&#x27;s Bailly and Nvidia&#x27;s Spectrum-X and Quantum-X Photonics drive high-volume switch adoption.</p>
+          <p class="lead-p">In electrical chiplet links, Eliyan packs dense die-to-die links onto standard boards. Blue Cheetah builds low-power analog chiplet interfaces. Beneath every startup sits foundry packaging led by Taiwan Semiconductor. Its silicon interposers and hybrid bonding lines govern global supply capacity.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Optical startups, chiplet-link teams, switch giants, and foundry lines each control one piece of the data path.</li><li><strong>Why it works:</strong> Splitting optics, chiplet links, and wafer packaging lets specialized teams push density faster than one firm alone.</li><li><strong>Where it breaks:</strong> Tight foundry packaging capacity can bottleneck even the best optical or chiplet design before volume rollout.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Startup &amp; Industry Landscape" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Market Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Startup &amp; Industry Landscape</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Hardware Layers Powering Optical &amp; Chiplet Clusters</text><polygon points="26,90 35.1,84.1 209.1,84.1 200,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,90 209.1,84.1 209.1,266.1 200,272" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="90" width="174" height="182" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="113" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Layer 1</text><text x="113" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Optical Engines</text><line x1="46" y1="146" x2="180" y2="146" stroke="#e3b98f" stroke-opacity="0.5"/><text x="113" y="168" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Ayar Labs · Lightmatter</text><text x="113" y="185" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Celestial AI · Enosemi</text><text x="113" y="212" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Broadcom Bailly</text><text x="113" y="229" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Nvidia Photonics</text><text x="113" y="254" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">Light beside silicon</text><polygon points="222,90 231.1,84.1 405.1,84.1 396,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="396,90 405.1,84.1 405.1,266.1 396,272" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="222" y="90" width="174" height="182" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Layer 2</text><text x="309" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Chiplet Links</text><line x1="242" y1="146" x2="376" y2="146" stroke="#e3b98f" stroke-opacity="0.4"/><text x="309" y="168" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Eliyan</text><text x="309" y="185" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Dense standard-board links</text><text x="309" y="212" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Blue Cheetah</text><text x="309" y="229" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Low-power analog links</text><text x="309" y="254" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">Open chiplet standard</text><polygon points="418,90 427.1,84.1 601.1,84.1 592,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="592,90 601.1,84.1 601.1,266.1 592,272" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="418" y="90" width="174" height="182" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="505" y="114" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Layer 3</text><text x="505" y="134" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Foundry Lines</text><line x1="438" y1="146" x2="572" y2="146" stroke="#dccfba"/><text x="505" y="168" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Taiwan Semiconductor</text><text x="505" y="185" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Silicon interposers</text><text x="505" y="212" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Hybrid Bonding</text><text x="505" y="229" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Optical wafer integration</text><text x="505" y="254" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="8.8">Global supply gate</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Optical engines, dense chiplet links, and foundry packaging lines each control one vital layer.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Track who owns known-good optical dies, dense chiplet links, and foundry packaging slots—not just lab demos.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Walk across the three pillars: optical engines, dense chiplet links, and the foundry lines that assemble them.</aside>
+    </section>
+    <section class="slide" data-idx="7">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 08 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Capital Crowds Standard Pluggable Modules While Thermal-Optical Co-Design Remains Wide Open</h1>
+      <p class="subhead">Standard pluggable transceivers face steep price wars, while optical wafer testing, fiber yield, and thermal co-design stay wide open.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where are investors overfunding commodity optical parts, and which hard factory bottlenecks remain underserved?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Heavy capital crowds into standard front-panel pluggable optical transceivers and generic cables. Because those parts follow strict industry standards, buyers swap suppliers easily and margins shrink fast. Software tools that model wires, heat flow, and optical waveguides separately also miss coupled physical failures.</p>
+          <p class="lead-p">Wide-open market gaps sit inside those physical boundaries. Automated wafer-level optical testers screen out weak photonics chiplets before expensive packaging. That prevents scrapping multi-thousand-dollar compute packages. Automated sub-micron fiber attach tools, flat glass substrates, and joint thermal-optical co-design software earn lasting pricing power.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Standard pluggable modules fight on unit price, while wafer optical testing and thermal co-design earn durable margins.</li><li><strong>Why it works:</strong> Catching one faulty optical chiplet before assembly saves an entire expensive multi-chiplet processor package.</li><li><strong>Where it breaks:</strong> Commodity transceiver makers without wafer-level testing or packaging integration lose pricing power quickly.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Crowded Modules vs. Open Gaps" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Capital vs. Gaps</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Crowded Modules vs. Open Gaps</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="572" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="42" y="80" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Pricing Power: Standard Pluggables vs. Optical Test &amp; Co-Design</text><line x1="66" y1="242" x2="564" y2="242" stroke="#8f7d69" stroke-width="1.2"/><line x1="66" y1="100" x2="66" y2="242" stroke="#8f7d69" stroke-width="1.2"/><text x="315" y="264" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Time &amp; optical lane density per package (2025 to 2030)</text><path d="M74,118 C186,130 326,184 554,224" fill="none" stroke="#8f7d69" stroke-width="2.6" stroke-dasharray="6 4"/><circle cx="554" cy="224" r="4.5" fill="#8f7d69"/><text x="326" y="218" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.2">Standard pluggable transceivers (price war)</text><path d="M74,218 C192,196 340,144 554,108" fill="none" stroke="#9b4019" stroke-width="3.2"/><circle cx="554" cy="108" r="5" fill="#9b4019"/><text x="296" y="114" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.8" font-weight="500">Wafer optical test, fiber yield &amp; co-design</text><circle cx="246" cy="166" r="6" fill="#3a2e26"/><line x1="246" y1="172" x2="246" y2="242" stroke="#3a2e26" stroke-width="1" stroke-dasharray="3 3"/><text x="258" y="162" text-anchor="start" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">Margin shift</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Standard pluggables compress on price while wafer-level optical test and co-design gain value.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Skip crowded standard transceivers; build the thermal-coupled optical test, fiber yield, and co-design tools factories need.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Contrast both sides: pluggable modules are a price war, while wafer testing and thermal co-design are wide open.</aside>
+    </section>
+    <section class="slide" data-idx="8">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 09 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Patent Boundaries Live at Thermal-Aware Optical Routing and Chiplet Boundary Seams</h1>
+      <p class="subhead">Basic waveguides and interposers are public prior art; real patent room sits in thermal-aware optical routing and chiplet seams.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can hardware teams document genuine inventions when silicon waveguides and chiplet standards are already public?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">All patent boundaries below remain marked <strong>Waiting on Patent Counsel</strong> and are technical engineering notes, not legal advice. Basic silicon waveguides, ring modulators, silicon interposers, and open chiplet standards are public prior art. Broad claims on placing optics beside compute chips will not hold up.</p>
+          <p class="lead-p">Defensible invention seams live across coupled physical layers. Thermal-aware optical routing shifts light wavelengths away from hot compute tiles before ring drift drops bits. Closed-loop chiplet boundary monitors detect solder fatigue or optical sag early and reroute lanes automatically. External-laser failover circuits protect multi-rack fabrics when one laser dims.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Teams document coupled thermal-optical routing loops, chiplet health monitors, and live laser failover seams.</li><li><strong>Why it works:</strong> Specific hardware mechanisms linking heat sensors, light tuning, and lane rerouting are concrete and hard to copy.</li><li><strong>Where it breaks:</strong> Vague claims about using lasers to connect AI chips fail prior-art review immediately.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Coupled Optical &amp; Chiplet Seams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Room</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Coupled Optical &amp; Chiplet Seams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Optical Art vs. Coupled Thermal-Optical Seams</text><polygon points="34,214 44.4,207.3 580.4,207.3 570,214" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,214 580.4,207.3 580.4,255.3 570,262" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="214" width="536" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Public Prior Art · Basic Silicon Waveguides &amp; Silicon Interposers</text><text x="302" y="252" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Openly published · Broad optical claims do not hold up</text><polygon points="34,108 43.1,102.1 209.1,102.1 200,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,108 209.1,102.1 209.1,188.1 200,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="117" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 1</text><text x="117" y="152" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Thermal-Aware</text><text x="117" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Optical Routing</text><polygon points="218,108 227.1,102.1 393.1,102.1 384,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="384,108 393.1,102.1 393.1,188.1 384,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="218" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="301" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 2</text><text x="301" y="152" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Chiplet Boundary</text><text x="301" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Health Monitor</text><polygon points="402,108 411.1,102.1 577.1,102.1 568,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,108 577.1,102.1 577.1,188.1 568,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="402" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="485" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 3</text><text x="485" y="152" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">External-Laser</text><text x="485" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Live Failover</text><rect x="382" y="54" width="212" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/><text x="488" y="70" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Waiting on Patent Counsel</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering notes only (Waiting on Patent Counsel): coupled heat-light seams beat broad claims.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Focus invention disclosures on thermal-aware optical routing and chiplet seams, keeping every claim <strong>Waiting on Patent Counsel</strong>.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Keep legal discipline tight: basic waveguides are public prior art; real room sits in coupled thermal-optical seams.</aside>
+    </section>
+    <section class="slide" data-idx="9">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 10 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>What We Built and Verified Across Course 13 Photonics and Chiplets</h1>
+      <p class="subhead">We built an open ten-chapter plain-English guide, a copper-versus-laser simulator, a mastery check, and fingerprinted sources.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete tools and verified references did we build so any reader can test these interconnect limits firsthand?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Inside our open Course 13 repository on silicon photonics, chiplets, and AI interconnects, we built ten plain-English chapters. They cover wire energy, scanner ceilings, silicon bridges, copper fade, co-packaged light engines, multi-color fibers, laser heat, and optical switches. We paired those chapters with a five-minute audio brief and a one-page cheat sheet.</p>
+          <p class="lead-p">We also built an interactive browser simulator for copper versus laser links. Any reader can slide cable length and lane speed to watch copper energy spike while light stays flat. A mastery check tests core principles directly, and every primary source carries a cryptographic fingerprint. Zero synthetic or invented scores appear anywhere.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Readers explore ten chapters, run the copper-versus-laser simulator, take the mastery check, and audit fingerprinted sources.</li><li><strong>Why it works:</strong> Putting real energy-per-bit physics into interactive sliders makes the copper-to-light crossover obvious in seconds.</li><li><strong>Where it breaks:</strong> Browser calculators teach exact trade-offs clearly, yet rack teams must still measure live board loss and dust.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Course 13 Built &amp; Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Built Proof</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Course 13 Built &amp; Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Course 13 Open Guide, Energy Simulator &amp; Fingerprinted Sources</text><polygon points="30,94 40.4,87.3 296.4,87.3 286,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="286,94 296.4,87.3 296.4,201.3 286,208" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="30" y="94" width="256" height="114" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 13 Guide</text><text x="158" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">10 Plain Chapters</text><text x="158" y="166" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Wire cliff · Chiplets · Copper fade</text><text x="158" y="184" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Audio brief · 1-page cheat sheet</text><polygon points="322,94 332.4,87.3 588.4,87.3 578,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,94 588.4,87.3 588.4,201.3 578,208" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="322" y="94" width="256" height="114" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="450" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Interactive Lab</text><text x="450" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Copper vs. Laser</text><text x="450" y="166" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Live energy &amp; reach sliders</text><text x="450" y="184" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Mastery check · Source hashes</text><rect x="30" y="228" width="558" height="44" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/><text x="309" y="248" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Every primary reference carries a cryptographic source fingerprint</text><text x="309" y="264" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.3">Honest engineering record · Zero invented or unverified vanity scores</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Open plain-English chapters, interactive copper-vs-laser sliders, and fingerprinted sources.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Honest guides and interactive energy sliders prove the copper-to-light crossover directly with zero inflated claims.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stay strictly factual: point only to the Course 13 guide, simulator, mastery check, and fingerprinted sources we built.</aside>
+    </section>
+    <section class="slide" data-idx="10">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 11 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>[3-5 Year Outlook] Direct Optical Memory Pools and Wafer-Scale Chiplet Fabrics</h1>
+      <p class="subhead">Through 2031, flat glass substrates and optical chiplets will connect shared memory pools and wafer-scale fabrics across server rows.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How will packaging materials and in-package optical engines reshape large AI computers over the next five years?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Over the next three to five years, organic plastic substrates will struggle to stay flat as packages widen. Glass-core substrates stay dramatically flatter under heat. They support denser fine wiring and tighter optical alignment right inside the package. Pairing glass cores with hybrid copper bonding enables wafer-scale chiplet fabrics beyond any single scanner field.</p>
+          <p class="lead-p">During the same window, co-packaged optical engines will move from switches straight onto compute packages. By 2031, optical chiplets with cool external lasers will link processors to shared memory pools across neighboring racks. Entire server rows will act as one tightly linked machine instead of isolated copper islands.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Flat glass substrates hold huge chiplet fabrics while in-package optical engines link compute tiles to shared memory pools.</li><li><strong>Why it works:</strong> Flat glass improves wiring and fiber precision, while package optics remove the two-meter copper wall between racks.</li><li><strong>Where it breaks:</strong> Glass cracking, high-volume fiber attach yield, and optical memory wait times remain tough gates before 2031.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Optical Fabric Wave" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Optical Fabric Wave</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">From Switch Optics to Optical Memory Fabrics (2026–2031)</text><polygon points="28,174 38.4,167.3 204.4,167.3 194,174" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,174 204.4,167.3 204.4,259.3 194,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="174" width="166" height="92" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="198" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Today · Switches</text><text x="111" y="220" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Switch Optics</text><text x="111" y="242" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Co-packaged rack switches</text><line x1="206" y1="200" x2="224" y2="178" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="224,132 234.4,125.3 400.4,125.3 390,132" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,132 400.4,125.3 400.4,259.3 390,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="132" width="166" height="134" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="156" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">2027–2029 · Flat</text><text x="307" y="178" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Glass Substrates</text><text x="307" y="202" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Flat glass package cores</text><text x="307" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Optics on compute dies</text><text x="307" y="244" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">Tighter fiber alignment</text><line x1="402" y1="158" x2="420" y2="136" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="420,90 430.4,83.3 596.4,83.3 586,90" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,90 596.4,83.3 596.4,259.3 586,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="90" width="166" height="176" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">2029–2031 · Rows</text><text x="503" y="136" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Memory Fabrics</text><text x="503" y="162" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Optical memory pools</text><text x="503" y="182" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Wafer-scale chiplets</text><text x="503" y="202" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Cross-rack light fabric</text><text x="503" y="240" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Server row as 1 chip</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Flat glass substrates and optical memory pools turn entire server rows into one machine.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Through 2031, glass substrates and optical chiplets will stretch unified AI computing far beyond a single copper rack.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Close the forward look clearly: flat glass substrates and optical memory pools turn server rows into one fabric.</aside>
+    </section>
+    <section class="slide" data-idx="11">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 12 of 12 · Trend 2B</span>
+        <span class="s-tag">Light &amp; Tightly Packed Chiplets</span>
+      </div>
+      <hr class="double-rule">
+      <h1>How Any Engineer Can Tell in Ten Minutes If a Cluster Is Compute-Bound or Wire-Bound</h1>
+      <p class="subhead">Do not guess from peak chip spec sheets; run a ten-minute idle-time, wire-wait, and cable-power check first.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can an engineer verify in ten minutes whether a real AI cluster is limited by math or wires?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Any engineer can tell whether a cluster is compute-bound or wire-bound in ten minutes on a live job. First, log active math-core utilization across one full distributed training or serving step. Second, split total step time into local math time versus collective wire-sync wait time across chips and racks.</p>
+          <p class="lead-p">Third, read rack power meters to compare watts drawn by optical modules and switches against compute silicon. If math cores sit idle over thirty percent of the step while wire waits grow, you are wire-bound. Buying faster math chips without fixing chiplets and optical links only makes processors wait faster.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Engineers run a ten-minute audit of math utilization, wire-wait share, and rack networking wattage on a live job.</li><li><strong>Why it works:</strong> Direct timing and watt readings immediately separate true math ceilings from hidden copper and switch bottlenecks.</li><li><strong>Where it breaks:</strong> Relying on single-chip peak math ratings hides the wire tax until multi-rack scaling stalls in production.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Ten-Minute Wire Audit" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="192" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="112" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Ten-Minute Wire Audit</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Ten-Minute Cluster Audit: Compute-Bound or Wire-Bound?</text><polygon points="28,96 37.1,90.1 203.1,90.1 194,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,96 203.1,90.1 203.1,222.1 194,228" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="166" height="132" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Step 1 · 3 Mins</text><text x="111" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Math Active %</text><text x="111" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Log real math-core</text><text x="111" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">activity on live job</text><text x="111" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Spot idle gaps</text><line x1="204" y1="162" x2="222" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="226,96 235.1,90.1 401.1,90.1 392,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,96 401.1,90.1 401.1,222.1 392,228" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="166" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Step 2 · 4 Mins</text><text x="309" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Wire Wait Split</text><text x="309" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Compare math time</text><text x="309" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">vs. collective sync</text><text x="309" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">&gt;30% = Wire-bound</text><line x1="402" y1="162" x2="420" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="424,96 433.1,90.1 599.1,90.1 590,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,96 599.1,90.1 599.1,222.1 590,228" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="166" height="132" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="507" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Step 3 · 3 Mins</text><text x="507" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Cable Watt Share</text><text x="507" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Read rack switch +</text><text x="507" y="186" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">module power meters</text><text x="507" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Fix wires first</text><rect x="28" y="244" width="562" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="309" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">When wires set the pace, tighter chiplets and optical links beat faster math chips every time.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Check math activity, wire-sync wait share, and rack cable wattage before buying faster chips.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Measure math time against wire wait time in ten minutes; when wires set the pace, upgrade chiplets and optics first.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> End with the ten-minute test: check math activity, wire wait share, and cable watts before buying faster chips.</aside>
+    </section>
+  </main>
+  <footer class="foot-note">
+    <span>Draft awaiting human meaning review · Claims gated</span>
+    <span>Keys: Left / Right arrows to move · N for speaker notes · G for grid</span>
+  </footer>
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var sel = document.getElementById('jumpSel');
+      var fill = document.getElementById('progFill');
+      var stage = document.getElementById('stage');
+      var notesBtn = document.getElementById('notesBtn');
+      var gridBtn = document.getElementById('gridBtn');
+      var cur = 0;
+
+      function show(idx) {
+        cur = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+        sel.value = String(cur);
+        fill.style.width = (((cur + 1) / slides.length) * 100).toFixed(1) + '%';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#slide-' + (cur + 1));
+        }
+      }
+
+      var m = (window.location.hash || '').match(/slide-(\d+)/);
+      if (m) show(parseInt(m[1], 10) - 1); else show(0);
+
+      document.getElementById('prevBtn').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { show(cur + 1); });
+      sel.addEventListener('change', function () { show(parseInt(sel.value, 10)); });
+      notesBtn.addEventListener('click', function () {
+        document.body.classList.toggle('show-notes');
+        notesBtn.classList.toggle('on', document.body.classList.contains('show-notes'));
+      });
+      gridBtn.addEventListener('click', function () {
+        stage.classList.toggle('grid-mode');
+        gridBtn.classList.toggle('on', stage.classList.contains('grid-mode'));
+      });
+      slides.forEach(function (s, i) {
+        s.addEventListener('click', function () {
+          if (stage.classList.contains('grid-mode')) {
+            stage.classList.remove('grid-mode');
+            gridBtn.classList.remove('on');
+            show(i);
+          }
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesBtn.click(); }
+        else if (e.key.toLowerCase() === 'g') { gridBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>
