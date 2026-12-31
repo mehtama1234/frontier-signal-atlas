@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 4B · Virtual Cells Tested on Unseen Human Tissues · Keynote Deck</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .ctrls select { background:var(--s2s-espresso); max-width:190px; }
+    .prog-track { height:3px; background:#473d35; width:100%; }
+    .prog-fill { height:3px; background:var(--s2s-rust); width:8.3%; transition:width 0.2s var(--s2s-ease); }
+    .stage { max-width:1180px; margin:18px auto; padding:0 16px 40px; }
+    .slide { display:none; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); padding:22px 26px; min-height:600px; box-shadow:0 10px 26px -12px var(--s2s-plate-shadow); }
+    .slide.active { display:flex; flex-direction:column; justify-content:space-between; }
+    .stage.grid-mode { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1360px; }
+    .stage.grid-mode .slide { display:flex; flex-direction:column; min-height:auto; cursor:pointer; }
+    .stage.grid-mode .slide-grid { grid-template-columns:1fr; }
+    .s2s-eyebrow { text-transform:none; }
+    .s-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--s2s-muted); }
+    .s-tag { font-family:var(--s2s-mono); font-size:0.72rem; background:var(--s2s-sand); color:var(--s2s-ink); padding:2px 9px; border-radius:999px; }
+    .double-rule { border:none; border-top:1px solid var(--s2s-line); border-bottom:1px solid var(--s2s-line); height:3px; margin:7px 0 11px; }
+    h1 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.32rem,2.3vw,1.88rem); color:var(--s2s-ink); line-height:1.18; }
+    .subhead { margin:0 0 10px; font-family:var(--s2s-serif); font-style:italic; font-size:0.98rem; color:var(--s2s-muted); line-height:1.4; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.88rem; margin-bottom:14px; color:var(--s2s-ink); }
+    .slide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px; align-items:start; flex:1; }
+    .slide-copy { font-size:0.9rem; line-height:1.5; }
+    .lead-p { margin:0 0 10px; color:var(--s2s-ink); }
+    .fact-list { margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:0.86rem; color:var(--s2s-ink); }
+    .slide-visual { width:100%; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .exec-strip { margin-top:14px; padding:9px 13px; background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); border-radius:4px; font-size:0.88rem; color:var(--s2s-ink); }
+    .notes { display:none; margin-top:10px; padding:10px 12px; background:var(--s2s-page); border:1px dashed var(--s2s-line); border-radius:var(--s2s-radius); font-size:0.82rem; color:var(--s2s-muted); }
+    body.show-notes .notes { display:block; }
+    .foot-note { max-width:1180px; margin:0 auto 24px; padding:0 16px; font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } .slide { padding:16px; min-height:auto; } }
+    @media print { .topbar, .prog-track, .foot-note { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 4B Keynote</a>
+    <nav class="ctrls" aria-label="Deck controls">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a href="trend-4b-brief.html">Full Brief</a>
+      <select id="jumpSel" aria-label="Jump to slide">
+        <option value="0">01 · A Model That Predicts Lab-Dish Cells Still F</option><option value="1">02 · Lab Batch Noise and Gene Feedback Loops Hide</option><option value="2">03 · Massive Drug and Gene Test Atlases Replace P</option><option value="3">04 · Strict Held-Out Tissue Checks Against Simple</option><option value="4">05 · Patient-Derived Tissue Models and Clean Orig</option><option value="5">06 · Unseen Cell Types, Multi-Drug Combos, and Im</option><option value="6">07 · A $0.25 Billion Startup Cluster Builds Aroun</option><option value="7">08 · Capital Crowds Into Shape Folding While Virt</option><option value="8">09 · Patent Boundaries Live in Batch-Clean Causal</option><option value="9">10 · What We Built and Verified Across Course 08 </option><option value="10">11 · Multi-Tissue Organ Twins Will Screen Human T</option><option value="11">12 · Test Any Virtual-Cell Pitch in Ten Minutes W</option>
+      </select>
+      <button id="prevBtn" type="button" aria-label="Previous slide">&larr;</button>
+      <button id="nextBtn" type="button" aria-label="Next slide">&rarr;</button>
+      <button id="notesBtn" type="button">Notes</button>
+      <button id="gridBtn" type="button">Grid</button>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <main class="stage" id="stage">
+    <section class="slide active" data-idx="0">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 01 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>A Model That Predicts Lab-Dish Cells Still Fails on Real Human Tissue</h1>
+      <p class="subhead">Immortalized lab cell lines grow in flat plastic dishes with uniform food, so models trained on them miss how living human tissues react to real drugs.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why does a virtual cell that scores well on standard lab-dish tests still mispredict what happens inside an actual patient&#x27;s organ or tumor?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Most early biological models learned from immortalized lab cell lines grown in flat plastic dishes. Those cells divide endlessly in warm broth, stripped of blood vessels, surrounding support cells, and immune neighbors. Predicting how one uniform dish reacts to a chemical is far easier than predicting a living human organ.</p>
+          <p class="lead-p">Inside a real patient, a tumor or organ mixes dozens of cell types pressed tightly together. Neighboring immune cells send distress signals, scar tissue blocks drug entry, and oxygen levels shift across tiny distances. A drug that shuts down a target gene cleanly in a flat dish often stalls or triggers side effects inside living patient tissue.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Virtual cell models trained on uniform lab-dish lines predict dish averages well yet miss real drug responses in patient tissues.</li><li><strong>Why it works in dishes:</strong> Flat lab cell lines remove surrounding organs, blood flow, and patient-to-patient biology, making patterns simple to fit.</li><li><strong>Where it breaks:</strong> The moment a model meets an unseen human tissue or real tumor environment, its predictions drift away from clinical reality.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Flat Lab Dish vs. Living Tissue" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-1)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · The Gap</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Flat Lab Dish vs. Living Tissue</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="32" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Flat Lab Dish (Easy to Fit)</text><polygon points="32,108 42.4,101.3 254.4,101.3 244,108" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="244,108 254.4,101.3 254.4,205.3 244,212" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="32" y="108" width="212" height="104" fill="#f4ede1" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><circle cx="64" cy="136" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="100" cy="136" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="136" cy="136" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="172" cy="136" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="208" cy="136" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="64" cy="160" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="100" cy="160" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="136" cy="160" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="172" cy="160" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="208" cy="160" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="64" cy="184" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="100" cy="184" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="136" cy="184" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="172" cy="184" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><circle cx="208" cy="184" r="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/><rect x="32" y="232" width="222" height="40" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="143" y="250" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Uniform cloned cells · Even broth</text><text x="143" y="265" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">High dish score, misses clinic</text><line x1="264" y1="162" x2="314" y2="162" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust-1)"/><text x="289" y="150" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Gap</text><text x="330" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Living Human Tissue (Hard)</text><polygon points="336,198 347.7,190.4 579.7,190.4 568,198" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,198 579.7,190.4 579.7,224.4 568,232" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="198" width="232" height="34" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="219" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Blood Vessels &amp; Shifting Oxygen</text><polygon points="336,158 347.7,150.4 579.7,150.4 568,158" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,158 579.7,150.4 579.7,184.4 568,192" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="158" width="232" height="34" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="179" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Immune Neighbors &amp; Distress Signals</text><polygon points="336,118 347.7,110.4 579.7,110.4 568,118" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,118 579.7,110.4 579.7,144.4 568,152" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="118" width="232" height="34" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="139" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Scar Walls Blocking Drug Entry</text><polygon points="336,82 347.7,74.4 579.7,74.4 568,82" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,82 579.7,74.4 579.7,104.4 568,112" fill="#c99b6d" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="82" width="232" height="30" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="452" y="101" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Mixed Tumor &amp; Organ Cell Types</text><text x="452" y="262" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Dish-trained models break here</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Uniform flat dishes strip out blood flow, immune neighbors, and scar walls.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> A virtual cell earns trust only when tested on unseen human tissues, never on flat lab dishes alone.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Start with the core biological gap: a flat dish of identical cells is not a living human organ.</aside>
+    </section>
+    <section class="slide" data-idx="1">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 02 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Lab Batch Noise and Gene Feedback Loops Hide True Cause and Effect</h1>
+      <p class="subhead">Technical noise between lab runs often looks bigger than real biology, while tangled gene feedback loops twist one small edit into unpredictable ripples.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why is predicting a living human cell&#x27;s response to a new drug so much harder than folding a single isolated protein?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Three physical barriers make virtual cells uniquely hard. First, lab batch noise overwhelms raw single-cell gene activity readings. Two plates prepared on different days, or processed by two technicians, often show bigger measurement shifts than the actual drug being tested. Naive models memorize the lab plate stamp and mistake technical noise for real biology.</p>
+          <p class="lead-p">Second, human genes do not act in straight, independent lines. Blocking one protein triggers backup pathways, wakes stress switches, and shifts dozens of partner genes through curved feedback loops. Third, paired patient-tissue data is scarce. Biopsies from living patients are small, costly, and hard to test across hundreds of drugs at once.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Plate-to-plate lab noise, curved gene feedback loops, and scarce patient biopsies tangle together inside every single-cell dataset.</li><li><strong>Why it works when controlled:</strong> Careful plate design, matched untreated controls, and repeated time measurements separate true drug effects from technical drift.</li><li><strong>Where it breaks:</strong> Whenever a model trains on pooled public files without batch controls, it predicts lab habits instead of living cell responses.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Three Physical Walls Inside Cells" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-2)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Why It Is Hard</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Three Physical Walls Inside Cells</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Physical Walls That Hide True Drug Effects</text><polygon points="28,92 37.1,86.1 205.1,86.1 196,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,92 205.1,86.1 205.1,260.1 196,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="168" height="174" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Wall 1</text><text x="112" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Lab Batch Noise</text><line x1="48" y1="150" x2="176" y2="150" stroke="#e3b98f" stroke-opacity="0.5"/><text x="112" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Plate A vs. Plate B</text><text x="112" y="196" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Lab drift looks bigger</text><text x="112" y="213" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">than the actual drug</text><text x="112" y="246" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Models memorize plates</text><polygon points="224,92 233.1,86.1 401.1,86.1 392,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,92 401.1,86.1 401.1,260.1 392,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="92" width="168" height="174" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="308" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Wall 2</text><text x="308" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Gene Loops</text><line x1="244" y1="150" x2="372" y2="150" stroke="#e3b98f" stroke-opacity="0.4"/><text x="308" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">Backup Pathways</text><text x="308" y="196" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Blocking one target</text><text x="308" y="213" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">wakes stress switches</text><text x="308" y="246" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Non-linear ripples</text><polygon points="420,92 429.1,86.1 597.1,86.1 588,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,92 597.1,86.1 597.1,260.1 588,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="92" width="168" height="174" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="504" y="116" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Wall 3</text><text x="504" y="138" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Scarce Biopsies</text><line x1="440" y1="150" x2="568" y2="150" stroke="#dccfba"/><text x="504" y="176" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Tiny Tissue Samples</text><text x="504" y="196" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Hard to test hundreds</text><text x="504" y="213" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">of drugs on one patient</text><text x="504" y="246" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Sparse causal data</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Lab batch noise, curved gene loops, and scarce biopsies break naive single-cell predictors.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Virtual cells fail less from small neural networks and more from noisy lab batches and missing causal tissue measurements.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Explain the three hard walls in plain language: noisy plates, curved gene loops, and scarce patient biopsies.</aside>
+    </section>
+    <section class="slide" data-idx="2">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 03 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Massive Drug and Gene Test Atlases Replace Passive Snapshots With Real Action</h1>
+      <p class="subhead">Measuring how millions of single cells react to real drugs and targeted gene edits builds the causal map that passive tissue snapshots can never supply.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why are leading research groups spending millions to build massive active drug-and-gene-test atlases instead of scraping more passive patient scans?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Passive snapshots of sick tissue show hundreds of genes rising and falling at the same time. Watching co-movement alone cannot separate the true disease switch from innocent bystanders reacting to stress. Active lab screens break that tie by adding one drug or editing one gene at a time and recording single-cell gene activity afterward.</p>
+          <p class="lead-p">In 2022, the Replogle genome-scale gene-knockout atlas mapped millions of single cells across thousands of targeted gene edits. In 2025, Tahoe Therapeutics released Tahoe-100M. It measures 100 million single cells across 50 cancer cell lines and over 1,100 drugs. Alongside them, the Chan Zuckerberg Initiative and Arc Institute launched open Virtual Cell platforms to pool active cell tests.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Large automated wet labs apply thousands of drugs and targeted gene edits, then read gene activity one cell at a time.</li><li><strong>Why it works:</strong> Active testing directly records what changes after a specific push, separating true drug levers from harmless downstream bystanders.</li><li><strong>Where it breaks:</strong> Even a 100-million-cell atlas still leans heavily on lab cell lines and covers only a tiny slice of human tissue diversity.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Massive Active Drug &amp; Gene Atlases" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-3)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Active Atlases</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Massive Active Drug &amp; Gene Atlases</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">From Passive Snapshots to 100-Million-Cell Active Atlases</text><polygon points="26,92 35.1,86.1 247.1,86.1 238,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="238,92 247.1,86.1 247.1,158.1 238,164" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="92" width="212" height="72" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="132" y="116" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Passive Tissue Snapshots</text><text x="132" y="135" text-anchor="middle" fill="#8f7d69" font-family="Inter Tight,sans-serif" font-size="10">Dozens of genes move together</text><text x="132" y="152" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Cannot split cause vs. bystander</text><line x1="132" y1="168" x2="132" y2="192" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-3)"/><polygon points="26,198 35.1,192.1 247.1,192.1 238,198" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="238,198 247.1,192.1 247.1,264.1 238,270" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="198" width="212" height="72" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="132" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Active Drug &amp; Gene Screens</text><text x="132" y="241" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Push one gene or drug at a time</text><text x="132" y="258" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Direct single-cell cause &amp; effect</text><rect x="274" y="84" width="322" height="190" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="290" y="106" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Verified Active Atlas Landmarks</text><rect x="290" y="118" width="290" height="42" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="302" y="136" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Replogle Atlas (2022)</text><text x="302" y="152" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Millions of cells · Genome-scale gene edits</text><rect x="290" y="168" width="290" height="44" rx="4" fill="#9b4019"/><text x="302" y="186" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Tahoe-100M Drug Atlas (2025)</text><text x="302" y="203" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">100M single cells · 50 lines · 1,100+ drugs</text><rect x="290" y="220" width="290" height="42" rx="4" fill="#3a2e26"/><text x="302" y="238" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Arc &amp; Chan Zuckerberg Open Hubs</text><text x="302" y="254" fill="#dccfba" font-family="JetBrains Mono,monospace" font-size="9">Shared Virtual Cell platforms &amp; baselines</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Active screens measure real downstream shifts, yet still need human tissue validation.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Massive active drug-and-gene atlases are the indispensable foundation, yet scale alone cannot replace testing on real human tissues.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Highlight the leap from passive tissue snapshots to Replogle (2022), Tahoe-100M (2025), and the open Arc and Chan Zuckerberg hubs.</aside>
+    </section>
+    <section class="slide" data-idx="3">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 04 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Strict Held-Out Tissue Checks Against Simple Linear Rules Expose False Progress</h1>
+      <p class="subhead">Independent audits showed that simple linear rules frequently matched or beat early single-cell foundation models on unseen targeted gene edits.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How did independent benchmarks catch early virtual-cell models scoring high in papers while failing to beat a simple linear baseline?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">In 2024 and 2025, Ahlmann-Eltze and colleagues ran a landmark reality check across celebrated single-cell foundation models. They tested whether large neural networks could beat a simple linear rule on unseen gene edits. They also compared them against the average untreated shift. In test after test, simple linear rules matched or beat the complex models.</p>
+          <p class="lead-p">Why did huge models lose to basic arithmetic? Many early benchmarks leaked similar cell states or identical lab plates across training and test splits. Models looked sharp by memorizing average stress patterns rather than learning true cell rules. Newer holdout suites, such as Turbine&#x27;s cell-exclusive, gene-exclusive, and drug-exclusive tests, block that leak. They hold out entire unseen cell lines and drugs.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Independent benchmarks compare complex virtual-cell models directly against a simple linear rule and mean-shift baseline on completely unseen edits.</li><li><strong>Why it works:</strong> A strict baseline instantly exposes whether a costly neural network learned real biology or merely memorized average lab stress.</li><li><strong>Where it breaks:</strong> Whenever a team splits cells randomly from the same plate, leaked batch patterns make weak models look falsely accurate.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Held-Out Tissue vs. Simple Linear Rule" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-4)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Reality Check</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Held-Out Tissue vs. Simple Linear Rule</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="322" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Ahlmann-Eltze Audit (2024–2025)</text><text x="40" y="96" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Unseen gene-edit prediction vs. simple baselines</text><text x="40" y="128" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Leaked Same-Plate Split (Illusion)</text><rect x="40" y="136" width="276" height="18" rx="3" fill="#ece4d5"/><rect x="40" y="136" width="246" height="18" rx="3" fill="#8f7d69"/><text x="278" y="149" text-anchor="end" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.2">High (memorized)</text><text x="40" y="178" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Early Cell Foundation Models (Unseen)</text><rect x="40" y="186" width="276" height="18" rx="3" fill="#ece4d5"/><rect x="40" y="186" width="168" height="18" rx="3" fill="#3a2e26"/><text x="200" y="199" text-anchor="end" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.2">Matched or trailed</text><text x="40" y="228" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Simple Linear Rule Baseline (Unseen)</text><rect x="40" y="236" width="276" height="18" rx="3" fill="#ece4d5"/><rect x="40" y="236" width="188" height="18" rx="3" fill="#9b4019"/><text x="220" y="249" text-anchor="end" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.2">Matched / beat</text><text x="370" y="74" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Strict Holdout Walls</text><polygon points="372,92 381.1,86.1 593.1,86.1 584,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,92 593.1,86.1 593.1,134.1 584,140" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="372" y="92" width="212" height="48" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="478" y="114" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Cell-Exclusive Split</text><text x="478" y="130" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Hold out entire cell types</text><polygon points="372,154 381.1,148.1 593.1,148.1 584,154" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,154 593.1,148.1 593.1,196.1 584,202" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="372" y="154" width="212" height="48" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="478" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Gene-Exclusive Split</text><text x="478" y="192" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Never seen during training</text><polygon points="372,216 381.1,210.1 593.1,210.1 584,216" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,216 593.1,210.1 593.1,258.1 584,264" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="372" y="216" width="212" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="478" y="238" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Drug-Exclusive Split</text><text x="478" y="254" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Separate plates, zero leaks</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Ahlmann-Eltze (2024–25) proved simple linear rules expose leaked splits immediately.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Never trust a virtual-cell score until it beats a simple linear rule on a held-out tissue or unseen drug.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Tell the Ahlmann-Eltze reality check clearly — it is the single most important benchmark lesson in modern AI biology.</aside>
+    </section>
+    <section class="slide" data-idx="4">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 05 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Patient-Derived Tissue Models and Clean Origin Ledgers Anchor Real Clinical Trust</h1>
+      <p class="subhead">Growing 3D patient tumor models with spotless consent and benefit-sharing records ties virtual cells directly to real clinic outcomes and legal safety.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do drug buyers demand both real patient-derived tissue models and airtight sample-origin consent ledgers before paying for virtual-cell software?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Flat cell lines cannot predict how a real patient&#x27;s tumor responds to chemotherapy or immune drugs. To bridge that gap, teams now build living 3D mini-tumors directly from hospital patient biopsies and link every cell reading to actual clinic survival records. Orakl Oncology pairs patient tumor models with clinical histories to forecast colorectal and pancreatic trial outcomes. Relation Therapeutics maps human bone tissue to find causal disease targets.</p>
+          <p class="lead-p">Drug buyers also enforce a second hard gate: legal sample-origin tracking. Every patient biopsy needs verifiable hospital consent under strict privacy laws. Every natural biological sample must also honor Nagoya Protocol benefit-sharing rules. One untraceable or unconsented dataset can legally poison a trained model and block regulatory approval years later.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Teams combine 3D patient-derived tissue models with tamper-evident consent ledgers and Nagoya Protocol benefit-sharing records for every sample.</li><li><strong>Why it works:</strong> Real patient tissues preserve surrounding cell context, while clean origin records protect drug programs from legal challenges and data poisoning.</li><li><strong>Where it breaks:</strong> Collecting fresh hospital biopsies with matched clinic follow-up is slower and costlier than growing flat plastic dishes.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Patient Tissues &amp; Sample-Origin Ledgers" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-5)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Clinical Trust</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Patient Tissues &amp; Sample-Origin Ledgers</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Two Gates Pharma Buyers Require Before Signing</text><polygon points="28,92 38.4,85.3 286.4,85.3 276,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="276,92 286.4,85.3 286.4,259.3 276,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="248" height="174" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="152" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Gate A · Living Biology</text><text x="152" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Patient Tissue Models</text><line x1="48" y1="150" x2="256" y2="150" stroke="#e3b98f" stroke-opacity="0.4"/><text x="152" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11">3D Patient Mini-Tumors</text><text x="152" y="194" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Orakl Oncology · Clinic survival match</text><text x="152" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11">Human Bone &amp; Organ Atlases</text><text x="152" y="240" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Relation Therapeutics · Real tissues</text><line x1="292" y1="180" x2="322" y2="180" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust-5)"/><polygon points="330,92 340.4,85.3 596.4,85.3 586,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,92 596.4,85.3 596.4,259.3 586,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="330" y="92" width="256" height="174" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="458" y="116" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Gate B · Legal Safety</text><text x="458" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Sample-Origin Ledger</text><line x1="350" y1="150" x2="566" y2="150" stroke="#e3b98f" stroke-opacity="0.5"/><text x="458" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11">Hospital Biopsy Consent</text><text x="458" y="194" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Auditable privacy &amp; revocation trail</text><text x="458" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11">Nagoya Protocol Rules</text><text x="458" y="240" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Verified benefit-sharing · Zero poison</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Real patient tissues fix the biology gap; clean origin ledgers prevent legal data poisoning.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Clean patient tissues and verifiable sample-origin consent ledgers turn virtual cells from academic toys into clinic-ready drug tools.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stress both halves together: 3D patient tissues fix the biology gap, and consent ledgers fix the legal and trust gap.</aside>
+    </section>
+    <section class="slide" data-idx="5">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 06 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Unseen Cell Types, Multi-Drug Combos, and Immune Neighbors Still Break Models</h1>
+      <p class="subhead">Even today&#x27;s strongest virtual cells stumble when a new cell type meets two drugs at once inside a living human immune system.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where do modern virtual-cell models still fail sharply once they leave clean single-drug, single-cell benchmarks?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Four stubborn gaps remain unsolved across both academic and startup virtual cells. First, predicting a brand-new unseen cell type still fails far more often than predicting a familiar cell line. Each human organ wires the same genes into different control circuits, so rules learned in liver or cancer dishes break in brain or heart cells.</p>
+          <p class="lead-p">Second, real medicine rarely uses one drug alone. Combining two drugs creates amplified effects or unexpected toxicity that single-drug atlases barely sample. Third, most virtual cells treat each cell as an island, ignoring nearby immune cells that attack or shield tumors. Fourth, donor-to-donor variation across age, ancestry, and health history shifts drug response widely between patients.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Accuracy drops sharply on unseen cell types, two-drug combinations, multi-cell immune interactions, and diverse human donors.</li><li><strong>Why it works to map these limits:</strong> Naming exact failure boundaries stops drug teams from trusting computer scores outside their tested tissue range.</li><li><strong>Where it breaks:</strong> Deploying a single-cell dish model to predict multi-drug immune therapy in diverse patients causes costly late-stage trial failures.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Four Unsolved Failure Boundaries" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-6)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Where It Breaks</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Four Unsolved Failure Boundaries</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="64" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Four Hard Boundaries Where Virtual Cells Still Break</text><polygon points="28,82 35.8,77.0 301.8,77.0 294,82" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,82 301.8,77.0 301.8,163.0 294,168" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="82" width="266" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="44" y="106" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Break 01 · Unseen Cell Types</text><text x="44" y="128" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Different Organ Wiring</text><text x="44" y="150" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Rules learned in cancer dishes fail in brain or heart</text><polygon points="318,82 325.8,77.0 591.8,77.0 584,82" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,82 591.8,77.0 591.8,163.0 584,168" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="82" width="266" height="86" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="334" y="106" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Break 02 · Multi-Drug Combos</text><text x="334" y="128" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Non-Linear Drug Pairs</text><text x="334" y="150" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Two drugs trigger amplified effects or toxicity</text><polygon points="28,184 35.8,179.0 301.8,179.0 294,184" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,184 301.8,179.0 301.8,265.0 294,270" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="184" width="266" height="86" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="44" y="208" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Break 03 · Immune Neighbors</text><text x="44" y="230" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Multi-Cell Cross-Talk</text><text x="44" y="252" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Single-cell models treat cells as isolated islands</text><polygon points="318,184 325.8,179.0 591.8,179.0 584,184" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,184 591.8,179.0 591.8,265.0 584,270" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="184" width="266" height="86" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="334" y="208" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Break 04 · Donor Variation</text><text x="334" y="230" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Human-to-Human Shift</text><text x="334" y="252" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Age, ancestry, and health change drug response</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Use virtual cells as scoped experiment planners inside tested tissues, never as oracles.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Treat today&#x27;s virtual cells as scoped experiment planners inside tested tissues, never as universal human-body simulators.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Walk through the four hard walls honestly: unseen cell types, drug combos, immune neighbors, and human donor diversity.</aside>
+    </section>
+    <section class="slide" data-idx="6">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 07 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>A $0.25 Billion Startup Cluster Builds Around Open Atlases and Patient Biobanks</h1>
+      <p class="subhead">Virtual-cell startups hold under 1.1 percent of tracked scientific AI capital, splitting into active atlas builders, patient-tissue biobanks, and open hubs.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which startups and open research institutes are actually building virtual cells, and how do their data strategies differ?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Across our 40-startup scientific AI map totaling 23.14 billion dollars, virtual cells hold just 250 million dollars. That is under 1.1 percent of tracked capital. Within and alongside that lean cluster, builders attack distinct pieces of the problem. Orakl Oncology ($34 million) pairs 3D patient tumor models with clinical trial survival calibration. Relation Therapeutics ($26 million plus major drugmaker deals) pairs living human bone tissue atlases with causal target discovery.</p>
+          <p class="lead-p">Tahoe Therapeutics built and opened the Tahoe-100M drug-response atlas to map chemical effects at massive scale. Noetik trains self-supervised spatial models directly on real human tumor tissue slices for cancer immune therapy. Basecamp Research ($140 million), Rivercell ($25 million), and Turbine ($25 million) add global biodiversity sampling, time-resolved cell labs, and strict holdouts. Open hubs at the Arc Institute and Chan Zuckerberg Initiative anchor shared baselines.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Lean startups build private patient biobanks, time-series cell labs, and spatial tissue datasets while open institutes release shared baselines.</li><li><strong>Why it works:</strong> Owning fresh patient-tissue measurements or active time-series labs creates data that public-web scrapers cannot replicate.</li><li><strong>Where it breaks:</strong> Startups that only retrain on public single-cell files struggle to differentiate once open atlases match their model weights.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Virtual-Cell Startup &amp; Open Landscape" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-7)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Market Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Virtual-Cell Startup &amp; Open Landscape</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Virtual-Cell Builder Layers ($0.25B Tracked Cluster)</text><polygon points="28,92 37.1,86.1 205.1,86.1 196,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,92 205.1,86.1 205.1,260.1 196,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="168" height="174" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Layer 1</text><text x="112" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Patient Tissues</text><line x1="46" y1="145" x2="178" y2="145" stroke="#e3b98f" stroke-opacity="0.5"/><text x="112" y="167" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Orakl Oncology</text><text x="112" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">$34M · 3D tumor models</text><text x="112" y="206" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Relation &amp; Noetik</text><text x="112" y="221" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">Bone &amp; spatial tumors</text><text x="112" y="250" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">Clinic-linked biopsies</text><polygon points="224,92 233.1,86.1 401.1,86.1 392,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,92 401.1,86.1 401.1,260.1 392,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="92" width="168" height="174" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="308" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Layer 2</text><text x="308" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Active Cell Labs</text><line x1="242" y1="145" x2="374" y2="145" stroke="#e3b98f" stroke-opacity="0.4"/><text x="308" y="167" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Tahoe Therapeutics</text><text x="308" y="182" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">Tahoe-100M drug atlas</text><text x="308" y="206" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Rivercell &amp; Turbine</text><text x="308" y="221" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.5">$25M each · Holdouts</text><text x="308" y="250" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">Time-series &amp; checks</text><polygon points="420,92 429.1,86.1 597.1,86.1 588,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,92 597.1,86.1 597.1,260.1 588,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="92" width="168" height="174" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="504" y="114" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Layer 3</text><text x="504" y="134" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Origin &amp; Open</text><line x1="438" y1="145" x2="570" y2="145" stroke="#dccfba"/><text x="504" y="167" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Basecamp Research</text><text x="504" y="182" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">$140M · Nagoya origin</text><text x="504" y="206" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Arc &amp; Chan Zuckerberg</text><text x="504" y="221" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Open Virtual Cell hubs</text><text x="504" y="250" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="8.8">Shared open baselines</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Only $0.25B (under 1.1%) of tracked scientific AI capital sits inside virtual cells.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Watch who owns fresh patient-tissue data and strict holdout benchmarks, not who announces the largest parameter count.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Contrast the $0.25 billion virtual-cell cluster with the $23.14 billion total map — this is one of the leanest layers in scientific AI.</aside>
+    </section>
+    <section class="slide" data-idx="7">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 08 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Capital Crowds Into Shape Folding While Virtual Cells Decide Trial Survival</h1>
+      <p class="subhead">Nearly eighty percent of tracked scientific AI funding piles into engineering simulation and protein folding, leaving virtual cells underfunded at the clinical gate.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why does less than 1.1 percent of scientific AI capital sit in virtual cells when most drug failures happen inside living human tissues?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">In our 40-startup funding map, engineering simulation captures 12.78 billion dollars and protein folding captures 5.64 billion dollars — nearly eighty percent of all tracked money. By contrast, virtual cells receive 0.25 billion dollars and robotic wet labs receive 0.45 billion dollars, barely three percent combined. Investors naturally crowd into areas with clean public leaderboards and crisp visual demos.</p>
+          <p class="lead-p">Yet pharmaceutical economics tells the opposite story. Designing a molecule that binds a purified protein in a test tube is no longer the main bottleneck. Most experimental drugs fail in human trials because the chosen target does not stop disease in living tissue. Others trigger hidden organ toxicity. Virtual cells sit squarely at that clinical decision gate.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Billions crowd into protein shape generators while the virtual-cell and wet-lab layers that prove human target value remain lightly funded.</li><li><strong>Why it works for new builders:</strong> Every protein-folding giant needs reliable human-tissue target validation, turning crowded upstream models into future buyers.</li><li><strong>Where it breaks:</strong> Funding virtual cells demands patient capital because clean hospital biobanks and active wet-lab cycles take longer to build than pure software.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Capital Crowding vs. The 1.1% Gap" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-8)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Capital Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Capital Crowding vs. The 1.1% Gap</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="572" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="42" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Tracked Scientific AI Funding ($23.14B Across 40 Startups)</text><text x="42" y="96" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Nearly 80% crowds into simulation and shape folding; virtual cells hold under 1.1%</text><text x="42" y="126" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Engineering Simulation</text><rect x="210" y="114" width="320" height="17" rx="3" fill="#3a2e26"/><text x="538" y="126" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="10">$12.78B</text><text x="42" y="156" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Protein &amp; Antibody Models</text><rect x="210" y="144" width="141" height="17" rx="3" fill="#54493f"/><text x="360" y="156" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="10">$5.64B</text><text x="42" y="186" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Agents, Materials &amp; Sensing</text><rect x="210" y="174" width="100" height="17" rx="3" fill="#8f7d69"/><text x="319" y="186" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="10">$4.02B</text><text x="42" y="216" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5">Robotic Wet Labs</text><rect x="210" y="204" width="18" height="17" rx="3" fill="#c99b6d"/><text x="236" y="216" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="10">$0.45B (1.9%)</text><text x="42" y="248" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Virtual Cells (Clinical Gate)</text><rect x="210" y="236" width="12" height="18" rx="3" fill="#9b4019"/><text x="230" y="249" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="500">$0.25B (1.1%) · Open Gap</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Shape folding is crowded; virtual cells decide which drug targets survive real human trials.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Capital is heavily mispriced toward shape generation, leaving wide open market space in tissue-verified target selection.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Point straight to the 1.1 percent number: virtual cells sit at the exact gate where billion-dollar clinical trials live or die.</aside>
+    </section>
+    <section class="slide" data-idx="8">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 09 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Patent Boundaries Live in Batch-Clean Causal Checks and Consent-Verified Ledgers</h1>
+      <p class="subhead">Standard neural networks trained on public gene tables are open prior art; defensible invention room sits in batch-clean causal gates and origin ledgers.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can a virtual-cell team still build defensible technical inventions when open atlases and standard model architectures are widely published?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">All patent boundaries below remain explicitly marked <strong>Waiting on Patent Counsel</strong> and are technical engineering notes, not legal advice. Training a standard neural network on public single-cell gene tables or running basic gene-knockout assays is already crowded public prior art. Broad claims about using AI to predict cell responses will not hold up.</p>
+          <p class="lead-p">Concrete invention room sits at the cross-layer verification seams. One seam is a batch-clean causal check that strips plate-level lab drift. It automatically scores every model against a held-out linear baseline before release. A second seam is a tamper-evident sample-origin ledger linking hospital consent, Nagoya Protocol benefit-sharing rules, and exact training weights. Any revoked consent can then be audited cleanly.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Engineering teams document specific batch-clean holdout pipelines and consent-verified sample-origin ledgers rather than broad model claims.</li><li><strong>Why it works:</strong> Verifiable runtime checks across wet-lab plates, holdout gates, and legal consent records solve real pharmaceutical audit requirements.</li><li><strong>Where it breaks:</strong> Vague patent filings on generic virtual-cell predictions fail prior-art scrutiny and offer zero protection against open-weight models.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Batch-Clean &amp; Consent Ledger Seams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-9)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Room</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Batch-Clean &amp; Consent Ledger Seams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Cell Models vs. Cross-Layer Verification Seams</text><rect x="382" y="52" width="212" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/><text x="488" y="68" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Waiting on Patent Counsel</text><polygon points="32,98 41.1,92.1 297.1,92.1 288,98" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="288,98 297.1,92.1 297.1,186.1 288,192" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="32" y="98" width="256" height="94" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="160" y="124" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Seam 1 · Causal Gate</text><text x="160" y="146" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Batch-Clean Check</text><text x="160" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Strips plate drift &amp; scores against</text><text x="160" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">held-out linear baseline automatically</text><polygon points="316,98 325.1,92.1 581.1,92.1 572,98" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="572,98 581.1,92.1 581.1,186.1 572,192" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="98" width="256" height="94" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="444" y="124" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Seam 2 · Legal Trail</text><text x="444" y="146" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Origin Consent Ledger</text><text x="444" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Links biopsy consent &amp; Nagoya rules</text><text x="444" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">straight to exact training weights</text><polygon points="32,214 41.1,208.1 581.1,208.1 572,214" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="572,214 581.1,208.1 581.1,258.1 572,264" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="32" y="214" width="540" height="50" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Public Prior Art · Standard Cell Networks &amp; Public Gene Tables</text><text x="302" y="254" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Openly published · Broad AI-biology claims will not hold up</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering notes only (Waiting on Patent Counsel): concrete runtime seams beat broad claims.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Focus invention disclosures on batch-clean causal check seams and consent-verified sample ledgers, strictly <strong>Waiting on Patent Counsel</strong>.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Keep the boundary crystal clear: open models are prior art; concrete batch-clean and consent-ledger engineering seams are where counsel should look.</aside>
+    </section>
+    <section class="slide" data-idx="9">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 10 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>What We Built and Verified Across Course 08 and Course 10</h1>
+      <p class="subhead">We built open plain-English guides, an interactive cell-shift simulator, mastery checks, and cryptographic file fingerprints with zero synthetic vanity scores.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete open-source tools, guides, and verification artifacts did we actually build to ground these virtual-cell principles?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Rather than inventing synthetic benchmark charts, we built two open, plain-English guides and interactive browser tools. Course 08, our AI for Biology guide, explains single-cell gene switches, looped cell-signal models, and active gene knockouts. It also covers trapped water binding and wet-lab active learning. Course 10, our 40-Startup Map, audits exact latest funding rounds across all eight scientific AI groups, including the 250-million-dollar virtual-cell cluster.</p>
+          <p class="lead-p">Every guide ships with an interactive cell-shift simulator and a plain-English mastery check. Cryptographic file fingerprints link source markdown straight to published pages. Every chapter pairs an everyday explanation with a concrete disproof test so any skeptical reader can verify each failure mode directly. Zero synthetic or unverified performance scores are claimed anywhere.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Readers explore Course 08 and Course 10, run interactive cell-shift simulators, complete mastery checks, and verify cryptographic source fingerprints.</li><li><strong>Why it works:</strong> Pairing plain-English explanations with honest disproof tests lets executives and scientists inspect real limits without marketing haze.</li><li><strong>Where it breaks:</strong> Educational browser simulators clarify core mechanics clearly, yet real drug teams must still run physical hospital tissue assays.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="What We Built and Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-10)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Built Proof</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">What We Built and Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Verified Open Guides, Interactive Simulators &amp; Honest Audits</text><polygon points="30,94 39.1,88.1 295.1,88.1 286,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="286,94 295.1,88.1 295.1,202.1 286,208" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="30" y="94" width="256" height="114" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="118" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 08 · Open Guide</text><text x="158" y="140" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">AI for Biology</text><text x="158" y="164" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Single-cell switches · Gene knockouts</text><text x="158" y="182" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Water binding · Active wet-lab loops</text><polygon points="322,94 331.1,88.1 587.1,88.1 578,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,94 587.1,88.1 587.1,202.1 578,208" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="322" y="94" width="256" height="114" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="450" y="118" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Course 10 · Open Guide</text><text x="450" y="140" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">40-Startup Map</text><text x="450" y="164" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">$23.14B audited across 8 groups</text><text x="450" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">$0.25B virtual-cell cluster &amp; gaps</text><rect x="30" y="226" width="558" height="46" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/><text x="309" y="246" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Interactive cell-shift simulator · Mastery checks · Cryptographic source fingerprints</text><text x="309" y="263" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Strictly honest record · Zero synthetic or invented vanity scores</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 08 and Course 10 pair plain-English chapters with interactive disproof tools.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Honest, reproducible open guides and simulators teach exact failure boundaries with zero invented vanity numbers.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stay strictly honest here: cite only Course 08, Course 10, our interactive simulator, mastery checks, and source fingerprints — zero fabricated scores.</aside>
+    </section>
+    <section class="slide" data-idx="10">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 11 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Multi-Tissue Organ Twins Will Screen Human Toxicity Before the First Patient Dose</h1>
+      <p class="subhead">[3-5 Year Outlook] Over the next three to five years, virtual cells will connect into multi-tissue organ twins that flag clinical toxicity before human trials begin.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What must be solved between 2027 and 2031 to turn single-cell predictors into trustworthy multi-tissue organ twins?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Today&#x27;s best virtual cells still model one isolated cell type at one fixed snapshot in time. Living human patients fail clinical trials because a drug shrinks a tumor while silently injuring liver cells, heart rhythm channels, or gut lining weeks later. Bridging that gap requires connecting single-cell models across time and across interacting organs.</p>
+          <p class="lead-p">Between 2027 and 2031, leading teams will pair time-resolved single-cell measurements with 3D multi-tissue patient organ chips and spatial tissue maps. Fast virtual organ twins will screen thousands of chemical candidates and drug combinations before a single animal or human dose is given. Physical automated labs and patient organ models will confirm the top survivors and flag hidden toxicity early.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Time-series single-cell labs, spatial tissue maps, and 3D patient organ chips connect into multi-tissue toxicity predictors.</li><li><strong>Why it works:</strong> Catching liver, heart, or immune toxicity before human Phase 1 trials saves hundreds of millions of dollars and protects patients.</li><li><strong>Where it breaks:</strong> Without standardized cross-organ time-series data and diverse donor biobanks, organ twins will miss rare patient side effects.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Multi-Tissue Organ Twins" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-11)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Multi-Tissue Organ Twins</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">From Isolated Cells to Multi-Tissue Organ Twins (2027–2031)</text><polygon points="28,174 37.1,168.1 203.1,168.1 194,174" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,174 203.1,168.1 203.1,260.1 194,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="174" width="166" height="92" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="198" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Today · Static</text><text x="111" y="220" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Single Cells</text><text x="111" y="242" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">One dish, one snapshot</text><line x1="204" y1="200" x2="222" y2="178" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark-11)"/><polygon points="224,132 233.1,126.1 399.1,126.1 390,132" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,132 399.1,126.1 399.1,260.1 390,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="132" width="166" height="134" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="156" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2027–2029 · Dynamic</text><text x="307" y="178" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Tissue Maps</text><text x="307" y="202" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Time-series single cells</text><text x="307" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Spatial tumor slices</text><text x="307" y="244" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">3D patient organ chips</text><line x1="400" y1="158" x2="418" y2="136" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-11)"/><polygon points="420,90 429.1,84.1 595.1,84.1 586,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,90 595.1,84.1 595.1,260.1 586,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="90" width="166" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">2029–2031 · Clinical</text><text x="503" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Organ Twins</text><text x="503" y="162" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Liver + heart + gut</text><text x="503" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Immune side effects</text><text x="503" y="202" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Drug-pair toxicity</text><text x="503" y="240" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Before patient dose 1</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Connecting organs over time flags hidden liver and heart toxicity before human trials start.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> [3-5 Year Outlook] The next five years belong to multi-tissue organ twins calibrated on real patient toxicity before the first human dose.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Paint the clear 2027–2031 horizon: moving from one isolated dish cell to multi-tissue organ twins that catch toxicity before human dosing.</aside>
+    </section>
+    <section class="slide" data-idx="11">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 12 of 12 · Trend 4B</span>
+        <span class="s-tag">Virtual Cells on Unseen Tissues</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Test Any Virtual-Cell Pitch in Ten Minutes With One Unseen Tissue and a Linear Rule</h1>
+      <p class="subhead">Hold out one unseen tissue and demand a win over a simple linear rule to separate real virtual-cell science from hype in ten minutes.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a biotech executive or investor audit a virtual-cell startup&#x27;s accuracy claims in ten minutes without reading model code?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">You do not need a computational biology team to test a virtual-cell pitch. Ask the vendor three direct questions and demand one clean table. First, hold out one entire unseen human tissue or donor cohort from a separate lab plate so no batch noise can leak across the split.</p>
+          <p class="lead-p">Second, place a simple linear rule and the average drug shift right beside their neural network on the exact same held-out tissue. If their model cannot beat the simple linear rule cleanly on unseen tissues, walk away. Third, ask for the sample-origin consent ledger covering every biopsy and biodiversity sequence in training. Clean tissue generalization plus spotless origin records is the real passing bar.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Buyers run a ten-minute audit checking one held-out unseen tissue, a head-to-head simple linear baseline, and a clean sample-origin consent ledger.</li><li><strong>Why it works:</strong> Holding out a full tissue blocks plate-noise leaks, the linear rule exposes hype immediately, and the ledger prevents legal surprises.</li><li><strong>Where it breaks:</strong> Buyers who only view cherry-picked plots on training cell lines fund models that collapse the moment real patient tissues arrive.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Ten-Minute Buyer Disproof Test" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-12)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Ten-Minute Buyer Disproof Test</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Ten-Minute Buyer Audit: Three Concrete Gates</text><polygon points="28,96 37.1,90.1 203.1,90.1 194,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,96 203.1,90.1 203.1,222.1 194,228" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="166" height="132" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 1 · Holdout</text><text x="111" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Unseen Tissue</text><text x="111" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Hold out 1 full tissue</text><text x="111" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Separate lab plate</text><text x="111" y="204" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Zero batch leaks</text><line x1="204" y1="162" x2="222" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-12)"/><polygon points="226,96 235.1,90.1 401.1,90.1 392,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,96 401.1,90.1 401.1,222.1 392,228" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="166" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 2 · Baseline</text><text x="309" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Linear Rule</text><text x="309" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Run simple linear rule</text><text x="309" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">and mean shift beside AI</text><text x="309" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Must beat cleanly</text><line x1="402" y1="162" x2="420" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-12)"/><polygon points="424,96 433.1,90.1 599.1,90.1 590,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,96 599.1,90.1 599.1,222.1 590,228" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="166" height="132" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="507" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Gate 3 · Origin</text><text x="507" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Consent Ledger</text><text x="507" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Verify biopsy consent</text><text x="507" y="186" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Verify Nagoya rules</text><text x="507" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Pass all 3 = Trust</text><rect x="28" y="244" width="562" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="309" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Hold out one unseen tissue, beat a simple linear rule, and check origin consent before buying.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">One unseen tissue, one simple linear rule, and one clean consent ledger expose hype fast.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Hold out one unseen tissue, beat the simple linear rule, and verify sample consent — everything else is just a lab-dish demo.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Close with the ten-minute buyer disproof test: one unseen tissue, one simple linear rule, and one clean consent ledger.</aside>
+    </section>
+  </main>
+  <footer class="foot-note">
+    <span>Draft awaiting human meaning review · Claims gated</span>
+    <span>Keys: Left / Right arrows to move · N for speaker notes · G for grid</span>
+  </footer>
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var sel = document.getElementById('jumpSel');
+      var fill = document.getElementById('progFill');
+      var stage = document.getElementById('stage');
+      var notesBtn = document.getElementById('notesBtn');
+      var gridBtn = document.getElementById('gridBtn');
+      var cur = 0;
+
+      function show(idx) {
+        cur = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+        sel.value = String(cur);
+        fill.style.width = (((cur + 1) / slides.length) * 100).toFixed(1) + '%';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#slide-' + (cur + 1));
+        }
+      }
+
+      var m = (window.location.hash || '').match(/slide-(\d+)/);
+      if (m) show(parseInt(m[1], 10) - 1); else show(0);
+
+      document.getElementById('prevBtn').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { show(cur + 1); });
+      sel.addEventListener('change', function () { show(parseInt(sel.value, 10)); });
+      notesBtn.addEventListener('click', function () {
+        document.body.classList.toggle('show-notes');
+        notesBtn.classList.toggle('on', document.body.classList.contains('show-notes'));
+      });
+      gridBtn.addEventListener('click', function () {
+        stage.classList.toggle('grid-mode');
+        gridBtn.classList.toggle('on', stage.classList.contains('grid-mode'));
+      });
+      slides.forEach(function (s, i) {
+        s.addEventListener('click', function () {
+          if (stage.classList.contains('grid-mode')) {
+            stage.classList.remove('grid-mode');
+            gridBtn.classList.remove('on');
+            show(i);
+          }
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesBtn.click(); }
+        else if (e.key.toLowerCase() === 'g') { gridBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>
