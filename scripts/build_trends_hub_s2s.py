@@ -237,32 +237,44 @@ HTML = """<!doctype html>
       </div>
     </section>
 
-    <section class="trend-block">
+    <section class="trend-block trend-block--live">
       <div class="trend-head">
         <h2>Trend 3 · From Screen Intelligence to Physical-World Control</h2>
-        <span class="badge">Queued Deep-Dive Wave · Anchored in Courses 09, 10, 11</span>
+        <span class="badge badge--live">3 Deep Dossiers &amp; 3 Visual Decks Live</span>
       </div>
       <p class="trend-why">Screens forgive small errors, while physical robot hands, aircraft parts, and factories fail or cause harm when friction, gravity, or collision rules drift.</p>
       <div class="grid">
         <article class="card">
           <div>
-            <div class="card__code">SUB-TREND 3A · PLANNED DOSSIER</div>
+            <div class="card__code">SUB-TREND 3A · 12 SLIDES + DOSSIER</div>
             <h3>Robot Manipulation and Real-World Contact Feedback</h3>
             <p>Closing the gap between computer physics simulators and real grippers using live force, touch, and rapid online adaptation.</p>
           </div>
-        </article>
-        <article class="card">
-          <div>
-            <div class="card__code">SUB-TREND 3B · PLANNED DOSSIER</div>
-            <h3>Physics-Checked World Models</h3>
-            <p>Pairing fast visual environment predictors with hard conservation-law and solid-collision checks before planning actions.</p>
+          <div class="card__links">
+            <a class="pill pill--rust" href="trend-3a-deck.html">Open Visual Deck</a>
+            <a class="pill" href="trend-3a-brief.html">Read Full Dossier</a>
           </div>
         </article>
         <article class="card">
           <div>
-            <div class="card__code">SUB-TREND 3C · PLANNED DOSSIER</div>
+            <div class="card__code">SUB-TREND 3B · 12 SLIDES + DOSSIER</div>
+            <h3>Physics-Checked World Models</h3>
+            <p>Pairing fast visual environment predictors with hard conservation-law and solid-collision checks before planning actions.</p>
+          </div>
+          <div class="card__links">
+            <a class="pill pill--rust" href="trend-3b-deck.html">Open Visual Deck</a>
+            <a class="pill" href="trend-3b-brief.html">Read Full Dossier</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <div class="card__code">SUB-TREND 3C · 12 SLIDES + DOSSIER</div>
             <h3>Certified Engineering Simulation</h3>
             <p>Moving industrial physics tools from lifelike pictures to fast solvers backed by strict error bounds that factories can trust.</p>
+          </div>
+          <div class="card__links">
+            <a class="pill pill--rust" href="trend-3c-deck.html">Open Visual Deck</a>
+            <a class="pill" href="trend-3c-brief.html">Read Full Dossier</a>
           </div>
         </article>
       </div>

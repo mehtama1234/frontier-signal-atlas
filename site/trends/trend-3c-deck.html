@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 3C · Certified Engineering Simulation and Fast Physics · Keynote Deck</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .ctrls select { background:var(--s2s-espresso); max-width:190px; }
+    .prog-track { height:3px; background:#473d35; width:100%; }
+    .prog-fill { height:3px; background:var(--s2s-rust); width:8.3%; transition:width 0.2s var(--s2s-ease); }
+    .stage { max-width:1180px; margin:18px auto; padding:0 16px 40px; }
+    .slide { display:none; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); padding:22px 26px; min-height:600px; box-shadow:0 10px 26px -12px var(--s2s-plate-shadow); }
+    .slide.active { display:flex; flex-direction:column; justify-content:space-between; }
+    .stage.grid-mode { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1360px; }
+    .stage.grid-mode .slide { display:flex; flex-direction:column; min-height:auto; cursor:pointer; }
+    .stage.grid-mode .slide-grid { grid-template-columns:1fr; }
+    .s2s-eyebrow { text-transform:none; }
+    .s-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--s2s-muted); }
+    .s-tag { font-family:var(--s2s-mono); font-size:0.72rem; background:var(--s2s-sand); color:var(--s2s-ink); padding:2px 9px; border-radius:999px; }
+    .double-rule { border:none; border-top:1px solid var(--s2s-line); border-bottom:1px solid var(--s2s-line); height:3px; margin:7px 0 11px; }
+    h1 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.32rem,2.3vw,1.88rem); color:var(--s2s-ink); line-height:1.18; }
+    .subhead { margin:0 0 10px; font-family:var(--s2s-serif); font-style:italic; font-size:0.98rem; color:var(--s2s-muted); line-height:1.4; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.88rem; margin-bottom:14px; color:var(--s2s-ink); }
+    .slide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px; align-items:start; flex:1; }
+    .slide-copy { font-size:0.9rem; line-height:1.5; }
+    .lead-p { margin:0 0 10px; color:var(--s2s-ink); }
+    .fact-list { margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:0.86rem; color:var(--s2s-ink); }
+    .slide-visual { width:100%; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .exec-strip { margin-top:14px; padding:9px 13px; background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); border-radius:4px; font-size:0.88rem; color:var(--s2s-ink); }
+    .notes { display:none; margin-top:10px; padding:10px 12px; background:var(--s2s-page); border:1px dashed var(--s2s-line); border-radius:var(--s2s-radius); font-size:0.82rem; color:var(--s2s-muted); }
+    body.show-notes .notes { display:block; }
+    .foot-note { max-width:1180px; margin:0 auto 24px; padding:0 16px; font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } .slide { padding:16px; min-height:auto; } }
+    @media print { .topbar, .prog-track, .foot-note { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 3C Keynote</a>
+    <nav class="ctrls" aria-label="Deck controls">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a href="trend-3c-brief.html">Full Brief</a>
+      <select id="jumpSel" aria-label="Jump to slide">
+        <option value="0">01 · Fast AI Heatmaps Cannot Sign Off an Airplane</option><option value="1">02 · Sharp Corners, Unseen Shapes, and Strict Phy</option><option value="2">03 · Neural Operators and Graph Mesh Predictors S</option><option value="3">04 · Equation-Residual Checkers Measure Physical </option><option value="4">05 · Active Hybrid Routing Pairs Fast Predictors </option><option value="5">06 · Where Current Research Still Breaks on Real </option><option value="6">07 · The Engineering Physics Cluster Leads Scient</option><option value="7">08 · Capital Crowds Into Fast Demo Models While C</option><option value="8">09 · Patent Boundaries Live at Residual-Gated Rou</option><option value="9">10 · What We Built and Verified Across Our 40-Sta</option><option value="10">11 · Regulator-Accepted Hybrid Sign-Off Standards</option><option value="11">12 · How Any Engineering Lead Can Test a Physics </option>
+      </select>
+      <button id="prevBtn" type="button" aria-label="Previous slide">&larr;</button>
+      <button id="nextBtn" type="button" aria-label="Next slide">&rarr;</button>
+      <button id="notesBtn" type="button">Notes</button>
+      <button id="gridBtn" type="button">Grid</button>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <main class="stage" id="stage">
+    <section class="slide active" data-idx="0">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 01 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Fast AI Heatmaps Cannot Sign Off an Airplane Wing or Chip Package</h1>
+      <p class="subhead">A neural physics heatmap can look ninety-nine percent smooth while hiding a one-percent stress or heat error that breaks real hardware.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do aerospace, battery, and chip teams welcome fast AI physics sweeps yet refuse to ship designs without classical solver sign-off?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Classical structural stress and fluid-flow solvers break a 3D part into millions of tiny cells. They solve exact balance equations across every single cell until mass, heat, and force line up cleanly. That precision comes with a steep clock cost. One wing sweep, battery pack test, or stacked-chip heat run often takes hours or days on big server clusters.</p>
+          <p class="lead-p">Fast neural physics models promise a dramatic shortcut. Once trained on past solver runs, they predict airflow, temperature, or bending stress in seconds instead of days. Speedups of one hundred to one thousand times let engineers explore thousands of shapes before lunch.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Classical physics solvers run slowly across millions of tiny cells, while fast neural models paint full 3D heatmaps in seconds.</li><li><strong>Why it matters:</strong> Cutting design-sweep time from days to seconds opens huge engineering budgets across aircraft, cars, batteries, and advanced chips.</li><li><strong>Where it breaks:</strong> One unchecked one-percent violation of heat or stress balance on a critical corner ruins safety and causes costly recalls.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Fast Heatmaps vs. Real Hardware" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · The Problem</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Fast Heatmaps vs. Real Hardware</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="276" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="38" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">99% Smooth Map, 1% Fatal Corner</text><polygon points="54,102 126,102 126,174 252,174 252,226 54,226" fill="url(#heat-wash)" stroke="#3a2e26" stroke-width="1.5" stroke-linejoin="round"/><polygon points="54,102 68,92 140,92 126,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2"/><polygon points="126,102 140,92 140,164 126,174" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2"/><polygon points="126,174 140,164 266,164 252,174" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/><polygon points="252,174 266,164 266,216 252,226" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2"/><circle cx="126" cy="174" r="14" fill="none" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="3 2"/><circle cx="126" cy="174" r="5" fill="#9b4019"/><line x1="138" y1="164" x2="184" y2="122" stroke="#9b4019" stroke-width="1.6"/><rect x="166" y="102" width="122" height="36" rx="4" fill="#9b4019"/><text x="227" y="118" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Sharp inner corner</text><text x="227" y="132" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="8.8">1% error = crack</text><text x="162" y="256" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Hardware fails at its sharpest local peak</text><text x="326" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Why Factories Wait to Sign Off</text><polygon points="328,96 338.4,89.3 594.4,89.3 584,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,96 594.4,89.3 594.4,161.3 584,168" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="328" y="96" width="256" height="72" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="456" y="122" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Classical Exact Solver</text><text x="456" y="140" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Hours to Days · Certified Safe</text><text x="456" y="156" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Balances every single cell strictly</text><polygon points="328,192 338.4,185.3 594.4,185.3 584,192" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,192 594.4,185.3 594.4,257.3 584,264" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="328" y="192" width="256" height="72" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="456" y="218" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Unchecked Fast AI Map</text><text x="456" y="236" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Seconds (100x–1,000x) · Uncertified</text><text x="456" y="252" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Smooth guess can hide local failure</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">A 99% smooth heatmap still triggers million-dollar recalls if one sharp corner misses physical balance.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Fast neural heatmaps are great for rough exploration, but real hardware sign-off demands exact physical verification.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Open with the factory reality: a smooth picture that looks ninety-nine percent right can still snap a real bracket or melt a chip.</aside>
+    </section>
+    <section class="slide" data-idx="1">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 02 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Sharp Corners, Unseen Shapes, and Strict Physical Laws Make Simulation Hard</h1>
+      <p class="subhead">Physical truth does not forgive tiny local errors; mass, momentum, and energy must balance inside every single cell, even on brand-new shapes.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why is predicting real engineering physics much harder than generating smooth 3D graphics or realistic video clips?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Video and image models only need to look believable to the human eye. Engineering physics obeys strict rules that never bend for tidy visuals. Mass entering a tiny volume of air or coolant must equal mass leaving it. Forces pulling on a bracket must balance across every millimeter of metal. Heat flowing out of a silicon chip must match every watt pumped in.</p>
+          <p class="lead-p">Those laws grow unforgiving around sharp corners, narrow cooling gaps, and sudden shock waves. Stress spikes sharply around a tiny bolt hole or a thin solder joint. A small change in wing angle can flip smooth airflow into violent separation. Engineers often draw a fresh rib, fin, or cutout missing from training data. A pure neural model guesses smoothly across that gap and misses the spike.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Stress spikes, thin boundary layers, and sudden shock waves concentrate physical danger into tiny regions of a 3D part.</li><li><strong>Why it matters:</strong> Exact conservation of mass, momentum, and heat must hold locally at every tiny mesh cell, not just on average.</li><li><strong>Where it breaks:</strong> On unseen shapes or sharp corners, smooth neural guesses smear out the exact local peak where hardware breaks first.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Local Balance vs. Smooth Averages" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Why It Is Hard</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Local Balance vs. Smooth Averages</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="268" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Strict Cell-by-Cell Balance</text><rect x="82" y="100" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="130" y="100" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="178" y="100" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="82" y="142" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="130" y="142" width="48" height="42" fill="#9b4019" stroke="#3a2e26" stroke-width="1.6"/><rect x="178" y="142" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="82" y="184" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="130" y="184" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><rect x="178" y="184" width="48" height="42" fill="#ece4d5" stroke="#8f7d69" stroke-width="1"/><text x="154" y="167" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.5">In = Out</text><line x1="94" y1="163" x2="126" y2="163" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><line x1="182" y1="163" x2="216" y2="163" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><line x1="154" y1="112" x2="154" y2="138" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><line x1="154" y1="188" x2="154" y2="216" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><text x="158" y="252" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Mass, heat, and force must balance locally</text><rect x="312" y="56" width="286" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="328" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Why Average Accuracy Misleads</text><line x1="342" y1="234" x2="574" y2="234" stroke="#8f7d69" stroke-width="1.2"/><line x1="342" y1="98" x2="342" y2="234" stroke="#8f7d69" stroke-width="1.2"/><path d="M348,208 L424,204 L454,106 L484,204 L568,208" fill="none" stroke="#9b4019" stroke-width="3"/><circle cx="454" cy="106" r="4.5" fill="#9b4019"/><text x="466" y="112" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">True corner spike</text><path d="M348,208 C410,204 432,164 454,164 C476,164 498,204 568,208" fill="none" stroke="#3a2e26" stroke-width="2.4" stroke-dasharray="6 4"/><circle cx="454" cy="164" r="4" fill="#3a2e26"/><text x="466" y="168" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10">Smooth AI guess (-30%)</text><text x="458" y="256" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Position along metal part (bolt hole at center)</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Smooth neural guesses score high on average while clipping the exact sharp peak where metal cracks.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Never judge a physics predictor by average whole-part error; judge it by peak local error and exact conservation balance.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stress the difference between looking smooth and obeying conservation laws at the sharpest corner of a brand-new part.</aside>
+    </section>
+    <section class="slide" data-idx="2">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 03 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Neural Operators and Graph Mesh Predictors Speed Up Design Sweeps</h1>
+      <p class="subhead">Modern neural physics models learn directly on wave patterns and 3D mesh graphs, speeding rough design sweeps by one hundred to one thousand times.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do neural operators, graph mesh models, and physics-guided networks predict 3D fields so much faster than classical solvers?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Three landmark ideas power modern fast physics prediction. First, Physics-Informed Neural Networks, introduced by Raissi and colleagues in 2019, add physical equation penalties straight into training. Instead of matching data points alone, the network pays a cost whenever its output breaks the governing balance rules.</p>
+          <p class="lead-p">Second, Fourier Neural Operators, introduced by Li and colleagues in 2020, learn mappings in frequency space rather than pixel by pixel. Because wave patterns scale smoothly across grids, one trained operator can predict fluid flow at finer grid sizes than it saw during training. Third, MeshGraphNets, introduced by Pfaff and colleagues in 2020, run message passing directly over irregular 3D surface and volume meshes. That lets models handle curved wings, car bodies, and bending metal sheets directly.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Neural operators, graph mesh models, and equation-guided networks predict pressure, heat, and stress fields in seconds.</li><li><strong>Why it works:</strong> Learning directly on wave patterns and 3D mesh graphs lets one trained model sweep thousands of shape edits rapidly.</li><li><strong>Where it breaks:</strong> Training still requires huge libraries of classical solver runs, and accuracy drops fast outside the shapes seen during training.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Neural Operators &amp; Graph Mesh Predictors" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Approach 1</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Neural Operators &amp; Graph Mesh Predictors</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Core Architectures Powering Fast Design Sweeps</text><polygon points="28,92 37.1,86.1 205.1,86.1 196,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,92 205.1,86.1 205.1,216.1 196,222" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="168" height="130" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="116" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Raissi et al. · 2019</text><text x="112" y="136" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Equation-Guided</text><text x="112" y="156" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Adds balance-rule</text><text x="112" y="172" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">penalties directly</text><text x="112" y="188" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">inside training</text><polygon points="222,92 231.1,86.1 399.1,86.1 390,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,92 399.1,86.1 399.1,216.1 390,222" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="222" y="92" width="168" height="130" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="306" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Li et al. · 2020</text><text x="306" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">Fourier Operators</text><path d="M248,166 Q266,148 284,166 T320,166 T356,166" fill="none" stroke="#e3b98f" stroke-width="2"/><text x="306" y="192" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Learns wave maps</text><text x="306" y="208" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">across finer grids</text><polygon points="416,92 425.1,86.1 593.1,86.1 584,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,92 593.1,86.1 593.1,216.1 584,222" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="416" y="92" width="168" height="130" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="500" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Pfaff et al. · 2020</text><text x="500" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">MeshGraphNets</text><line x1="466" y1="168" x2="500" y2="152" stroke="#e3b98f" stroke-width="1.4"/><line x1="500" y1="152" x2="534" y2="168" stroke="#e3b98f" stroke-width="1.4"/><line x1="466" y1="168" x2="534" y2="168" stroke="#e3b98f" stroke-width="1.4"/><circle cx="466" cy="168" r="3.5" fill="#fbf8f2"/><circle cx="500" cy="152" r="3.5" fill="#e3b98f"/><circle cx="534" cy="168" r="3.5" fill="#fbf8f2"/><text x="500" y="192" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Passes messages on</text><text x="500" y="208" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">curved 3D meshes</text><rect x="28" y="240" width="564" height="36" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.3"/><text x="310" y="262" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Combined result: 100x to 1,000x faster early sweeps (hours compressed into seconds)</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Wave-space operators and 3D graph meshes speed up early exploration inside tested shape families.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Neural operators and mesh graph models deliver massive early-design speedups when kept inside their well-tested shape boundaries.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Credit the three foundational papers cleanly: equation-guided networks (2019), Fourier Neural Operators (2020), and MeshGraphNets (2020).</aside>
+    </section>
+    <section class="slide" data-idx="3">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 04 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Equation-Residual Checkers Measure Physical Error Directly</h1>
+      <p class="subhead">You do not need a slow ground-truth run to catch a bad AI physics map; plugging the prediction back into exact balance equations exposes error immediately.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can an engineering team detect when a fast neural physics prediction is wrong without running the slow classical solver on every design?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Engineering physics carries a built-in truth test that text chat never enjoys. Even when nobody knows the exact final airflow or heat map in advance, everybody knows the exact physical equations that the map must satisfy. Mass must balance in every cell. Heat flux leaving a chip must match power input. Internal forces must cancel across every stationary metal joint.</p>
+          <p class="lead-p">An equation-residual checker takes the fast neural prediction and plugs those numbers straight into the exact governing equations at every single mesh cell. Wherever the left side and right side of the equation fail to match, the leftover gap is called the residual. A tiny residual across every cell means the prediction respects physical balance locally. A sharp residual spike on one corner proves the neural map broke physics right there.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> A fast checker plugs predicted heat, pressure, and stress maps directly into exact local conservation equations on every mesh cell.</li><li><strong>Why it works:</strong> Computing leftover equation error takes seconds and catches local physics violations without waiting for a full solver run.</li><li><strong>Where it breaks:</strong> A low residual on a coarse mesh can still hide tiny boundary-layer errors if the mesh itself is too rough.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Equation-Residual Error Checkers" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Approach 2</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Equation-Residual Error Checkers</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Plugging Fast Predictions Straight Into Exact Balance Rules</text><polygon points="28,120 38.4,113.3 172.4,113.3 162,120" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="162,120 172.4,113.3 172.4,209.3 162,216" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="120" width="134" height="96" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="95" y="152" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Fast AI Map</text><text x="95" y="172" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Predicted heat,</text><text x="95" y="188" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">pressure, stress</text><line x1="176" y1="168" x2="216" y2="168" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><polygon points="224,102 237.0,93.6 401.0,93.6 388,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="388,102 401.0,93.6 401.0,225.6 388,234" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="102" width="164" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="306" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Residual Gate</text><text x="306" y="160" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10.5">Test every mesh cell:</text><text x="306" y="180" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="10">Left - Right = Gap</text><text x="306" y="204" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">No ground truth needed</text><text x="306" y="220" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Runs in seconds</text><line x1="404" y1="142" x2="444" y2="116" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark)"/><line x1="404" y1="194" x2="444" y2="218" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="450,84 459.1,78.1 599.1,78.1 590,84" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,84 599.1,78.1 599.1,144.1 590,150" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="450" y="84" width="140" height="66" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="520" y="110" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Tiny Residual</text><text x="520" y="130" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Physics balanced</text><polygon points="450,184 459.1,178.1 599.1,178.1 590,184" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,184 599.1,178.1 599.1,244.1 590,250" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="450" y="184" width="140" height="66" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="520" y="210" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Corner Spike</text><text x="520" y="230" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Alarm fires live</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Measuring leftover balance error on every cell catches bad AI physics maps without a slow solver run.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Never trust a neural model&#x27;s own confidence score; measure exact equation residuals directly on the physical mesh.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Highlight the core aha: solving physics from scratch takes hours, yet checking whether a proposed map obeys the equations takes seconds.</aside>
+    </section>
+    <section class="slide" data-idx="4">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 05 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Active Hybrid Routing Pairs Fast Predictors With Exact Classical Solvers</h1>
+      <p class="subhead">Certified workflows run fast neural sweeps across thousands of shapes, score every output for physical error, and auto-route risky or final parts to exact solvers.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do real engineering teams capture one-hundred-times AI speedups without risking unverified parts reaching the factory floor?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">The winning production pattern is neither pure classical simulation nor pure neural guessing. It is an active hybrid router. In stage one, the fast neural predictor screens hundreds or thousands of shape variations in minutes, eliminating weak designs immediately.</p>
+          <p class="lead-p">In stage two, an automated gate inspects every surviving prediction. It runs per-cell equation-residual checks alongside unseen-shape distance alarms. If a candidate sits comfortably inside known boundaries with tiny residuals, the loop keeps moving at full speed. A candidate might show high local residuals, cross a safety margin, or enter an unseen corner. The moment that happens, the router sends it straight to an exact classical solver.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Fast neural models sweep thousands of candidates while residual and unseen-shape gates route uncertain and final parts to classical solvers.</li><li><strong>Why it works:</strong> Teams save most of their solver compute budget while keeping exact classical sign-off on every risky edge case and final release.</li><li><strong>Where it breaks:</strong> If routing thresholds are set too loosely to save server bills, subtle corner failures slip past the gate.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Active Hybrid Routing Pipeline" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Approach 3</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Active Hybrid Routing Pipeline</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Active Hybrid Loop: Fast Screening + Certified Classical Fallback</text><polygon points="28,102 38.4,95.3 190.4,95.3 180,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="180,102 190.4,95.3 190.4,199.3 180,206" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="102" width="152" height="104" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="104" y="128" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Stage 1 · Sweep</text><text x="104" y="150" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">1,000 Shapes</text><text x="104" y="172" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Fast neural model</text><text x="104" y="188" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">runs in minutes</text><line x1="194" y1="154" x2="222" y2="154" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="228,102 238.4,95.3 394.4,95.3 384,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="384,102 394.4,95.3 394.4,199.3 384,206" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="228" y="102" width="156" height="104" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="306" y="128" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Stage 2 · Gate</text><text x="306" y="150" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Error Router</text><text x="306" y="172" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Checks residuals &amp;</text><text x="306" y="188" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">unseen corners</text><line x1="398" y1="154" x2="426" y2="154" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark)"/><polygon points="432,102 442.4,95.3 600.4,95.3 590,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,102 600.4,95.3 600.4,199.3 590,206" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="432" y="102" width="158" height="104" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="511" y="128" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Stage 3 · Sign-Off</text><text x="511" y="150" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Exact Solver</text><text x="511" y="172" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Certifies risky &amp;</text><text x="511" y="188" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">final winning parts</text><path d="M511,214 L511,258 L104,258 L104,216" fill="none" stroke="#9b4019" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-rust)"/><rect x="192" y="244" width="236" height="24" rx="4" fill="#fbf8f2" stroke="#dccfba" stroke-width="1"/><text x="310" y="260" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Tricky fallback runs teach next model</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Hybrid routers spend fast sweeps on screening and reserve exact classical solvers for risky and final parts.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Hybrid routing turns classical solvers from an everyday bottleneck into an automated safety net and targeted teacher.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Walk left to right across the three stages: fast sweep, residual gate, and exact classical fallback plus feedback loop.</aside>
+    </section>
+    <section class="slide" data-idx="5">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 06 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Where Current Research Still Breaks on Real Industrial Hardware</h1>
+      <p class="subhead">Unseen sharp corners, coupled heat-plus-stress chip warping, and multi-scale turbulence still trip up fast physics models today.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which real-world factory physics problems still defeat even the best neural physics predictors in 2026?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Three hard physical regimes remain open research challenges. First is unseen geometry. Real industrial parts carry ribs, fillets, bolt holes, cooling channels, and tight tolerances that change every week. A model trained on smooth car roofs or clean wings still struggles when an engineer adds one sharp bracket or moves an intake vent.</p>
+          <p class="lead-p">Second is coupled multi-physics across huge length scales. Inside a stacked AI chip package, nanometer copper traces generate intense heat that bends a centimeter-wide silicon interposer. Predicting that thermal warpage requires linking heat flow, material expansion, and mechanical stress across six orders of magnitude in size. Simplifying fine layers blurs the exact hotspot that cracks solder bumps.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Fast models lose accuracy on brand-new sharp features, coupled nanometer-to-centimeter chip warping, and fine turbulent eddies.</li><li><strong>Why it matters:</strong> These exact regimes govern aircraft safety margins, turbine durability, battery runaway, and stacked-chip manufacturing yield.</li><li><strong>Where it breaks:</strong> Smoothing over fine length scales or sharp corners hides the exact local spike that breaks physical hardware.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Where Fast Physics Still Breaks" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Hard Limits</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Where Fast Physics Still Breaks</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Physical Regimes Where Fast Models Still Break</text><polygon points="28,92 37.1,86.1 205.1,86.1 196,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,92 205.1,86.1 205.1,260.1 196,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="168" height="174" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="116" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Break 1</text><text x="112" y="138" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Unseen Corners</text><polyline points="68,198 68,158 106,158 106,182 154,182 154,198" fill="none" stroke="#3a2e26" stroke-width="2"/><circle cx="106" cy="182" r="6" fill="#9b4019"/><text x="112" y="226" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">New bolt holes, ribs,</text><text x="112" y="242" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">and sharp notches</text><polygon points="222,92 231.1,86.1 399.1,86.1 390,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,92 399.1,86.1 399.1,260.1 390,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="222" y="92" width="168" height="174" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="306" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Break 2</text><text x="306" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Chip Warping</text><path d="M254,170 Q306,154 358,170" fill="none" stroke="#fbf8f2" stroke-width="2.5"/><path d="M254,182 Q306,166 358,182" fill="none" stroke="#e3b98f" stroke-width="2.5"/><path d="M254,194 Q306,178 358,194" fill="none" stroke="#fbf8f2" stroke-width="2.5"/><text x="306" y="226" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Nanometer heat bends</text><text x="306" y="242" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">centimeter boards</text><polygon points="416,92 425.1,86.1 593.1,86.1 584,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,92 593.1,86.1 593.1,260.1 584,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="416" y="92" width="168" height="174" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="500" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Break 3</text><text x="500" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Fine Turbulence</text><path d="M448,174 C472,158 492,188 512,172 C526,160 542,170 538,182 C534,192 520,188 524,178" fill="none" stroke="#e3b98f" stroke-width="2.2"/><circle cx="526" cy="178" r="3" fill="#9b4019"/><text x="500" y="226" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Tiny eddies shift stall,</text><text x="500" y="242" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">noise, and metal fatigue</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Unseen corners, coupled multi-scale chip warping, and fine swirling eddies still demand exact verification.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Treat any vendor claiming universal zero-error 3D physics across turbulence and coupled chip warping with healthy skepticism.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Name the three concrete walls plainly: unseen sharp corners, nanometer-to-centimeter chip warping, and fine swirling turbulence.</aside>
+    </section>
+    <section class="slide" data-idx="6">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 07 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>The Engineering Physics Cluster Leads Scientific AI at $12.78 Billion</h1>
+      <p class="subhead">Engineering simulation is the single largest funding cluster in our forty-startup map, led by stealth giants, 3D mesh builders, chip-heat specialists, and certified twin compilers.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which real companies are racing to build fast engineering simulation, and how do their technical bets differ?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">In our forty-startup scientific AI audit totaling $23.14 billion in latest rounds, Engineering Physics is the single largest cluster at $12.78 billion — over half of all tracked capital. Five tracked leaders anchor that total. Project Prometheus leads at $12.0 billion in stealth, targeting general physical engineering models. PhysicsX raised $300 million, training large 3D physics models on over twenty-five million meshes alongside Siemens.</p>
+          <p class="lead-p">Vinci raised $250 million to solve stacked-chip heat and warpage without blurring fine layers, deploying behind customer firewalls with zero customer training data. Dulo raised $130 million in stealth for hardware design models. Neural Concept raised $100 million, bringing curved-surface 3D deep learning into live production at Airbus, Renault, General Motors, and Formula One teams.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Over $12.78 billion in tracked rounds backs 3D mesh predictors, chip thermal engines, cloud solvers, and certified digital twins.</li><li><strong>Why it works:</strong> Aircraft, auto, energy, and chip makers already hold giant simulation budgets and feel acute schedule pain from slow solvers.</li><li><strong>Where it breaks:</strong> Stealth startups with huge funding still face years of hard enterprise integration into legacy design and sign-off pipelines.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Engineering Physics Startup Map ($12.78B)" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Market Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Engineering Physics Startup Map ($12.78B)</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="54" width="376" height="196" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="75" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Tracked Engineering Physics Cluster ($12.78B)</text><text x="40" y="102" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Project Prometheus (Stealth)</text><rect x="40" y="108" width="340" height="15" rx="3" fill="#3a2e26"/><text x="374" y="119" text-anchor="end" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">$12.0B</text><text x="40" y="140" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">PhysicsX (25M+ 3D Meshes)</text><rect x="40" y="146" width="174" height="15" rx="3" fill="#9b4019"/><text x="220" y="157" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">$300M</text><text x="40" y="178" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Vinci (Chip Heat &amp; Warping)</text><rect x="40" y="184" width="146" height="15" rx="3" fill="#9b4019"/><text x="192" y="195" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">$250M</text><text x="40" y="216" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Dulo ($130M) &amp; Neural Concept ($100M)</text><rect x="40" y="222" width="134" height="15" rx="3" fill="#8f7d69"/><text x="180" y="233" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5">$230M combined</text><polygon points="418,66 428.4,59.3 598.4,59.3 588,66" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,66 598.4,59.3 598.4,235.3 588,242" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="418" y="66" width="170" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="96" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">#1 Largest Cluster</text><text x="503" y="132" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="24">55.2%</text><text x="503" y="156" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10.5">of $23.14B across</text><text x="503" y="172" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10.5">all 40 tracked startups</text><line x1="438" y1="190" x2="568" y2="190" stroke="#e3b98f" stroke-opacity="0.5"/><text x="503" y="212" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">JuliaHub · $65M</text><text x="503" y="228" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.5">Certified digital twins</text><rect x="24" y="256" width="572" height="26" rx="4" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/><text x="310" y="273" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10">Also building: Luminary Cloud · Pasteur Labs · BeyondMath · Incumbents: Ansys, Synopsys, Siemens</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering Physics captures over half of our 40-startup map ($12.78B of $23.14B latest rounds).</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Watch who embeds inside real industrial design tools and passes strict solver sign-off, not just who raises the largest round.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Point out that $12.78 billion is over half of the entire $23.14 billion 40-startup map, proving how massive hardware simulation demand is.</aside>
+    </section>
+    <section class="slide" data-idx="7">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 08 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Capital Crowds Into Fast Demo Models While Certified Checking Layers Stay Open</h1>
+      <p class="subhead">Investors pile billions into fast 3D physics demos, yet the uncrowded, durable profit layer is independent error-bound checking and automated solver sign-off.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where is investor money overly crowded in engineering AI, and which high-value verification gaps remain wide open?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Billions of dollars have crowded into training ever-larger 3D physics predictors. Open weights already drove down the price of basic text and protein folding models. Open neural operator libraries and shared 3D mesh datasets now do the same for fast demo heatmaps on standard shapes.</p>
+          <p class="lead-p">Meanwhile, the hardest, least crowded layer sits right between the fast predictor and the factory sign-off sheet. Industrial buyers desperately need neutral equation-residual checkers, automated unseen-shape alarms, multi-solver routing engines, and tamper-evident certification bundles that work across Siemens, Ansys, Synopsys, and open solvers.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Funding concentrates heavily in upstream 3D model weights while independent residual checkers and sign-off pipelines stay underfunded.</li><li><strong>Why it works:</strong> Every new fast physics model increases the volume of candidate designs that must pass through a trusted verification gate.</li><li><strong>Where it breaks:</strong> Standalone demo models without certified error bounds or legacy solver hooks stall in pilot purgatory and never reach production.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Crowded Demos vs. Open Checking Gaps" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Capital vs. Gaps</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Crowded Demos vs. Open Checking Gaps</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="572" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="42" y="80" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Durable Value Shift: Fast Demo Heatmaps vs. Certified Checking Gates</text><line x1="66" y1="242" x2="564" y2="242" stroke="#8f7d69" stroke-width="1.2"/><line x1="66" y1="100" x2="66" y2="242" stroke="#8f7d69" stroke-width="1.2"/><text x="315" y="264" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Time &amp; open 3D model availability (2025 to 2030)</text><path d="M74,118 C184,128 322,184 554,224" fill="none" stroke="#8f7d69" stroke-width="2.6" stroke-dasharray="6 4"/><circle cx="554" cy="224" r="4.5" fill="#8f7d69"/><text x="348" y="218" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Standalone fast 3D demos (crowded margin)</text><path d="M74,218 C196,196 344,146 554,108" fill="none" stroke="#9b4019" stroke-width="3.2"/><circle cx="554" cy="108" r="5" fill="#9b4019"/><text x="316" y="114" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Certified residual &amp; sign-off pipelines (open gap)</text><circle cx="246" cy="164" r="6" fill="#3a2e26"/><line x1="246" y1="170" x2="246" y2="242" stroke="#3a2e26" stroke-width="1" stroke-dasharray="3 3"/><text x="258" y="160" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">Profit shift</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Every new fast physics model sends more candidate shapes through the trusted verification gate.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Do not build the twentieth fast heatmap demo; build the certified residual gate and hybrid sign-off pipeline every factory requires.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Draw the contrast cleanly: fast 3D demos are crowded, while neutral certified error-bound checkers and solver routers are wide open.</aside>
+    </section>
+    <section class="slide" data-idx="8">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 09 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Patent Boundaries Live at Residual-Gated Routing and Thermal-Warpage Seams</h1>
+      <p class="subhead">Generic neural operators and classical solvers are public prior art; defensible invention room sits in concrete residual-gated fallback and chip-warpage checking seams.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can an engineering simulation team still build defensible inventions when core neural operators and physics equations are openly published?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">All patent boundaries in this section remain explicitly marked <strong>Waiting on Patent Counsel</strong> and are technical engineering notes, not legal advice. Classical stress and fluid solvers, Fourier Neural Operators, graph mesh networks, and basic physics-loss training are all openly published prior art. Broad claims about using AI to speed up physics simulation will not survive review.</p>
+          <p class="lead-p">Concrete invention room lives at tight cross-layer system seams. One seam is per-cell equation-residual gating. It automatically extracts only the high-error local zone of a 3D mesh and routes that exact sub-region to a classical solver. A second seam is multi-scale chip thermal-warpage verification that links nanometer layer power maps straight to centimeter bending checks behind an air-gapped firewall.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Engineering teams focus invention disclosures on automated local residual routing, multi-scale chip-warpage checks, and sealed sign-off bundles.</li><li><strong>Why it works:</strong> Concrete cross-layer steps across meshes, residual thresholds, and solver handoffs create testable boundaries that are hard to copy.</li><li><strong>Where it breaks:</strong> Vague claims about fast AI physics models fail prior-art screening immediately.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Residual-Gated Fallback Seams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Room</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Residual-Gated Fallback Seams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Physics Math vs. Concrete Cross-Layer Checking Seams</text><polygon points="34,214 44.4,207.3 580.4,207.3 570,214" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,214 580.4,207.3 580.4,255.3 570,262" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="214" width="536" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Public Prior Art · Classical Solvers &amp; Base Neural Operators</text><text x="302" y="252" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Openly published · Broad AI-physics claims will not hold</text><polygon points="34,108 43.1,102.1 209.1,102.1 200,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,108 209.1,102.1 209.1,188.1 200,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="117" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 1</text><text x="117" y="152" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Local Residual</text><text x="117" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Sub-Mesh Router</text><polygon points="218,108 227.1,102.1 393.1,102.1 384,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="384,108 393.1,102.1 393.1,188.1 384,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="218" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="301" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 2</text><text x="301" y="152" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Air-Gapped Chip</text><text x="301" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Warpage Gate</text><polygon points="402,108 411.1,102.1 577.1,102.1 568,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,108 577.1,102.1 577.1,188.1 568,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="402" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="485" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 3</text><text x="485" y="152" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Sealed Mesh-to-</text><text x="485" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Solver Receipt</text><rect x="382" y="54" width="212" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/><text x="488" y="70" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Waiting on Patent Counsel</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering notes only (Waiting on Patent Counsel): concrete fallback and warpage seams beat broad claims.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Protect concrete residual-gated fallback and thermal-warpage verification seams, keeping every claim strictly <strong>Waiting on Patent Counsel</strong>.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Keep legal discipline tight: every patent seam here is an engineering note marked Waiting on Patent Counsel, never legal advice.</aside>
+    </section>
+    <section class="slide" data-idx="9">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 10 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>What We Built and Verified Across Our 40-Startup Map and Audit Tools</h1>
+      <p class="subhead">We audited all five Engineering Physics cluster leaders ($12.78B), built an interactive capital-versus-proof simulator, and hashed every source with zero invented scores.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete, verifiable directories, audits, and interactive tools did we actually build to ground this engineering simulation analysis?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Every number and company profile in this dossier rests on our open forty-startup scientific AI research directory. We audited all forty startups totaling $23.14 billion in latest rounds across eight clusters, including dedicated technical dossiers for Project Prometheus, PhysicsX, Vinci, Dulo, Neural Concept, and JuliaHub.</p>
+          <p class="lead-p">Each dossier separates publicly confirmed models, papers, and customers from undisclosed proprietary internals. We also built an interactive browser simulator that lets readers compare where venture capital crowds versus where physical checking gaps sit open across all eight clusters.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Our directory tracks all forty scientific AI startups, audits the $12.78 billion Engineering Physics cluster, and pairs data with a live simulator.</li><li><strong>Why it works:</strong> Separating confirmed public facts from undisclosed claims and recording exact file fingerprints keeps every finding honest and repeatable.</li><li><strong>Where it breaks:</strong> Public filings and technical papers cannot reveal private customer error distributions behind closed enterprise firewalls.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="What We Built and Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Built Proof</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">What We Built and Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Verified Open Artifacts, Audited Dossiers, and Live Simulator</text><polygon points="30,94 40.4,87.3 296.4,87.3 286,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="286,94 296.4,87.3 296.4,201.3 286,208" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="30" y="94" width="256" height="114" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Audited Directory</text><text x="158" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">40-Startup Map ($23.14B)</text><text x="158" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Cluster 7 Physics ($12.78B)</text><text x="158" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Confirmed vs. undisclosed split</text><polygon points="322,94 332.4,87.3 588.4,87.3 578,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,94 588.4,87.3 588.4,201.3 578,208" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="322" y="94" width="256" height="114" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="450" y="120" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Interactive &amp; Hashed</text><text x="450" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Capital vs. Proof Tool</text><text x="450" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Interactive cluster explorer</text><text x="450" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Cryptographic file fingerprints</text><rect x="30" y="228" width="558" height="44" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/><text x="309" y="248" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Every source record is hashed and open for independent verification</text><text x="309" y="264" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.3">Strictly honest record · Zero synthetic or invented vanity scores</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Audited 40-startup directory, Engineering Physics cluster breakdown, live simulator, and hashed sources.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Honest market engineering relies on audited public records, verifiable file fingerprints, and zero invented vanity scores.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Stay strictly factual: highlight our 40-startup directory, Engineering Physics cluster audit, interactive capital-versus-proof simulator, and hashed sources.</aside>
+    </section>
+    <section class="slide" data-idx="10">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 11 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Regulator-Accepted Hybrid Sign-Off Standards Define the Next Five Years</h1>
+      <p class="subhead">[3-5 Year Outlook] Between 2027 and 2031, aerospace, energy, and chip-packaging regulators will adopt formal hybrid certification rules tying fast AI sweeps to exact error bounds.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What industry standards must be built over the next three to five years before certified engineering teams can trust hybrid AI simulation widely?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Today, fast physics models mostly live in early concept exploration while classical solvers carry one hundred percent of regulatory sign-off. That split keeps safety high, yet leaves massive schedule savings trapped on the table during late-stage design changes.</p>
+          <p class="lead-p">Over the next three to five years, aviation authorities, energy regulators, and semiconductor packaging bodies will need shared hybrid verification standards. Those rules will specify exact per-cell equation-residual limits, mandatory unseen-corner stress benchmarks, and automated fallback triggers before a hybrid run counts toward official certification.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Regulators and industry groups will define formal residual limits, unseen-corner benchmarks, and fallback rules for hybrid physics sign-off.</li><li><strong>Why it works:</strong> Clear, auditable error bounds let safety-critical industries capture fast simulation speedups while keeping full legal traceability.</li><li><strong>Where it breaks:</strong> Without shared unseen-corner benchmarks and strict audit trails, regulators will rightly ban neural predictions from final sign-off.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Hybrid Certification Standards" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Hybrid Certification Standards</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Road to Regulator-Accepted Hybrid Sign-Off (2027–2031)</text><polygon points="28,174 38.4,167.3 204.4,167.3 194,174" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,174 204.4,167.3 204.4,259.3 194,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="174" width="166" height="92" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="198" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Today · Early Split</text><text x="111" y="220" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Concept Sweeps</text><text x="111" y="242" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">100% classical sign-off</text><line x1="206" y1="200" x2="224" y2="178" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="224,132 234.4,125.3 400.4,125.3 390,132" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,132 400.4,125.3 400.4,259.3 390,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="132" width="166" height="134" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="156" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2027–2029 · Rules</text><text x="307" y="178" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Shared Bounds</text><text x="307" y="202" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Exact residual limits</text><text x="307" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Unseen-corner suites</text><text x="307" y="244" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">Auditable fallback logs</text><line x1="402" y1="158" x2="420" y2="136" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="420,90 430.4,83.3 596.4,83.3 586,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,90 596.4,83.3 596.4,259.3 586,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="90" width="166" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2029–2031 · Certified</text><text x="503" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Hybrid Sign-Off</text><text x="503" y="164" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Aerospace structures</text><text x="503" y="184" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Energy &amp; batteries</text><text x="503" y="204" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Stacked chip packages</text><text x="503" y="240" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Full legal traceability</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Shared residual limits and unseen-corner benchmarks will open regulated hybrid sign-off by 2031.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Over 2027 to 2031, certified hybrid standards will open regulated aerospace, energy, and chip-packaging budgets far more than raw model size.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Frame the 3-to-5-year horizon around standards: the next big leap is regulator-accepted hybrid sign-off rules, not just bigger models.</aside>
+    </section>
+    <section class="slide" data-idx="11">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 12 of 12 · Trend 3C</span>
+        <span class="s-tag">Certified Engineering Simulation</span>
+      </div>
+      <hr class="double-rule">
+      <h1>How Any Engineering Lead Can Test a Physics AI Vendor in One Afternoon</h1>
+      <p class="subhead">Never trust a vendor&#x27;s average error on familiar demo shapes; test one private unseen sharp-corner part against your exact classical solver in one afternoon.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a skeptical engineering lead tell in one afternoon whether a physics AI vendor delivers real certified value or just pretty demo heatmaps?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">You do not need a six-month pilot to test a physics AI vendor. Pull one private part from your own engineering archive that never appeared online. Make sure it includes one tricky sharp inner corner, a narrow cooling channel, or a tight material seam where real parts fail.</p>
+          <p class="lead-p">Run the vendor&#x27;s fast model cold alongside your exact classical solver. Ignore whole-part average accuracy completely. Instead, inspect two hard numbers: the maximum local error right at that sharp corner, and the leftover physical equation residual across the mesh.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Engineering leads run one private unseen sharp-corner part cold against their exact classical solver and inspect peak local error and alarms.</li><li><strong>Why it works:</strong> One unseen corner exposes smooth-average illusions immediately and tests whether automatic fallback gates actually fire when physics breaks.</li><li><strong>Where it breaks:</strong> Teams that only judge colorful vendor demos on standard benchmark shapes discover fatal local errors only after cutting expensive hardware.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="One-Afternoon Physics Vendor Audit" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <linearGradient id="heat-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ece4d5"/>
+      <stop offset="65%" stop-color="#e3b98f"/>
+      <stop offset="100%" stop-color="#9b4019"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">One-Afternoon Physics Vendor Audit</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">One-Afternoon Physics Vendor Audit: Three Concrete Gates</text><polygon points="28,96 37.1,90.1 203.1,90.1 194,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,96 203.1,90.1 203.1,222.1 194,228" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="166" height="132" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Gate 1 · Private</text><text x="111" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">1 Unseen Corner</text><text x="111" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Pull from internal archive</text><text x="111" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Sharp notch or thin channel</text><text x="111" y="204" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Run vendor model cold</text><line x1="204" y1="162" x2="222" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="226,96 235.1,90.1 401.1,90.1 392,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,96 401.1,90.1 401.1,222.1 392,228" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="166" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Gate 2 · Peak Error</text><text x="309" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Local vs. Exact</text><text x="309" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Compare to exact solver</text><text x="309" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Ignore average error</text><text x="309" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Check peak corner gap</text><line x1="402" y1="162" x2="420" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="424,96 433.1,90.1 599.1,90.1 590,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,96 599.1,90.1 599.1,222.1 590,228" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="166" height="132" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="507" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Gate 3 · Live Alarm</text><text x="507" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Auto Fallback</text><text x="507" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Residual alarm fires</text><text x="507" y="186" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Routes to exact solver</text><text x="507" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Silent miss = Walk away</text><rect x="28" y="244" width="562" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="309" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Pretty heatmaps are cheap; buy the hybrid system that flags its own corner errors automatically.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Test one private unseen corner cold, measure peak local error, and confirm the fallback alarm fires.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Fast heatmaps are cheap to show; real engineering value belongs to hybrid systems that catch their own corner errors and prove every sign-off.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Close with the one-afternoon disproof test: one private unseen corner, peak local error over average error, and a live fallback alarm check.</aside>
+    </section>
+  </main>
+  <footer class="foot-note">
+    <span>Draft awaiting human meaning review · Claims gated</span>
+    <span>Keys: Left / Right arrows to move · N for speaker notes · G for grid</span>
+  </footer>
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var sel = document.getElementById('jumpSel');
+      var fill = document.getElementById('progFill');
+      var stage = document.getElementById('stage');
+      var notesBtn = document.getElementById('notesBtn');
+      var gridBtn = document.getElementById('gridBtn');
+      var cur = 0;
+
+      function show(idx) {
+        cur = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+        sel.value = String(cur);
+        fill.style.width = (((cur + 1) / slides.length) * 100).toFixed(1) + '%';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#slide-' + (cur + 1));
+        }
+      }
+
+      var m = (window.location.hash || '').match(/slide-(\d+)/);
+      if (m) show(parseInt(m[1], 10) - 1); else show(0);
+
+      document.getElementById('prevBtn').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { show(cur + 1); });
+      sel.addEventListener('change', function () { show(parseInt(sel.value, 10)); });
+      notesBtn.addEventListener('click', function () {
+        document.body.classList.toggle('show-notes');
+        notesBtn.classList.toggle('on', document.body.classList.contains('show-notes'));
+      });
+      gridBtn.addEventListener('click', function () {
+        stage.classList.toggle('grid-mode');
+        gridBtn.classList.toggle('on', stage.classList.contains('grid-mode'));
+      });
+      slides.forEach(function (s, i) {
+        s.addEventListener('click', function () {
+          if (stage.classList.contains('grid-mode')) {
+            stage.classList.remove('grid-mode');
+            gridBtn.classList.remove('on');
+            show(i);
+          }
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesBtn.click(); }
+        else if (e.key.toLowerCase() === 'g') { gridBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>

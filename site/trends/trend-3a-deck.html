@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 3A · Robot Manipulation and Real-World Contact Feedback · Keynote Deck</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; letter-spacing:0.01em; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button, .ctrls select { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 8px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls button.on { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .ctrls select { background:var(--s2s-espresso); max-width:190px; }
+    .prog-track { height:3px; background:#473d35; width:100%; }
+    .prog-fill { height:3px; background:var(--s2s-rust); width:8.3%; transition:width 0.2s var(--s2s-ease); }
+    .stage { max-width:1180px; margin:18px auto; padding:0 16px 40px; }
+    .slide { display:none; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); padding:22px 26px; min-height:600px; box-shadow:0 10px 26px -12px var(--s2s-plate-shadow); }
+    .slide.active { display:flex; flex-direction:column; justify-content:space-between; }
+    .stage.grid-mode { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; max-width:1360px; }
+    .stage.grid-mode .slide { display:flex; flex-direction:column; min-height:auto; cursor:pointer; }
+    .stage.grid-mode .slide-grid { grid-template-columns:1fr; }
+    .s2s-eyebrow { text-transform:none; }
+    .s-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; color:var(--s2s-muted); }
+    .s-tag { font-family:var(--s2s-mono); font-size:0.72rem; background:var(--s2s-sand); color:var(--s2s-ink); padding:2px 9px; border-radius:999px; }
+    .double-rule { border:none; border-top:1px solid var(--s2s-line); border-bottom:1px solid var(--s2s-line); height:3px; margin:7px 0 11px; }
+    h1 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.32rem,2.3vw,1.88rem); color:var(--s2s-ink); line-height:1.18; }
+    .subhead { margin:0 0 10px; font-family:var(--s2s-serif); font-style:italic; font-size:0.98rem; color:var(--s2s-muted); line-height:1.4; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.88rem; margin-bottom:14px; color:var(--s2s-ink); }
+    .slide-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px; align-items:start; flex:1; }
+    .slide-copy { font-size:0.9rem; line-height:1.5; }
+    .lead-p { margin:0 0 10px; color:var(--s2s-ink); }
+    .fact-list { margin:8px 0 0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:0.86rem; color:var(--s2s-ink); }
+    .slide-visual { width:100%; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .exec-strip { margin-top:14px; padding:9px 13px; background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); border-radius:4px; font-size:0.88rem; color:var(--s2s-ink); }
+    .notes { display:none; margin-top:10px; padding:10px 12px; background:var(--s2s-page); border:1px dashed var(--s2s-line); border-radius:var(--s2s-radius); font-size:0.82rem; color:var(--s2s-muted); }
+    body.show-notes .notes { display:block; }
+    .foot-note { max-width:1180px; margin:0 auto 24px; padding:0 16px; font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    @media (max-width:860px) { .slide-grid { grid-template-columns:1fr; } .slide { padding:16px; min-height:auto; } }
+    @media print { .topbar, .prog-track, .foot-note { display:none; } .slide { display:block !important; page-break-after:always; min-height:auto; box-shadow:none; margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 3A Keynote</a>
+    <nav class="ctrls" aria-label="Deck controls">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a href="trend-3a-brief.html">Full Brief</a>
+      <select id="jumpSel" aria-label="Jump to slide">
+        <option value="0">01 · Why a Robot That Folds Laundry in a Video Dr</option><option value="1">02 · Why One Millimeter of Contact Shift Turns Sm</option><option value="2">03 · Physics Simulation With Broad Randomization </option><option value="3">04 · Diffusion and Action-Chunk Policies Learned </option><option value="4">05 · Live Force, Torque, and Optical Touch Feedba</option><option value="5">06 · Where Current Research Still Breaks in Every</option><option value="6">07 · The Startup and Industry Landscape</option><option value="7">08 · Where Capital Crowds Versus Open Market Gaps</option><option value="8">09 · Patent and Defensibility Boundaries</option><option value="9">10 · What We Built and Verified Across Course Ele</option><option value="10">11 · [3-5 Year Outlook] Factory-Grade Recovery an</option><option value="11">12 · Executive Takeaway and Five-Minute Buyer Dis</option>
+      </select>
+      <button id="prevBtn" type="button" aria-label="Previous slide">&larr;</button>
+      <button id="nextBtn" type="button" aria-label="Next slide">&rarr;</button>
+      <button id="notesBtn" type="button">Notes</button>
+      <button id="gridBtn" type="button">Grid</button>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <main class="stage" id="stage">
+    <section class="slide active" data-idx="0">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 01 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Why a Robot That Folds Laundry in a Video Drops a Wet Cup in a Kitchen</h1>
+      <p class="subhead">Lab videos hide dry objects, fixed tables, and ten unseen resets; real kitchens bring soapy glass, shifting glare, and one-millimeter slips.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why can a robot arm fold a clean shirt in a demo video yet still drop a wet ceramic cup in a real kitchen?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Demo videos almost always run on a carefully staged bench. Lighting stays fixed, objects start inside marked zones, and engineers reset every dropped attempt off camera. A real kitchen breaks every one of those quiet assumptions within seconds.</p>
+          <p class="lead-p">Soapy water cuts finger grip in half. Glare off wet glass fools overhead cameras by several millimeters. A stiff arm replaying fixed positions misses the handle or cracks the cup. Real manipulation is not prettier video; it is surviving messy contact.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Staged demos hide glare, wet surfaces, and slight position shifts until the robot meets an uncontrolled room.</li><li><strong>Why it works in labs:</strong> Fixed tables, dry matte props, and quiet human resets mask fragile blind motion.</li><li><strong>Where it breaks:</strong> One wet surface or a two-centimeter bump turns a polished demo into a dropped cup or jammed wrist.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Staged Lab vs. Real Kitchen" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · The Problem</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Staged Lab vs. Real Kitchen</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="268" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Staged Lab Demo</text><polygon points="42,102 51.1,96.1 265.1,96.1 256,102" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,102 265.1,96.1 265.1,130.1 256,136" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="102" width="214" height="34" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="149" y="123" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="11">Fixed lighting and dry table</text><polygon points="42,152 51.1,146.1 265.1,146.1 256,152" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,152 265.1,146.1 265.1,180.1 256,186" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="152" width="214" height="34" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="149" y="173" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="11">Marked start spot every try</text><polygon points="42,202 51.1,196.1 265.1,196.1 256,202" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="256,202 265.1,196.1 265.1,230.1 256,236" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="42" y="202" width="214" height="34" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="149" y="223" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="11">Human resets off camera</text><text x="158" y="262" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5">Looks smooth in one clip</text><rect x="316" y="56" width="280" height="222" rx="6" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.4"/><text x="332" y="78" fill="#9b4019" font-family="Fraunces,Georgia,serif" font-size="13">Real Kitchen Contact</text><polygon points="336,102 345.1,96.1 569.1,96.1 560,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="560,102 569.1,96.1 569.1,130.1 560,136" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="102" width="224" height="34" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="448" y="123" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Soapy water halves finger grip</text><polygon points="336,152 345.1,146.1 569.1,146.1 560,152" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="560,152 569.1,146.1 569.1,180.1 560,186" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="152" width="224" height="34" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="448" y="173" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Wet glass glare shifts depth</text><polygon points="336,202 345.1,196.1 569.1,196.1 560,202" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="560,202 569.1,196.1 569.1,230.1 560,236" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="336" y="202" width="224" height="34" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="448" y="223" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Stiff arm cracks or drops cup</text><text x="456" y="262" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">1 mm slip breaks blind replay</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Clean lab videos hide dry props and quiet resets; wet real-world contact breaks blind playback.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Judge any manipulation robot by how it recovers from surprise contact, never by a single clean lab video.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Start with the contrast every listener feels immediately: a dry folded shirt on stage versus a wet cup in a real sink.</aside>
+    </section>
+    <section class="slide" data-idx="1">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 02 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Why One Millimeter of Contact Shift Turns Smooth Motion Into a Jam</h1>
+      <p class="subhead">Moving through open air obeys smooth rules, yet touching a solid wall spikes forces in an instant and jams stiff arms.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why does a one-millimeter measurement error barely matter in open air yet cause a robot arm to jam or crush parts on contact?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">In open air, forces change smoothly as motors spin up and slow down. Russ Tedrake&#x27;s manipulation course at the Massachusetts Institute of Technology shows why contact breaks that calm math. The instant a rigid finger hits a solid wall, resistance jumps from zero to huge in a fraction of a millisecond.</p>
+          <p class="lead-p">Friction adds a second sharp cliff. An object sticks until sideways push passes a hidden slip edge, then slides suddenly. Soft cloth, fruit, and rubber cables bend in ways one camera frame cannot predict. Real arms move slowly and break under hard hits, so physical data arrives far slower than web text.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Stiff position controllers keep pushing harder when a peg or cup sits one millimeter off target, causing jams or crushed parts.</li><li><strong>Why it works in open air:</strong> Free-space arm movement faces no sudden wall resistance or unpredictable sticking friction.</li><li><strong>Where it breaks:</strong> Tight insertions, slippery grips, and soft objects break stiff position plans the moment real contact begins.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Sharp Contact Cliffs &amp; Jams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Contact Physics</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Sharp Contact Cliffs &amp; Jams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="302" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Force Cliff at Solid Contact</text><line x1="56" y1="238" x2="306" y2="238" stroke="#8f7d69" stroke-width="1.2"/><line x1="56" y1="98" x2="56" y2="238" stroke="#8f7d69" stroke-width="1.2"/><text x="181" y="260" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Finger position toward solid wall</text><path d="M62,232 L188,232 L194,110 L294,104" fill="none" stroke="#9b4019" stroke-width="3"/><circle cx="192" cy="156" r="4.5" fill="#3a2e26"/><text x="118" y="220" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Open air (smooth)</text><text x="204" y="132" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">+1 mm = force spike</text><text x="204" y="152" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10">Stiff arm jams here</text><text x="348" y="76" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Two Contact Responses</text><polygon points="350,96 359.1,90.1 591.1,90.1 582,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="582,96 591.1,90.1 591.1,164.1 582,170" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="350" y="96" width="232" height="74" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="466" y="122" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Rigid Position Control</text><text x="466" y="141" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Pushes harder into 1 mm edge</text><text x="466" y="158" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Result: jam or crushed part</text><polygon points="350,192 359.1,186.1 591.1,186.1 582,192" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="582,192 591.1,186.1 591.1,260.1 582,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="350" y="192" width="232" height="74" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="466" y="218" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Soft Force Control</text><text x="466" y="237" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Yields sideways and slides in</text><text x="466" y="254" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Result: safe seated grasp</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Free-air motion is smooth; touching a solid surface creates a sudden force wall and slip edge.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Real manipulation lives at sharp contact cliffs where soft force control beats rigid position playback.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Emphasize the one-millimeter jam: rigid position control treats a solid table edge as an error to overpower with more motor current.</aside>
+    </section>
+    <section class="slide" data-idx="2">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 03 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Physics Simulation With Broad Randomization and Online Adaptation</h1>
+      <p class="subhead">Varying grip, weight, lighting, and signal delay inside a fast physics engine forces robots to adapt live instead of memorizing one clean room.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can a robot trained mostly inside a computer simulator handle dusty tables, worn gears, and surprise payloads on day one?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Fast physics engines such as MuJoCo model solid contact with convex soft-contact math and tiny time steps. That lets engineers run thousands of simulated arms in parallel without breaking real hardware. Still, a controller trained in one clean simulator quietly memorizes exact table grip, zero signal delay, and rigid links.</p>
+          <p class="lead-p">Teams close that gap with two paired tools. First, physics randomization varies weight, friction, motor strength, lighting, and signal delay on every practice run. Second, Rapid Motor Adaptation by Kumar and colleagues reads a fraction of a second of motion history. It infers real floor grip or load weight online and adjusts commands live.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Virtual practice varies mass, friction, lighting, and delay widely while an online module infers real physical conditions from recent motion.</li><li><strong>Why it works:</strong> Broad virtual variety prevents brittle memorization, and short motion history reveals true grip and weight within a fraction of a second.</li><li><strong>Where it breaks:</strong> Randomizing too narrowly misses real wear, while randomizing too wildly produces slow, timid arm motion.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Varied Physics + Live Adaptation" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Sim-to-Real</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Varied Physics + Live Adaptation</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Varied Virtual Practice + Live Motion History</text><polygon points="26,86 33.8,81.0 191.8,81.0 184,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="184,86 191.8,81.0 191.8,129.0 184,134" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="86" width="158" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="105" y="107" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.8" font-weight="500">World A · Low Grip</text><text x="105" y="123" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Heavy cup · 30 ms delay</text><polygon points="26,148 33.8,143.0 191.8,143.0 184,148" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="184,148 191.8,143.0 191.8,191.0 184,196" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="148" width="158" height="48" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="105" y="169" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.8" font-weight="500">World B · High Grip</text><text x="105" y="185" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Light box · Bright glare</text><polygon points="26,210 33.8,205.0 191.8,205.0 184,210" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="184,210 191.8,205.0 191.8,253.0 184,258" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="210" width="158" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="105" y="231" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.8" font-weight="500">World C · Worn Gear</text><text x="105" y="247" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Soft pad · Extra slack</text><line x1="194" y1="110" x2="232" y2="158" stroke="#8f7d69" stroke-width="1.6" marker-end="url(#arr-dark)"/><line x1="194" y1="172" x2="232" y2="172" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><line x1="194" y1="234" x2="232" y2="186" stroke="#8f7d69" stroke-width="1.6" marker-end="url(#arr-dark)"/><polygon points="240,114 250.4,107.3 406.4,107.3 396,114" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="396,114 406.4,107.3 406.4,223.3 396,230" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="240" y="114" width="156" height="116" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="318" y="144" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Online Module</text><text x="318" y="166" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Motion History</text><text x="318" y="187" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Reads last 0.2 sec</text><text x="318" y="205" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Infers true grip/mass</text><line x1="408" y1="172" x2="444" y2="172" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><polygon points="452,126 462.4,119.3 600.4,119.3 590,126" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,126 600.4,119.3 600.4,211.3 590,218" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="452" y="126" width="138" height="92" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="521" y="156" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Real Robot</text><text x="521" y="177" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Adapts on day one</text><text x="521" y="196" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">No room retuning</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">MuJoCo randomization blocks brittle memorization; rapid history inference adapts to real wear.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Pair fast contact simulation with realistic physical variety and fast online adaptation so real wear stays inside practiced bounds.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Explain the two-part recipe cleanly: wide virtual practice stops memorization, and live motion history adapts to the exact room.</aside>
+    </section>
+    <section class="slide" data-idx="3">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 04 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Diffusion and Action-Chunk Policies Learned From Human Demonstrations</h1>
+      <p class="subhead">Predicting short overlapping action chunks stops drift, and denoising policies commit to one clean route instead of averaging two opposite paths.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why did action chunking and denoising action models replace single-step imitation controllers across dual-arm robotics labs?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Early imitation controllers predicted only one tiny arm move per camera frame. A tiny framing offset nudged the hand slightly off the human path, which created a weirder camera view on the next step. Within seconds, small errors snowballed until the fingers missed the target entirely.</p>
+          <p class="lead-p">In 2023, Zhao and colleagues fixed that drift with low-cost dual-arm teleoperation and Action Chunking. The controller predicts a short block of moves at once and blends overlapping chunks. The same year, Chi and colleagues built Diffusion Policy. When demos split left and right around a jar, averaging crashes into the jar. Denoising commits to one clean grasp path.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Controllers output short overlapping action chunks or sample one coherent route from a learned spread of valid human demonstrations.</li><li><strong>Why it works:</strong> Chunking cuts decision drift sharply, and denoising handles multiple valid grasp routes without blending opposing paths into a collision.</li><li><strong>Where it breaks:</strong> Both methods still depend on hundreds of clean human demonstrations and can hesitate when a scene looks completely unfamiliar.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Diffusion Paths &amp; Action Chunks" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Learned Policies</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Diffusion Paths &amp; Action Chunks</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="286" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="40" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Splitting Two Valid Grasp Paths</text><circle cx="56" cy="176" r="7" fill="#3a2e26"/><text x="56" y="198" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Start</text><circle cx="168" cy="176" r="18" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.6"/><text x="168" y="180" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Jar</text><circle cx="276" cy="176" r="7" fill="#9b4019"/><text x="276" y="198" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="9.5">Goal</text><path d="M63,172 C105,102 225,102 269,172" fill="none" stroke="#9b4019" stroke-width="3"/><text x="168" y="110" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Denoising picks 1 clean route</text><path d="M63,180 C105,248 225,248 269,180" fill="none" stroke="#8f7d69" stroke-width="2" stroke-dasharray="5 4"/><text x="168" y="252" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Other valid human demo</text><line x1="65" y1="176" x2="146" y2="176" stroke="#3a2e26" stroke-width="2.2" stroke-dasharray="3 3" marker-end="url(#arr-dark)"/><text x="106" y="167" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="8.8">Average hits</text><rect x="326" y="56" width="270" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="342" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Overlapping Action Chunks</text><polygon points="344,102 351.8,97.0 517.8,97.0 510,102" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="510,102 517.8,97.0 517.8,129.0 510,134" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="344" y="102" width="166" height="32" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="427" y="122" text-anchor="middle" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.8">Chunk 1 · Steps 1 to 8</text><polygon points="378,150 385.8,145.0 551.8,145.0 544,150" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="544,150 551.8,145.0 551.8,177.0 544,182" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="378" y="150" width="166" height="32" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="461" y="170" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.8">Chunk 2 · Steps 5 to 12</text><polygon points="412,198 419.8,193.0 585.8,193.0 578,198" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,198 585.8,193.0 585.8,225.0 578,230" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="412" y="198" width="166" height="32" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="495" y="218" text-anchor="middle" fill="#211a16" font-family="JetBrains Mono,monospace" font-size="9.8">Chunk 3 · Steps 9 to 16</text><text x="461" y="258" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Smooth overlap stops step-by-step drift</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Diffusion Policy commits to one clean route; Action Chunking blends short blocks to prevent drift.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Predict overlapping action chunks and sample one coherent route so small slips do not snowball and split choices never collide.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> The left-versus-right obstacle trap is the single clearest visual explanation of why action diffusion swept robotics in 2023.</aside>
+    </section>
+    <section class="slide" data-idx="4">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 05 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Live Force, Torque, and Optical Touch Feedback Loops</h1>
+      <p class="subhead">Overhead cameras lose sight behind the robot wrist right at contact, while joint force readings and optical gel fingertips feel slip immediately.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do generalist vision-language-action models still need wrist cameras, joint torque sensing, and optical touch fingertips to finish tight tasks?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Generalist vision-language-action models from Physical Intelligence and open projects like OpenVLA already follow spoken requests across dozens of everyday objects. They decide what to grab and guide the arm close to the target. Yet overhead room cameras lose sight behind the robot&#x27;s own forearm right when the final millimeters matter most.</p>
+          <p class="lead-p">Closing those last millimeters demands live physical feedback. Wrist cameras keep the target in view right up to contact. Joint force and torque sensors feel a jam before motors bend a part. Optical touch sensors such as GelSight place a tiny camera behind a patterned gel pad. When a cup slips, the gel shifts sideways and warns the fingers early.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Vision-language-action models choose the high-level plan while wrist cameras, joint torque, and optical gel pads govern live contact.</li><li><strong>Why it works:</strong> Local touch feels sideways slip, edge hits, and fragile squeeze forces even when the fingers are completely blocked from camera view.</li><li><strong>Where it breaks:</strong> Soft gel pads wear down under rough factory friction and require fresh calibration whenever tips are swapped.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Vision-to-Touch Contact Stack" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Touch Loops</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Vision-to-Touch Contact Stack</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Layered Sensing From Room Plan Down to Fingertip Slip</text><polygon points="28,96 37.1,90.1 199.1,90.1 190,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="190,96 199.1,90.1 199.1,254.1 190,260" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="162" height="164" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="109" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">1 · Coarse Plan</text><text x="109" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Room Camera</text><text x="109" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Generalist model</text><text x="109" y="185" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">picks target object</text><text x="109" y="218" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">Blind behind arm</text><text x="109" y="234" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9">near contact</text><line x1="200" y1="176" x2="220" y2="176" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark)"/><polygon points="226,96 235.1,90.1 397.1,90.1 388,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="388,96 397.1,90.1 397.1,254.1 388,260" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="162" height="164" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">2 · Final Alignment</text><text x="307" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Wrist &amp; Torque</text><text x="307" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Close-up wrist view</text><text x="307" y="185" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">clears arm shadow</text><text x="307" y="218" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Joint torque feels</text><text x="307" y="234" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">jammed edges fast</text><line x1="398" y1="176" x2="418" y2="176" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="424,96 433.1,90.1 597.1,90.1 588,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,96 597.1,90.1 597.1,254.1 588,260" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="164" height="164" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="506" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">3 · Live Hold</text><text x="506" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Optical Gel Pad</text><text x="506" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">GelSight tracks tiny</text><text x="506" y="185" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">surface dent &amp; shear</text><text x="506" y="218" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Catches cup slip</text><text x="506" y="234" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">before it drops</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Generalist models pick the object; wrist cameras, joint torque, and GelSight pads hold it safely.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Vision picks the target and coarse path, but live force and optical touch loops decide whether the hand actually holds on.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Compare it to buttoning a shirt: your eyes bring your hands near the button, but your fingertips finish the job blind.</aside>
+    </section>
+    <section class="slide" data-idx="5">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 06 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Where Current Research Still Breaks in Everyday Work</h1>
+      <p class="subhead">Even top generalist models still stall after a dropped grasp, tangle on soft cloth or cables, drift as gears wear, and hit strict force limits.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What four concrete failure modes still stop today&#x27;s best manipulation models from running unattended all week?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">First, long-horizon recovery stays brittle. When a cup slips or a box tips, many policies freeze or repeat the failed reach. Second, soft towels, plastic bags, and tangled wires change shape on every touch and hide knots from cameras.</p>
+          <p class="lead-p">Third, real hardware drifts over days and weeks. Rubber pads smooth out, belts stretch, motors warm up, and gear slack grows. Fourth, safety force ceilings strictly cap how fast and hard a robot moves near people. A policy tuned for fast lab speed often loses accuracy once human-safe caps switch on.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Slipped drops, tangled soft goods, slow mechanical wear, and strict safety ceilings expose gaps hidden by short lab trials.</li><li><strong>Why it works in short tests:</strong> Ten-second clean grasps rarely trigger wear drift, knot recovery, or human-safe speed limits.</li><li><strong>Where it breaks:</strong> Unattended multi-hour shifts fail whenever one missed grasp requires a human technician to walk over and reset the table.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Where Current Research Breaks" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Failure Modes</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Where Current Research Breaks</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Four Real-World Walls That Still Require Human Resets</text><polygon points="28,86 37.1,80.1 303.1,80.1 294,86" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,86 303.1,80.1 303.1,162.1 294,168" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="86" width="266" height="82" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="161" y="112" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">1 · Slip Recovery Stall</text><text x="161" y="133" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10.2">Dropped or tilted items freeze</text><text x="161" y="150" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Needs automatic re-grasp loop</text><polygon points="316,86 325.1,80.1 591.1,80.1 582,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="582,86 591.1,80.1 591.1,162.1 582,168" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="86" width="266" height="82" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="112" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">2 · Soft Cloth &amp; Cables</text><text x="449" y="133" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10.2">Shape changes on every touch</text><text x="449" y="150" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Hidden knots fool cameras</text><polygon points="28,190 37.1,184.1 303.1,184.1 294,190" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,190 303.1,184.1 303.1,266.1 294,272" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="190" width="266" height="82" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="161" y="216" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">3 · Hardware Wear Drift</text><text x="161" y="237" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.2">Worn rubber, loose belts, heat</text><text x="161" y="254" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Breaks fixed calibration over weeks</text><polygon points="316,190 325.1,184.1 591.1,184.1 582,190" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="582,190 591.1,184.1 591.1,266.1 582,272" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="316" y="190" width="266" height="82" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="216" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">4 · Safety Force Ceilings</text><text x="449" y="237" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.2">Human-safe caps cut lab speed</text><text x="449" y="254" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Precision drops under force caps</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">True autonomy begins after the first slip; unattended shifts fail on recovery, soft goods, and wear.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> True autonomy starts after the first mistake; a robot that cannot recover from a slip is still a supervised demo.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Ask every buyer one plain question: how many minutes can this arm run before a human must walk over and fix a mess?</aside>
+    </section>
+    <section class="slide" data-idx="6">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 07 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>The Startup and Industry Landscape</h1>
+      <p class="subhead">Billions are backing generalist robot brains, warehouse pickers, and humanoid bodies, yet each company owns a very different slice of physical contact.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do the leading robotics startups divide the stack between generalist software brains, warehouse arms, and humanoid hardware?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">The industry splits into three clear groups. First, generalist brain builders such as Physical Intelligence and Skild AI train shared control models meant to run across many robot arms and tasks.</p>
+          <p class="lead-p">Second, warehouse specialists such as Covariant and Dexterity focus on real bin picking and truck unloading where live force feedback pays today. Third, Figure, Sanctuary AI, and Agility Robotics build full-body humanoids and dexterous hands. They pair integrated hardware with learned control stacks for factories and logistics yards.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Capital flows across shared robot-brain models, force-guided warehouse arms, and full-body humanoid platforms.</li><li><strong>Why it works:</strong> Warehouse specialists capture daily contact logs in live production while generalist labs pool multi-robot data across tasks.</li><li><strong>Where it breaks:</strong> Hardware-heavy humanoid builders burn cash quickly if their hands still lack reliable touch sensing and fast slip recovery.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Startup Landscape: Three Layers" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Market Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Startup Landscape: Three Layers</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three Distinct Slices of the Robotics Manipulation Stack</text><polygon points="28,92 38.4,85.3 206.4,85.3 196,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,92 206.4,85.3 206.4,261.3 196,268" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="168" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Layer 1</text><text x="112" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Robot Brains</text><line x1="48" y1="148" x2="176" y2="148" stroke="#e3b98f" stroke-opacity="0.5"/><text x="112" y="174" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Physical Intelligence</text><text x="112" y="191" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Generalist control models</text><text x="112" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Skild AI</text><text x="112" y="239" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Cross-robot brain stack</text><polygon points="224,92 234.4,85.3 402.4,85.3 392,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,92 402.4,85.3 402.4,261.3 392,268" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="92" width="168" height="176" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="308" y="116" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Layer 2</text><text x="308" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Warehouse Contact</text><line x1="244" y1="148" x2="372" y2="148" stroke="#e3b98f" stroke-opacity="0.4"/><text x="308" y="174" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Covariant</text><text x="308" y="191" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Bin picking in live depots</text><text x="308" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Dexterity</text><text x="308" y="239" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Force-guided truck loading</text><polygon points="420,92 430.4,85.3 598.4,85.3 588,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,92 598.4,85.3 598.4,261.3 588,268" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="92" width="168" height="176" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="504" y="116" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Layer 3</text><text x="504" y="136" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Humanoid Bodies</text><line x1="440" y1="148" x2="568" y2="148" stroke="#dccfba"/><text x="504" y="172" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Figure</text><text x="504" y="188" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Factory bipedal fleet</text><text x="504" y="214" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Sanctuary AI</text><text x="504" y="230" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Dexterous hand focus</text><text x="504" y="254" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.2" font-weight="500">Agility Robotics · Logistics</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Separate walking body demos from teams owning force-safe finger contact at shift speed.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Separate who builds an impressive walking body from who actually owns reliable, force-safe finger contact at production speed.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Walk cleanly across the three pillars: generalist brains, warehouse force-guided pickers, and integrated humanoid platforms.</aside>
+    </section>
+    <section class="slide" data-idx="7">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 08 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Where Capital Crowds Versus Open Market Gaps</h1>
+      <p class="subhead">Investor money crowds into choreographed humanoid body demos, while contact-safe wrist controllers, tactile calibration, and slip-recovery verifiers remain wide open.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why is capital piling into glossy humanoid body demos while the unglamorous contact tools factories actually need remain underfunded?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Walking humanoids photograph well and attract headline venture rounds. Yet most factory and warehouse jobs happen from the wrist down. Dozens of funded teams are racing to build similar two-legged frames while fighting the exact same unsolved wrist and fingertip contact limits.</p>
+          <p class="lead-p">Three practical market gaps sit wide open below the hype. First, plug-and-play force-bounded wrist controllers that protect fragile parts on any arm brand. Second, fast calibration tools that keep optical touch pads accurate after weeks of wear. Third, independent slip-recovery test benches that score live recovery when parts shift mid-grasp.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Crowded capital chases full humanoid frames while contact-safe wrist stacks, touch calibration, and recovery verifiers stay scarce.</li><li><strong>Why it works for gap builders:</strong> Every robot brand needs safe force control, calibrated touch pads, and honest pre-deployment stress tests.</li><li><strong>Where it breaks:</strong> Selling another undifferentiated humanoid demo hits brutal hardware costs and skeptical factory buyers.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Capital Crowding vs. Open Gaps" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Market Gaps</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Capital Crowding vs. Open Gaps</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Crowded Body Showpieces vs. Wide-Open Wrist &amp; Touch Gaps</text><rect x="26" y="88" width="246" height="186" rx="6" fill="#ece4d5" stroke="#dccfba" stroke-width="1.2"/><text x="149" y="112" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.5">CROWDED CAPITAL</text><text x="149" y="136" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="14">Humanoid Demos</text><rect x="46" y="154" width="206" height="30" rx="4" fill="#fbf8f2" stroke="#dccfba"/><text x="149" y="173" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Dozens of bipedal frames</text><rect x="46" y="194" width="206" height="30" rx="4" fill="#fbf8f2" stroke="#dccfba"/><text x="149" y="213" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Same unsolved wrist limits</text><text x="149" y="254" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">High burn · Hard to stand out</text><line x1="278" y1="180" x2="306" y2="180" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust)"/><polygon points="314,88 323.1,82.1 593.1,82.1 584,88" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,88 593.1,82.1 593.1,134.1 584,140" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="314" y="88" width="270" height="52" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="111" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Gap 1 · Contact-Safe Wrist Control</text><text x="449" y="128" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Plug-in force bounds across any arm</text><polygon points="314,154 323.1,148.1 593.1,148.1 584,154" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,154 593.1,148.1 593.1,200.1 584,206" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="314" y="154" width="270" height="52" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="177" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Gap 2 · Optical Touch Calibration</text><text x="449" y="194" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Auto-recalibrate worn gel pads fast</text><polygon points="314,220 323.1,214.1 593.1,214.1 584,220" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,220 593.1,214.1 593.1,266.1 584,272" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="314" y="220" width="270" height="52" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="449" y="243" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Gap 3 · Slip-Recovery Verifiers</text><text x="449" y="260" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Score live bump and drop recovery</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Factory value lives in the final ten centimeters of safe contact, not hallway walking videos.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Skip crowded humanoid showpieces; build the force-safe wrist controllers, touch calibrators, and slip-recovery verifiers every fleet needs.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Most factory value happens in the last ten centimeters of finger contact, not in bipedal hallway walks.</aside>
+    </section>
+    <section class="slide" data-idx="8">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 09 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Patent and Defensibility Boundaries</h1>
+      <p class="subhead">Basic physics simulation and demonstration cloning are public prior art; defensible engineering seams live in force-bounded safety shields and live calibration loops.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where does real defensible engineering room still exist when core physics engines and imitation formulas are published openly?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">All patent notes here remain strictly <strong>Waiting on Patent Counsel</strong> and are technical engineering observations, not legal advice. Broad claims covering physics simulation, domain randomization, or training robot arms from human demonstrations face heavy public prior art.</p>
+          <p class="lead-p">Stronger engineering seams live where software meets physical safety and live sensor drift. One seam is a hardware-enforced contact safety shield that clips motor current, joint speed, and workspace walls below any neural policy. Another seam is a closed-loop sim-to-real calibration bridge that measures real gear slack, cable drag, and optical pad wear automatically between shifts.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Defensible inventions focus on hardware-enforced force shields, live drift calibration seams, and automated slip-recovery monitors.</li><li><strong>Why it works:</strong> Concrete cross-layer boundaries between firmware, touch sensors, and physics models are verifiable and hard to copy loosely.</li><li><strong>Where it breaks:</strong> Broad claims about using AI to control a robot arm fail prior-art scrutiny immediately.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Contact Safety &amp; Calibration Seams" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Room</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Contact Safety &amp; Calibration Seams</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Simulation Art vs. Hardware-Enforced Contact Seams</text><polygon points="34,214 44.4,207.3 580.4,207.3 570,214" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,214 580.4,207.3 580.4,255.3 570,262" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="214" width="536" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Public Prior Art · Basic Physics Simulation &amp; Demo Cloning</text><text x="302" y="252" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Openly published · Not defensible as broad claims</text><polygon points="34,108 43.1,102.1 209.1,102.1 200,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,108 209.1,102.1 209.1,188.1 200,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="117" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 1</text><text x="117" y="153" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Force-Bounded</text><text x="117" y="169" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Safety Shield</text><polygon points="218,108 227.1,102.1 393.1,102.1 384,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="384,108 393.1,102.1 393.1,188.1 384,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="218" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="301" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 2</text><text x="301" y="153" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Live Sim-to-Real</text><text x="301" y="169" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Wear Calibration</text><polygon points="402,108 411.1,102.1 577.1,102.1 568,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,108 577.1,102.1 577.1,188.1 568,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="402" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="485" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 3</text><text x="485" y="153" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Heartbeat &amp; Slip</text><text x="485" y="169" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Cutoff Monitor</text><rect x="382" y="54" width="212" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/><text x="488" y="70" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Waiting on Patent Counsel</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering notes only (Waiting on Patent Counsel): firmware-to-sensor seams beat broad claims.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Anchor invention disclosures in force-bounded safety shields and live calibration seams, keeping every claim <strong>Waiting on Patent Counsel</strong>.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Keep legal discipline crystal clear: public training math is open, while concrete firmware-to-sensor safety seams go to patent counsel.</aside>
+    </section>
+    <section class="slide" data-idx="9">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 10 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>What We Built and Verified Across Course Eleven</h1>
+      <p class="subhead">We built an open plain-English robotics guide, an interactive friction-contact-delay simulator, a mastery check, and hash-verified primary sources with zero invented scores.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete open learning tools and interactive physics checks did we build in Course Eleven to test these manipulation principles first-hand?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Rather than repeating demo claims or inventing scores, we built Course Eleven: Robotics, Manipulation, and Sim-to-Real Transfer from First Principles. It pairs ten plain-English chapters with a live browser simulator. Any reader can dial surface friction, signal delay, action chunking, and hard force cutoffs directly.</p>
+          <p class="lead-p">We also built an interactive mastery check, a five-minute audio briefing, a one-page cheat sheet, and a verified sources digest. Every primary reference carries a checked cryptographic file hash. No synthetic lab numbers or unverified robot pass rates appear anywhere.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Readers explore ten plain-English chapters, tune live friction and delay sliders, take the mastery check, and inspect hashed sources.</li><li><strong>Why it works:</strong> Let skeptics inject thirty milliseconds of signal delay or lower surface grip themselves and watch rigid control fail immediately.</li><li><strong>Where it breaks:</strong> Browser simulators teach core physical limits cleanly, yet real factory teams must still measure actual motor backlash and pad wear.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="What We Built and Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Course Eleven</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">What We Built and Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Course Eleven: Open Guide, Live Simulator, Hashed Sources</text><polygon points="28,94 37.1,88.1 211.1,88.1 202,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="202,94 211.1,88.1 211.1,202.1 202,208" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="94" width="174" height="114" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="115" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Ten Chapters</text><text x="115" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Plain Guide</text><text x="115" y="165" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Safe angles &amp; contact</text><text x="115" y="183" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Chunks &amp; hard cutoffs</text><polygon points="220,94 229.1,88.1 403.1,88.1 394,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="394,94 403.1,88.1 403.1,202.1 394,208" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="220" y="94" width="174" height="114" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="120" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Browser Lab</text><text x="307" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Live Simulator</text><text x="307" y="165" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Tune grip and delay</text><text x="307" y="183" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Watch rigid arms fail</text><polygon points="412,94 421.1,88.1 595.1,88.1 586,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,94 595.1,88.1 595.1,202.1 586,208" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="412" y="94" width="174" height="114" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="499" y="120" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Evidence Lock</text><text x="499" y="142" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Quiz &amp; Hashes</text><text x="499" y="165" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Interactive mastery</text><text x="499" y="183" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">8 hashed references</text><rect x="28" y="228" width="560" height="44" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/><text x="308" y="248" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Every concept pairs an everyday rule with a hands-on disproof test</text><text x="308" y="264" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.3">Strictly honest record · Zero synthetic or invented benchmark scores</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Open plain-English robotics guide, friction-delay simulator, mastery check, and hashed sources.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Honest open tools prove exactly how friction, delay, and force cutoffs govern contact without a single inflated demo score.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Point directly to the live Course Eleven site, interactive simulator, mastery check, and cryptographic source hashes — zero vanity metrics.</aside>
+    </section>
+    <section class="slide" data-idx="10">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 11 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>[3-5 Year Outlook] Factory-Grade Recovery and Shared Touch Benchmarks</h1>
+      <p class="subhead">Between 2027 and 2031, real factory deployment depends on self-recovery without human resets and shared benchmarks that score vision and touch together.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What two breakthroughs must arrive over the next three to five years to turn lab manipulation into unattended factory shifts?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Language instruction following is already moving fast. Over the next three to five years, the real test shifts to surviving ten thousand messy grasps without human resets. That requires native recovery loops. The arm must detect a tilted box or slipped rim, set it down cleanly, and re-grasp automatically.</p>
+          <p class="lead-p">Second, the field needs durable, low-cost touch skins and shared vision-plus-touch benchmarks. Those benchmarks must score surprise bumps, wet surfaces, and worn pads. Until labs report recovery rates under real disturbance, buyers cannot tell fragile demos from shift-ready arms.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Leading teams through 2031 will prioritize unattended slip recovery, rugged low-cost touch skins, and shared disturbance benchmarks.</li><li><strong>Why it works:</strong> Scoring unattended hours between human rescues aligns engineering directly with real factory economics.</li><li><strong>Where it breaks:</strong> Scaling vision model size alone without better touch durability and recovery benchmarks leaves robots stuck in supervised pilots.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Unattended Shift Path" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Unattended Shift Path</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three-to-Five-Year Path to Unattended Factory Shifts (2027–2031)</text><polygon points="28,174 38.4,167.3 204.4,167.3 194,174" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,174 204.4,167.3 204.4,259.3 194,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="174" width="166" height="92" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="198" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Today · Supervised</text><text x="111" y="220" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Lab Pilots</text><text x="111" y="242" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Human resets on slip</text><line x1="206" y1="200" x2="224" y2="178" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark)"/><polygon points="224,132 234.4,125.3 400.4,125.3 390,132" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,132 400.4,125.3 400.4,259.3 390,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="132" width="166" height="134" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="156" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">2027–2029 · Durable</text><text x="307" y="178" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Rugged Touch</text><text x="307" y="202" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Low-cost finger skins</text><text x="307" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Shared vision + touch</text><text x="307" y="244" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">Disturbance tests</text><line x1="402" y1="158" x2="420" y2="136" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust)"/><polygon points="420,90 430.4,83.3 596.4,83.3 586,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,90 596.4,83.3 596.4,259.3 586,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="90" width="166" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">2029–2031 · Shift-Ready</text><text x="503" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Self-Recovery</text><text x="503" y="162" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Detects tilted parts</text><text x="503" y="182" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Re-grasps without help</text><text x="503" y="202" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Certified force shields</text><text x="503" y="240" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Full unattended shifts</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Forecast (2027–2031): unattended recovery after a slip beats prettier first-try demo videos.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Over the next three to five years, unattended recovery after a slip will matter far more than prettier first-try videos.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Tag this clearly as a three-to-five-year outlook: unattended hours between human resets is the metric that wins real factories.</aside>
+    </section>
+    <section class="slide" data-idx="11">
+      <div class="s-meta">
+        <span class="s2s-eyebrow">Slide 12 of 12 · Trend 3A</span>
+        <span class="s-tag">Robot Manipulation &amp; Contact Feedback</span>
+      </div>
+      <hr class="double-rule">
+      <h1>Executive Takeaway and Five-Minute Buyer Disproof Test</h1>
+      <p class="subhead">Never trust a clean lab video; nudge the target object two centimeters mid-reach and watch whether the robot adapts or slams into the table.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can any executive or factory buyer separate real contact-aware manipulation from a brittle scripted demo in five minutes?</div>
+      <div class="slide-grid">
+        <div class="slide-copy">
+          <p class="lead-p">Any buyer can test a manipulation demo on the spot without reading a single paper. First, wait until the arm reaches out, then nudge the cup or box two centimeters sideways. A contact-aware arm tracks the shift smoothly. A brittle playback arm grabs empty air or slams the rim.</p>
+          <p class="lead-p">Second, hand the robot a wet, glossy, or heavier version without letting engineers retune the bench. Third, lightly tap the held object so it slips a few millimeters. Watch whether touch sensors tighten the grip or re-grasp cleanly while force caps keep the bench safe.</p>
+          <ul class="fact-list"><li><strong>What happens:</strong> Three five-minute physical probes — a two-centimeter nudge, a wet or heavier swap, and a mid-grasp slip — expose brittle demos immediately.</li><li><strong>Why it works:</strong> Real-time contact adaptation and hardware safety cutoffs cannot be faked when a human moves the target live.</li><li><strong>Where it breaks:</strong> Buyers who accept recorded clips or untouched stage props sign contracts for robots that stall on day one.</li></ul>
+        </div>
+        <div class="slide-visual">
+          <svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Five-Minute Buyer Disproof Test" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="194" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="113" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Five-Minute Buyer Disproof Test</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Five-Minute Buyer Audit: Three Live Physical Probes</text><polygon points="28,96 37.1,90.1 203.1,90.1 194,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,96 203.1,90.1 203.1,222.1 194,228" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="166" height="132" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Probe 1 · Shift</text><text x="111" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Nudge 2 cm</text><text x="111" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Move target mid-reach</text><text x="111" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Tracks smoothly live</text><text x="111" y="204" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Zero table slams</text><line x1="204" y1="162" x2="222" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="226,96 235.1,90.1 401.1,90.1 392,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,96 401.1,90.1 401.1,222.1 392,228" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="166" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Probe 2 · Swap</text><text x="309" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Wet or Heavy</text><text x="309" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Hand a soapy cup or</text><text x="309" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">heavier box cold</text><text x="309" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Zero bench retune</text><line x1="402" y1="162" x2="420" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust)"/><polygon points="424,96 433.1,90.1 599.1,90.1 590,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,96 599.1,90.1 599.1,222.1 590,228" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="166" height="132" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="507" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Probe 3 · Slip</text><text x="507" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Tap Mid-Hold</text><text x="507" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Tightens or re-grasps</text><text x="507" y="186" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Force caps stay safe</text><text x="507" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Pass all 3 = Buy</text><rect x="28" y="244" width="562" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="309" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">One two-centimeter nudge separates live contact intelligence from staged robotics theater.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Nudge two centimeters, swap in a wet or heavier item, and tap mid-grasp before signing.</text>
+</svg>
+        </div>
+      </div>
+      <div class="exec-strip"><strong>Takeaway:</strong> Move the target two centimeters, wet the surface, and trigger a small slip; buy only when the arm adapts safely live.</div>
+      <aside class="notes"><strong>Speaker Note:</strong> Close with the memorable five-minute rule: one two-centimeter nudge separates real physical intelligence from expensive theater.</aside>
+    </section>
+  </main>
+  <footer class="foot-note">
+    <span>Draft awaiting human meaning review · Claims gated</span>
+    <span>Keys: Left / Right arrows to move · N for speaker notes · G for grid</span>
+  </footer>
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var sel = document.getElementById('jumpSel');
+      var fill = document.getElementById('progFill');
+      var stage = document.getElementById('stage');
+      var notesBtn = document.getElementById('notesBtn');
+      var gridBtn = document.getElementById('gridBtn');
+      var cur = 0;
+
+      function show(idx) {
+        cur = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+        sel.value = String(cur);
+        fill.style.width = (((cur + 1) / slides.length) * 100).toFixed(1) + '%';
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#slide-' + (cur + 1));
+        }
+      }
+
+      var m = (window.location.hash || '').match(/slide-(\d+)/);
+      if (m) show(parseInt(m[1], 10) - 1); else show(0);
+
+      document.getElementById('prevBtn').addEventListener('click', function () { show(cur - 1); });
+      document.getElementById('nextBtn').addEventListener('click', function () { show(cur + 1); });
+      sel.addEventListener('change', function () { show(parseInt(sel.value, 10)); });
+      notesBtn.addEventListener('click', function () {
+        document.body.classList.toggle('show-notes');
+        notesBtn.classList.toggle('on', document.body.classList.contains('show-notes'));
+      });
+      gridBtn.addEventListener('click', function () {
+        stage.classList.toggle('grid-mode');
+        gridBtn.classList.toggle('on', stage.classList.contains('grid-mode'));
+      });
+      slides.forEach(function (s, i) {
+        s.addEventListener('click', function () {
+          if (stage.classList.contains('grid-mode')) {
+            stage.classList.remove('grid-mode');
+            gridBtn.classList.remove('on');
+            show(i);
+          }
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(cur + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+        else if (e.key.toLowerCase() === 'n') { notesBtn.click(); }
+        else if (e.key.toLowerCase() === 'g') { gridBtn.click(); }
+      });
+    })();
+  </script>
+</body>
+</html>

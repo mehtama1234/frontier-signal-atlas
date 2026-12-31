@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trend 3B · Physics-Checked World Models · Executive Brief</title>
+  <link rel="stylesheet" href="../s2s/kit/s2s-tokens.css">
+  <script defer src="../s2s/kit/s2s-jump.js"></script>
+  <style>
+
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-normal.woff2') format('woff2'); font-weight:400 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Fraunces'; src:url('../s2s/fonts/fraunces-latin-400-italic.woff2') format('woff2'); font-weight:400 700; font-style:italic; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'Inter Tight'; src:url('../s2s/fonts/inter-tight-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+    @font-face { font-family:'JetBrains Mono'; src:url('../s2s/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight:500 700; font-style:normal; font-display:swap; }
+
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--s2s-page); color:var(--s2s-ink); font-family:var(--s2s-sans); overflow-x:hidden; }
+    .topbar { background:var(--s2s-espresso); color:#f4ede1; min-height:48px; padding:6px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .topbar .brand { font-family:var(--s2s-serif); font-size:1rem; color:#f4ede1; text-decoration:none; }
+    .ctrls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .ctrls a, .ctrls button { font-family:var(--s2s-mono); color:#f4ede1; background:transparent; border:1px solid #6b5b4f; border-radius:var(--s2s-radius); padding:4px 9px; font-size:0.74rem; text-decoration:none; cursor:pointer; }
+    .ctrls a:hover, .ctrls button:hover { border-color:#e3b98f; color:#e3b98f; }
+    .ctrls a.primary { background:var(--s2s-rust); border-color:var(--s2s-rust); color:#fbf8f2; }
+    .hero { max-width:960px; margin:24px auto 16px; padding:24px 28px; background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-top:4px solid var(--s2s-rust); border-radius:var(--s2s-radius); }
+    .hero h1 { margin:6px 0 8px; font-family:var(--s2s-serif); font-weight:400; font-size:clamp(1.6rem,3vw,2.25rem); line-height:1.15; }
+    .hero p { margin:0 0 12px; color:var(--s2s-muted); font-size:1rem; line-height:1.45; }
+    .gate-pill { display:inline-block; font-family:var(--s2s-mono); font-size:0.74rem; background:var(--s2s-sand); color:var(--s2s-rust); padding:4px 10px; border-radius:4px; border:1px dashed var(--s2s-rust); }
+    .layout { max-width:960px; margin:0 auto 48px; padding:0 16px; }
+    .toc { background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-radius:var(--s2s-radius); padding:16px 20px; margin-bottom:20px; }
+    .s2s-eyebrow { text-transform:none; }
+    .toc-title { font-family:var(--s2s-mono); font-size:0.78rem; color:var(--s2s-rust); letter-spacing:0.06em; margin:0 0 10px; }
+    .toc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:6px 16px; }
+    .toc-grid a { color:var(--s2s-ink); text-decoration:none; font-size:0.86rem; padding:4px 0; border-bottom:1px solid var(--s2s-sand); display:block; }
+    .toc-grid a:hover { color:var(--s2s-rust); }
+    .toc-grid a span { font-family:var(--s2s-mono); color:var(--s2s-rust); margin-right:6px; font-size:0.78rem; }
+    .brief-sec { background:var(--s2s-paper); border:var(--s2s-line-w) solid var(--s2s-line); border-radius:var(--s2s-radius); padding:22px 26px; margin-bottom:20px; }
+    .b-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--s2s-muted); margin-bottom:6px; }
+    .slide-jump { font-family:var(--s2s-mono); font-size:0.74rem; color:var(--s2s-rust); text-decoration:none; }
+    .slide-jump:hover { text-decoration:underline; }
+    .brief-sec h2 { margin:0 0 6px; font-family:var(--s2s-serif); font-weight:400; font-size:1.45rem; line-height:1.2; }
+    .b-subhead { margin:0 0 12px; font-family:var(--s2s-serif); font-style:italic; color:var(--s2s-muted); font-size:0.98rem; }
+    .why-q { background:var(--s2s-sand); border-left:3px solid var(--s2s-espresso); padding:8px 12px; border-radius:4px; font-size:0.9rem; margin-bottom:14px; }
+    .b-figure { max-width:680px; margin:14px auto; }
+    .s2s-plate { width:100%; height:auto; display:block; border-radius:8px; }
+    .b-prose p { font-size:0.96rem; line-height:1.6; margin:0 0 12px; }
+    .b-facts { margin:12px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .b-facts li { background:var(--s2s-page); border:1px solid var(--s2s-line); border-radius:4px; padding:8px 12px; font-size:0.88rem; line-height:1.45; }
+    .b-facts li.takeaway-row { background:var(--s2s-sand); border-left:3px solid var(--s2s-rust); }
+    @media (max-width:640px) { .hero, .brief-sec { padding:16px; } }
+    @media print { .topbar { display:none; } .brief-sec { break-inside:avoid; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">Sense-to-Silicon · Trend 3B Executive Brief</a>
+    <nav class="ctrls" aria-label="Brief navigation">
+      <a href="../index.html">Atlas Hub</a>
+      <a href="index.html">Trends</a>
+      <a href="../master-keynote.html">Master Keynote</a>
+      <a class="primary" href="trend-3b-deck.html">Open 12-Slide Deck</a>
+      <button onclick="window.print()" type="button">Print</button>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="s2s-eyebrow" style="color:var(--s2s-rust);">Research Dossier · Trend 3B</div>
+    <h1>Physics-Checked World Models</h1>
+    <p>How compact internal state models, abstract video predictors, and explicit three-dimensional collision guards turn fragile movie generators into trustworthy pre-flight physics simulators.</p>
+    <span class="gate-pill">Draft awaiting human meaning review · Claims gated</span>
+  </section>
+  <main class="layout">
+    <nav class="toc" aria-label="Sections">
+      <div class="toc-title">Twelve Plain-English Sections</div>
+      <div class="toc-grid"><a href="#sec-01"><span>01</span> Lifelike Video Generators Still Let Solid Objects Melt or Pass Through Walls</a><a href="#sec-02"><span>02</span> Predicting Every Pixel Wastes Compute on Noise While Small Errors Pile Up</a><a href="#sec-03"><span>03</span> Compact Internal State Models Rehearse Actions Safely Before Moving Hardware</a><a href="#sec-04"><span>04</span> Predicting Abstract Physical State Beats Redrawing Unpredictable Background Pixels</a><a href="#sec-05"><span>05</span> Hybrid Neural-Plus-Physics Guards Block Collisions and Impossible Gravity Before Action</a><a href="#sec-06"><span>06</span> Long Horizons, Hidden Mass, and Camera Turns Still Break Current World Models</a><a href="#sec-07"><span>07</span> Six Leaders Anchor the World-Model Landscape Across Spatial, Driving, and Video Stacks</a><a href="#sec-08"><span>08</span> Capital Crowds Into Video Demos While Physics-Checked Industrial Evaluators Sit Wide Open</a><a href="#sec-09"><span>09</span> Defensible Patent Room Sits in Physics-Gated Rollout Checkers and Geometry Memory Seams</a><a href="#sec-10"><span>10</span> What We Built and Verified Across Course 09 World Models and Interactive Simulators</a><a href="#sec-11"><span>11</span> Calibrated Three-Dimensional World Twins Will Become Safety Pre-Flight Simulators</a><a href="#sec-12"><span>12</span> Expose Any Fake Physics World Model in Two Minutes With One Hidden-Object Test</a></div>
+    </nav>
+    <article class="brief-sec" id="sec-01">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 01 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-1">Open Slide 01 &rarr;</a>
+      </div>
+      <h2>Lifelike Video Generators Still Let Solid Objects Melt or Pass Through Walls</h2>
+      <p class="b-subhead">Pretty AI movies copy surface light well, yet they lack solid geometry and break basic gravity and contact rules.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do modern video models render cinema-grade water while letting a rolling ball sink straight through a wooden table?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Visual Illusion vs. Solid Contact" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-1)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 01 · The Problem</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Visual Illusion vs. Solid Contact</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="276" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="38" y="78" fill="#9b4019" font-family="Fraunces,Georgia,serif" font-size="12.5">Pure Video Generator</text><text x="38" y="96" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Copies light and texture, lacks solid shape</text><polygon points="58,178 69.7,170.4 263.7,170.4 252,178" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="252,178 263.7,170.4 263.7,194.4 252,202" fill="#c8b8a2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="58" y="178" width="194" height="24" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><path d="M98,118 C126,122 146,154 156,196 C162,218 176,232 194,242" fill="none" stroke="#9b4019" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-rust-1)"/><circle cx="98" cy="118" r="11" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/><circle cx="154" cy="188" r="11" fill="#9b4019" fill-opacity="0.72" stroke="#3a2e26" stroke-width="1.2" stroke-dasharray="3 2"/><text x="162" y="264" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Solid ball sinks straight through wood</text><rect x="320" y="56" width="276" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="334" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Physics-Checked Model</text><text x="334" y="96" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Enforces solid surface and downward gravity</text><polygon points="354,178 365.7,170.4 559.7,170.4 548,178" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="548,178 559.7,170.4 559.7,194.4 548,202" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="354" y="178" width="194" height="24" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><path d="M392,118 C416,122 434,148 446,166 C462,140 486,128 518,136" fill="none" stroke="#3a2e26" stroke-width="2.6" marker-end="url(#arr-dark-1)"/><circle cx="392" cy="118" r="11" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/><circle cx="446" cy="166" r="10" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2"/><circle cx="524" cy="138" r="10" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2"/><text x="458" y="264" text-anchor="middle" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">Rigid contact blocks clipping cleanly</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Crisp lighting hides broken physics until a solid object hits a real surface.</text>
+</svg></div>
+      <div class="b-prose"><p>Modern video generators learn how millions of short camera clips look from frame to frame. They excel at glossy reflections, soft shadows, and realistic textures. Yet they store surface patterns rather than solid three-dimensional shapes, weight, or contact forces.</p><p>Watch closely whenever one solid object slides behind another or drops onto a shelf. A pure video generator often melts the hidden cup into the table or changes its color. Two rigid parts may pass right through each other. A robot or car that plans inside such a broken movie will crash.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Pure video generators predict likely screen pixels without solid boundaries, object permanence, or downward gravity.</li><li><strong>Why it fools viewers:</strong> Crisp surface textures and smooth camera motion hide contact errors during short demo clips.</li><li><strong>Where it breaks:</strong> Once a robot grips a real part or brakes near a hidden pedestrian, visual illusions cause real crashes.</li><li class="takeaway-row"><strong>Takeaway:</strong> Movie beauty is not physical truth; real machines need world models that obey solid geometry and gravity.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-02">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 02 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-2">Open Slide 02 &rarr;</a>
+      </div>
+      <h2>Predicting Every Pixel Wastes Compute on Noise While Small Errors Pile Up</h2>
+      <p class="b-subhead">Spending model capacity on swaying leaves and shifting clouds starves real object physics, while tiny frame mistakes snowball across long runs.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why is predicting every camera pixel both too expensive for control and too unstable for long action planning?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Pixel Waste &amp; Rollout Drift" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-2)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 02 · Why It Is Hard</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Pixel Waste &amp; Rollout Drift</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="268" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="38" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Where Pixel Compute Goes</text><text x="38" y="106" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.5">Swaying leaves, clouds, glare</text><rect x="38" y="114" width="236" height="22" rx="3" fill="#dccfba"/><rect x="38" y="114" width="200" height="22" rx="3" fill="#8f7d69"/><text x="230" y="129" text-anchor="end" fill="#fbf8f2" font-family="JetBrains Mono,monospace" font-size="9.5">85% noise</text><text x="38" y="164" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Movable arm, cup, or car</text><rect x="38" y="172" width="236" height="22" rx="3" fill="#ece4d5"/><rect x="38" y="172" width="36" height="22" rx="3" fill="#9b4019"/><text x="82" y="187" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">15% real control</text><rect x="38" y="216" width="236" height="46" rx="4" fill="#ece4d5" stroke="#dccfba"/><text x="156" y="236" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10" font-weight="500">Pixel matching scores noise equally</text><text x="156" y="253" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.5">Higher resolution makes waste heavier</text><rect x="312" y="56" width="284" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="328" y="78" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Self-Fed Rollout Error</text><line x1="346" y1="236" x2="574" y2="236" stroke="#8f7d69" stroke-width="1.2"/><line x1="346" y1="100" x2="346" y2="236" stroke="#8f7d69" stroke-width="1.2"/><text x="460" y="258" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Predicted frames ahead (1 to 50)</text><path d="M352,226 C404,222 456,192 508,144 C536,118 554,108 568,104" fill="none" stroke="#9b4019" stroke-width="2.8" stroke-dasharray="6 4"/><circle cx="568" cy="104" r="4.5" fill="#9b4019"/><text x="480" y="106" text-anchor="end" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="9.8" font-weight="500">Clean-only training melts</text><path d="M352,226 C418,220 492,212 568,204" fill="none" stroke="#3a2e26" stroke-width="2.8"/><circle cx="568" cy="204" r="4.5" fill="#3a2e26"/><text x="564" y="194" text-anchor="end" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="9.8" font-weight="500">Self-fed training holds steady</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Raw pixel prediction wastes compute on clutter while tiny frame errors snowball fast.</text>
+</svg></div>
+      <div class="b-prose"><p>In any outdoor street or busy room, background noise shifts far more pixels than the object a machine controls. Swaying leaves, glare, and passing clouds shift thousands of dots every second. A model trained to match raw pixels spends its capacity on clutter instead of moving hands or cars.</p><p>Worse still, step-by-step video prediction splits training from live use. During training, the model sees clean real frames at every step. During live planning, it feeds its own slightly imperfect frames back into itself. Tiny shifts in speed pile up fast until frame fifty blurs into chaos.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Pixel-matching losses chase noisy background motion, and self-fed rollouts multiply tiny frame errors at every step.</li><li><strong>Why it breaks real control:</strong> A planner that loses track of object position after two seconds cannot guide multi-step physical work.</li><li><strong>Where it stalls:</strong> Increasing video resolution makes background noise even heavier without fixing underlying contact physics.</li><li class="takeaway-row"><strong>Takeaway:</strong> Reliable world models stop redrawing background pixels and train directly against their own drifted rollouts.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-03">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 03 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-3">Open Slide 03 &rarr;</a>
+      </div>
+      <h2>Compact Internal State Models Rehearse Actions Safely Before Moving Hardware</h2>
+      <p class="b-subhead">Pioneering systems like World Models and DreamerV3 compress camera views into a tight internal state so agents test thousands of actions safely offline.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do compact internal state models let a robot or game agent practice thousands of moves without wearing out real machines?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Compact Internal State Rehearsal" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-3)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 03 · Approach 1</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Compact Internal State Rehearsal</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="62" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Fast Mental Rehearsal Inside a Compact Internal State</text><polygon points="26,122 35.1,116.1 149.1,116.1 140,122" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="140,122 149.1,116.1 149.1,186.1 140,192" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="122" width="114" height="70" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="83" y="151" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Raw Camera</text><text x="83" y="169" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Millions of dots</text><line x1="150" y1="157" x2="182" y2="157" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark-3)"/><polygon points="190,114 200.4,107.3 334.4,107.3 324,114" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="324,114 334.4,107.3 334.4,191.3 324,198" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="190" y="114" width="134" height="84" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="257" y="142" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Compact State</text><text x="257" y="162" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Dozens of numbers</text><text x="257" y="180" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Action transitions</text><text x="257" y="84" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">1,000x faster offline trials</text><path d="M222,107 C222,89 292,89 292,107" fill="none" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust-3)"/><line x1="336" y1="157" x2="368" y2="157" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-3)"/><polygon points="376,122 385.1,116.1 485.1,116.1 476,122" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="476,122 485.1,116.1 485.1,186.1 476,192" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="376" y="122" width="100" height="70" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="426" y="151" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Fast Policy</text><text x="426" y="169" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Direct moves</text><line x1="486" y1="157" x2="512" y2="157" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark-3)"/><polygon points="520,127 527.8,122.0 599.8,122.0 592,127" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="592,127 599.8,122.0 599.8,182.0 592,187" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="520" y="127" width="72" height="60" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="556" y="153" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Real</text><text x="556" y="169" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Robot</text><rect x="26" y="218" width="568" height="58" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="42" y="240" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="11.5">Verified Milestones:</text><text x="42" y="260" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Ha &amp; Schmidhuber (2018): compact rehearsal  |  DreamerV3 (2023): 150+ tasks &amp; Minecraft diamonds from scratch</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Rehearsing actions inside a tiny numerical summary avoids hardware wear and slow pixel math.</text>
+</svg></div>
+      <div class="b-prose"><p>In 2018, David Ha and Jurgen Schmidhuber compressed raw visual frames into a tiny internal summary. A fast transition network predicts how that summary shifts after each steering or motor command. The summary holds dozens of numbers instead of millions of pixels. Mental rehearsal runs thousands of times faster than real hardware.</p><p>In 2023, Danijar Hafner and colleagues scaled that idea into DreamerV3 across more than one hundred and fifty tasks. DreamerV3 learns one compact internal world model and trains a fast policy inside imagined rollouts. It even mined diamonds in Minecraft from scratch without human play recordings.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> An encoder squeezes camera views into a compact internal state, and a transition model predicts next states for candidate actions.</li><li><strong>Why it works:</strong> Rehearsing inside a tiny numerical state saves compute, avoids physical wear, and trains fast direct motor policies.</li><li><strong>Where it breaks:</strong> If the compact internal state drops a small distant obstacle, the agent plans right into a real hazard.</li><li class="takeaway-row"><strong>Takeaway:</strong> Compact internal rehearsal turns slow, risky physical trial and error into fast, safe offline practice.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-04">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 04 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-4">Open Slide 04 &rarr;</a>
+      </div>
+      <h2>Predicting Abstract Physical State Beats Redrawing Unpredictable Background Pixels</h2>
+      <p class="b-subhead">Video joint-embedding predictors led by Yann LeCun and Meta skip pixel generation completely and forecast only abstract motion that actions can actually change.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why does predicting an abstract physical summary work better than generating crisp camera frames when teaching machines how the world moves?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Abstract State vs. Pixel Decoding" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-4)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 04 · Approach 2</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Abstract State vs. Pixel Decoding</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Predict Abstract Physical State — Skip Redrawing Pixels</text><polygon points="28,92 37.1,86.1 175.1,86.1 166,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="166,92 175.1,86.1 175.1,140.1 166,146" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="138" height="54" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="97" y="116" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Observed Clip</text><text x="97" y="133" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Scene + Action</text><line x1="178" y1="119" x2="214" y2="119" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust-4)"/><polygon points="222,92 231.1,86.1 393.1,86.1 384,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="384,92 393.1,86.1 393.1,140.1 384,146" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="222" y="92" width="162" height="54" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="303" y="116" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Abstract Predictor</text><text x="303" y="133" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9">Objects &amp; forces only</text><line x1="396" y1="119" x2="432" y2="119" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust-4)"/><polygon points="440,92 449.1,86.1 595.1,86.1 586,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,92 595.1,86.1 595.1,140.1 586,146" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="440" y="92" width="146" height="54" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="513" y="116" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Next State Plan</text><text x="513" y="133" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9">Fast action score</text><rect x="28" y="182" width="558" height="86" rx="6" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2" stroke-dasharray="5 4"/><text x="48" y="208" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="12">Bypassed: Heavy Pixel Decoder (Blowing Leaves, Shadows, Texture)</text><text x="48" y="232" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.2">Meta video joint-embedding predictors (2024–2025) mask video regions and match abstract features directly.</text><text x="48" y="252" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Result: Zero compute wasted painting unpredictable background motion.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Forecasting abstract physical state keeps capacity focused on movable objects and contact.</text>
+</svg></div>
+      <div class="b-prose"><p>Across 2024 and 2025, Yann LeCun and researchers at Meta advanced video joint-embedding predictors to cure pixel waste. The system skips drawing future blades of grass or rippling shadows. Instead, it masks video patches and predicts their abstract feature summary. Unpredictable surface noise disappears from the learning target.</p><p>When paired with robot or camera actions, this abstract predictor focuses on movable objects, forces, and spatial relations. No heavy pixel decoder runs during planning, so the model scores candidate action sequences rapidly. It learns physical intuition from plain unlabeled video without wasting compute on movie polish.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> The model encodes video clips into abstract state vectors and predicts future abstract states directly without drawing pixels.</li><li><strong>Why it works:</strong> Dropping pixel decoding frees model capacity for object motion, occlusion, and cause-and-effect under heavy visual clutter.</li><li><strong>Where it breaks:</strong> Without an explicit three-dimensional map or physics check, abstract features can still drift during long occluded turns.</li><li class="takeaway-row"><strong>Takeaway:</strong> Skip redrawing unpredictable pixels; predict the abstract physical state that real actions actually control.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-05">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 05 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-5">Open Slide 05 &rarr;</a>
+      </div>
+      <h2>Hybrid Neural-Plus-Physics Guards Block Collisions and Impossible Gravity Before Action</h2>
+      <p class="b-subhead">Pairing fast neural imagination with three-dimensional geometry, rigid-body contact checks, and conservation guards stops impossible plans before motors move.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How do hybrid world models combine the rich flexibility of neural video predictors with the strict safety of classical physics?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Hybrid Neural-Plus-Physics Gate" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-5)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 05 · Approach 3</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Hybrid Neural-Plus-Physics Gate</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Neural Imagination Checked by Explicit Geometry and Physics</text><polygon points="26,114 35.1,108.1 181.1,108.1 172,114" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="172,114 181.1,108.1 181.1,202.1 172,208" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="26" y="114" width="146" height="94" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="99" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Neural World</text><text x="99" y="164" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Rich varied scenes</text><text x="99" y="182" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Genie · Cosmos · Wayve</text><line x1="184" y1="161" x2="220" y2="161" stroke="#9b4019" stroke-width="2.4" marker-end="url(#arr-rust-5)"/><polygon points="228,86 239.7,78.4 423.7,78.4 412,86" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="412,86 423.7,78.4 423.7,230.4 412,238" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="228" y="86" width="184" height="152" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="320" y="112" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Physics Check Gate</text><line x1="246" y1="124" x2="394" y2="124" stroke="#e3b98f" stroke-opacity="0.55"/><text x="320" y="148" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">1. Shared spatial geometry</text><text x="320" y="172" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">2. Rigid-body collision check</text><text x="320" y="196" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="10.5">3. Gravity &amp; mass bounds</text><text x="320" y="222" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Veto impossible steps</text><line x1="426" y1="136" x2="464" y2="118" stroke="#3a2e26" stroke-width="2.2" marker-end="url(#arr-dark-5)"/><polygon points="472,86 479.8,81.0 597.8,81.0 590,86" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,86 597.8,81.0 597.8,143.0 590,148" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="472" y="86" width="118" height="62" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="531" y="112" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Safe Plan</text><text x="531" y="130" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Send to motors</text><line x1="426" y1="194" x2="464" y2="212" stroke="#9b4019" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arr-rust-5)"/><polygon points="472,184 479.8,179.0 597.8,179.0 590,184" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,184 597.8,179.0 597.8,235.0 590,240" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="472" y="184" width="118" height="56" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="531" y="208" text-anchor="middle" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Vetoed</text><text x="531" y="225" text-anchor="middle" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9">Block &amp; replan</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Neural models supply real-world variety while explicit collision and gravity checks enforce safety.</text>
+</svg></div>
+      <div class="b-prose"><p>Interactive video simulators like DeepMind Genie, Nvidia Cosmos, and Wayve driving models build rich, varied scenes. Hand-coded game engines struggle to match that visual variety. Yet pure neural generators still let objects warp behind screens, clip through walls, or ignore momentum. Safety teams cannot rely on neural imagination alone.</p><p>Hybrid physics-checked world models place an explicit check gate beside the neural predictor. The neural model proposes rich scene dynamics and human motion. A three-dimensional geometry map anchors walls and objects in shared space. Rigid-body collision checks, gravity bounds, and mass rules inspect every step and veto impossible plans.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Fast neural predictors propose rich future scenes, and explicit three-dimensional collision and gravity checkers veto physical violations.</li><li><strong>Why it works:</strong> Neural models supply real-world visual variety while exact geometry and rigid-body rules enforce solid contact and permanence.</li><li><strong>Where it breaks:</strong> Soft cloth, splashing liquids, and deformable foods remain hard to check with simple rigid-body collision shapes.</li><li class="takeaway-row"><strong>Takeaway:</strong> Pair neural imagination with explicit three-dimensional geometry and physics guards so impossible rollouts never reach real motors.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-06">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 06 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-6">Open Slide 06 &rarr;</a>
+      </div>
+      <h2>Long Horizons, Hidden Mass, and Camera Turns Still Break Current World Models</h2>
+      <p class="b-subhead">Even strong world models stumble when objects vanish for ten seconds, cameras turn full circles, or unseen weight and friction decide a crash.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which everyday physical situations still cause top world models to drift, forget objects, or misjudge danger?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Four Unsolved Physical Gaps" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-6)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 06 · Failure Modes</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Four Unsolved Physical Gaps</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="66" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Four Real-World Gaps Where Current World Models Still Break</text><polygon points="28,82 35.8,77.0 301.8,77.0 294,82" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,82 301.8,77.0 301.8,163.0 294,168" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="82" width="266" height="86" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="44" y="106" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Gap 01 · Hidden Objects</text><text x="44" y="128" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">10-Second Occlusion Loss</text><text x="44" y="148" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Blocked items vanish or warp behind screens</text><polygon points="318,82 325.8,77.0 591.8,77.0 584,82" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,82 591.8,77.0 591.8,163.0 584,168" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="82" width="266" height="86" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="334" y="106" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Gap 02 · Camera Turns</text><text x="334" y="128" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Full-Circle Geometry Drift</text><text x="334" y="148" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Doorways shift after one full 360-degree pan</text><polygon points="28,186 35.8,181.0 301.8,181.0 294,186" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="294,186 301.8,181.0 301.8,267.0 294,272" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="186" width="266" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="44" y="210" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Gap 03 · Unseen Physics</text><text x="44" y="232" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">Hidden Mass &amp; Ice Friction</text><text x="44" y="252" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Cameras cannot weigh a sealed box or feel ice</text><polygon points="318,186 325.8,181.0 591.8,181.0 584,186" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="584,186 591.8,181.0 591.8,267.0 584,272" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="318" y="186" width="266" height="86" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="334" y="210" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Gap 04 · Rare Crashes</text><text x="334" y="232" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="12.5">Blurry Average Outcomes</text><text x="334" y="252" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Rare edge crashes blur two sharp paths together</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Eyes alone miss hidden weight and grip; unanchored frames forget blocked objects fast.</text>
+</svg></div>
+      <div class="b-prose"><p>Four stubborn gaps keep current world models out of unguarded safety roles. First, long-horizon object permanence fades fast: hide a toy behind a box for ten seconds, and many predictors forget it exists. Second, unanchored camera turns drift. Spin a view three hundred and sixty degrees back to the start, and doorways often shift out of alignment.</p><p>Third, cameras show color and shape but never reveal hidden weight or slipperiness directly. Two identical cardboard boxes can hold feathers or bricks, and wet ice looks nearly identical to dry asphalt. Fourth, rare crash edge cases appear seldom in training video, causing pure data-driven models to blur two sharp outcomes into an impossible middle.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Models lose hidden objects over long gaps, drift across full camera turns, and misread unseen weight, friction, or rare crashes.</li><li><strong>Why it persists:</strong> Passive camera pixels hide internal mass and surface grip until a machine makes real physical contact.</li><li><strong>Where it breaks safety:</strong> Misjudging icy traction or forgetting a blocked cyclist for three seconds can ruin an autonomous braking plan.</li><li class="takeaway-row"><strong>Takeaway:</strong> Any serious world model must prove full-circle geometric permanence, hidden-object memory, and live contact sensor updates.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-07">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 07 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-7">Open Slide 07 &rarr;</a>
+      </div>
+      <h2>Six Leaders Anchor the World-Model Landscape Across Spatial, Driving, and Video Stacks</h2>
+      <p class="b-subhead">World Labs, Wayve, Waabi, Runway, Odyssey, and Nvidia Cosmos represent distinct bets across spatial rooms, driving simulators, and creative video.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Which major companies are building world models today, and how do their engineering bets separate entertainment from physical safety?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="World-Model Industry Landscape" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-7)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 07 · Market Map</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">World-Model Industry Landscape</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Six Leaders Across Driving, Spatial Rooms, and Live Video</text><polygon points="28,92 38.4,85.3 206.4,85.3 196,92" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="196,92 206.4,85.3 206.4,259.3 196,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="92" width="168" height="174" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="112" y="118" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Pillar 1</text><text x="112" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Road &amp; Fleet</text><line x1="48" y1="150" x2="176" y2="150" stroke="#e3b98f" stroke-opacity="0.5"/><text x="112" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Wayve</text><text x="112" y="193" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">City driving rehearsal</text><text x="112" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Waabi</text><text x="112" y="239" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="9.8">Closed-loop truck tests</text><polygon points="224,92 234.4,85.3 402.4,85.3 392,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,92 402.4,85.3 402.4,259.3 392,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="92" width="168" height="174" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="308" y="118" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Pillar 2</text><text x="308" y="138" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Physical Space</text><line x1="244" y1="150" x2="372" y2="150" stroke="#e3b98f" stroke-opacity="0.4"/><text x="308" y="176" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">World Labs</text><text x="308" y="193" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Persistent spatial rooms</text><text x="308" y="222" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Nvidia Cosmos</text><text x="308" y="239" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="9.8">Open physical world stack</text><polygon points="420,92 430.4,85.3 598.4,85.3 588,92" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588,92 598.4,85.3 598.4,259.3 588,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="92" width="168" height="174" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="504" y="118" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.2">Pillar 3</text><text x="504" y="138" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13.5">Live Video</text><line x1="440" y1="150" x2="568" y2="150" stroke="#dccfba"/><text x="504" y="176" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Runway</text><text x="504" y="193" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Creative film &amp; video</text><text x="504" y="222" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11.5" font-weight="500">Odyssey</text><text x="504" y="239" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="9.8">Interactive visual worlds</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Separate companies selling visual storytelling from teams certifying physical safety.</text>
+</svg></div>
+      <div class="b-prose"><p>The industry splits cleanly between physical safety simulators, persistent three-dimensional room builders, and creative video engines. In autonomous driving, Wayve builds action-conditioned driving world models trained on real road video to rehearse complex city traffic. Waabi pairs neural sensor simulation with closed-loop driving tests so autonomous trucks practice rare highway hazards safely before public roads.</p><p>In three-dimensional spatial worlds, World Labs builds persistent, navigable environments where rooms keep fixed geometry as cameras move freely. Nvidia Cosmos supplies open physical world foundation models and synthetic data pipelines for factory robots and vehicles. Meanwhile, Runway and Odyssey push interactive real-time video generation for film, media, and live playable worlds.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Driving and robotics labs invest in closed-loop physical testing, while spatial and media startups focus on persistent rooms and live video.</li><li><strong>Why it matters:</strong> Each company chooses a different balance between visual richness, frames per second, and strict physical accuracy.</li><li><strong>Where it breaks:</strong> Creative video tools built for visual storytelling rarely carry the certified collision and braking guarantees required by vehicles.</li><li class="takeaway-row"><strong>Takeaway:</strong> Judge each world-model company by whether its customers buy visual entertainment or certified physical safety.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-08">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 08 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-8">Open Slide 08 &rarr;</a>
+      </div>
+      <h2>Capital Crowds Into Video Demos While Physics-Checked Industrial Evaluators Sit Wide Open</h2>
+      <p class="b-subhead">Venture dollars flood flashy entertainment video clips, leaving high-margin industrial, factory, and driving physics evaluators underserved.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Why do pure video demo startups face fast margin pressure while physics-checked safety evaluators build lasting customer lock-in?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Capital Crowding vs. Open Gaps" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-8)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 08 · Market Value</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Capital Crowding vs. Open Gaps</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <rect x="24" y="56" width="572" height="222" rx="6" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="42" y="80" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Margin Power: Entertainment Demos vs. Safety Evaluators</text><line x1="66" y1="242" x2="564" y2="242" stroke="#8f7d69" stroke-width="1.2"/><line x1="66" y1="100" x2="66" y2="242" stroke="#8f7d69" stroke-width="1.2"/><text x="315" y="264" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Time &amp; verified physical edge cases collected (2025 to 2030)</text><path d="M74,116 C185,128 320,188 554,226" fill="none" stroke="#8f7d69" stroke-width="2.6" stroke-dasharray="6 4"/><circle cx="554" cy="226" r="4.5" fill="#8f7d69"/><text x="546" y="214" text-anchor="end" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10.2">Crowded pure-video demos (falling margin)</text><path d="M74,220 C190,196 340,144 554,108" fill="none" stroke="#9b4019" stroke-width="3.2"/><circle cx="554" cy="108" r="5" fill="#9b4019"/><text x="546" y="100" text-anchor="end" fill="#9b4019" font-family="Inter Tight,sans-serif" font-size="10.8" font-weight="500">Physics-checked industrial &amp; driving evaluators</text><circle cx="246" cy="166" r="6" fill="#3a2e26"/><line x1="246" y1="172" x2="246" y2="242" stroke="#3a2e26" stroke-width="1" stroke-dasharray="3 3"/><text x="258" y="162" fill="#3a2e26" font-family="JetBrains Mono,monospace" font-size="9.5">Value shift</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Viral video clips commoditize fast; private physics-checked safety evaluators build lasting lock-in.</text>
+</svg></div>
+      <div class="b-prose"><p>Flashy text-to-video clips spread quickly on social media and attract massive rounds of venture capital. Yet pure pixel-generation models face brutal competition from open-weight releases and rapid price drops. When buyers only want creative B-roll or game concept art, they switch providers the moment a cheaper visual model appears.</p><p>Physics-checked evaluators for warehouses, robot arms, and autonomous fleets sit in a wide-open gap. Industrial buyers do not pay for pretty lighting; they pay to prove a robot policy will not crush a pallet or miss a braking zone. Every verified failure scenario added to a private physics evaluator strengthens safety certification and raises switching costs.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Investors crowd into visual media demos while certified physical safety evaluators remain scarce and underbuilt.</li><li><strong>Why it works for evaluators:</strong> Industrial teams budget heavily for safety sign-off, regulatory proof, and zero-downtime factory rollouts.</li><li><strong>Where demos stall:</strong> Entertainment video tools struggle to convert viral demo views into recurring safety-critical industrial contracts.</li><li class="takeaway-row"><strong>Takeaway:</strong> Step past crowded pixel-video demos; build the physics-checked safety evaluator that real factories and fleets cannot ship without.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-09">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 09 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-9">Open Slide 09 &rarr;</a>
+      </div>
+      <h2>Defensible Patent Room Sits in Physics-Gated Rollout Checkers and Geometry Memory Seams</h2>
+      <p class="b-subhead">Generic video prediction is public prior art; concrete invention room lives in physics-gated rollout checkers and geometry-locked memory seams.</p>
+      <div class="why-q"><strong>Why-Question:</strong> Where can engineering teams document defensible inventions when basic video generation and classical physics engines are both widely published?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Runtime Seams &amp; Patent Room" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-9)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 09 · Patent Room</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Runtime Seams &amp; Patent Room</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Public Prior Art vs. Concrete Runtime Checking Seams</text><rect x="388" y="52" width="206" height="24" rx="4" fill="#fbf8f2" stroke="#9b4019" stroke-width="1.2" stroke-dasharray="4 3"/><text x="491" y="68" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Waiting on Patent Counsel</text><polygon points="34,214 44.4,207.3 580.4,207.3 570,214" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="570,214 580.4,207.3 580.4,255.3 570,262" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="214" width="536" height="48" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="302" y="236" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="11.2" font-weight="500">Public Prior Art · Basic Video Prediction &amp; Classical Physics Engines</text><text x="302" y="253" text-anchor="middle" fill="#8f7d69" font-family="JetBrains Mono,monospace" font-size="9">Broadly published · Not defensible as generic claims</text><polygon points="34,108 43.1,102.1 209.1,102.1 200,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="200,108 209.1,102.1 209.1,188.1 200,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="34" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="117" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 1</text><text x="117" y="154" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Collision-Gated</text><text x="117" y="170" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Rollout Resampler</text><polygon points="218,108 227.1,102.1 393.1,102.1 384,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="384,108 393.1,102.1 393.1,188.1 384,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="218" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="301" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 2</text><text x="301" y="154" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Geometry-Locked</text><text x="301" y="170" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Memory Anchors</text><polygon points="402,108 411.1,102.1 577.1,102.1 568,108" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="568,108 577.1,102.1 577.1,188.1 568,194" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="402" y="108" width="166" height="86" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="485" y="134" text-anchor="middle" fill="#fbf8f2" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Seam 3</text><text x="485" y="154" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Mid-Task Contact</text><text x="485" y="170" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Mass Estimator</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Engineering notes only (Waiting on Patent Counsel): tight runtime seams beat vague claims.</text>
+</svg></div>
+      <div class="b-prose"><p>All patent boundaries discussed here remain strictly <strong>Waiting on Patent Counsel</strong> and are technical engineering notes, not legal advice. Broad ideas like predicting future video frames or running a rigid-body physics engine are public prior art. High-level claims about using AI to simulate physical worlds will not survive review.</p><p>Defensible technical room lives at the tight runtime seams linking neural predictors to physical checkers. Collision-gated rollout checks can reject bad steps and trigger fresh neural sampling. Persistent three-dimensional anchor tables lock room alignment across full turns. Live contact-sensor resets update hidden mass estimates mid-task.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Teams focus engineering disclosures on cross-layer runtime gates linking neural imagination to exact collision and geometry checks.</li><li><strong>Why it works:</strong> Measurable runtime seams across memory anchors, contact sensors, and rejection triggers define specific, testable mechanisms.</li><li><strong>Where it breaks:</strong> Vague patent drafts claiming neural physics simulation in general fail prior-art scrutiny immediately.</li><li class="takeaway-row"><strong>Takeaway:</strong> Document concrete physics-gated rollout seams and geometry memory locks, keeping every item strictly <strong>Waiting on Patent Counsel</strong>.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-10">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 10 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-10">Open Slide 10 &rarr;</a>
+      </div>
+      <h2>What We Built and Verified Across Course 09 World Models and Interactive Simulators</h2>
+      <p class="b-subhead">We built Course 09 World Models, eight Python labs, a drift simulator, a mastery check, and fingerprinted sources with zero invented scores.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What concrete code, interactive tools, and verifiable experiments did we build to test world-model physics first-hand?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="What We Built and Verified" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-10)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 10 · Built Proof</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">What We Built and Verified</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Course 09 World Models: Open Code, Simulator, and Honest Proof</text><polygon points="30,94 40.4,87.3 296.4,87.3 286,94" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="286,94 296.4,87.3 296.4,201.3 286,208" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="30" y="94" width="256" height="114" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="158" y="120" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.2">Course 09 · Open Code</text><text x="158" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Eight Python Labs</text><text x="158" y="166" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Clutter · Drift · Room turns</text><text x="158" y="184" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Sensor filter · Exact odds</text><polygon points="322,94 332.4,87.3 588.4,87.3 578,94" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="578,94 588.4,87.3 588.4,201.3 578,208" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="322" y="94" width="256" height="114" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="450" y="120" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.2">Interactive Browser Suite</text><text x="450" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13.5">Drift &amp; Guard Tools</text><text x="450" y="166" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Live rollout-drift simulator</text><text x="450" y="184" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Mastery check &amp; hash registry</text><rect x="30" y="228" width="558" height="44" rx="6" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.3"/><text x="309" y="248" text-anchor="middle" fill="#211a16" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500">Toggle physics guards off directly to reproduce drift and contact failures</text><text x="309" y="264" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.3">Honest engineering record · Cryptographic source fingerprints · Zero synthetic scores</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Eight Python labs, a browser drift simulator, and fingerprinted sources verify every claim.</text>
+</svg></div>
+      <div class="b-prose"><p>Inside our open Course 09 World Models repository, we built a plain-English guide paired with eight runnable Python labs. The labs test compact state prediction under clutter, self-fed rollout drift, and full-circle three-dimensional room alignment. They also test motor-loop delay, sensor filtering, short-sighted planning, exact transition odds, and video beauty versus real control.</p><p>Alongside the written chapters, we published an interactive browser simulator for rollout drift and physics guards. We also added a plain-English mastery check and a source registry checked by cryptographic file fingerprints. Readers can toggle live sensor resets or remove geometry anchors and watch errors climb directly. No synthetic or unverified vanity scores are claimed anywhere.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Readers explore ten plain-English chapters, run eight local Python labs, test browser controls, and audit fingerprinted sources.</li><li><strong>Why it works:</strong> Flipping a physics guard off and watching drift explode teaches the mechanism honestly with zero hype.</li><li><strong>Where it breaks:</strong> Clean educational labs isolate one failure at a time, while real robots face clutter, wear, and sensor lag together.</li><li class="takeaway-row"><strong>Takeaway:</strong> Honest local labs and drift simulators prove why physics guards matter without leaning on invented scores.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-11">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 11 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-11">Open Slide 11 &rarr;</a>
+      </div>
+      <h2>Calibrated Three-Dimensional World Twins Will Become Safety Pre-Flight Simulators</h2>
+      <p class="b-subhead">[3-5 Year Outlook] Between 2027 and 2031, calibrated interactive three-dimensional world twins will serve as mandatory pre-flight checks before real robots deploy.</p>
+      <div class="why-q"><strong>Why-Question:</strong> What breakthroughs must land over the next three to five years for world models to certify real robots and autonomous vehicles safely?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="2027–2031 Calibrated World Twins" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-11)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 11 · 5-Year Outlook</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">2027–2031 Calibrated World Twins</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Three-to-Five-Year Path to Safety Pre-Flight World Twins</text><polygon points="28,174 38.4,167.3 204.4,167.3 194,174" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,174 204.4,167.3 204.4,259.3 194,266" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="174" width="166" height="92" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="198" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">2025 · Visual Clips</text><text x="111" y="220" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Pixel Demos</text><text x="111" y="242" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Short clips, unguarded</text><line x1="206" y1="200" x2="224" y2="178" stroke="#3a2e26" stroke-width="2" marker-end="url(#arr-dark-11)"/><polygon points="224,132 234.4,125.3 400.4,125.3 390,132" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="390,132 400.4,125.3 400.4,259.3 390,266" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="224" y="132" width="166" height="134" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="307" y="156" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">2027–2028 · Hybrid</text><text x="307" y="178" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Physics Guards</text><text x="307" y="202" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Shared room geometry</text><text x="307" y="220" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">30 frames/s checks</text><text x="307" y="244" text-anchor="middle" fill="#e3b98f" font-family="Inter Tight,sans-serif" font-size="9.5">Contact mass updates</text><line x1="402" y1="158" x2="420" y2="136" stroke="#9b4019" stroke-width="2" marker-end="url(#arr-rust-11)"/><polygon points="420,90 430.4,83.3 596.4,83.3 586,90" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="586,90 596.4,83.3 596.4,259.3 586,266" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="420" y="90" width="166" height="176" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="503" y="114" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">2029–2031 · Certified</text><text x="503" y="136" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">World Twins</text><text x="503" y="164" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Live sensor calibration</text><text x="503" y="184" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Pre-flight policy proof</text><text x="503" y="204" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Soft-body &amp; grip bounds</text><text x="503" y="240" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Required before deploy</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Calibrated three-dimensional world twins will test every robot update before real motors move.</text>
+</svg></div>
+      <div class="b-prose"><p>Over the next three to five years, physical AI teams will merge video generation and physics simulation. Factories, warehouses, and fleets will run calibrated interactive three-dimensional world twins updated nonstop by live sensors. Every software update will fly thousands of simulated hours inside that twin before touching physical motors.</p><p>Three technical problems must be solved next. First, simulators must estimate hidden mass, friction, and soft-material bend from brief real contact. Second, hybrid checkers must run at thirty frames per second or faster. Third, open-loop imagination must stay locked to live sensor error bounds.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Calibrated three-dimensional world twins combine neural realism, live sensor calibration, and strict collision checks into pre-flight test gates.</li><li><strong>Why it works:</strong> Catching ninety-nine percent of bad policies in calibrated simulation cuts physical crashes, downtime, and hardware repair costs.</li><li><strong>Where it breaks:</strong> Any uncalibrated gap in surface grip, cable flex, or lighting glare still requires cautious physical bench confirmation.</li><li class="takeaway-row"><strong>Takeaway:</strong> Over 2027 to 2031, calibrated world twins will move from research demos into standard safety pre-flight infrastructure.</li></ul>
+    </article>
+    <article class="brief-sec" id="sec-12">
+      <div class="b-meta">
+        <span class="s2s-eyebrow">Section 12 of 12</span>
+        <a class="slide-jump" href="trend-3b-deck.html#slide-12">Open Slide 12 &rarr;</a>
+      </div>
+      <h2>Expose Any Fake Physics World Model in Two Minutes With One Hidden-Object Test</h2>
+      <p class="b-subhead">Never trust a glossy sizzle reel; hide one solid cup, spin the camera full circle, and drop a weight to expose fake physics.</p>
+      <div class="why-q"><strong>Why-Question:</strong> How can any executive or buyer separate a real physics-checked world model from a video illusion in two minutes?</div>
+      <div class="b-figure"><svg viewBox="0 0 620 320" width="100%" role="img" aria-label="Two-Minute Hidden-Object Audit" class="s2s-plate" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-warm-12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#f1e8d9"/>
+    </linearGradient>
+    <marker id="arr-dark-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#3a2e26"/>
+    </marker>
+    <marker id="arr-rust-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#9b4019"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="620" height="320" rx="8" fill="url(#bg-warm-12)" stroke="#dccfba" stroke-width="1.5"/>
+  <rect x="16" y="13" width="188" height="20" rx="10" fill="#ece4d5" stroke="#dccfba" stroke-width="1"/>
+  <text x="110" y="26.5" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="500">Slide 12 · Disproof Test</text>
+  <text x="602" y="26.5" text-anchor="end" fill="#54493f" font-family="Fraunces,Georgia,serif" font-size="11.5">Two-Minute Hidden-Object Audit</text>
+  <line x1="16" y1="42" x2="604" y2="42" stroke="#dccfba" stroke-width="1"/>
+  <text x="26" y="68" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="12.5">Two-Minute Live Audit: Expose Any Fake Physics Model</text><polygon points="28,96 37.1,90.1 203.1,90.1 194,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="194,96 203.1,90.1 203.1,222.1 194,228" fill="#211a16" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="28" y="96" width="166" height="132" fill="#3a2e26" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="111" y="122" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Step 1 · 30 Seconds</text><text x="111" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Hide One Cup</text><text x="111" y="168" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Slide a rigid cup</text><text x="111" y="186" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">behind a solid screen</text><text x="111" y="204" text-anchor="middle" fill="#dccfba" font-family="Inter Tight,sans-serif" font-size="10">Hold hidden for 10s</text><line x1="204" y1="162" x2="222" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-12)"/><polygon points="226,96 235.1,90.1 401.1,90.1 392,96" fill="#e3b98f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="392,96 401.1,90.1 401.1,222.1 392,228" fill="#6d2b0f" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="226" y="96" width="166" height="132" fill="#9b4019" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="309" y="122" text-anchor="middle" fill="#f4ede1" font-family="JetBrains Mono,monospace" font-size="9.5">Step 2 · 45 Seconds</text><text x="309" y="144" text-anchor="middle" fill="#fbf8f2" font-family="Fraunces,Georgia,serif" font-size="13">Full-Circle Pan</text><text x="309" y="168" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Spin camera 360 deg</text><text x="309" y="186" text-anchor="middle" fill="#f4ede1" font-family="Inter Tight,sans-serif" font-size="10">Return and lift screen</text><text x="309" y="204" text-anchor="middle" fill="#e3b98f" font-family="JetBrains Mono,monospace" font-size="9.5">Cup must stay exact</text><line x1="402" y1="162" x2="420" y2="162" stroke="#9b4019" stroke-width="2.2" marker-end="url(#arr-rust-12)"/><polygon points="424,96 433.1,90.1 599.1,90.1 590,96" fill="#fbf8f2" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><polygon points="590,96 599.1,90.1 599.1,222.1 590,228" fill="#dccfba" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><rect x="424" y="96" width="166" height="132" fill="#ece4d5" stroke="#3a2e26" stroke-width="1.2" stroke-linejoin="round"/><text x="507" y="122" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Step 3 · 45 Seconds</text><text x="507" y="144" text-anchor="middle" fill="#211a16" font-family="Fraunces,Georgia,serif" font-size="13">Drop Rigid Block</text><text x="507" y="168" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Predict 5s on ramp</text><text x="507" y="186" text-anchor="middle" fill="#54493f" font-family="Inter Tight,sans-serif" font-size="10">Zero clipping or melt</text><text x="507" y="204" text-anchor="middle" fill="#9b4019" font-family="JetBrains Mono,monospace" font-size="9.5">Fail 1 = Movie only</text><rect x="28" y="244" width="562" height="32" rx="5" fill="#fbf8f2" stroke="#dccfba" stroke-width="1.2"/><text x="309" y="264" text-anchor="middle" fill="#3a2e26" font-family="Inter Tight,sans-serif" font-size="10.5" font-weight="500">Pretty pixels are cheap; lasting value lives in world models that keep hidden objects solid.</text>
+  <line x1="16" y1="292" x2="604" y2="292" stroke="#dccfba" stroke-width="1"/>
+  <text x="18" y="309" fill="#54493f" font-family="JetBrains Mono,monospace" font-size="9.2">Hide a cup, spin full circle, and drop a rigid block to expose fake physics immediately.</text>
+</svg></div>
+      <div class="b-prose"><p>You do not need a research cluster to audit a world-model vendor. Run one simple two-minute hidden-object test live on an unscripted scene. Place a rigid cup behind an opaque screen, pan three hundred and sixty degrees around the room, and lift the screen. A real physics-checked model preserves the cup&#x27;s exact shape, color, and table spot.</p><p>Next, drop a solid block onto an angled ramp and predict five full seconds ahead without clean real frames. Watch for melting corners, blocks sinking through wood, or drifting gravity. If the cup vanishes or the block clips through the ramp, you are watching a movie generator, not a world model.</p></div>
+      <ul class="b-facts"><li><strong>What happens:</strong> Buyers run a two-minute live check testing hidden-object permanence, full-circle camera return, and rigid contact.</li><li><strong>Why it works:</strong> Pure pixel generators fail permanence and solid contact immediately once off their polished demo scripts.</li><li><strong>Where it breaks:</strong> Buyers who watch only curated marketing clips miss broken contact physics until real hardware fails.</li><li class="takeaway-row"><strong>Takeaway:</strong> Glossy video frames are cheap now; real value lives in world models that keep hidden objects solid and gravity honest.</li></ul>
+    </article>
+  </main>
+</body>
+</html>
